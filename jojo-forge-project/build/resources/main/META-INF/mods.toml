@@ -1,0 +1,162 @@
+modLoader="javafml"
+loaderVersion="[47,)"
+license="MIT License"
+
+[[mixins]]
+config="jojo.mixins.json"
+
+[[mixins]]
+config="jcraft.mixins.json"
+
+[[mixins]]
+config="jcraft-forge.mixins.json"
+
+[[mixins]]
+config="jcraft_soft_and_wet_addon.mixins.json"
+
+[[mixins]]
+config="jcraft_saw.forge.mixins.json"
+
+[[mods]]
+modId="jojo"
+version="1.0.1"
+displayName="JOJO"
+authors="authors"
+description='''JoJo's Bizarre Adventure Mod (with integrated JCraft Stands & Specs)'''
+
+[[dependencies.jojo]]
+    modId="forge"
+    mandatory=true
+    versionRange="[47,)"
+    ordering="NONE"
+    side="BOTH"
+
+[[dependencies.jojo]]
+    modId="minecraft"
+    mandatory=true
+    versionRange="[1.20.1,1.21)"
+    ordering="NONE"
+    side="BOTH"
+
+[[dependencies.jojo]]
+    modId="geckolib"
+    mandatory=true
+    versionRange="[4.0,)"
+    ordering="AFTER"
+    side="BOTH"
+
+
+[[dependencies.jojo]]
+    modId="ldlib"
+    mandatory=false
+    versionRange="[1.0.40,)"
+    ordering="AFTER"
+    side="CLIENT"
+
+[[dependencies.jojo]]
+    modId="photon"
+    mandatory=false
+    versionRange="[1.1.0,)"
+    ordering="AFTER"
+    side="CLIENT"
+
+[[mods]]
+modId="jcraft"
+logoFile="assets/jcraft/icon.png"
+logoBlur=false
+version="0.18.2"
+displayName="JCraft (Integrated)"
+authors="Arna, Ayutac, PlanetTeamSpeak"
+description='''Integrated JCraft Stands & Specs for JOJO'''
+
+[[dependencies.jcraft]]
+    modId="forge"
+    mandatory=true
+    versionRange="[47,)"
+    ordering="NONE"
+    side="BOTH"
+
+[[dependencies.jcraft]]
+    modId="minecraft"
+    mandatory=true
+    versionRange="[1.20.1,)"
+    ordering="NONE"
+    side="BOTH"
+
+[[dependencies.jcraft]]
+    modId="architectury"
+    mandatory=true
+    versionRange="[9.2.14,)"
+    ordering="AFTER"
+    side="BOTH"
+
+[[dependencies.jcraft]]
+    modId="azurelib"
+    mandatory=true
+    versionRange="[1.3.2,)"
+    ordering="AFTER"
+    side="BOTH"
+
+[[dependencies.jcraft]]
+    modId="playeranimator"
+    mandatory=true
+    versionRange="[1.0.2-rc1+1.20,)"
+    ordering="AFTER"
+    side="CLIENT"
+
+[[dependencies.jcraft]]
+    modId="cloth_config"
+    mandatory=true
+    versionRange="[11.1.118,)"
+    ordering="AFTER"
+    side="BOTH"
+
+[[mods]]
+modId="jcraft_soft_and_wet_addon"
+version="1.0.1"
+displayName="JCraft Soft & Wet Addon"
+logoFile="assets/jcraft_saw/icon.png"
+authors="Subsetgaming, NachoBruzoni, SteelValor"
+description='''Adds Soft & Wet and Go Beyond as 2 new stands to JCraft 0.18.0+ (JOJO, JJBA)'''
+
+[[dependencies.jcraft_soft_and_wet_addon]]
+    modId="forge"
+    mandatory=true
+    versionRange="[47.4,)"
+    ordering="NONE"
+    side="BOTH"
+
+[[dependencies.jcraft_soft_and_wet_addon]]
+    modId="minecraft"
+    mandatory=true
+    versionRange="[1.20.1,1.20.2)"
+    ordering="NONE"
+    side="BOTH"
+
+[[dependencies.jcraft_soft_and_wet_addon]]
+    modId="architectury"
+    mandatory=true
+    versionRange="[9.2.14,)"
+    ordering="AFTER"
+    side="BOTH"
+
+[[dependencies.jcraft_soft_and_wet_addon]]
+    modId="azurelib"
+    mandatory=true
+    versionRange="[1.3.2,)"
+    ordering="AFTER"
+    side="BOTH"
+
+[[dependencies.jcraft_soft_and_wet_addon]]
+    modId="playeranimator"
+    mandatory=true
+    versionRange="[1.0.2-rc1+1.20,)"
+    ordering="AFTER"
+    side="BOTH"
+
+[[dependencies.jcraft_soft_and_wet_addon]]
+    modId="jcraft"
+    mandatory=true
+    versionRange="[0.18.2,)"
+    ordering="AFTER"
+    side="BOTH"

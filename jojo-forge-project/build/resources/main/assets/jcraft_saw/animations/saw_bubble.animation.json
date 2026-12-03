@@ -1,0 +1,55 @@
+{
+	"format_version": "1.8.0",
+	"animations": {
+		"animation.bubble.start": {
+			"loop": "hold_on_last_frame",
+			"animation_length": 0.25,
+			"bones": {
+				"trail": {
+					"scale": {
+						"0": {
+							"vector": [1, 1, 0]
+						},
+						"0.25": {
+							"vector": [1, 1, 1]
+						}
+					}
+				}
+			}
+		},
+		"animation.bubble.fly": {
+			"loop": "hold_on_last_frame"
+		},
+		"animation.bubble.idle": {
+			"loop": "hold_on_last_frame",
+			"bones": {
+				"trail": {
+					"scale": {
+						"vector": [0, 0, 0]
+					}
+				}
+			}
+		},
+		"animation.bubble.go_beyond": {
+			"loop": true,
+			"animation_length": 0.5,
+			"bones": {
+				"bubble": {
+					"rotation": {
+						"0": {
+							"vector": [0, 0, 0]
+						},
+						"0.5": {
+							"vector": [0, 720, 0]
+						}
+					}
+				},
+				"trail": {
+					"scale": {
+						"vector": [0, 0, 0]
+					}
+				}
+			}
+		}
+	}
+}

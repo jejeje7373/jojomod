@@ -1,0 +1,15 @@
+{
+  "required": true,
+  "minVersion": "0.8",
+  "package": "net.samuel.softandwet.forge.mixin",
+  "compatibilityLevel": "JAVA_17",
+  "plugin": "net.samuel.softandwet.forge.compat.ForgeCombatMixinPlugin",
+  "mixins": [
+    "LivingEntityFrictionMixin",
+    "LegacyCombatMixin"
+  ],
+  "injectors": {
+    "defaultRequire": 1
+  },
+  "refmap": "jojo.refmap.json"
+}

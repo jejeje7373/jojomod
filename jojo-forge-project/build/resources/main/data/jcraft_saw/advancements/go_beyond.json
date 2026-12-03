@@ -1,0 +1,18 @@
+{
+  "parent": "jcraft_saw:equivalent_exchange",
+  "display": {
+    "icon": {
+      "item": "jcraft:spec_disc",
+      "nbt": "{SpecID:\"jcraft_spin:spin\"}"
+    },
+    "title": { "translate": "advancements.jcraft_saw.go_beyond.title" },
+    "description": { "translate": "advancements.jcraft_saw.go_beyond.description" },
+    "frame": "challenge",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "obtained": { "trigger": "minecraft:impossible" }
+  }
+}

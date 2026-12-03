@@ -1,0 +1,15 @@
+{
+  "parent": "jcraft:obtain_stand",
+  "display": {
+    "icon": { "item": "jcraft_additions:locacaca_fruit" },
+    "title": { "translate": "advancements.jcraft_saw.equivalent_exchange.title" },
+    "description": { "translate": "advancements.jcraft_saw.equivalent_exchange.description" },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "obtained": { "trigger": "minecraft:impossible" }
+  }
+}

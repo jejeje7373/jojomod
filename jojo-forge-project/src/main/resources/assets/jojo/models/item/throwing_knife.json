@@ -1,0 +1,179 @@
+{
+	"format_version": "1.21.11",
+	"credit": "DIO Brando throwing knife model",
+	"ambientocclusion": false,
+	"textures": {
+		"particle": "jojo:item/brando_knife_blade",
+		"blade": "jojo:item/brando_knife_blade",
+		"blade_edge": "jojo:item/brando_knife_edge",
+		"gold": "jojo:item/brando_knife_gold",
+		"handle": "jojo:item/brando_knife_handle",
+		"dark": "jojo:item/brando_knife_dark"
+	},
+	"elements": [
+		{
+			"name": "blade_main",
+			"from": [7.202, 2.35, 7.944],
+			"to": [8.861, 10.55, 8.056],
+			"rotation": {"angle": 0, "axis": "y", "origin": [0, 0, -0.5]},
+			"faces": {
+				"north": {"uv": [0, 0, 16, 16], "texture": "#blade"},
+				"east": {"uv": [0, 0, 2, 16], "texture": "#blade_edge"},
+				"south": {"uv": [0, 0, 16, 16], "texture": "#blade"},
+				"west": {"uv": [0, 0, 2, 16], "texture": "#blade_edge"},
+				"up": {"uv": [0, 0, 16, 2], "texture": "#blade_edge"},
+				"down": {"uv": [0, 0, 16, 2], "texture": "#blade_edge"}
+			}
+		},
+		{
+			"name": "blade_tip_middle",
+			"from": [7.37, 1.2, 7.944],
+			"to": [8.336, 2.36, 8.056],
+			"faces": {
+				"north": {"uv": [1, 2, 15, 8], "texture": "#blade"},
+				"east": {"uv": [0, 0, 2, 8], "texture": "#blade_edge"},
+				"south": {"uv": [1, 2, 15, 8], "texture": "#blade"},
+				"west": {"uv": [0, 0, 2, 8], "texture": "#blade_edge"},
+				"down": {"uv": [0, 0, 16, 2], "texture": "#blade_edge"}
+			}
+		},
+		{
+			"name": "blade_tip",
+			"from": [7.664, 0.42, 7.944],
+			"to": [8.057, 1.21, 8.056],
+			"rotation": {"angle": 0, "axis": "y", "origin": [0.5, 0, 0]},
+			"faces": {
+				"north": {"uv": [3, 5, 13, 11], "texture": "#blade_edge"},
+				"east": {"uv": [0, 0, 2, 6], "texture": "#blade_edge"},
+				"south": {"uv": [3, 5, 13, 11], "texture": "#blade_edge"},
+				"west": {"uv": [0, 0, 2, 6], "texture": "#blade_edge"},
+				"down": {"uv": [0, 0, 16, 2], "texture": "#blade_edge"}
+			}
+		},
+		{
+			"name": "gold_guard",
+			"from": [7.286, 10.32, 7.419],
+			"to": [8.63, 11.35, 8.581],
+			"faces": {
+				"north": {"uv": [0, 0, 16, 6], "texture": "#gold"},
+				"east": {"uv": [0, 0, 6, 6], "texture": "#gold"},
+				"south": {"uv": [0, 0, 16, 6], "texture": "#gold"},
+				"west": {"uv": [0, 0, 6, 6], "texture": "#gold"},
+				"up": {"uv": [0, 0, 16, 6], "texture": "#gold"},
+				"down": {"uv": [0, 0, 16, 6], "texture": "#gold"}
+			}
+		},
+		{
+			"name": "wood_handle",
+			"from": [7.437, 10.9, 7.587],
+			"to": [8.479, 15.55, 8.413],
+			"faces": {
+				"north": {"uv": [0, 0, 16, 16], "texture": "#handle"},
+				"east": {"uv": [0, 0, 8, 16], "texture": "#dark"},
+				"south": {"uv": [0, 0, 16, 16], "texture": "#handle"},
+				"west": {"uv": [0, 0, 8, 16], "texture": "#dark"},
+				"up": {"uv": [0, 0, 16, 8], "texture": "#dark"}
+			}
+		},
+		{
+			"name": "grip_band_1",
+			"from": [7.57, 12.42, 7.489],
+			"to": [8.346, 12.64, 8.511],
+			"faces": {
+				"north": {"uv": [0, 2, 16, 4], "texture": "#gold"},
+				"east": {"uv": [0, 2, 8, 4], "texture": "#gold"},
+				"south": {"uv": [0, 2, 16, 4], "texture": "#gold"},
+				"west": {"uv": [0, 2, 8, 4], "texture": "#gold"}
+			}
+		},
+		{
+			"name": "grip_band_1",
+			"from": [7.57, 13.42, 7.489],
+			"to": [8.346, 13.64, 8.511],
+			"rotation": {"angle": 0, "axis": "y", "origin": [0, 1, 0]},
+			"faces": {
+				"north": {"uv": [0, 2, 16, 4], "texture": "#gold"},
+				"east": {"uv": [0, 2, 8, 4], "texture": "#gold"},
+				"south": {"uv": [0, 2, 16, 4], "texture": "#gold"},
+				"west": {"uv": [0, 2, 8, 4], "texture": "#gold"}
+			}
+		},
+		{
+			"name": "grip_band_1",
+			"from": [7.57, 14.42, 7.489],
+			"to": [8.346, 14.64, 8.511],
+			"rotation": {"angle": 0, "axis": "y", "origin": [0, 2, 0]},
+			"faces": {
+				"north": {"uv": [0, 2, 16, 4], "texture": "#gold"},
+				"east": {"uv": [0, 2, 8, 4], "texture": "#gold"},
+				"south": {"uv": [0, 2, 16, 4], "texture": "#gold"},
+				"west": {"uv": [0, 2, 8, 4], "texture": "#gold"}
+			}
+		},
+		{
+			"name": "pommel",
+			"from": [7.345, 15.32, 7.419],
+			"to": [8.571, 16, 8.581],
+			"faces": {
+				"north": {"uv": [0, 0, 16, 5], "texture": "#dark"},
+				"east": {"uv": [0, 0, 8, 5], "texture": "#dark"},
+				"south": {"uv": [0, 0, 16, 5], "texture": "#dark"},
+				"west": {"uv": [0, 0, 8, 5], "texture": "#dark"},
+				"up": {"uv": [0, 0, 16, 8], "texture": "#gold"}
+			}
+		},
+		{
+			"name": "pommel_gold_mark_front",
+			"from": [7.37, 15.48, 8.585],
+			"to": [8.546, 15.82, 8.637],
+			"rotation": {"angle": 0, "axis": "y", "origin": [0, 0, -0.25]},
+			"faces": {
+				"south": {"uv": [5, 5, 11, 8], "texture": "#gold"}
+			}
+		},
+		{
+			"name": "pommel_gold_mark_back",
+			"from": [7.37, 15.48, 7.363],
+			"to": [8.546, 15.82, 7.416],
+			"rotation": {"angle": 0, "axis": "y", "origin": [0, 0, 0.25]},
+			"faces": {
+				"north": {"uv": [5, 5, 11, 8], "texture": "#gold"}
+			}
+		}
+	],
+	"gui_light": "front",
+	"display": {
+		"thirdperson_righthand": {
+			"rotation": [0, -90, -125],
+			"translation": [0, 4, 0.5],
+			"scale": [0.78, 0.78, 0.78]
+		},
+		"thirdperson_lefthand": {
+			"rotation": [0, 90, 125],
+			"translation": [0, 4, 0.5],
+			"scale": [0.78, 0.78, 0.78]
+		},
+		"firstperson_righthand": {
+			"rotation": [0, -90, -145],
+			"translation": [1.2, 3.7, 1.2],
+			"scale": [0.86, 0.86, 0.86]
+		},
+		"firstperson_lefthand": {
+			"rotation": [0, 90, 145],
+			"translation": [-1.2, 3.7, 1.2],
+			"scale": [0.86, 0.86, 0.86]
+		},
+		"ground": {
+			"rotation": [0, 0, 45],
+			"translation": [0, 2.4, 0],
+			"scale": [0.58, 0.58, 0.58]
+		},
+		"gui": {
+			"rotation": [25, -135, 0],
+			"scale": [0.92, 0.92, 0.92]
+		},
+		"fixed": {
+			"scale": [0.92, 0.92, 0.92]
+		}
+	}
+}

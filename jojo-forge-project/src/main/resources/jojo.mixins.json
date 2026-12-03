@@ -1,0 +1,41 @@
+{
+  "required": true,
+  "minVersion": "0.8",
+  "package": "com.jojo.mod.mixin",
+  "refmap": "jojo.refmap.json",
+  "compatibilityLevel": "JAVA_17",
+  "client": [
+    "client.LivingEntityRendererMixin",
+    "client.CameraPositionInvoker",
+    "client.MouseHandlerVampireCutsceneMixin",
+    "client.SoundManagerAccessor",
+    "client.SoundEngineAccessor",
+    "client.ChannelAccessor",
+    "client.ClientLevelTimeStopMixin",
+    "client.ClientLevelBlockEntityTimeStopMixin",
+    "client.ParticleEngineTimeStopMixin",
+    "client.ItemInHandRendererTimeStopMixin",
+    "client.ItemInHandLayerHerbalTeaMixin",
+    "client.ItemRendererSpinMixin",
+    "client.EntityRenderDispatcherTimeStopMixin",
+    "client.EntityRenderDispatcherForcedTransformMixin",
+    "client.GameRendererTimeStopMixin",
+    "client.LevelRendererTimeStopMixin",
+    "client.TextureAtlasTimeStopMixin",
+    "client.EntityTimeStopInterpolationMixin",
+    "client.LivingEntityTimeStopInterpolationMixin",
+    "client.AbstractHorseSpinControlClientMixin",
+    "client.EntityMountedViewClampMixin",
+    "client.HorseModelAccessor"
+  ],
+  "injectors": {
+    "defaultRequire": 1
+  },
+  "mixins": [
+    "ChunkMapTimeStopInvoker",
+    "ServerLevelTimeStopMixin",
+    "ServerLevelBlockEntityTimeStopMixin",
+    "ServerGamePacketListenerTimeStopMixin",
+    "AbstractHorseSpinControlMixin"
+  ]
+}

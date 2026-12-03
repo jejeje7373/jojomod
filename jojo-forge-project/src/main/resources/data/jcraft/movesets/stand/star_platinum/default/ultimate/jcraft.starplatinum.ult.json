@@ -1,0 +1,41 @@
+{
+  "anim_state": "INHALE",
+  "class": "ULTIMATE",
+  "cooldown_type": "STAND_ULTIMATE",
+  "crouching_variant": {
+    "anim_state": "INHALE",
+    "class": "ULTIMATE",
+    "cooldown_type": "STAND_ULTIMATE",
+    "move": {
+      "type": "jcraft:starplatinum_inhale_attack",
+      "cooldown": 800,
+      "duration": 5,
+      "extras": {
+        "description": {
+          "translate": "move.jcraft.star_platinum.default.inhale.description"
+        },
+        "name": {
+          "translate": "jcraft.starplatinum.ult"
+        }
+      },
+      "inhale_duration": 80,
+      "move_distance": 1.0,
+      "windup": 5
+    }
+  },
+  "move": {
+    "type": "jcraft:shared_time_stop_move",
+    "cooldown": 600,
+    "duration": 10,
+    "extras": {
+      "description": {
+        "translate": "move.jcraft.star_platinum_the_world.default.timestop.description"
+      },
+      "name": {
+        "translate": "jcraft.generic.ts"
+      }
+    },
+    "time_stop_duration": "jcraft:sptw_time_stop_duration",
+    "windup": 5
+  }
+}

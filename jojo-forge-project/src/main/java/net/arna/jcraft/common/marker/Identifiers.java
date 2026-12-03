@@ -1,0 +1,51 @@
+package net.arna.jcraft.common.marker;
+
+import net.arna.jcraft.JCraft;
+import net.minecraft.resources.ResourceLocation;
+
+public interface Identifiers {
+   String MINECRAFT = "minecraft";
+   ResourceLocation POSITION = new ResourceLocation("minecraft", "pos");
+   ResourceLocation VELOCITY = new ResourceLocation("minecraft", "vel");
+   ResourceLocation PITCH = new ResourceLocation("minecraft", "xrot");
+   ResourceLocation YAW = new ResourceLocation("minecraft", "yrot");
+   ResourceLocation YAW_HEAD = new ResourceLocation("minecraft", "yheadrot");
+   ResourceLocation FALL_DISTANCE = new ResourceLocation("minecraft", "fall_distance");
+   ResourceLocation FIRE = new ResourceLocation("minecraft", "fire");
+   ResourceLocation AIR = new ResourceLocation("minecraft", "air");
+   ResourceLocation GROUNDED = new ResourceLocation("minecraft", "grounded");
+   ResourceLocation INVULNERABLE = new ResourceLocation("minecraft", "invulnerable");
+   ResourceLocation PORTAL_COOLDOWN = new ResourceLocation("minecraft", "portal_cooldown");
+   ResourceLocation UUID = new ResourceLocation("minecraft", "uuid");
+   ResourceLocation CUSTOM_NAME = new ResourceLocation("minecraft", "custom_name");
+   ResourceLocation CUSTOM_NAME_VISIBLE = new ResourceLocation("minecraft", "custom_name_visible");
+   ResourceLocation SILENT = new ResourceLocation("minecraft", "silent");
+   ResourceLocation NO_GRAVITY = new ResourceLocation("minecraft", "no_gravity");
+   ResourceLocation GLOWING = new ResourceLocation("minecraft", "glowing");
+   ResourceLocation TICKS_FROZEN = new ResourceLocation("minecraft", "ticks_frozen");
+   ResourceLocation TAGS = new ResourceLocation("minecraft", "tags");
+   ResourceLocation VEHICLE = new ResourceLocation("minecraft", "vehicle");
+   ResourceLocation HEALTH = new ResourceLocation("minecraft", "health");
+   ResourceLocation HURT_TIME = new ResourceLocation("minecraft", "hurt_time");
+   ResourceLocation DEATH_TIME = new ResourceLocation("minecraft", "death_time");
+   ResourceLocation ABSORPTION_AMOUNT = new ResourceLocation("minecraft", "absorption_amount");
+   ResourceLocation ATTRIBUTES = new ResourceLocation("minecraft", "attributes");
+   ResourceLocation ACTIVE_EFFECTS = new ResourceLocation("minecraft", "active_effects");
+   ResourceLocation SLEEPING_POSITION = new ResourceLocation("minecraft", "sleeping_pos");
+   ResourceLocation CAN_PICKUP_LOOT = new ResourceLocation("minecraft", "can_pickup_loot");
+   ResourceLocation PERSISTENCE_REQUIRED = new ResourceLocation("minecraft", "can_pickup_loot");
+   ResourceLocation LEFT_HANDED_MOB = new ResourceLocation("minecraft", "left_handed_mob");
+   ResourceLocation NO_AI = new ResourceLocation("minecraft", "no_ai");
+   ResourceLocation AGE = new ResourceLocation("minecraft", "age");
+   ResourceLocation INVENTORY = new ResourceLocation("minecraft", "player_inventory");
+   ResourceLocation SELECTED_ITEM_SLOT = new ResourceLocation("minecraft", "selected_item_slot");
+   ResourceLocation XP_PROGRESS = new ResourceLocation("minecraft", "xp_progress");
+   ResourceLocation XP_LEVEL = new ResourceLocation("minecraft", "xp_level");
+   ResourceLocation XP_TOTAL = new ResourceLocation("minecraft", "xp_total");
+   ResourceLocation SCORE = new ResourceLocation("minecraft", "score");
+   ResourceLocation FOOD_DATA = new ResourceLocation("minecraft", "food_data");
+   ResourceLocation PLAYER_ABILITIES = new ResourceLocation("minecraft", "player_abilities");
+   ResourceLocation ENDER_CHEST = new ResourceLocation("minecraft", "ender_chest");
+   ResourceLocation BLOOD_GAUGE = JCraft.id("blood_gauge");
+   ResourceLocation HAMON_CHARGE = JCraft.id("hamon_charge");
+}

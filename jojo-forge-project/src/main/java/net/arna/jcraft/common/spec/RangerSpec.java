@@ -1,0 +1,148 @@
+package net.arna.jcraft.common.spec;
+
+import net.arna.jcraft.api.attack.MoveMap;
+import net.arna.jcraft.api.attack.MoveSet;
+import net.arna.jcraft.api.attack.MoveSetManager;
+import net.arna.jcraft.api.attack.enums.MoveClass;
+import net.arna.jcraft.api.component.living.CommonGunslingerComponent;
+import net.arna.jcraft.api.component.living.CommonHitPropertyComponent;
+import net.arna.jcraft.api.registry.JSoundRegistry;
+import net.arna.jcraft.api.registry.JSpecTypeRegistry;
+import net.arna.jcraft.api.spec.JSpec;
+import net.arna.jcraft.api.spec.SpecData;
+import net.arna.jcraft.api.spec.SpecType;
+import net.arna.jcraft.common.attack.moves.ranger.RangerFocusMove;
+import net.arna.jcraft.common.attack.moves.ranger.RangerHolsterMove;
+import net.arna.jcraft.common.attack.moves.ranger.RangerRollMove;
+import net.arna.jcraft.common.attack.moves.ranger.RangerSlideMove;
+import net.arna.jcraft.common.attack.moves.shared.SimpleAttack;
+import net.arna.jcraft.common.attack.moves.shared.SimpleUppercutAttack;
+import net.arna.jcraft.common.util.CooldownType;
+import net.arna.jcraft.common.util.IJInputStateManagerHolder;
+import net.arna.jcraft.common.util.InputStateManager;
+import net.arna.jcraft.common.util.JParticleType;
+import net.arna.jcraft.common.util.SpecAnimationState;
+import net.arna.jcraft.platform.JComponentPlatformUtils;
+import net.minecraft.network.chat.Component;
+import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.world.effect.MobEffectInstance;
+import net.minecraft.world.effect.MobEffects;
+import net.minecraft.world.entity.LivingEntity;
+
+public class RangerSpec extends JSpec<RangerSpec, RangerSpec.State> {
+   public static final float MAX_FOCUS = 100.0F;
+   public static final float FOCUS_DRAIN = 1.0F;
+   public static final float FOCUS_REGEN = 1.5F;
+   public static final float MOVING_FOCUS_REGEN = 0.525F;
+   public static final MoveSet<RangerSpec, RangerSpec.State> MOVE_SET = MoveSetManager.create(
+      JSpecTypeRegistry.RANGER, RangerSpec::registerMoves, RangerSpec.class, RangerSpec.State.class
+   );
+   public static final SpecData DATA = SpecData.builder()
+      .name(Component.translatable("spec.jcraft.ranger"))
+      .description(Component.literal("Mobile skirmisher"))
+      .details(Component.literal("Roll and Slide let you weave through fights and reposition.\nSlide carries hit enemies, launching them up for juggles."))
+      .build();
+   public static final SimpleUppercutAttack<RangerSpec> BUTTSTROKE = (SimpleUppercutAttack<RangerSpec>)((SimpleUppercutAttack<RangerSpec>)((SimpleUppercutAttack<RangerSpec>)((SimpleUppercutAttack<RangerSpec>)new SimpleUppercutAttack<>(
+                  80, 8, 13, 1.0F, 6.0F, 18, 1.5F, 0.3F, 0.5F, 0.5F
+               )
+               .withImpactSound(JSoundRegistry.IMPACT_3))
+            .withHitSpark(JParticleType.HIT_SPARK_2))
+         .withHitAnimation(CommonHitPropertyComponent.HitAnimation.CRUSH))
+      .withInfo(Component.literal("Buttstroke"), Component.literal("Heavy blow with high stun. Launches upwards. Slower, longer cooldown."));
+   public static final SimpleAttack<RangerSpec> SHOULDER_BASH = (SimpleAttack<RangerSpec>)((SimpleAttack<RangerSpec>)((SimpleAttack<RangerSpec>)((SimpleAttack<RangerSpec>)((SimpleAttack<RangerSpec>)((SimpleAttack<RangerSpec>)new SimpleAttack<>(
+                        30, 7, 14, 1.0F, 5.0F, 14, 1.5F, 1.5F, 0.0F
+                     )
+                     .withImpactSound(JSoundRegistry.IMPACT_3))
+                  .withHitSpark(JParticleType.HIT_SPARK_2))
+               .withArmor(1))
+            .withStaticY())
+         .withLaunch())
+      .withInfo(Component.literal("Shoulder Bash"), Component.literal("Springs up from a squat, launching enemies away. 1 point of armor."));
+   public static final SimpleAttack<RangerSpec> WHIP = new SimpleAttack<RangerSpec>(0, 5, 8, 1.0F, 4.0F, 7, 1.25F, 0.2F, 0.0F)
+      .withCrouchingVariant(SHOULDER_BASH)
+      .withImpactSound(JSoundRegistry.IMPACT_3)
+      .withInfo(Component.literal("Whip"), Component.literal("Fast strike with the held item."));
+   public static final RangerRollMove ROLL = new RangerRollMove(100, 0, 20, 0.0F)
+      .withInfo(Component.literal("Roll"), Component.literal("Combat roll that greatly reduces your hitbox, negates fall damage and rolls up blocks."));
+   public static final RangerSlideMove SLIDE = new RangerSlideMove(140, 0, 30, 0.0F, 1.0F, 10, 1.5F, 2.0F, 0.0F)
+      .withCrouchingVariant(ROLL)
+      .withLaunchNoShockwave()
+      .withBackstab(false)
+      .withInfo(Component.literal("Slide"), Component.literal("Held. Fast crawl that carries hit enemies, launching them up for juggles."));
+   public static final RangerHolsterMove HOLSTER = new RangerHolsterMove(5, 0, 0, 0.0F)
+      .withInfo(Component.literal("Holster"), Component.literal("Stows the held non-stackable item, or draws the stowed one. Swaps if holding another."));
+   public static final RangerFocusMove FOCUS = new RangerFocusMove(0)
+      .withSound(JSoundRegistry.RANGER_FOCUS)
+      .withSound(JSoundRegistry.RANGER_FOCUS_START)
+      .withInfo(
+         Component.literal("Focus"),
+         Component.literal(
+            "Slows you to a crawl and guides your projectiles towards the target closest to your crosshair. Can shoot other projectiles out of the air."
+         )
+      );
+
+   public RangerSpec(LivingEntity livingEntity) {
+      super((SpecType)JSpecTypeRegistry.RANGER.get(), livingEntity);
+   }
+
+   private static void registerMoves(MoveMap<RangerSpec, RangerSpec.State> moves) {
+      MoveMap.Entry<RangerSpec, RangerSpec.State> hvy = moves.register(MoveClass.HEAVY, WHIP, CooldownType.HEAVY, RangerSpec.State.WHIP);
+      hvy.withCrouchingVariant(RangerSpec.State.BASH);
+      moves.register(MoveClass.BARRAGE, SLIDE, CooldownType.BARRAGE, RangerSpec.State.SLIDE).withCrouchingVariant(RangerSpec.State.ROLL);
+      moves.register(MoveClass.SPECIAL1, BUTTSTROKE, CooldownType.SPECIAL1, RangerSpec.State.BUTTSTROKE);
+      moves.register(MoveClass.SPECIAL2, FOCUS, CooldownType.SPECIAL2, null);
+      moves.register(MoveClass.SPECIAL3, HOLSTER, CooldownType.SPECIAL3, null);
+   }
+
+   @Override
+   public void tickSpec() {
+      super.tickSpec();
+      if (!this.getEntityWorld().isClientSide && (this.user == null || !this.user.isSpectator())) {
+         CommonGunslingerComponent gunslinger = JComponentPlatformUtils.getGunslinger(this.user);
+         if (gunslinger.isFocusActive()) {
+            float focus = gunslinger.getFocus() - 1.0F;
+            gunslinger.setFocus(Math.max(focus, 0.0F));
+            if (focus <= 0.0F) {
+               gunslinger.setFocusActive(false);
+            } else {
+               this.user.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN, 5, 4, true, false));
+            }
+         } else if (gunslinger.getFocus() < 100.0F) {
+            float regen = this.getFocusRegen();
+            gunslinger.setFocus(Math.min(gunslinger.getFocus() + regen, 100.0F));
+         }
+      }
+   }
+
+   private float getFocusRegen() {
+      if (!(this.user instanceof ServerPlayer serverPlayer)) {
+         return this.user.getDeltaMovement().horizontalDistanceSqr() <= 1.0E-4 ? 1.5F : 0.525F;
+      } else {
+         InputStateManager input = ((IJInputStateManagerHolder)serverPlayer).jcraft$getJInputStateManager();
+         boolean moving = input.calcForward() != 0 || input.calcSide() != 0;
+         return moving ? 0.525F : 1.5F;
+      }
+   }
+
+   public RangerSpec getThis() {
+      return this;
+   }
+
+   public static enum State implements SpecAnimationState<RangerSpec> {
+      WHIP("rgr.whip"),
+      BUTTSTROKE("rgr.buts"),
+      BASH("rgr.bash"),
+      ROLL("rgr.roll"),
+      SLIDE("rgr.slide");
+
+      private final String key;
+
+      private State(String key) {
+         this.key = key;
+      }
+
+      public String getKey(RangerSpec spec) {
+         return this.key;
+      }
+   }
+}

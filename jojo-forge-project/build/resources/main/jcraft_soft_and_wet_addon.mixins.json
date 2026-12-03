@@ -1,0 +1,21 @@
+{
+  "required": true,
+  "minVersion": "0.8",
+  "package": "net.samuel.softandwet.mixin",
+  "compatibilityLevel": "JAVA_17",
+  "mixins": [
+    "LivingEntityMixin",
+    "PlayerMixin",
+    "ServerPlayerMixin",
+    "ServerGamePacketListenerMixin",
+    "StandAssignmentMixin",
+    "SetStandCommandMixin",
+    "PrimedTntMixin",
+    "ExplosionMixin",
+    "PlayerInputPacketMixin"
+  ],
+  "injectors": {
+    "defaultRequire": 1
+  },
+  "refmap": "jojo.refmap.json"
+}

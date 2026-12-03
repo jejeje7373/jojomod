@@ -1,0 +1,51 @@
+package net.arna.jcraft.mixin.gravity;
+
+import net.arna.jcraft.common.gravity.api.GravityChangerAPI;
+import net.minecraft.core.Direction;
+import net.minecraft.world.entity.Entity;
+import net.minecraft.world.entity.ai.goal.LookAtPlayerGoal;
+import org.spongepowered.asm.mixin.Mixin;
+import org.spongepowered.asm.mixin.injection.At;
+import org.spongepowered.asm.mixin.injection.Redirect;
+
+@Mixin({LookAtPlayerGoal.class})
+public abstract class LookAtEntityGoalMixin {
+   @Redirect(
+      method = {"tick"},
+      at = @At(
+         value = "INVOKE",
+         target = "Lnet/minecraft/world/entity/Entity;getEyeY()D",
+         ordinal = 0
+      )
+   )
+   private double redirect_tick_getEyeY_0(Entity entity) {
+      Direction gravityDirection = GravityChangerAPI.getGravityDirection(entity);
+      return gravityDirection == Direction.DOWN ? entity.getEyeY() : entity.getEyePosition().y;
+   }
+
+   @Redirect(
+      method = {"tick"},
+      at = @At(
+         value = "INVOKE",
+         target = "Lnet/minecraft/world/entity/Entity;getX()D",
+         ordinal = 0
+      )
+   )
+   private double redirect_tick_getX_0(Entity entity) {
+      Direction gravityDirection = GravityChangerAPI.getGravityDirection(entity);
+      return gravityDirection == Direction.DOWN ? entity.getX() : entity.getEyePosition().x;
+   }
+
+   @Redirect(
+      method = {"tick"},
+      at = @At(
+         value = "INVOKE",
+         target = "Lnet/minecraft/world/entity/Entity;getZ()D",
+         ordinal = 0
+      )
+   )
+   private double redirect_tick_getZ_0(Entity entity) {
+      Direction gravityDirection = GravityChangerAPI.getGravityDirection(entity);
+      return gravityDirection == Direction.DOWN ? entity.getZ() : entity.getEyePosition().z;
+   }
+}
