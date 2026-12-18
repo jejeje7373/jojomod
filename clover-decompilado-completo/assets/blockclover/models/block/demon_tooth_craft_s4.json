@@ -1,0 +1,294 @@
+{
+  "parent": "minecraft:block/block",
+  "textures": {
+    "bone": "blockclover:block/demon_bone",
+    "enamel": "blockclover:block/demon_tooth_enamel",
+    "enamel_cap": "blockclover:block/demon_tooth_enamel_cap",
+    "horn": "blockclover:block/demon_horn",
+    "particle": "blockclover:block/demon_tooth_enamel",
+    "side": "blockclover:block/demon_tooth_side"
+  },
+  "elements": [
+    {
+      "from": [
+        0,
+        8,
+        0.5
+      ],
+      "to": [
+        12.8,
+        16,
+        16
+      ],
+      "faces": {
+        "north": {
+          "texture": "#enamel",
+          "uv": [
+            0,
+            0,
+            12.8,
+            8
+          ]
+        },
+        "south": {
+          "texture": "#enamel",
+          "uv": [
+            0,
+            0,
+            12.8,
+            8
+          ]
+        },
+        "east": {
+          "texture": "#enamel",
+          "uv": [
+            0.5,
+            0,
+            16,
+            8
+          ]
+        },
+        "west": {
+          "texture": "#enamel",
+          "uv": [
+            0.5,
+            0,
+            16,
+            8
+          ]
+        },
+        "up": {
+          "texture": "#enamel",
+          "uv": [
+            0,
+            0.5,
+            12.8,
+            16
+          ]
+        },
+        "down": {
+          "texture": "#enamel",
+          "uv": [
+            0,
+            0.5,
+            12.8,
+            16
+          ]
+        }
+      }
+    },
+    {
+      "from": [
+        12.2,
+        8,
+        2.5
+      ],
+      "to": [
+        14.5,
+        16,
+        15.5
+      ],
+      "faces": {
+        "north": {
+          "texture": "#side",
+          "uv": [
+            12.2,
+            0,
+            14.5,
+            8
+          ]
+        },
+        "south": {
+          "texture": "#side",
+          "uv": [
+            12.2,
+            0,
+            14.5,
+            8
+          ]
+        },
+        "east": {
+          "texture": "#side",
+          "uv": [
+            2.5,
+            0,
+            15.5,
+            8
+          ]
+        },
+        "west": {
+          "texture": "#side",
+          "uv": [
+            2.5,
+            0,
+            15.5,
+            8
+          ]
+        },
+        "up": {
+          "texture": "#side",
+          "uv": [
+            12.2,
+            2.5,
+            14.5,
+            15.5
+          ]
+        },
+        "down": {
+          "texture": "#side",
+          "uv": [
+            12.2,
+            2.5,
+            14.5,
+            15.5
+          ]
+        }
+      }
+    },
+    {
+      "from": [
+        0,
+        2.5,
+        2.2
+      ],
+      "to": [
+        11,
+        8.5,
+        14
+      ],
+      "faces": {
+        "north": {
+          "texture": "#enamel",
+          "uv": [
+            0,
+            7.5,
+            11,
+            13.5
+          ]
+        },
+        "south": {
+          "texture": "#enamel",
+          "uv": [
+            0,
+            7.5,
+            11,
+            13.5
+          ]
+        },
+        "east": {
+          "texture": "#enamel",
+          "uv": [
+            2.2,
+            7.5,
+            14,
+            13.5
+          ]
+        },
+        "west": {
+          "texture": "#enamel",
+          "uv": [
+            2.2,
+            7.5,
+            14,
+            13.5
+          ]
+        },
+        "up": {
+          "texture": "#enamel",
+          "uv": [
+            0,
+            2.2,
+            11,
+            14
+          ]
+        },
+        "down": {
+          "texture": "#enamel",
+          "uv": [
+            0,
+            2.2,
+            11,
+            14
+          ]
+        }
+      }
+    },
+    {
+      "from": [
+        0,
+        0.2,
+        4
+      ],
+      "to": [
+        9.5,
+        4.2,
+        11.5
+      ],
+      "faces": {
+        "north": {
+          "texture": "#enamel_cap",
+          "uv": [
+            0,
+            11.8,
+            9.5,
+            15.8
+          ]
+        },
+        "south": {
+          "texture": "#enamel_cap",
+          "uv": [
+            0,
+            11.8,
+            9.5,
+            15.8
+          ]
+        },
+        "east": {
+          "texture": "#enamel_cap",
+          "uv": [
+            4,
+            11.8,
+            11.5,
+            15.8
+          ]
+        },
+        "west": {
+          "texture": "#enamel_cap",
+          "uv": [
+            4,
+            11.8,
+            11.5,
+            15.8
+          ]
+        },
+        "up": {
+          "texture": "#enamel_cap",
+          "uv": [
+            0,
+            4,
+            9.5,
+            11.5
+          ]
+        },
+        "down": {
+          "texture": "#enamel_cap",
+          "uv": [
+            0,
+            4,
+            9.5,
+            11.5
+          ]
+        }
+      },
+      "rotation": {
+        "origin": [
+          5,
+          2.5,
+          7.5
+        ],
+        "axis": "x",
+        "angle": 22.5
+      }
+    }
+  ]
+}

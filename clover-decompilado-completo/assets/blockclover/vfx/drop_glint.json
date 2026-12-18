@@ -1,0 +1,20 @@
+{
+  "note": "The sign on an enemy drop (boar tusk, wolf pelt) while it lies on the ground, shown to its owner only: a twinkling pixel star over the item, a slim light beam and, as it lands, a ground ring and a taller beam. Read by the game (client/world/DropGlint, DropGlintMotion) and by the World lab's drops page (tools/labs/world/drops), which draws it with the game's own shader (shaders/core/drop_glint). Lengths in blocks, times in ticks. The shader's own periods (twinkle 32, mote rise 64 ticks) are powers of two: the time it is given wraps at 4096.",
+  "landTicks": 16,
+  "starHalf": 0.5,
+  "starLift": 1.0,
+  "beamHalfWidth": 0.5,
+  "beamHeight": 2.25,
+  "beamFlashHeight": 3.5,
+  "ringRadius": 1.125,
+  "ringLift": 0.04,
+  "farFrom": 10,
+  "farScale": 2,
+  "hide": 64,
+  "nightGain": 0.6,
+  "tints": {
+    "boar_tusk": "e8ae4c",
+    "wolf_pelt": "d9924a",
+    "default": "eec06a"
+  }
+}

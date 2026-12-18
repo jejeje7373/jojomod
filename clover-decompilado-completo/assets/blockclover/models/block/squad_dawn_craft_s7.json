@@ -1,0 +1,111 @@
+{
+  "parent": "minecraft:block/block",
+  "textures": {
+    "banner": "blockclover:block/squad_banner_dawn",
+    "candle": "blockclover:block/squad_warm_candle",
+    "foliage": "blockclover:block/squad_blue_rose_bloom",
+    "gold": "blockclover:block/dawn_sandgold_band",
+    "graphite": "blockclover:block/dawn_graphite_shaft",
+    "limestone": "blockclover:block/dawn_dressed_limestone",
+    "particle": "blockclover:block/dawn_dressed_limestone",
+    "tile": "blockclover:block/dawn_glazed_pantile"
+  },
+  "elements": [
+    {
+      "from": [
+        0,
+        11,
+        0
+      ],
+      "to": [
+        16,
+        16,
+        16
+      ],
+      "faces": {
+        "north": {
+          "texture": "#limestone"
+        },
+        "south": {
+          "texture": "#limestone"
+        },
+        "east": {
+          "texture": "#limestone"
+        },
+        "west": {
+          "texture": "#limestone"
+        },
+        "up": {
+          "texture": "#limestone"
+        },
+        "down": {
+          "texture": "#limestone"
+        }
+      }
+    },
+    {
+      "from": [
+        0,
+        8.5,
+        -0.6
+      ],
+      "to": [
+        16,
+        11.2,
+        16.6
+      ],
+      "faces": {
+        "north": {
+          "texture": "#gold"
+        },
+        "south": {
+          "texture": "#gold"
+        },
+        "east": {
+          "texture": "#gold"
+        },
+        "west": {
+          "texture": "#gold"
+        },
+        "up": {
+          "texture": "#gold"
+        },
+        "down": {
+          "texture": "#gold"
+        }
+      }
+    },
+    {
+      "from": [
+        5.5,
+        6.8,
+        -1
+      ],
+      "to": [
+        10.5,
+        12.5,
+        17
+      ],
+      "faces": {
+        "north": {
+          "texture": "#gold"
+        },
+        "south": {
+          "texture": "#gold"
+        },
+        "east": {
+          "texture": "#gold"
+        },
+        "west": {
+          "texture": "#gold"
+        },
+        "up": {
+          "texture": "#gold"
+        },
+        "down": {
+          "texture": "#gold"
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,57 @@
+{
+  "format_version": "1.12.0",
+  "minecraft:geometry": [
+    {
+      "description": {
+        "identifier": "geometry.blockclover_d4_atelier_emblem_mars_diamond_kingdom",
+        "texture_width": 15,
+        "texture_height": 27,
+        "visible_bounds_width": 3,
+        "visible_bounds_height": 3.5,
+        "visible_bounds_offset": [0, 1.25, 0]
+      },
+      "bones": [
+        {
+          "name": "biped",
+          "pivot": [0, 0, 0]
+        },
+        {
+          "name": "bipedBody",
+          "parent": "biped",
+          "pivot": [0, 24, 0],
+          "cubes": [
+            {
+              "origin": [-0.39062, 20.61125, -2.06],
+              "size": [0.78125, 0.9375, 0],
+              "uv": {
+                "north": {
+                  "uv": [13.25, 0.25],
+                  "uv_size": [1.25, 1.5]
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "marsTrainLeft",
+          "parent": "bipedBody",
+          "pivot": [0, 24, 0],
+          "cubes": [
+            {
+              "origin": [1.62, -0.22, -3.21],
+              "size": [11.5, 25, 0],
+              "pivot": [7.37, 24.78, -3.17],
+              "rotation": [4.004, 0, 0],
+              "uv": {
+                "north": {
+                  "uv": [0.8249999999999993, 1],
+                  "uv_size": [11.5, 25]
+                }
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

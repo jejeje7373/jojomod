@@ -1,0 +1,108 @@
+{
+  "parent": "minecraft:block/block",
+  "textures": {
+    "crag": "blockclover:block/tome_crag_ashlar",
+    "iron": "blockclover:block/tome_dark_iron",
+    "particle": "blockclover:block/tome_dark_iron",
+    "steel": "blockclover:block/tome_steel_glint"
+  },
+  "elements": [
+    {
+      "from": [
+        1,
+        11.5,
+        1
+      ],
+      "to": [
+        15,
+        16,
+        15
+      ],
+      "faces": {
+        "north": {
+          "texture": "#crag"
+        },
+        "south": {
+          "texture": "#crag"
+        },
+        "east": {
+          "texture": "#crag"
+        },
+        "west": {
+          "texture": "#crag"
+        },
+        "up": {
+          "texture": "#crag"
+        },
+        "down": {
+          "texture": "#crag"
+        }
+      }
+    },
+    {
+      "from": [
+        3.5,
+        5.5,
+        4.5
+      ],
+      "to": [
+        12.5,
+        12,
+        11.5
+      ],
+      "faces": {
+        "north": {
+          "texture": "#iron"
+        },
+        "south": {
+          "texture": "#iron"
+        },
+        "east": {
+          "texture": "#iron"
+        },
+        "west": {
+          "texture": "#iron"
+        },
+        "up": {
+          "texture": "#iron"
+        },
+        "down": {
+          "texture": "#iron"
+        }
+      }
+    },
+    {
+      "from": [
+        5.5,
+        0,
+        5.5
+      ],
+      "to": [
+        10.5,
+        7,
+        10.5
+      ],
+      "faces": {
+        "north": {
+          "texture": "#steel"
+        },
+        "south": {
+          "texture": "#steel"
+        },
+        "east": {
+          "texture": "#steel"
+        },
+        "west": {
+          "texture": "#steel"
+        },
+        "up": {
+          "texture": "#steel"
+        },
+        "down": {
+          "texture": "#steel"
+        }
+      }
+    }
+  ],
+  "ambientocclusion": false
+}

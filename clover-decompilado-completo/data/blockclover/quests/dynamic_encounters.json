@@ -1,0 +1,642 @@
+{
+ "schema": 2,
+ "config": {
+  "pollTicks": 20,
+  "rollIntervalTicks": 200,
+  "rollChance": 0.28,
+  "globalCooldownTicks": 6000,
+  "quietCooldownScale": 1.6,
+  "graceAfterActivityTicks": 1200,
+  "anchorMinDist": 20,
+  "anchorMaxDist": 40,
+  "aheadMinCos": 0.3,
+  "chaseRadius": 48,
+  "giveUpRadius": 64,
+  "engageRange": 20,
+  "restoreRadius": 48,
+  "interactRange": 3,
+  "sharedCreditRadius": 24,
+  "offerWithdrawDistance": 96,
+  "noticeTitleKey": "blockclover.dynamic.notice.title",
+  "exit": {
+   "lingerTicks": 60,
+   "arriveRadius": 4,
+   "nearRadius": 16,
+   "vanishRadius": 48,
+   "viewFarRadius": 96,
+   "viewConeCos": -0.1,
+   "timeoutTicks": 1200,
+   "propCleanupRadius": 40,
+   "propTimeoutTicks": 6000,
+   "propCap": 8,
+   "routes": {
+    "fields": [
+     "home_village_square"
+    ],
+    "north_trail": [
+     "home_village_square"
+    ],
+    "skull_ribs": [
+     "encounter_west_road_fields",
+     "encounter_broken_cart",
+     "home_village_square"
+    ]
+   }
+  },
+  "spawn": {
+   "probeRadii": [
+    0,
+    6,
+    12
+   ],
+   "probeDirs": 8,
+   "surfaceSnap": 6,
+   "retryLimit": 6
+  }
+ },
+ "safeZones": [
+  {
+   "id": "church_sanctuary",
+   "x": 82,
+   "z": 52,
+   "radius": 34,
+   "blocks": [
+    "approach",
+    "ambush",
+    "world_event"
+   ]
+  },
+  {
+   "id": "training_yard",
+   "x": 121,
+   "z": 56,
+   "radius": 24,
+   "blocks": [
+    "approach",
+    "ambush",
+    "world_event"
+   ]
+  },
+  {
+   "id": "grimoire_tower",
+   "x": 222,
+   "z": -200,
+   "radius": 34,
+   "blocks": [
+    "approach",
+    "ambush",
+    "world_event"
+   ]
+  },
+  {
+   "id": "village_well_square",
+   "x": 10,
+   "z": -2,
+   "radius": 22,
+   "blocks": [
+    "ambush",
+    "world_event"
+   ]
+  }
+ ],
+ "zones": [
+  {
+   "id": "fields",
+   "label": "Hage Fields",
+   "minX": -220,
+   "maxX": 90,
+   "minZ": -15,
+   "maxZ": 250
+  },
+  {
+   "id": "north_trail",
+   "label": "North Camp Trail",
+   "minX": -135,
+   "maxX": -20,
+   "minZ": -150,
+   "maxZ": -40
+  },
+  {
+   "id": "skull_ribs",
+   "label": "Demon Skull & Ribs",
+   "minX": -760,
+   "maxX": -200,
+   "minZ": -145,
+   "maxZ": 115
+  }
+ ],
+ "sites": [
+  {
+   "id": "encounter_broken_cart",
+   "zone": "fields",
+   "source": "hage_sites.json#encounter_broken_cart"
+  },
+  {
+   "id": "encounter_boar_road",
+   "zone": "fields",
+   "source": "hage_sites.json#encounter_boar_road"
+  },
+  {
+   "id": "encounter_west_road_fields",
+   "zone": "skull_ribs",
+   "source": "hage_sites.json#encounter_west_road_fields"
+  },
+  {
+   "id": "encounter_skull_mouth_approach",
+   "zone": "skull_ribs",
+   "source": "hage_sites.json#encounter_skull_mouth_approach"
+  },
+  {
+   "id": "encounter_north_camp_trail",
+   "zone": "north_trail",
+   "source": "hage_sites.json#encounter_north_camp_trail"
+  },
+  {
+   "id": "encounter_south_field_west",
+   "zone": "fields",
+   "source": "hage_sites.json#encounter_south_field_west"
+  },
+  {
+   "id": "encounter_south_field_east",
+   "zone": "fields",
+   "source": "hage_sites.json#encounter_south_field_east"
+  },
+  {
+   "id": "encounter_sw_ridge_trail",
+   "zone": "fields",
+   "source": "hage_sites.json#encounter_sw_ridge_trail"
+  },
+  {
+   "id": "encounter_south_ridge_trail",
+   "zone": "fields",
+   "source": "hage_sites.json#encounter_south_ridge_trail"
+  },
+  {
+   "id": "encounter_skull_west_exit",
+   "zone": "skull_ribs",
+   "source": "hage_sites.json#encounter_skull_west_exit"
+  },
+  {
+   "id": "encounter_rib_corridor_mid",
+   "zone": "skull_ribs",
+   "source": "hage_sites.json#encounter_rib_corridor_mid"
+  },
+  {
+   "id": "encounter_rib_deep_approach",
+   "zone": "skull_ribs",
+   "source": "hage_sites.json#encounter_rib_deep_approach"
+  },
+  {
+   "id": "home_village_square",
+   "zone": "fields",
+   "source": "hage_sites.json#square"
+  }
+ ],
+ "encounters": [
+  {
+   "id": "approach_lost_parcel",
+   "kind": "approach",
+   "titleKey": "blockclover.dynamic.approach_lost_parcel.title",
+   "zones": [
+    "fields"
+   ],
+   "afterQuest": "prelude/m4",
+   "minLevel": 2,
+   "maxLevel": 12,
+   "timeWindow": "day",
+   "shared": false,
+   "weight": 10,
+   "rewardEnemies": 0.45,
+   "anchors": [
+    "encounter_boar_road"
+   ],
+   "npc": {
+    "id": "dyn_peddler",
+    "look": "elderly_peddler",
+    "site": "$anchor@farmer_spot",
+    "offset": [
+     0,
+     0,
+     0
+    ],
+    "nameKey": "blockclover.dynamic.approach_lost_parcel.npc"
+   },
+   "enemy": {
+    "kit": "boar",
+    "count": 1,
+    "levelOffset": 0,
+    "site": "$anchor",
+    "points": "boar_",
+    "nameKey": "blockclover.dynamic.approach_lost_parcel.enemy"
+   },
+   "props": {
+    "parcel": {
+     "model": "WRAPPED_PARCEL",
+     "site": "$anchor@parcel_crate",
+     "offsets": [
+      [
+       0,
+       0,
+       -1
+      ]
+     ],
+     "nameKey": "blockclover.dynamic.approach_lost_parcel.prop.parcel"
+    }
+   },
+   "scenery": [],
+   "steps": [
+    {
+     "id": "boar",
+     "type": "defeat",
+     "trackerKey": "blockclover.dynamic.approach_lost_parcel.step.boar"
+    },
+    {
+     "id": "parcel",
+     "type": "collect",
+     "prop": "parcel",
+     "count": 1,
+     "trackerKey": "blockclover.dynamic.approach_lost_parcel.step.parcel"
+    },
+    {
+     "id": "report",
+     "type": "report",
+     "trackerKey": "blockclover.dynamic.approach_lost_parcel.step.report"
+    }
+   ],
+   "calloutKey": "blockclover.dynamic.approach_lost_parcel.callout",
+   "promptKey": "blockclover.dynamic.approach_lost_parcel.prompt",
+   "acceptKey": "blockclover.dynamic.approach_lost_parcel.accept",
+   "declineKey": "blockclover.dynamic.common.decline",
+   "acceptedAckKey": "blockclover.dynamic.approach_lost_parcel.accepted_ack",
+   "declinedKey": "blockclover.dynamic.approach_lost_parcel.declined",
+   "thanksKey": "blockclover.dynamic.approach_lost_parcel.thanks",
+   "completeKey": "blockclover.dynamic.approach_lost_parcel.complete"
+  },
+  {
+   "id": "approach_grain_cart",
+   "kind": "approach",
+   "titleKey": "blockclover.dynamic.approach_grain_cart.title",
+   "zones": [
+    "fields"
+   ],
+   "afterQuest": "prelude/m4",
+   "minLevel": 2,
+   "maxLevel": 12,
+   "timeWindow": "day",
+   "shared": false,
+   "weight": 12,
+   "rewardEnemies": 0.5,
+   "anchors": [
+    "encounter_broken_cart"
+   ],
+   "npc": {
+    "id": "dyn_carter",
+    "look": "road_carter",
+    "site": "$anchor@merchant_spot",
+    "offset": [
+     0,
+     0,
+     0
+    ],
+    "nameKey": "blockclover.dynamic.approach_grain_cart.npc"
+   },
+   "props": {
+    "sack": {
+     "model": "GRAIN_SACK",
+     "site": "$anchor",
+     "offsets": [
+      [
+       -3,
+       0,
+       1
+      ],
+      [
+       1,
+       0,
+       2
+      ],
+      [
+       4,
+       0,
+       -2
+      ]
+     ],
+     "nameKey": "blockclover.dynamic.approach_grain_cart.prop.sack"
+    },
+    "pin": {
+     "model": "WHEEL_PIN",
+     "site": "$anchor",
+     "offsets": [
+      [
+       -5,
+       0,
+       -2
+      ]
+     ],
+     "nameKey": "blockclover.dynamic.approach_grain_cart.prop.pin"
+    },
+    "cart": {
+     "block": "blockclover:broken_road_cart",
+     "site": "$anchor@cart",
+     "offsets": [
+      [
+       0,
+       0,
+       0
+      ]
+     ],
+     "nameKey": "blockclover.dynamic.approach_grain_cart.prop.cart"
+    }
+   },
+   "scenery": [],
+   "steps": [
+    {
+     "id": "sacks",
+     "type": "collect",
+     "prop": "sack",
+     "count": 3,
+     "trackerKey": "blockclover.dynamic.approach_grain_cart.step.sacks"
+    },
+    {
+     "id": "pin",
+     "type": "collect",
+     "prop": "pin",
+     "count": 1,
+     "trackerKey": "blockclover.dynamic.approach_grain_cart.step.pin"
+    },
+    {
+     "id": "wheel",
+     "type": "interact",
+     "prop": "cart",
+     "holdTicks": 40,
+     "trackerKey": "blockclover.dynamic.approach_grain_cart.step.wheel"
+    },
+    {
+     "id": "report",
+     "type": "report",
+     "trackerKey": "blockclover.dynamic.approach_grain_cart.step.report"
+    }
+   ],
+   "calloutKey": "blockclover.dynamic.approach_grain_cart.callout",
+   "promptKey": "blockclover.dynamic.approach_grain_cart.prompt",
+   "acceptKey": "blockclover.dynamic.approach_grain_cart.accept",
+   "declineKey": "blockclover.dynamic.common.decline",
+   "acceptedAckKey": "blockclover.dynamic.approach_grain_cart.accepted_ack",
+   "declinedKey": "blockclover.dynamic.approach_grain_cart.declined",
+   "thanksKey": "blockclover.dynamic.approach_grain_cart.thanks",
+   "completeKey": "blockclover.dynamic.approach_grain_cart.complete"
+  },
+  {
+   "id": "ambush_stray_boar",
+   "kind": "ambush",
+   "titleKey": "blockclover.dynamic.ambush_stray_boar.title",
+   "zones": [
+    "fields"
+   ],
+   "afterQuest": "prelude/m4",
+   "minLevel": 2,
+   "maxLevel": 10,
+   "timeWindow": "any",
+   "shared": false,
+   "weight": 10,
+   "rewardEnemies": 0.35,
+   "anchors": [
+    "encounter_south_field_west",
+    "encounter_south_field_east",
+    "encounter_sw_ridge_trail",
+    "encounter_south_ridge_trail"
+   ],
+   "enemy": {
+    "kit": "boar",
+    "count": 1,
+    "levelOffset": 0,
+    "site": "$anchor",
+    "points": "ambush_",
+    "nameKey": "blockclover.dynamic.ambush_stray_boar.enemy"
+   },
+   "props": {
+    "gap": {
+     "model": "TORN_HEDGE",
+     "site": "$anchor",
+     "offsets": [
+      [
+       2,
+       0,
+       1
+      ]
+     ],
+     "nameKey": "blockclover.dynamic.ambush_stray_boar.prop.gap"
+    }
+   },
+   "scenery": [
+    "gap"
+   ],
+   "steps": [
+    {
+     "id": "boar",
+     "type": "defeat",
+     "trackerKey": "blockclover.dynamic.ambush_stray_boar.step.boar"
+    },
+    {
+     "id": "hedge",
+     "type": "interact",
+     "prop": "gap",
+     "holdTicks": 40,
+     "trackerKey": "blockclover.dynamic.ambush_stray_boar.step.hedge"
+    }
+   ],
+   "calloutKey": "blockclover.dynamic.ambush_stray_boar.callout",
+   "completeKey": "blockclover.dynamic.ambush_stray_boar.complete"
+  },
+  {
+   "id": "ambush_rogue_scout",
+   "kind": "ambush",
+   "titleKey": "blockclover.dynamic.ambush_rogue_scout.title",
+   "zones": [
+    "skull_ribs",
+    "north_trail"
+   ],
+   "afterQuest": "prelude/m7",
+   "minLevel": 4,
+   "maxLevel": 13,
+   "timeWindow": "any",
+   "shared": false,
+   "weight": 10,
+   "rewardEnemies": 0.5,
+   "anchors": [
+    "encounter_skull_mouth_approach",
+    "encounter_skull_west_exit",
+    "encounter_rib_corridor_mid",
+    "encounter_rib_deep_approach",
+    "encounter_north_camp_trail"
+   ],
+   "enemy": {
+    "kit": "hage_camp_ember",
+    "count": 1,
+    "levelOffset": 0,
+    "site": "$anchor",
+    "points": "ambush_",
+    "nameKey": "blockclover.dynamic.ambush_rogue_scout.enemy"
+   },
+   "props": {
+    "map": {
+     "model": "SCOUT_MAP",
+     "site": "$anchor",
+     "offsets": [
+      [
+       1,
+       0,
+       1
+      ]
+     ],
+     "nameKey": "blockclover.dynamic.ambush_rogue_scout.prop.map"
+    }
+   },
+   "scenery": [],
+   "steps": [
+    {
+     "id": "scout",
+     "type": "defeat",
+     "trackerKey": "blockclover.dynamic.ambush_rogue_scout.step.scout"
+    },
+    {
+     "id": "map",
+     "type": "collect",
+     "prop": "map",
+     "count": 1,
+     "trackerKey": "blockclover.dynamic.ambush_rogue_scout.step.map"
+    }
+   ],
+   "calloutKey": "blockclover.dynamic.ambush_rogue_scout.callout",
+   "completeKey": "blockclover.dynamic.ambush_rogue_scout.complete"
+  },
+  {
+   "id": "event_cart_looters",
+   "kind": "world_event",
+   "titleKey": "blockclover.dynamic.event_cart_looters.title",
+   "zones": [
+    "skull_ribs"
+   ],
+   "afterQuest": "prelude/m7",
+   "minLevel": 4,
+   "maxLevel": 13,
+   "timeWindow": "day",
+   "shared": true,
+   "weight": 9,
+   "rewardEnemies": 0.6,
+   "anchors": [
+    "encounter_west_road_fields",
+    "encounter_skull_mouth_approach"
+   ],
+   "npc": {
+    "id": "dyn_driver",
+    "look": "road_carter",
+    "site": "$anchor",
+    "offset": [
+     -2,
+     0,
+     1
+    ],
+    "nameKey": "blockclover.dynamic.event_cart_looters.npc"
+   },
+   "enemy": {
+    "kit": "bandit",
+    "count": 2,
+    "levelOffset": 0,
+    "site": "$anchor",
+    "points": "ambush_",
+    "nameKey": "blockclover.dynamic.event_cart_looters.enemy"
+   },
+   "props": {
+    "cart": {
+     "model": "BROKEN_CART",
+     "site": "$anchor",
+     "offsets": [
+      [
+       1,
+       0,
+       -1
+      ]
+     ],
+     "nameKey": "blockclover.dynamic.event_cart_looters.prop.cart"
+    }
+   },
+   "scenery": [
+    "cart"
+   ],
+   "steps": [
+    {
+     "id": "looters",
+     "type": "defeat",
+     "trackerKey": "blockclover.dynamic.event_cart_looters.step.looters"
+    },
+    {
+     "id": "driver",
+     "type": "report",
+     "trackerKey": "blockclover.dynamic.event_cart_looters.step.driver"
+    }
+   ],
+   "calloutKey": "blockclover.dynamic.event_cart_looters.callout",
+   "thanksKey": "blockclover.dynamic.event_cart_looters.thanks",
+   "completeKey": "blockclover.dynamic.event_cart_looters.complete"
+  },
+  {
+   "id": "event_cornered_farmhand",
+   "kind": "world_event",
+   "titleKey": "blockclover.dynamic.event_cornered_farmhand.title",
+   "zones": [
+    "fields",
+    "skull_ribs"
+   ],
+   "afterQuest": "prelude/m4",
+   "minLevel": 3,
+   "maxLevel": 12,
+   "timeWindow": "day",
+   "shared": true,
+   "weight": 9,
+   "rewardEnemies": 0.5,
+   "anchors": [
+    "encounter_south_field_west",
+    "encounter_sw_ridge_trail",
+    "encounter_south_field_east",
+    "encounter_west_road_fields"
+   ],
+   "npc": {
+    "id": "dyn_farmhand",
+    "look": "farmer",
+    "site": "$anchor",
+    "offset": [
+     -2,
+     0,
+     -1
+    ],
+    "nameKey": "blockclover.dynamic.event_cornered_farmhand.npc"
+   },
+   "enemy": {
+    "kit": "road_wolf",
+    "count": 1,
+    "levelOffset": 0,
+    "site": "$anchor",
+    "points": "ambush_",
+    "nameKey": "blockclover.dynamic.event_cornered_farmhand.enemy"
+   },
+   "props": {},
+   "scenery": [],
+   "steps": [
+    {
+     "id": "wolf",
+     "type": "defeat",
+     "trackerKey": "blockclover.dynamic.event_cornered_farmhand.step.wolf"
+    },
+    {
+     "id": "farmhand",
+     "type": "report",
+     "trackerKey": "blockclover.dynamic.event_cornered_farmhand.step.farmhand"
+    }
+   ],
+   "calloutKey": "blockclover.dynamic.event_cornered_farmhand.callout",
+   "thanksKey": "blockclover.dynamic.event_cornered_farmhand.thanks",
+   "completeKey": "blockclover.dynamic.event_cornered_farmhand.complete"
+  }
+ ]
+}

@@ -1,0 +1,419 @@
+{
+  "scores": {
+    "mimosa_healing_flower_touch": {
+      "flip": 7,
+      "hold": 46,
+      "impact": 26,
+      "dissipate": 106,
+      "end": 140,
+      "phases": {
+        "on": "mimosa/mimosa_healing_flower_touch_sustained_on",
+        "held": "mimosa/mimosa_healing_flower_touch_sustained_held",
+        "off": "mimosa/mimosa_healing_flower_touch_sustained_off"
+      },
+      "cues": [
+        {
+          "sound": "mimosa/leaf_bloom",
+          "tick": 18,
+          "gain": 0.2,
+          "contact": false,
+          "event": "leaf_tender_hands"
+        },
+        {
+          "sound": "mimosa/leaf_bloom",
+          "tick": 18,
+          "gain": 0.3,
+          "contact": false,
+          "event": "leaf_stay_with_me"
+        },
+        {
+          "sound": "mimosa/leaf_bloom",
+          "tick": 18,
+          "gain": 0.4,
+          "contact": false,
+          "event": "leaf_one_patient"
+        }
+      ]
+    },
+    "mimosa_dream_healing_flower_basket": {
+      "flip": 7,
+      "hold": 70,
+      "impact": 56,
+      "dissipate": 130,
+      "end": 170,
+      "phases": {
+        "on": "mimosa/mimosa_dream_healing_flower_basket_sustained_on",
+        "held": "mimosa/mimosa_dream_healing_flower_basket_sustained_held",
+        "off": "mimosa/mimosa_dream_healing_flower_basket_sustained_off",
+        "place": "mimosa/mimosa_dream_healing_flower_basket_sustained_place"
+      },
+      "cues": []
+    },
+    "mimosa_princess_healing_flower_robe": {
+      "flip": 7,
+      "hold": 72,
+      "impact": 60,
+      "dissipate": 132,
+      "end": 172,
+      "phases": {
+        "on": "mimosa/mimosa_princess_healing_flower_robe_sustained_on",
+        "held": "mimosa/mimosa_princess_healing_flower_robe_sustained_held",
+        "off": "mimosa/mimosa_princess_healing_flower_robe_sustained_off"
+      },
+      "cues": []
+    },
+    "mimosa_flower_of_truth": {
+      "flip": 7,
+      "hold": 0,
+      "impact": 38,
+      "dissipate": 60,
+      "end": 80,
+      "phases": {},
+      "cues": [
+        {
+          "sound": "mimosa/truth_root_stir",
+          "tick": 16,
+          "gain": 0.8414,
+          "contact": false
+        },
+        {
+          "sound": "mimosa/truth_soil_split",
+          "tick": 22,
+          "gain": 0.8414,
+          "contact": false
+        },
+        {
+          "sound": "mimosa/truth_spiral",
+          "tick": 24,
+          "gain": 0.8414,
+          "contact": false
+        },
+        {
+          "sound": "mimosa/truth_vine_tension",
+          "tick": 34,
+          "gain": 0.8414,
+          "contact": true
+        },
+        {
+          "sound": "mimosa/truth_bind_knot",
+          "tick": 38,
+          "gain": 0.8414,
+          "contact": true
+        },
+        {
+          "sound": "mimosa/truth_unfurl",
+          "tick": 42,
+          "gain": 0.8414,
+          "contact": true
+        },
+        {
+          "sound": "mimosa/truth_lip_flex",
+          "tick": 50.3,
+          "gain": 0.8414,
+          "contact": true
+        },
+        {
+          "sound": "mimosa/truth_lip_flex_small",
+          "tick": 53.3,
+          "gain": 0.8414,
+          "contact": true
+        },
+        {
+          "sound": "mimosa/truth_lip_flex_last",
+          "tick": 56.5,
+          "gain": 0.8414,
+          "contact": true
+        },
+        {
+          "sound": "mimosa/truth_unwind",
+          "tick": 61,
+          "gain": 0.8414,
+          "contact": false
+        },
+        {
+          "sound": "mimosa/truth_soil_settle",
+          "tick": 75,
+          "gain": 0.8414,
+          "contact": false
+        },
+        {
+          "sound": "mimosa/truth_bind_knot",
+          "tick": 38,
+          "gain": 0.35,
+          "contact": false,
+          "event": "leaf_root_after_rain"
+        },
+        {
+          "sound": "mimosa/truth_lip_flex_last",
+          "tick": 38,
+          "gain": 0.45,
+          "contact": false,
+          "event": "leaf_briar_mouth"
+        }
+      ]
+    },
+    "mimosa_magic_flower_guidepost": {
+      "flip": 7,
+      "hold": 0,
+      "impact": 58,
+      "dissipate": 126,
+      "end": 172,
+      "phases": {},
+      "cues": [
+        {
+          "sound": "mimosa/guide_seed",
+          "tick": 14,
+          "gain": 0.79433,
+          "contact": false
+        },
+        {
+          "sound": "mimosa/guide_stem",
+          "tick": 34,
+          "gain": 0.79433,
+          "contact": false
+        },
+        {
+          "sound": "mimosa/guide_open",
+          "tick": 49,
+          "gain": 0.79433,
+          "contact": false
+        },
+        {
+          "sound": "mimosa/guide_reveal",
+          "tick": 58,
+          "gain": 0.79433,
+          "contact": false
+        },
+        {
+          "sound": "mimosa/guide_map_trace",
+          "tick": 63,
+          "gain": 0.79433,
+          "contact": false
+        },
+        {
+          "sound": "mimosa/guide_open",
+          "tick": 44,
+          "gain": 0.3,
+          "contact": false,
+          "event": "leaf_little_wayside_bloom"
+        }
+      ]
+    },
+    "mimosa_flowerbud_shot": {
+      "flip": 3,
+      "hold": 0,
+      "impact": 10,
+      "dissipate": 70,
+      "end": 76,
+      "phases": {},
+      "cues": [
+        {
+          "sound": "mimosa/flowerbud_release",
+          "tick": 10,
+          "gain": 0.46,
+          "contact": false,
+          "event": "flowerfield_release"
+        },
+        {
+          "sound": "mimosa/flowerfield_swirl",
+          "tick": 10,
+          "gain": 0.76,
+          "contact": false,
+          "event": "flowerfield_release"
+        },
+        {
+          "sound": "mimosa/flowerbud_release",
+          "tick": 10,
+          "gain": 0.2,
+          "contact": false,
+          "event": "leaf_first_petal"
+        },
+        {
+          "sound": "mimosa/leaf_bloom",
+          "tick": 10,
+          "gain": 0.3,
+          "contact": false,
+          "event": "leaf_six_petals"
+        },
+        {
+          "sound": "mimosa/leaf_scratch",
+          "tick": 10,
+          "gain": 0.26,
+          "contact": false,
+          "event": "leaf_seed_scratch"
+        },
+        {
+          "sound": "mimosa/leaf_scratch",
+          "tick": 10,
+          "gain": 0.4,
+          "contact": false,
+          "event": "leaf_burr_at_the_hem"
+        }
+      ]
+    }
+  },
+  "clips": {
+    "mimosa/mimosa_healing_flower_touch_sustained_on": {
+      "samples": 110400,
+      "range": 32
+    },
+    "mimosa/mimosa_healing_flower_touch_sustained_held": {
+      "samples": 144000,
+      "range": 32
+    },
+    "mimosa/mimosa_healing_flower_touch_sustained_off": {
+      "samples": 48000,
+      "range": 32
+    },
+    "mimosa/leaf_bloom": {
+      "samples": 32286,
+      "range": 32
+    },
+    "mimosa/mimosa_dream_healing_flower_basket_sustained_on": {
+      "samples": 168000,
+      "range": 32
+    },
+    "mimosa/mimosa_dream_healing_flower_basket_sustained_held": {
+      "samples": 288000,
+      "range": 32
+    },
+    "mimosa/mimosa_dream_healing_flower_basket_sustained_off": {
+      "samples": 96000,
+      "range": 32
+    },
+    "mimosa/mimosa_dream_healing_flower_basket_sustained_place": {
+      "samples": 55200,
+      "range": 32
+    },
+    "mimosa/mimosa_princess_healing_flower_robe_sustained_on": {
+      "samples": 172800,
+      "range": 32
+    },
+    "mimosa/mimosa_princess_healing_flower_robe_sustained_held": {
+      "samples": 288000,
+      "range": 32
+    },
+    "mimosa/mimosa_princess_healing_flower_robe_sustained_off": {
+      "samples": 64800,
+      "range": 32
+    },
+    "mimosa/truth_root_stir": {
+      "samples": 28561,
+      "range": 32
+    },
+    "mimosa/truth_soil_split": {
+      "samples": 14160,
+      "range": 32
+    },
+    "mimosa/truth_spiral": {
+      "samples": 37440,
+      "range": 32
+    },
+    "mimosa/truth_vine_tension": {
+      "samples": 18960,
+      "range": 32
+    },
+    "mimosa/truth_bind_knot": {
+      "samples": 9696,
+      "range": 32
+    },
+    "mimosa/truth_unfurl": {
+      "samples": 43440,
+      "range": 32
+    },
+    "mimosa/truth_lip_flex": {
+      "samples": 5760,
+      "range": 32
+    },
+    "mimosa/truth_lip_flex_small": {
+      "samples": 4435,
+      "range": 32
+    },
+    "mimosa/truth_lip_flex_last": {
+      "samples": 7200,
+      "range": 32
+    },
+    "mimosa/truth_unwind": {
+      "samples": 44640,
+      "range": 32
+    },
+    "mimosa/truth_soil_settle": {
+      "samples": 18001,
+      "range": 32
+    },
+    "mimosa/guide_seed": {
+      "samples": 28391,
+      "range": 48
+    },
+    "mimosa/guide_stem": {
+      "samples": 57360,
+      "range": 48
+    },
+    "mimosa/guide_open": {
+      "samples": 32286,
+      "range": 48
+    },
+    "mimosa/guide_reveal": {
+      "samples": 72720,
+      "range": 48
+    },
+    "mimosa/guide_map_trace": {
+      "samples": 69600,
+      "range": 48
+    },
+    "mimosa/flowerbud_release": {
+      "samples": 14640,
+      "range": 32
+    },
+    "mimosa/flowerfield_swirl": {
+      "samples": 144000,
+      "range": 32
+    },
+    "mimosa/leaf_scratch": {
+      "samples": 11904,
+      "range": 32
+    },
+    "grimoire/book_pages_1_1": {
+      "samples": 24000,
+      "range": 16
+    },
+    "grimoire/book_pages_1_2": {
+      "samples": 26640,
+      "range": 16
+    },
+    "grimoire/book_pages_1_5": {
+      "samples": 19440,
+      "range": 16
+    },
+    "grimoire/book_pages_2_1": {
+      "samples": 28080,
+      "range": 16
+    },
+    "grimoire/book_pages_2_10": {
+      "samples": 15360,
+      "range": 16
+    },
+    "grimoire/book_pages_3_1": {
+      "samples": 23761,
+      "range": 16
+    },
+    "grimoire/book_pages_3_6": {
+      "samples": 12960,
+      "range": 16
+    },
+    "grimoire/book_pages_3_7": {
+      "samples": 29760,
+      "range": 16
+    }
+  },
+  "pageTurns": [
+    "grimoire/book_pages_1_1",
+    "grimoire/book_pages_1_2",
+    "grimoire/book_pages_1_5",
+    "grimoire/book_pages_2_1",
+    "grimoire/book_pages_2_10",
+    "grimoire/book_pages_3_1",
+    "grimoire/book_pages_3_6",
+    "grimoire/book_pages_3_7"
+  ]
+}

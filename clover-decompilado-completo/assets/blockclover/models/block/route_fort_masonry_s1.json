@@ -1,0 +1,222 @@
+{
+  "parent": "minecraft:block/block",
+  "textures": {
+    "bronze": "blockclover:block/route_copper_bronze",
+    "canvas": "blockclover:block/route_canvas_tarp",
+    "gold_cloth": "blockclover:block/route_banner_gold",
+    "iron": "blockclover:block/hage_iron",
+    "lichen": "blockclover:block/pass_lichen_ashlar",
+    "particle": "blockclover:block/pass_ashlar",
+    "plank": "blockclover:block/route_aged_planks",
+    "quoin": "blockclover:block/pass_dressed_quoin",
+    "stone": "blockclover:block/pass_ashlar",
+    "wood": "blockclover:block/route_mine_timber"
+  },
+  "elements": [
+    {
+      "from": [
+        0,
+        0,
+        1.5
+      ],
+      "to": [
+        16,
+        5.5,
+        14.5
+      ],
+      "faces": {
+        "north": {
+          "texture": "#stone",
+          "uv": [
+            0,
+            10.5,
+            16,
+            16
+          ]
+        },
+        "south": {
+          "texture": "#stone",
+          "uv": [
+            0,
+            10.5,
+            16,
+            16
+          ]
+        },
+        "east": {
+          "texture": "#stone",
+          "uv": [
+            1.5,
+            10.5,
+            14.5,
+            16
+          ]
+        },
+        "west": {
+          "texture": "#stone",
+          "uv": [
+            1.5,
+            10.5,
+            14.5,
+            16
+          ]
+        },
+        "up": {
+          "texture": "#stone",
+          "uv": [
+            0,
+            1.5,
+            16,
+            14.5
+          ]
+        },
+        "down": {
+          "texture": "#stone",
+          "uv": [
+            0,
+            1.5,
+            16,
+            14.5
+          ]
+        }
+      }
+    },
+    {
+      "from": [
+        0,
+        5.5,
+        0
+      ],
+      "to": [
+        16,
+        8.5,
+        16
+      ],
+      "faces": {
+        "north": {
+          "texture": "#quoin",
+          "uv": [
+            0,
+            7.5,
+            16,
+            10.5
+          ]
+        },
+        "south": {
+          "texture": "#quoin",
+          "uv": [
+            0,
+            7.5,
+            16,
+            10.5
+          ]
+        },
+        "east": {
+          "texture": "#quoin",
+          "uv": [
+            0,
+            7.5,
+            16,
+            10.5
+          ]
+        },
+        "west": {
+          "texture": "#quoin",
+          "uv": [
+            0,
+            7.5,
+            16,
+            10.5
+          ]
+        },
+        "up": {
+          "texture": "#quoin",
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ]
+        },
+        "down": {
+          "texture": "#quoin",
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ]
+        }
+      }
+    },
+    {
+      "from": [
+        0,
+        8.5,
+        2.5
+      ],
+      "to": [
+        16,
+        10.8,
+        13.5
+      ],
+      "faces": {
+        "north": {
+          "texture": "#quoin",
+          "uv": [
+            0,
+            5.2,
+            16,
+            7.5
+          ]
+        },
+        "south": {
+          "texture": "#quoin",
+          "uv": [
+            0,
+            5.2,
+            16,
+            7.5
+          ]
+        },
+        "east": {
+          "texture": "#quoin",
+          "uv": [
+            2.5,
+            5.2,
+            13.5,
+            7.5
+          ]
+        },
+        "west": {
+          "texture": "#quoin",
+          "uv": [
+            2.5,
+            5.2,
+            13.5,
+            7.5
+          ]
+        },
+        "up": {
+          "texture": "#quoin",
+          "uv": [
+            0,
+            2.5,
+            16,
+            13.5
+          ]
+        },
+        "down": {
+          "texture": "#quoin",
+          "uv": [
+            0,
+            2.5,
+            16,
+            13.5
+          ]
+        }
+      }
+    }
+  ],
+  "ambientocclusion": false
+}

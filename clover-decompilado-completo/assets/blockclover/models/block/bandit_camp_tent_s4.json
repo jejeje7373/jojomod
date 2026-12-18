@@ -1,0 +1,141 @@
+{
+  "parent": "minecraft:block/block",
+  "textures": {
+    "bark": "blockclover:block/bandit_timber_bark",
+    "burlap": "blockclover:block/parcel_burlap_cloth",
+    "crimson": "blockclover:block/bandit_canvas_crimson",
+    "particle": "blockclover:block/bandit_canvas_tan",
+    "tan": "blockclover:block/bandit_canvas_tan"
+  },
+  "elements": [
+    {
+      "from": [
+        0,
+        0,
+        14
+      ],
+      "to": [
+        16,
+        16,
+        15.6
+      ],
+      "faces": {
+        "north": {
+          "texture": "#tan"
+        },
+        "south": {
+          "texture": "#tan"
+        },
+        "east": {
+          "texture": "#tan"
+        },
+        "west": {
+          "texture": "#tan"
+        },
+        "up": {
+          "texture": "#tan"
+        },
+        "down": {
+          "texture": "#tan"
+        }
+      }
+    },
+    {
+      "from": [
+        7,
+        0,
+        12.2
+      ],
+      "to": [
+        9,
+        16,
+        14.2
+      ],
+      "faces": {
+        "north": {
+          "texture": "#bark"
+        },
+        "south": {
+          "texture": "#bark"
+        },
+        "east": {
+          "texture": "#bark"
+        },
+        "west": {
+          "texture": "#bark"
+        },
+        "up": {
+          "texture": "#bark"
+        },
+        "down": {
+          "texture": "#bark"
+        }
+      }
+    },
+    {
+      "from": [
+        2.2,
+        0,
+        0.4
+      ],
+      "to": [
+        13.8,
+        2.2,
+        12
+      ],
+      "faces": {
+        "north": {
+          "texture": "#crimson"
+        },
+        "south": {
+          "texture": "#crimson"
+        },
+        "east": {
+          "texture": "#crimson"
+        },
+        "west": {
+          "texture": "#crimson"
+        },
+        "up": {
+          "texture": "#crimson"
+        },
+        "down": {
+          "texture": "#crimson"
+        }
+      }
+    },
+    {
+      "from": [
+        3.2,
+        2,
+        8.2
+      ],
+      "to": [
+        12.8,
+        4.2,
+        11.8
+      ],
+      "faces": {
+        "north": {
+          "texture": "#burlap"
+        },
+        "south": {
+          "texture": "#burlap"
+        },
+        "east": {
+          "texture": "#burlap"
+        },
+        "west": {
+          "texture": "#burlap"
+        },
+        "up": {
+          "texture": "#burlap"
+        },
+        "down": {
+          "texture": "#burlap"
+        }
+      }
+    }
+  ],
+  "ambientocclusion": false
+}

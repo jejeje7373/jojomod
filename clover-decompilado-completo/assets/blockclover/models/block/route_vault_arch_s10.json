@@ -1,0 +1,222 @@
+{
+  "parent": "minecraft:block/block",
+  "textures": {
+    "bronze": "blockclover:block/route_copper_bronze",
+    "dark": "blockclover:block/route_pale_dark_trim",
+    "lichen": "blockclover:block/pass_lichen_ashlar",
+    "mana": "blockclover:block/route_mana_mineral",
+    "pale": "blockclover:block/route_pale_carved",
+    "particle": "blockclover:block/pass_dressed_quoin",
+    "quoin": "blockclover:block/pass_dressed_quoin",
+    "stone": "blockclover:block/pass_ashlar"
+  },
+  "elements": [
+    {
+      "from": [
+        0,
+        0,
+        0
+      ],
+      "to": [
+        16,
+        5,
+        11
+      ],
+      "faces": {
+        "north": {
+          "texture": "#dark",
+          "uv": [
+            0,
+            11,
+            16,
+            16
+          ]
+        },
+        "south": {
+          "texture": "#dark",
+          "uv": [
+            0,
+            11,
+            16,
+            16
+          ]
+        },
+        "east": {
+          "texture": "#dark",
+          "uv": [
+            5,
+            11,
+            16,
+            16
+          ]
+        },
+        "west": {
+          "texture": "#dark",
+          "uv": [
+            0,
+            11,
+            11,
+            16
+          ]
+        },
+        "up": {
+          "texture": "#dark",
+          "uv": [
+            0,
+            0,
+            16,
+            11
+          ]
+        },
+        "down": {
+          "texture": "#dark",
+          "uv": [
+            0,
+            5,
+            16,
+            16
+          ]
+        }
+      }
+    },
+    {
+      "from": [
+        0,
+        5,
+        1
+      ],
+      "to": [
+        16,
+        7.2,
+        10
+      ],
+      "faces": {
+        "north": {
+          "texture": "#quoin",
+          "uv": [
+            0,
+            8.8,
+            16,
+            11
+          ]
+        },
+        "south": {
+          "texture": "#quoin",
+          "uv": [
+            0,
+            8.8,
+            16,
+            11
+          ]
+        },
+        "east": {
+          "texture": "#quoin",
+          "uv": [
+            6,
+            8.8,
+            15,
+            11
+          ]
+        },
+        "west": {
+          "texture": "#quoin",
+          "uv": [
+            1,
+            8.8,
+            10,
+            11
+          ]
+        },
+        "up": {
+          "texture": "#quoin",
+          "uv": [
+            0,
+            1,
+            16,
+            10
+          ]
+        },
+        "down": {
+          "texture": "#quoin",
+          "uv": [
+            0,
+            6,
+            16,
+            15
+          ]
+        }
+      }
+    },
+    {
+      "from": [
+        0,
+        3,
+        9.5
+      ],
+      "to": [
+        16,
+        5.5,
+        12
+      ],
+      "faces": {
+        "north": {
+          "texture": "#mana",
+          "uv": [
+            0,
+            10.5,
+            16,
+            13
+          ]
+        },
+        "south": {
+          "texture": "#mana",
+          "uv": [
+            0,
+            10.5,
+            16,
+            13
+          ]
+        },
+        "east": {
+          "texture": "#mana",
+          "uv": [
+            4,
+            10.5,
+            6.5,
+            13
+          ]
+        },
+        "west": {
+          "texture": "#mana",
+          "uv": [
+            9.5,
+            10.5,
+            12,
+            13
+          ]
+        },
+        "up": {
+          "texture": "#mana",
+          "uv": [
+            0,
+            9.5,
+            16,
+            12
+          ]
+        },
+        "down": {
+          "texture": "#mana",
+          "uv": [
+            0,
+            4,
+            16,
+            6.5
+          ]
+        }
+      },
+      "light_emission": 6,
+      "shade": false
+    }
+  ],
+  "ambientocclusion": false
+}

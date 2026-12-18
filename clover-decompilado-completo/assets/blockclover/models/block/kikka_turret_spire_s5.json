@@ -1,0 +1,109 @@
+{
+  "parent": "minecraft:block/block",
+  "textures": {
+    "cornice": "blockclover:block/capital_sunlit_cornice",
+    "glass": "blockclover:block/kikka_leaded_window",
+    "gold": "blockclover:block/capital_gilded_gold",
+    "particle": "blockclover:block/kikka_plum_tiles",
+    "plum": "blockclover:block/kikka_plum_tiles",
+    "stone": "blockclover:block/kikka_white_court_ashlar"
+  },
+  "elements": [
+    {
+      "from": [
+        2.5,
+        1,
+        10.5
+      ],
+      "to": [
+        13.5,
+        14,
+        16
+      ],
+      "faces": {
+        "south": {
+          "texture": "#stone"
+        },
+        "north": {
+          "texture": "#stone"
+        },
+        "west": {
+          "texture": "#stone"
+        },
+        "east": {
+          "texture": "#stone"
+        },
+        "up": {
+          "texture": "#stone"
+        },
+        "down": {
+          "texture": "#stone"
+        }
+      }
+    },
+    {
+      "from": [
+        4,
+        2.5,
+        10
+      ],
+      "to": [
+        12,
+        12.2,
+        11.5
+      ],
+      "faces": {
+        "south": {
+          "texture": "#glass"
+        },
+        "north": {
+          "texture": "#glass"
+        },
+        "west": {
+          "texture": "#glass"
+        },
+        "east": {
+          "texture": "#glass"
+        },
+        "up": {
+          "texture": "#glass"
+        },
+        "down": {
+          "texture": "#glass"
+        }
+      }
+    },
+    {
+      "from": [
+        1.5,
+        13.2,
+        9
+      ],
+      "to": [
+        14.5,
+        15.8,
+        16
+      ],
+      "faces": {
+        "south": {
+          "texture": "#plum"
+        },
+        "north": {
+          "texture": "#plum"
+        },
+        "west": {
+          "texture": "#plum"
+        },
+        "east": {
+          "texture": "#plum"
+        },
+        "up": {
+          "texture": "#plum"
+        },
+        "down": {
+          "texture": "#plum"
+        }
+      }
+    }
+  ]
+}

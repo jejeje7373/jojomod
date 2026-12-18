@@ -1,0 +1,360 @@
+{
+  "parent": "minecraft:block/block",
+  "textures": {
+    "bark": "blockclover:block/pass_deadwood_bark",
+    "copper": "blockclover:block/pass_copper_leaf",
+    "particle": "blockclover:block/pass_deadwood_bark",
+    "rings": "blockclover:block/pass_deadwood_endgrain",
+    "umber": "blockclover:block/pass_umber_leaf"
+  },
+  "elements": [
+    {
+      "from": [
+        7.358,
+        -1.776,
+        3.103
+      ],
+      "to": [
+        8.902,
+        9.856,
+        4.647
+      ],
+      "faces": {
+        "north": {
+          "texture": "#bark",
+          "uv": [
+            7,
+            0,
+            12,
+            11.199
+          ]
+        },
+        "east": {
+          "texture": "#bark",
+          "uv": [
+            1,
+            0,
+            6,
+            11.199
+          ]
+        },
+        "south": {
+          "texture": "#bark",
+          "uv": [
+            4,
+            0,
+            9,
+            11.199
+          ]
+        },
+        "west": {
+          "texture": "#bark",
+          "uv": [
+            7,
+            0,
+            12,
+            11.199
+          ]
+        },
+        "up": {
+          "texture": "#rings",
+          "uv": [
+            1,
+            1,
+            15,
+            15
+          ]
+        },
+        "down": {
+          "texture": "#rings",
+          "uv": [
+            1,
+            1,
+            15,
+            15
+          ]
+        }
+      },
+      "rotation": {
+        "origin": [
+          8.13,
+          4.04,
+          3.875
+        ],
+        "x": -45.0705,
+        "y": 12.1841,
+        "z": 166.2108
+      }
+    },
+    {
+      "from": [
+        7.935,
+        7.614,
+        8.45
+      ],
+      "to": [
+        9.035,
+        13.696,
+        9.55
+      ],
+      "faces": {
+        "north": {
+          "texture": "#bark",
+          "uv": [
+            4,
+            0,
+            9,
+            5.742
+          ]
+        },
+        "east": {
+          "texture": "#bark",
+          "uv": [
+            7,
+            0,
+            12,
+            5.742
+          ]
+        },
+        "south": {
+          "texture": "#bark",
+          "uv": [
+            1,
+            0,
+            6,
+            5.742
+          ]
+        },
+        "west": {
+          "texture": "#bark",
+          "uv": [
+            4,
+            0,
+            9,
+            5.742
+          ]
+        },
+        "up": {
+          "texture": "#rings",
+          "uv": [
+            1,
+            1,
+            15,
+            15
+          ]
+        },
+        "down": {
+          "texture": "#rings",
+          "uv": [
+            1,
+            1,
+            15,
+            15
+          ]
+        }
+      },
+      "rotation": {
+        "origin": [
+          8.485,
+          10.655,
+          9
+        ],
+        "x": 26.227,
+        "y": 9.8912,
+        "z": -0.1566
+      }
+    },
+    {
+      "from": [
+        7.01,
+        6.83,
+        6.5
+      ],
+      "to": [
+        9.51,
+        9.33,
+        9
+      ],
+      "faces": {
+        "north": {
+          "texture": "#bark",
+          "uv": [
+            4,
+            3,
+            10,
+            11
+          ]
+        },
+        "east": {
+          "texture": "#bark",
+          "uv": [
+            4,
+            3,
+            10,
+            11
+          ]
+        },
+        "south": {
+          "texture": "#bark",
+          "uv": [
+            4,
+            3,
+            10,
+            11
+          ]
+        },
+        "west": {
+          "texture": "#bark",
+          "uv": [
+            4,
+            3,
+            10,
+            11
+          ]
+        },
+        "up": {
+          "texture": "#bark",
+          "uv": [
+            4,
+            3,
+            10,
+            11
+          ]
+        },
+        "down": {
+          "texture": "#bark",
+          "uv": [
+            4,
+            3,
+            10,
+            11
+          ]
+        }
+      }
+    },
+    {
+      "from": [
+        0.76,
+        8.08,
+        7.58
+      ],
+      "to": [
+        15.76,
+        23.08,
+        7.92
+      ],
+      "faces": {
+        "north": {
+          "texture": "#umber",
+          "uv": [
+            16,
+            0,
+            0,
+            16
+          ]
+        },
+        "south": {
+          "texture": "#umber",
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ]
+        }
+      },
+      "rotation": {
+        "origin": [
+          8.26,
+          8.08,
+          7.75
+        ],
+        "x": -56,
+        "y": 124
+      }
+    },
+    {
+      "from": [
+        0.26,
+        8.08,
+        7.58
+      ],
+      "to": [
+        16.26,
+        24.08,
+        7.92
+      ],
+      "faces": {
+        "north": {
+          "texture": "#copper",
+          "uv": [
+            16,
+            0,
+            0,
+            16
+          ]
+        },
+        "south": {
+          "texture": "#copper",
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ]
+        }
+      },
+      "rotation": {
+        "origin": [
+          8.26,
+          8.08,
+          7.75
+        ],
+        "x": -86,
+        "y": 261
+      }
+    },
+    {
+      "from": [
+        -0.24,
+        8.08,
+        7.58
+      ],
+      "to": [
+        16.76,
+        25.08,
+        7.92
+      ],
+      "faces": {
+        "north": {
+          "texture": "#copper",
+          "uv": [
+            16,
+            0,
+            0,
+            16
+          ]
+        },
+        "south": {
+          "texture": "#copper",
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ]
+        }
+      },
+      "rotation": {
+        "origin": [
+          8.26,
+          8.08,
+          7.75
+        ],
+        "x": -119,
+        "y": 38
+      }
+    }
+  ],
+  "ambientocclusion": false
+}

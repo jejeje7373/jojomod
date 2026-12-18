@@ -1,0 +1,398 @@
+{
+  "parent": "minecraft:block/block",
+  "textures": {
+    "bronze": "blockclover:block/route_copper_bronze",
+    "dark": "blockclover:block/route_pale_dark_trim",
+    "mana": "blockclover:block/route_mana_mineral",
+    "pale": "blockclover:block/route_pale_carved",
+    "particle": "blockclover:block/route_mana_mineral",
+    "quoin": "blockclover:block/pass_dressed_quoin"
+  },
+  "elements": [
+    {
+      "from": [
+        0,
+        0,
+        9.8
+      ],
+      "to": [
+        16,
+        16,
+        16
+      ],
+      "faces": {
+        "north": {
+          "texture": "#quoin",
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ]
+        },
+        "south": {
+          "texture": "#quoin",
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ]
+        },
+        "east": {
+          "texture": "#quoin",
+          "uv": [
+            0,
+            0,
+            6.2,
+            16
+          ]
+        },
+        "west": {
+          "texture": "#quoin",
+          "uv": [
+            9.8,
+            0,
+            16,
+            16
+          ]
+        },
+        "up": {
+          "texture": "#quoin",
+          "uv": [
+            0,
+            9.8,
+            16,
+            16
+          ]
+        },
+        "down": {
+          "texture": "#quoin",
+          "uv": [
+            0,
+            0,
+            16,
+            6.2
+          ]
+        }
+      }
+    },
+    {
+      "from": [
+        7.8193,
+        -1.1407,
+        2.48
+      ],
+      "to": [
+        19.3393,
+        28.2993,
+        9.64
+      ],
+      "faces": {
+        "north": {
+          "texture": "#pale",
+          "uv": [
+            0,
+            0,
+            11.52,
+            16
+          ]
+        },
+        "south": {
+          "texture": "#pale",
+          "uv": [
+            0,
+            0,
+            11.52,
+            16
+          ]
+        },
+        "east": {
+          "texture": "#pale",
+          "uv": [
+            0,
+            0,
+            7.16,
+            16
+          ]
+        },
+        "west": {
+          "texture": "#pale",
+          "uv": [
+            0,
+            0,
+            7.16,
+            16
+          ]
+        },
+        "up": {
+          "texture": "#pale",
+          "uv": [
+            0,
+            0,
+            11.52,
+            7.16
+          ]
+        },
+        "down": {
+          "texture": "#pale",
+          "uv": [
+            0,
+            0,
+            11.52,
+            7.16
+          ]
+        }
+      },
+      "rotation": {
+        "origin": [
+          13.5793,
+          13.5793,
+          6.06
+        ],
+        "x": 0,
+        "y": 0,
+        "z": 45
+      }
+    },
+    {
+      "from": [
+        -2.2144,
+        -10.2144,
+        4.98
+      ],
+      "to": [
+        6.7456,
+        14.7456,
+        9.44
+      ],
+      "faces": {
+        "north": {
+          "texture": "#mana",
+          "uv": [
+            0,
+            0,
+            8.96,
+            16
+          ]
+        },
+        "south": {
+          "texture": "#mana",
+          "uv": [
+            0,
+            0,
+            8.96,
+            16
+          ]
+        },
+        "east": {
+          "texture": "#mana",
+          "uv": [
+            0,
+            0,
+            4.46,
+            16
+          ]
+        },
+        "west": {
+          "texture": "#mana",
+          "uv": [
+            0,
+            0,
+            4.46,
+            16
+          ]
+        },
+        "up": {
+          "texture": "#mana",
+          "uv": [
+            0,
+            0,
+            8.96,
+            4.46
+          ]
+        },
+        "down": {
+          "texture": "#mana",
+          "uv": [
+            0,
+            0,
+            8.96,
+            4.46
+          ]
+        }
+      },
+      "rotation": {
+        "origin": [
+          2.2656,
+          2.2656,
+          7.21
+        ],
+        "x": 0,
+        "y": 0,
+        "z": 45
+      },
+      "light_emission": 11,
+      "shade": false
+    },
+    {
+      "from": [
+        -9.1801,
+        -2.1401,
+        3.88
+      ],
+      "to": [
+        12.5799,
+        5.5399,
+        9.02
+      ],
+      "faces": {
+        "north": {
+          "texture": "#pale",
+          "uv": [
+            0,
+            0,
+            16,
+            7.68
+          ]
+        },
+        "south": {
+          "texture": "#pale",
+          "uv": [
+            0,
+            0,
+            16,
+            7.68
+          ]
+        },
+        "east": {
+          "texture": "#pale",
+          "uv": [
+            0,
+            0,
+            5.14,
+            7.68
+          ]
+        },
+        "west": {
+          "texture": "#pale",
+          "uv": [
+            0,
+            0,
+            5.14,
+            7.68
+          ]
+        },
+        "up": {
+          "texture": "#pale",
+          "uv": [
+            0,
+            0,
+            16,
+            5.14
+          ]
+        },
+        "down": {
+          "texture": "#pale",
+          "uv": [
+            0,
+            0,
+            16,
+            5.14
+          ]
+        }
+      },
+      "rotation": {
+        "origin": [
+          1.6999,
+          1.6999,
+          6.45
+        ],
+        "x": 0,
+        "y": 0,
+        "z": 45
+      }
+    },
+    {
+      "from": [
+        -8.2201,
+        0.0999,
+        3.13
+      ],
+      "to": [
+        11.6199,
+        3.2999,
+        3.7
+      ],
+      "faces": {
+        "north": {
+          "texture": "#mana",
+          "uv": [
+            0,
+            0,
+            16,
+            3.2
+          ]
+        },
+        "south": {
+          "texture": "#mana",
+          "uv": [
+            0,
+            0,
+            16,
+            3.2
+          ]
+        },
+        "east": {
+          "texture": "#mana",
+          "uv": [
+            0,
+            0,
+            0.57,
+            3.2
+          ]
+        },
+        "west": {
+          "texture": "#mana",
+          "uv": [
+            0,
+            0,
+            0.57,
+            3.2
+          ]
+        },
+        "up": {
+          "texture": "#mana",
+          "uv": [
+            0,
+            0,
+            16,
+            0.57
+          ]
+        },
+        "down": {
+          "texture": "#mana",
+          "uv": [
+            0,
+            0,
+            16,
+            0.57
+          ]
+        }
+      },
+      "rotation": {
+        "origin": [
+          1.6999,
+          1.6999,
+          3.415
+        ],
+        "x": 0,
+        "y": 0,
+        "z": 45
+      },
+      "light_emission": 11,
+      "shade": false
+    }
+  ],
+  "ambientocclusion": false
+}

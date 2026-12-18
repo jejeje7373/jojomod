@@ -1,0 +1,82 @@
+{
+  "parent": "minecraft:block/block",
+  "textures": {
+    "bronze": "blockclover:block/route_copper_bronze",
+    "dark": "blockclover:block/route_pale_dark_trim",
+    "mana": "blockclover:block/route_mana_mineral",
+    "pale": "blockclover:block/route_pale_carved",
+    "particle": "blockclover:block/route_mana_mineral",
+    "quoin": "blockclover:block/pass_dressed_quoin"
+  },
+  "elements": [
+    {
+      "from": [
+        0,
+        0,
+        9.8
+      ],
+      "to": [
+        16,
+        16,
+        16
+      ],
+      "faces": {
+        "north": {
+          "texture": "#quoin",
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ]
+        },
+        "south": {
+          "texture": "#quoin",
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ]
+        },
+        "east": {
+          "texture": "#quoin",
+          "uv": [
+            0,
+            0,
+            6.2,
+            16
+          ]
+        },
+        "west": {
+          "texture": "#quoin",
+          "uv": [
+            9.8,
+            0,
+            16,
+            16
+          ]
+        },
+        "up": {
+          "texture": "#quoin",
+          "uv": [
+            0,
+            9.8,
+            16,
+            16
+          ]
+        },
+        "down": {
+          "texture": "#quoin",
+          "uv": [
+            0,
+            0,
+            16,
+            6.2
+          ]
+        }
+      }
+    }
+  ],
+  "ambientocclusion": false
+}

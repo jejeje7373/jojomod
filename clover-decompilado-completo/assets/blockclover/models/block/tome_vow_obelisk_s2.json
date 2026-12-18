@@ -1,0 +1,111 @@
+{
+  "parent": "minecraft:block/block",
+  "textures": {
+    "bronze": "blockclover:block/tome_bronze_trim",
+    "chain": "blockclover:block/tome_emblem_chain",
+    "crag": "blockclover:block/tome_crag_ashlar",
+    "particle": "blockclover:block/tome_emblem_shield",
+    "shield": "blockclover:block/tome_emblem_shield",
+    "side": "blockclover:block/tome_obelisk_side",
+    "wall": "blockclover:block/tome_emblem_wall"
+  },
+  "elements": [
+    {
+      "from": [
+        0.5,
+        0,
+        0.5
+      ],
+      "to": [
+        15.5,
+        2.2,
+        15.5
+      ],
+      "faces": {
+        "north": {
+          "texture": "#bronze"
+        },
+        "south": {
+          "texture": "#bronze"
+        },
+        "east": {
+          "texture": "#bronze"
+        },
+        "west": {
+          "texture": "#bronze"
+        },
+        "up": {
+          "texture": "#bronze"
+        },
+        "down": {
+          "texture": "#bronze"
+        }
+      }
+    },
+    {
+      "from": [
+        0.5,
+        13.8,
+        0.5
+      ],
+      "to": [
+        15.5,
+        16,
+        15.5
+      ],
+      "faces": {
+        "north": {
+          "texture": "#bronze"
+        },
+        "south": {
+          "texture": "#bronze"
+        },
+        "east": {
+          "texture": "#bronze"
+        },
+        "west": {
+          "texture": "#bronze"
+        },
+        "up": {
+          "texture": "#bronze"
+        },
+        "down": {
+          "texture": "#bronze"
+        }
+      }
+    },
+    {
+      "from": [
+        1.2,
+        2.2,
+        1.2
+      ],
+      "to": [
+        14.8,
+        13.8,
+        14.8
+      ],
+      "faces": {
+        "north": {
+          "texture": "#chain"
+        },
+        "south": {
+          "texture": "#side"
+        },
+        "east": {
+          "texture": "#side"
+        },
+        "west": {
+          "texture": "#side"
+        },
+        "up": {
+          "texture": "#crag"
+        },
+        "down": {
+          "texture": "#crag"
+        }
+      }
+    }
+  ],
+  "ambientocclusion": false
+}

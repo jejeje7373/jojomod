@@ -1,0 +1,728 @@
+{
+  "_about": "Generated from tools/lab-common/quests/unlocks.json (pace, chapters) and prelude.json (Hage's main quests, reward.loot) by tools/labs/quest/unlock_doc.mjs (the quest lab's Save runs it too). Never edit by hand.",
+  "rule": [
+    "Story Pace (D-169, docs/systems/STATS_AND_LEVELS.md C4) applies to every XP payment: quest rewards, kills, drills and first visits. Level as a number: level + xp / xpToNext(level).",
+    "Optional share: a reward of a quest whose kind is in settings.optionalKinds is first multiplied by optionalShare and rounded.",
+    "Position: the last step in `steps` whose flag is set, not counting the step whose own reward is being paid. parLast is its par (none done: `start`); parNext is the next step's par (none: parLast). A null flag is not built yet and never counts as done.",
+    "Ceiling: min(parNext + free + span, H + 1 - holdMargin), H being the lowest closed hold (Stage gate or story cap, level_gates.json) at or above the player's level.",
+    "The payment goes in `parts` equal parts. For each part, from the player's level L after the parts before it: below parLast it pays part x min(catchUp.maxMult, 1 + (parLast - L) x catchUp.perLevel); otherwise part x clamp((ceiling - L) / span, 0, 1). Each part is added (rounded) before the next; the payment is the rounded sum, then added with the holds as before.",
+    "What the pace holds back is not shown as XP: the reward shows its loot (and any keepsake or food) instead. Never '+0 XP'.",
+    "Loot: on the first clear of a slot's source, the fixed piece firstClear (null: none); on a later completion of a repeatable source, one roll a day at repeatChance for a piece of the tier from the chapter pool. A piece rolls a rune at runeChance. Items are placeholders until the gear system exists."
+  ],
+  "settings": {
+    "free": 0.25,
+    "span": 0.5,
+    "parts": 10,
+    "holdMargin": 0.02,
+    "catchUp": {
+      "perLevel": 0.5,
+      "maxMult": 2
+    },
+    "optionalShare": 0.5,
+    "optionalKinds": [
+      "side",
+      "hidden",
+      "event",
+      "errand"
+    ],
+    "repeatChance": 0.1,
+    "why": {
+      "free": "Story Pace (D-169): every payment is paid in full while the player is no more than this far past the par of the story's next step (par: the main story's level right after that step, generated from the plan).",
+      "span": "Past the free zone, the share of a payment that reaches the bar falls in a straight line to nothing over this many levels, so a player who does everything stays a little ahead of the story and never pours XP into a full bar. Payments go in parts so a big reward tapers as it fills the bar; the ceiling also stops holdMargin short of a closed hold, which stays as a backstop.",
+      "catchUp": "A player below the last step's par gets this much more XP per level behind, up to maxMult times, and only for doing things (no rested XP, D-021).",
+      "optionalShare": "Side quests, hidden quests, events and errands pay this share of their written XP. The rest of their value is their loot slot; main missions keep all their XP, and kills, drills and first visits are unchanged.",
+      "repeatChance": "A repeatable source (an event on a later day, a road day's while-you-wait) rolls once a day for a plain piece from the chapter pool, inside the existing daily caps. Drills, practice, first visits and ordinary kills drop no gear.",
+      "gear": "Placeholder tiers until the gear system (armour, rings, necklaces with armour points and runes) exists: power is the target strength per piece in level-equivalents, itemLevel the chapter's item-level ceiling. The first clear gives a fixed piece; the ceremony, the West Portal and the exam give a baseline piece so a main-story player is never ungeared."
+    }
+  },
+  "start": 1,
+  "steps": [
+    {
+      "id": "prelude/m6",
+      "chapter": "hage",
+      "status": "set",
+      "quest": "prelude/m6",
+      "flag": "prelude.m6.done",
+      "par": 2.23
+    },
+    {
+      "id": "prelude/m1",
+      "chapter": "hage",
+      "status": "set",
+      "quest": "prelude/m1",
+      "flag": "prelude.m1.done",
+      "par": 2.58
+    },
+    {
+      "id": "prelude/m2",
+      "chapter": "hage",
+      "status": "set",
+      "quest": "prelude/m2",
+      "flag": "prelude.m2.done",
+      "par": 3.03
+    },
+    {
+      "id": "prelude/m3",
+      "chapter": "hage",
+      "status": "set",
+      "quest": "prelude/m3",
+      "flag": "prelude.m3.done",
+      "par": 3.41
+    },
+    {
+      "id": "prelude/m4",
+      "chapter": "hage",
+      "status": "set",
+      "quest": "prelude/m4",
+      "flag": "prelude.m4.done",
+      "par": 4.68
+    },
+    {
+      "id": "prelude/m5",
+      "chapter": "hage",
+      "status": "set",
+      "quest": "prelude/m5",
+      "flag": "prelude.m5.done",
+      "par": 5.24
+    },
+    {
+      "id": "prelude/m7",
+      "chapter": "hage",
+      "status": "set",
+      "quest": "prelude/m7",
+      "flag": "prelude.m7.done",
+      "par": 6.61
+    },
+    {
+      "id": "prelude/apr_water",
+      "chapter": "hage",
+      "status": "set",
+      "quest": "prelude/apr_water",
+      "flag": "prelude.apr_water.done",
+      "par": 7.12
+    },
+    {
+      "id": "prelude/may_mark",
+      "chapter": "hage",
+      "status": "set",
+      "quest": "prelude/may_mark",
+      "flag": "prelude.may_mark.done",
+      "par": 7.45
+    },
+    {
+      "id": "prelude/jun_grow",
+      "chapter": "hage",
+      "status": "set",
+      "quest": "prelude/jun_grow",
+      "flag": "prelude.jun_grow.done",
+      "par": 7.98
+    },
+    {
+      "id": "prelude/jul_wolves",
+      "chapter": "hage",
+      "status": "set",
+      "quest": "prelude/jul_wolves",
+      "flag": "prelude.jul_wolves.done",
+      "par": 8.65
+    },
+    {
+      "id": "prelude/aug_spar",
+      "chapter": "hage",
+      "status": "set",
+      "quest": "prelude/aug_spar",
+      "flag": "prelude.aug_spar.done",
+      "par": 8.95
+    },
+    {
+      "id": "prelude/sep_inspect",
+      "chapter": "hage",
+      "status": "set",
+      "quest": "prelude/sep_inspect",
+      "flag": "prelude.sep_inspect.done",
+      "par": 9.08
+    },
+    {
+      "id": "prelude/sep_final_trial",
+      "chapter": "hage",
+      "status": "set",
+      "quest": "prelude/sep_final_trial",
+      "flag": "prelude.sep_final_trial.done",
+      "par": 9.17
+    },
+    {
+      "id": "prelude/sep_sendoff",
+      "chapter": "hage",
+      "status": "set",
+      "quest": "prelude/sep_sendoff",
+      "flag": "prelude.sep_sendoff.done",
+      "par": 9.21
+    },
+    {
+      "id": "forest_kin",
+      "chapter": "kikka_road",
+      "status": "draft",
+      "quest": "journey/forest_kin",
+      "flag": "journey.forest_kin.done",
+      "par": 9.8
+    },
+    {
+      "id": "washout_cart",
+      "chapter": "kikka_road",
+      "status": "draft",
+      "quest": "journey/washout_cart",
+      "flag": "journey.washout_cart.done",
+      "par": 10.33
+    },
+    {
+      "id": "copperwood_watermill",
+      "chapter": "kikka_road",
+      "status": "draft",
+      "quest": "journey/copperwood_watermill",
+      "flag": "journey.copperwood_forest.done",
+      "par": 10.79
+    },
+    {
+      "id": "west_portal",
+      "chapter": "kikka_road",
+      "status": "draft",
+      "quest": "journey/west_portal",
+      "flag": "journey.west_portal.done",
+      "par": 11.34
+    },
+    {
+      "id": "muster_temple",
+      "chapter": "kikka_road",
+      "status": "draft",
+      "quest": "journey/muster_temple",
+      "flag": "journey.muster_temple.done",
+      "par": 12
+    },
+    {
+      "id": "overlook_escort",
+      "chapter": "kikka_road",
+      "status": "draft",
+      "quest": "journey/overlook_escort",
+      "flag": "journey.overlook_escort.done",
+      "par": 12.6
+    },
+    {
+      "id": "stone_tunnel",
+      "chapter": "kikka_road",
+      "status": "draft",
+      "quest": "journey/stone_tunnel",
+      "flag": "journey.stone_tunnel.done",
+      "par": 13.31
+    },
+    {
+      "id": "kikka_gate",
+      "chapter": "kikka_road",
+      "status": "draft",
+      "quest": "journey/kikka_gate",
+      "flag": "journey.kikka_gate.done",
+      "par": 13.31
+    },
+    {
+      "id": "exam",
+      "chapter": "exam",
+      "status": "draft",
+      "quest": null,
+      "flag": null,
+      "par": 14.14
+    },
+    {
+      "id": "squad_jobs",
+      "chapter": "squad",
+      "status": "draft",
+      "quest": null,
+      "flag": null,
+      "par": 15.08
+    },
+    {
+      "id": "squad",
+      "chapter": "squad",
+      "status": "draft",
+      "quest": null,
+      "flag": null,
+      "par": 16.08
+    },
+    {
+      "id": "saussy_before",
+      "chapter": "saussy",
+      "status": "draft",
+      "quest": null,
+      "flag": null,
+      "par": 17.04
+    },
+    {
+      "id": "saussy",
+      "chapter": "saussy",
+      "status": "draft",
+      "quest": null,
+      "flag": null,
+      "par": 18.1
+    },
+    {
+      "id": "castle_town",
+      "chapter": "castle_hage",
+      "status": "draft",
+      "quest": null,
+      "flag": null,
+      "par": 19.16
+    },
+    {
+      "id": "hage_rescue",
+      "chapter": "castle_hage",
+      "status": "draft",
+      "quest": null,
+      "flag": null,
+      "par": 20.12
+    },
+    {
+      "id": "dungeon_road",
+      "chapter": "dungeon",
+      "status": "draft",
+      "quest": null,
+      "flag": null,
+      "par": 22.27
+    },
+    {
+      "id": "dungeon",
+      "chapter": "dungeon",
+      "status": "draft",
+      "quest": null,
+      "flag": null,
+      "par": 23.31
+    }
+  ],
+  "loot": {
+    "status": "placeholder",
+    "tiers": {
+      "T1": {
+        "name": "Plain",
+        "armour": "low",
+        "runeChance": 0,
+        "power": 0.05
+      },
+      "T2": {
+        "name": "Fine",
+        "armour": "medium",
+        "runeChance": 0.25,
+        "power": 0.1
+      },
+      "T3": {
+        "name": "Rare",
+        "armour": "medium",
+        "runeChance": 1,
+        "power": 0.2
+      }
+    },
+    "itemLevel": {
+      "hage": 10,
+      "kikka_road": 13,
+      "exam": 13
+    },
+    "slots": [
+      {
+        "source": "prelude/m6",
+        "chapter": "hage",
+        "kind": "main",
+        "quest": "prelude/m6",
+        "flag": "prelude.m6.done",
+        "tier": "T1",
+        "slot": "armour",
+        "runeChance": 0,
+        "firstClear": "gear_tbd_ceremony_baseline",
+        "repeatChance": 0,
+        "baseline": true,
+        "itemLevel": 10
+      },
+      {
+        "source": "prelude/apr_bell_key",
+        "chapter": "hage",
+        "kind": "hidden",
+        "quest": "prelude/apr_bell_key",
+        "flag": "prelude.apr_bell_key.done",
+        "tier": "T2",
+        "slot": "ring",
+        "runeChance": 0.25,
+        "firstClear": "gear_tbd_apr_bell_key",
+        "repeatChance": 0,
+        "baseline": false,
+        "itemLevel": 10
+      },
+      {
+        "source": "prelude/may_first_to_yield",
+        "chapter": "hage",
+        "kind": "side",
+        "quest": "prelude/may_first_to_yield",
+        "flag": "prelude.may_first_to_yield.done",
+        "tier": "T1",
+        "slot": "trinket",
+        "runeChance": 0.1,
+        "firstClear": "gear_tbd_may_first_to_yield",
+        "repeatChance": 0,
+        "baseline": false,
+        "itemLevel": 10
+      },
+      {
+        "source": "prelude/may_west_fence",
+        "chapter": "hage",
+        "kind": "side",
+        "quest": "prelude/may_west_fence",
+        "flag": "prelude.may_west_fence.done",
+        "tier": "T1",
+        "slot": "trinket",
+        "runeChance": 0.1,
+        "firstClear": "gear_tbd_may_west_fence",
+        "repeatChance": 0,
+        "baseline": false,
+        "itemLevel": 10
+      },
+      {
+        "source": "prelude/jun_tower_road",
+        "chapter": "hage",
+        "kind": "side",
+        "quest": "prelude/jun_tower_road",
+        "flag": "prelude.jun_tower_road.done",
+        "tier": "T1",
+        "slot": "trinket",
+        "runeChance": 0.1,
+        "firstClear": "gear_tbd_jun_tower_road",
+        "repeatChance": 0,
+        "baseline": false,
+        "itemLevel": 10
+      },
+      {
+        "source": "prelude/jun_whisper",
+        "chapter": "hage",
+        "kind": "hidden",
+        "quest": "prelude/jun_whisper",
+        "flag": "prelude.jun_whisper.done",
+        "tier": "T2",
+        "slot": "necklace",
+        "runeChance": 0.25,
+        "firstClear": "gear_tbd_jun_whisper",
+        "repeatChance": 0,
+        "baseline": false,
+        "itemLevel": 10
+      },
+      {
+        "source": "prelude/jul_matriarch",
+        "chapter": "hage",
+        "kind": "hidden",
+        "quest": "prelude/jul_matriarch",
+        "flag": "prelude.jul_matriarch.done",
+        "tier": "T2",
+        "slot": "armour",
+        "runeChance": 0.25,
+        "firstClear": "gear_tbd_jul_matriarch",
+        "repeatChance": 0,
+        "baseline": false,
+        "itemLevel": 10
+      },
+      {
+        "source": "prelude/jul_pouch",
+        "chapter": "hage",
+        "kind": "side",
+        "quest": "prelude/jul_pouch",
+        "flag": "prelude.jul_pouch.done",
+        "tier": "T1",
+        "slot": "trinket",
+        "runeChance": 0.1,
+        "firstClear": "gear_tbd_jul_pouch",
+        "repeatChance": 0,
+        "baseline": false,
+        "itemLevel": 10
+      },
+      {
+        "source": "prelude/aug_letter",
+        "chapter": "hage",
+        "kind": "side",
+        "quest": "prelude/aug_letter",
+        "flag": "prelude.aug_letter.done",
+        "tier": "T1",
+        "slot": "ring",
+        "runeChance": 0,
+        "firstClear": "gear_tbd_aug_letter",
+        "repeatChance": 0,
+        "baseline": false,
+        "itemLevel": 10
+      },
+      {
+        "source": "prelude/aug_lane_watch",
+        "chapter": "hage",
+        "kind": "side",
+        "quest": "prelude/aug_lane_watch",
+        "flag": "prelude.aug_lane_watch.done",
+        "tier": "T1",
+        "slot": "trinket",
+        "runeChance": 0.1,
+        "firstClear": "gear_tbd_aug_lane_watch",
+        "repeatChance": 0,
+        "baseline": false,
+        "itemLevel": 10
+      },
+      {
+        "source": "prelude/aug_stash",
+        "chapter": "hage",
+        "kind": "hidden",
+        "quest": "prelude/aug_stash",
+        "flag": "prelude.aug_stash.done",
+        "tier": "T2",
+        "slot": "armour",
+        "runeChance": 0.25,
+        "firstClear": "gear_tbd_aug_stash",
+        "repeatChance": 0,
+        "baseline": false,
+        "itemLevel": 10
+      },
+      {
+        "source": "prelude/aug_roof",
+        "chapter": "hage",
+        "kind": "hidden",
+        "quest": "prelude/aug_roof",
+        "flag": "prelude.aug_roof.done",
+        "tier": "T3",
+        "slot": "trinket",
+        "runeChance": 1,
+        "firstClear": "gear_tbd_aug_roof",
+        "repeatChance": 0,
+        "baseline": false,
+        "itemLevel": 10
+      },
+      {
+        "source": "prelude/sep_goodbyes",
+        "chapter": "hage",
+        "kind": "side",
+        "quest": "prelude/sep_goodbyes",
+        "flag": "prelude.sep_goodbyes.done",
+        "tier": "T1",
+        "slot": "necklace",
+        "runeChance": 0,
+        "firstClear": "gear_tbd_sep_goodbyes",
+        "repeatChance": 0,
+        "baseline": false,
+        "itemLevel": 10
+      },
+      {
+        "source": "prelude/sep_gate_patrol",
+        "chapter": "hage",
+        "kind": "side",
+        "quest": "prelude/sep_gate_patrol",
+        "flag": "prelude.sep_gate_patrol.done",
+        "tier": "T1",
+        "slot": "trinket",
+        "runeChance": 0.1,
+        "firstClear": "gear_tbd_sep_gate_patrol",
+        "repeatChance": 0,
+        "baseline": false,
+        "itemLevel": 10
+      },
+      {
+        "source": "prelude/ev_boar",
+        "chapter": "hage",
+        "kind": "event",
+        "quest": "prelude/ev_boar",
+        "flag": "prelude.ev_boar.done",
+        "tier": "T1",
+        "slot": "any",
+        "runeChance": 0,
+        "firstClear": "gear_tbd_ev_boar",
+        "repeatChance": 0,
+        "baseline": false,
+        "itemLevel": 10
+      },
+      {
+        "source": "prelude/ev_child",
+        "chapter": "hage",
+        "kind": "event",
+        "quest": "prelude/ev_child",
+        "flag": "prelude.ev_child.done",
+        "tier": "T1",
+        "slot": "any",
+        "runeChance": 0,
+        "firstClear": "gear_tbd_ev_child",
+        "repeatChance": 0,
+        "baseline": false,
+        "itemLevel": 10
+      },
+      {
+        "source": "prelude/ev_merchant",
+        "chapter": "hage",
+        "kind": "event",
+        "quest": "prelude/ev_merchant",
+        "flag": "prelude.ev_merchant.done",
+        "tier": "T1",
+        "slot": "any",
+        "runeChance": 0,
+        "firstClear": "gear_tbd_ev_merchant",
+        "repeatChance": 0,
+        "baseline": false,
+        "itemLevel": 10
+      },
+      {
+        "source": "prelude/ev_knight",
+        "chapter": "hage",
+        "kind": "event",
+        "quest": "prelude/ev_knight",
+        "flag": "prelude.ev_knight.done",
+        "tier": "T1",
+        "slot": "any",
+        "runeChance": 0,
+        "firstClear": "gear_tbd_ev_knight",
+        "repeatChance": 0,
+        "baseline": false,
+        "itemLevel": 10
+      },
+      {
+        "source": "prelude/apr_ridge_scouts",
+        "chapter": "hage",
+        "kind": "side",
+        "quest": "prelude/apr_ridge_scouts",
+        "flag": "prelude.apr_ridge_scouts.done",
+        "tier": "T1",
+        "slot": "armour",
+        "runeChance": 0,
+        "firstClear": "gear_tbd_apr_laundry",
+        "repeatChance": 0,
+        "baseline": false,
+        "itemLevel": 10
+      },
+      {
+        "source": "road_carter_mule",
+        "chapter": "kikka_road",
+        "kind": "side",
+        "quest": null,
+        "flag": null,
+        "optional": true,
+        "tier": "T1",
+        "slot": "armour",
+        "runeChance": 0,
+        "firstClear": "gear_tbd_road_carter_mule",
+        "repeatChance": 0,
+        "baseline": false,
+        "itemLevel": 13
+      },
+      {
+        "source": "road_day1",
+        "chapter": "kikka_road",
+        "kind": "side",
+        "quest": null,
+        "flag": null,
+        "optional": true,
+        "tier": "T1",
+        "slot": "any",
+        "runeChance": 0,
+        "firstClear": null,
+        "repeatChance": 0.1,
+        "baseline": false,
+        "itemLevel": 13
+      },
+      {
+        "source": "road_hunter_boar",
+        "chapter": "kikka_road",
+        "kind": "side",
+        "quest": null,
+        "flag": null,
+        "optional": true,
+        "tier": "T2",
+        "slot": "armour",
+        "runeChance": 0.25,
+        "firstClear": "gear_tbd_road_hunter_boar",
+        "repeatChance": 0,
+        "baseline": false,
+        "itemLevel": 13
+      },
+      {
+        "source": "west_portal",
+        "chapter": "kikka_road",
+        "kind": "main",
+        "quest": "journey/west_portal",
+        "flag": "journey.west_portal.done",
+        "optional": false,
+        "tier": "T1",
+        "slot": "ring",
+        "runeChance": 0,
+        "firstClear": "gear_tbd_west_portal_baseline",
+        "repeatChance": 0,
+        "baseline": true,
+        "itemLevel": 13
+      },
+      {
+        "source": "road_waystone",
+        "chapter": "kikka_road",
+        "kind": "side",
+        "quest": null,
+        "flag": null,
+        "optional": true,
+        "tier": "T3",
+        "slot": "ring",
+        "runeChance": 1,
+        "firstClear": "gear_tbd_road_waystone",
+        "repeatChance": 0,
+        "baseline": false,
+        "itemLevel": 13
+      },
+      {
+        "source": "road_scribe_page",
+        "chapter": "kikka_road",
+        "kind": "side",
+        "quest": null,
+        "flag": null,
+        "optional": true,
+        "tier": "T1",
+        "slot": "necklace",
+        "runeChance": 0,
+        "firstClear": "gear_tbd_road_scribe_page",
+        "repeatChance": 0,
+        "baseline": false,
+        "itemLevel": 13
+      },
+      {
+        "source": "road_day2",
+        "chapter": "kikka_road",
+        "kind": "side",
+        "quest": null,
+        "flag": null,
+        "optional": true,
+        "tier": "T1",
+        "slot": "any",
+        "runeChance": 0,
+        "firstClear": null,
+        "repeatChance": 0.1,
+        "baseline": false,
+        "itemLevel": 13
+      },
+      {
+        "source": "road_day3",
+        "chapter": "kikka_road",
+        "kind": "side",
+        "quest": null,
+        "flag": null,
+        "optional": true,
+        "tier": "T1",
+        "slot": "any",
+        "runeChance": 0,
+        "firstClear": null,
+        "repeatChance": 0.1,
+        "baseline": false,
+        "itemLevel": 13
+      },
+      {
+        "source": "exam",
+        "chapter": "exam",
+        "kind": "main",
+        "quest": null,
+        "flag": null,
+        "optional": false,
+        "tier": "T1",
+        "slot": "necklace",
+        "runeChance": 0,
+        "firstClear": "gear_tbd_exam_baseline",
+        "repeatChance": 0,
+        "baseline": true,
+        "itemLevel": 13
+      }
+    ]
+  }
+}

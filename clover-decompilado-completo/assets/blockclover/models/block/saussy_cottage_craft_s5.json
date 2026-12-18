@@ -1,0 +1,235 @@
+{
+  "parent": "minecraft:block/block",
+  "textures": {
+    "bark": "blockclover:block/saussy_oak_bark",
+    "dark_wood": "blockclover:block/saussy_dark_timber",
+    "glass": "blockclover:block/saussy_clouded_glass",
+    "iron": "blockclover:block/saussy_iron_trim",
+    "leaf_a": "blockclover:block/saussy_oak_leaf",
+    "leaf_b": "blockclover:block/saussy_oak_leaf_shade",
+    "lime": "blockclover:block/saussy_limewash",
+    "lit": "blockclover:block/saussy_lit_glass",
+    "particle": "blockclover:block/saussy_hewn_oak",
+    "quoin": "blockclover:block/saussy_quoin_stone",
+    "stone": "blockclover:block/saussy_fieldstone",
+    "tile": "blockclover:block/saussy_russet_tile",
+    "timber": "blockclover:block/saussy_hewn_oak"
+  },
+  "elements": [
+    {
+      "from": [
+        1,
+        8.5,
+        10.5
+      ],
+      "to": [
+        15,
+        14.2,
+        16
+      ],
+      "faces": {
+        "north": {
+          "texture": "#timber",
+          "uv": [
+            1,
+            1.8,
+            15,
+            7.5
+          ]
+        },
+        "south": {
+          "texture": "#timber",
+          "uv": [
+            1,
+            1.8,
+            15,
+            7.5
+          ]
+        },
+        "east": {
+          "texture": "#timber",
+          "uv": [
+            0,
+            1.8,
+            5.5,
+            7.5
+          ]
+        },
+        "west": {
+          "texture": "#timber",
+          "uv": [
+            10.5,
+            1.8,
+            16,
+            7.5
+          ]
+        },
+        "up": {
+          "texture": "#timber",
+          "uv": [
+            1,
+            10.5,
+            15,
+            16
+          ]
+        },
+        "down": {
+          "texture": "#timber",
+          "uv": [
+            1,
+            0,
+            15,
+            5.5
+          ]
+        }
+      }
+    },
+    {
+      "from": [
+        2,
+        13.5,
+        11.2
+      ],
+      "to": [
+        14,
+        16.2,
+        15.4
+      ],
+      "faces": {
+        "north": {
+          "texture": "#leaf_a",
+          "uv": [
+            2,
+            0,
+            14,
+            2.5
+          ]
+        },
+        "south": {
+          "texture": "#leaf_a",
+          "uv": [
+            2,
+            0,
+            14,
+            2.5
+          ]
+        },
+        "east": {
+          "texture": "#leaf_a",
+          "uv": [
+            0.6,
+            0,
+            4.8,
+            2.5
+          ]
+        },
+        "west": {
+          "texture": "#leaf_a",
+          "uv": [
+            11.2,
+            0,
+            15.4,
+            2.5
+          ]
+        },
+        "up": {
+          "texture": "#leaf_a",
+          "uv": [
+            2,
+            11.2,
+            14,
+            15.4
+          ]
+        },
+        "down": {
+          "texture": "#leaf_a",
+          "uv": [
+            2,
+            0.6,
+            14,
+            4.8
+          ]
+        }
+      },
+      "shade": false
+    },
+    {
+      "from": [
+        3,
+        14,
+        12
+      ],
+      "to": [
+        13,
+        18.2,
+        14.8
+      ],
+      "faces": {
+        "north": {
+          "texture": "#leaf_b",
+          "uv": [
+            3,
+            0,
+            13,
+            2
+          ]
+        },
+        "south": {
+          "texture": "#leaf_b",
+          "uv": [
+            3,
+            0,
+            13,
+            2
+          ]
+        },
+        "east": {
+          "texture": "#leaf_b",
+          "uv": [
+            1.2,
+            0,
+            4,
+            2
+          ]
+        },
+        "west": {
+          "texture": "#leaf_b",
+          "uv": [
+            12,
+            0,
+            14.8,
+            2
+          ]
+        },
+        "up": {
+          "texture": "#leaf_b",
+          "uv": [
+            3,
+            12,
+            13,
+            14.8
+          ]
+        },
+        "down": {
+          "texture": "#leaf_b",
+          "uv": [
+            3,
+            1.2,
+            13,
+            4
+          ]
+        }
+      },
+      "rotation": {
+        "origin": [
+          8,
+          15.5,
+          13.2
+        ],
+        "axis": "x",
+        "angle": 22.5
+      },
+      "shade": false
+    }
+  ]
+}

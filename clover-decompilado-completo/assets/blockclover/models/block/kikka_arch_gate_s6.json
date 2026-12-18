@@ -1,0 +1,170 @@
+{
+  "parent": "minecraft:block/block",
+  "textures": {
+    "particle": "blockclover:block/kikka_arena_dressed_stone",
+    "return": "blockclover:block/kikka_arch_soffit_return",
+    "t0": "blockclover:block/kikka_arch_gate_0",
+    "t1": "blockclover:block/kikka_arch_gate_1",
+    "t10": "blockclover:block/kikka_arch_gate_10",
+    "t11": "blockclover:block/kikka_arch_gate_11",
+    "t12": "blockclover:block/kikka_arch_gate_12",
+    "t13": "blockclover:block/kikka_arch_gate_13",
+    "t14": "blockclover:block/kikka_arch_gate_14",
+    "t15": "blockclover:block/kikka_arch_gate_15",
+    "t16": "blockclover:block/kikka_arch_gate_16",
+    "t17": "blockclover:block/kikka_arch_gate_17",
+    "t18": "blockclover:block/kikka_arch_gate_18",
+    "t19": "blockclover:block/kikka_arch_gate_19",
+    "t2": "blockclover:block/kikka_arch_gate_2",
+    "t20": "blockclover:block/kikka_arch_gate_20",
+    "t21": "blockclover:block/kikka_arch_gate_21",
+    "t22": "blockclover:block/kikka_arch_gate_22",
+    "t3": "blockclover:block/kikka_arch_gate_3",
+    "t4": "blockclover:block/kikka_arch_gate_4",
+    "t5": "blockclover:block/kikka_arch_gate_5",
+    "t6": "blockclover:block/kikka_arch_gate_6",
+    "t7": "blockclover:block/kikka_arch_gate_7",
+    "t8": "blockclover:block/kikka_arch_gate_8",
+    "t9": "blockclover:block/kikka_arch_gate_9"
+  },
+  "elements": [
+    {
+      "from": [
+        12,
+        14.299,
+        0
+      ],
+      "to": [
+        14,
+        16,
+        16
+      ],
+      "faces": {
+        "up": {
+          "texture": "#particle"
+        },
+        "down": {
+          "texture": "#particle"
+        },
+        "north": {
+          "texture": "#t6",
+          "uv": [
+            14,
+            0,
+            12,
+            1.7010000000000005
+          ]
+        },
+        "south": {
+          "texture": "#t6",
+          "uv": [
+            12,
+            0,
+            14,
+            1.7010000000000005
+          ]
+        },
+        "west": {
+          "texture": "#return"
+        }
+      }
+    },
+    {
+      "from": [
+        14,
+        0,
+        0
+      ],
+      "to": [
+        16,
+        13.984,
+        16
+      ],
+      "faces": {
+        "down": {
+          "texture": "#particle"
+        },
+        "north": {
+          "texture": "#t6",
+          "uv": [
+            16,
+            2.016,
+            14,
+            16
+          ]
+        },
+        "south": {
+          "texture": "#t6",
+          "uv": [
+            14,
+            2.016,
+            16,
+            16
+          ]
+        },
+        "west": {
+          "texture": "#return"
+        },
+        "east": {
+          "texture": "#t6",
+          "uv": [
+            15.5,
+            2.016,
+            15.5,
+            16
+          ]
+        }
+      }
+    },
+    {
+      "from": [
+        14,
+        13.984,
+        -1.25
+      ],
+      "to": [
+        16,
+        16,
+        17.25
+      ],
+      "faces": {
+        "up": {
+          "texture": "#particle"
+        },
+        "down": {
+          "texture": "#particle"
+        },
+        "north": {
+          "texture": "#t6",
+          "uv": [
+            16,
+            0,
+            14,
+            2.016
+          ]
+        },
+        "south": {
+          "texture": "#t6",
+          "uv": [
+            14,
+            0,
+            16,
+            2.016
+          ]
+        },
+        "west": {
+          "texture": "#return"
+        },
+        "east": {
+          "texture": "#t6",
+          "uv": [
+            15.5,
+            0,
+            15.5,
+            2.016
+          ]
+        }
+      }
+    }
+  ]
+}

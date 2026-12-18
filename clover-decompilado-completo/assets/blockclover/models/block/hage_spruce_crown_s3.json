@@ -1,0 +1,99 @@
+{
+  "parent": "minecraft:block/block",
+  "textures": {
+    "bark": "blockclover:block/hage_spruce_bark",
+    "core": "blockclover:block/hage_spruce_core",
+    "fringe": "blockclover:block/hage_spruce_fringe",
+    "leader": "blockclover:block/hage_spruce_leader",
+    "mantle": "blockclover:block/hage_spruce_mantle",
+    "particle": "blockclover:block/hage_spruce_core",
+    "rings": "blockclover:block/hage_spruce_endgrain",
+    "shoot": "blockclover:block/hage_spruce_shoot",
+    "spray": "blockclover:block/hage_spruce_spray"
+  },
+  "elements": [
+    {
+      "from": [
+        0.5,
+        11,
+        15
+      ],
+      "to": [
+        13.5,
+        29,
+        15
+      ],
+      "faces": {
+        "south": {
+          "texture": "#spray",
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ]
+        },
+        "north": {
+          "texture": "#spray",
+          "uv": [
+            16,
+            0,
+            0,
+            16
+          ]
+        }
+      },
+      "rotation": {
+        "origin": [
+          7,
+          11,
+          15
+        ],
+        "x": -119,
+        "y": -9
+      }
+    },
+    {
+      "from": [
+        2,
+        9,
+        14
+      ],
+      "to": [
+        14,
+        22,
+        14
+      ],
+      "faces": {
+        "south": {
+          "texture": "#spray",
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ]
+        },
+        "north": {
+          "texture": "#spray",
+          "uv": [
+            16,
+            0,
+            0,
+            16
+          ]
+        }
+      },
+      "rotation": {
+        "origin": [
+          8,
+          9,
+          14
+        ],
+        "x": -98,
+        "y": 41
+      }
+    }
+  ],
+  "ambientocclusion": false
+}

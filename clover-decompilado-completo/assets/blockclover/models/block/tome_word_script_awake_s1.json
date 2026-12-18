@@ -1,0 +1,45 @@
+{
+  "parent": "minecraft:block/block",
+  "textures": {
+    "crag": "blockclover:block/tome_crag_ashlar",
+    "cyan_face": "blockclover:block/tome_word_script_awake_face",
+    "cyan_lintel": "blockclover:block/tome_word_script_awake_lintel",
+    "ember_face": "blockclover:block/tome_ember_script_awake_face",
+    "ember_lintel": "blockclover:block/tome_ember_script_awake_lintel",
+    "particle": "blockclover:block/tome_word_script_awake_face"
+  },
+  "elements": [
+    {
+      "from": [
+        0,
+        0,
+        0
+      ],
+      "to": [
+        16,
+        16,
+        16
+      ],
+      "faces": {
+        "north": {
+          "texture": "#cyan_lintel"
+        },
+        "south": {
+          "texture": "#cyan_lintel"
+        },
+        "east": {
+          "texture": "#crag"
+        },
+        "west": {
+          "texture": "#crag"
+        },
+        "up": {
+          "texture": "#crag"
+        },
+        "down": {
+          "texture": "#crag"
+        }
+      }
+    }
+  ]
+}

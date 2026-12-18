@@ -1,0 +1,64 @@
+{
+  "format_version": "1.12.0",
+  "minecraft:geometry": [
+    {
+      "description": {
+        "identifier": "geometry.blockclover_d4_atelier_emblem_gueldre_purple_orcas",
+        "texture_width": 7,
+        "texture_height": 3,
+        "visible_bounds_width": 3,
+        "visible_bounds_height": 3.5,
+        "visible_bounds_offset": [0, 1.25, 0]
+      },
+      "bones": [
+        {
+          "name": "biped",
+          "pivot": [0, 0, 0]
+        },
+        {
+          "name": "bipedBody",
+          "parent": "biped",
+          "pivot": [0, 24, 0],
+          "cubes": [
+            {
+              "origin": [3.2866, 18.6675, -4.37441],
+              "size": [2.25, 2.625, 0],
+              "pivot": [4.4116, 19.98, -4.37441],
+              "rotation": [-1.36245, 0, 0],
+              "uv": {
+                "north": {
+                  "uv": [0.25, 0.25],
+                  "uv_size": [2.25, 2.625]
+                }
+              }
+            },
+            {
+              "origin": [-4.8425, 14.3425, -4.48619],
+              "size": [1.625, 1.875, 0],
+              "pivot": [-4.03, 15.28, -4.48619],
+              "rotation": [-1.36245, 0, 0],
+              "uv": {
+                "north": {
+                  "uv": [3, 0.125],
+                  "uv_size": [1.625, 1.875]
+                }
+              }
+            },
+            {
+              "origin": [3.2175, 14.3425, -4.48619],
+              "size": [1.625, 1.875, 0],
+              "pivot": [4.03, 15.28, -4.48619],
+              "rotation": [-1.36245, 0, 0],
+              "uv": {
+                "north": {
+                  "uv": [3, 0.125],
+                  "uv_size": [1.625, 1.875]
+                }
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

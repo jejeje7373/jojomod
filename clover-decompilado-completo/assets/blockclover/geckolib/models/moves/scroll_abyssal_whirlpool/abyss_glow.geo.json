@@ -1,0 +1,114 @@
+{
+ "format_version": "1.12.0",
+ "minecraft:geometry": [
+  {
+   "description": {
+    "identifier": "geometry.blockclover.scroll_abyssal_whirlpool.abyss_glow",
+    "texture_width": 204,
+    "texture_height": 260,
+    "visible_bounds_width": 2,
+    "visible_bounds_height": 2,
+    "visible_bounds_offset": [
+     0,
+     0.5,
+     0
+    ]
+   },
+   "bones": [
+    {
+     "name": "abyss_glow",
+     "pivot": [
+      0,
+      0,
+      0
+     ]
+    },
+    {
+     "name": "p0",
+     "parent": "abyss_glow",
+     "pivot": [
+      0,
+      0,
+      0
+     ],
+     "cubes": [
+      {
+       "origin": [
+        -64,
+        -0.5,
+        -64
+       ],
+       "size": [
+        128,
+        1,
+        128
+       ],
+       "uv": {
+        "up": {
+         "uv": [
+          0,
+          0
+         ],
+         "uv_size": [
+          128,
+          128
+         ]
+        },
+        "down": {
+         "uv": [
+          0,
+          128
+         ],
+         "uv_size": [
+          128,
+          128
+         ]
+        },
+        "west": {
+         "uv": [
+          0,
+          256
+         ],
+         "uv_size": [
+          128,
+          1
+         ]
+        },
+        "east": {
+         "uv": [
+          0,
+          257
+         ],
+         "uv_size": [
+          128,
+          1
+         ]
+        },
+        "north": {
+         "uv": [
+          0,
+          258
+         ],
+         "uv_size": [
+          128,
+          1
+         ]
+        },
+        "south": {
+         "uv": [
+          0,
+          259
+         ],
+         "uv_size": [
+          128,
+          1
+         ]
+        }
+       }
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

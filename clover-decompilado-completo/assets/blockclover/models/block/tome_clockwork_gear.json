@@ -1,0 +1,45 @@
+{
+  "parent": "minecraft:block/block",
+  "textures": {
+    "bearing": "blockclover:block/tome_axle_bearing",
+    "bronze": "blockclover:block/tome_aged_bronze",
+    "cog": "blockclover:block/tome_clockwork_cog",
+    "crack": "blockclover:block/tome_cracked_bell",
+    "iron": "blockclover:block/tome_dark_iron",
+    "particle": "blockclover:block/tome_clockwork_cog"
+  },
+  "elements": [
+    {
+      "from": [
+        0,
+        0,
+        0
+      ],
+      "to": [
+        16,
+        16,
+        16
+      ],
+      "faces": {
+        "north": {
+          "texture": "#cog"
+        },
+        "south": {
+          "texture": "#cog"
+        },
+        "east": {
+          "texture": "#cog"
+        },
+        "west": {
+          "texture": "#cog"
+        },
+        "up": {
+          "texture": "#bronze"
+        },
+        "down": {
+          "texture": "#bronze"
+        }
+      }
+    }
+  ]
+}

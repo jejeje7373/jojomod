@@ -1,0 +1,7563 @@
+{
+ "schema": 12,
+ "id": "prelude",
+ "title": "blockclover.prelude.title",
+ "start": {
+  "place": "tower_doors",
+  "month": "march",
+  "day": 1,
+  "hour": 6,
+  "level": 1
+ },
+ "rules": {
+  "enemyLevel": "player",
+  "monthMinDays": 1,
+  "events": {
+   "chancePerDay": 0.5,
+   "fromPart": "part3"
+  },
+  "sleep": {
+   "place": "orphanage",
+   "from": "evening",
+   "wakeHour": 6
+  },
+  "departureLevel": 8,
+  "gateLevel": 10,
+  "endPlace": "east_gate",
+  "time": {
+   "dayMinutes": 20,
+   "speedrunShare": 0.6
+  },
+  "canonMaxEpisode": 5,
+  "errands": {
+   "perDay": 3,
+   "paidPerDay": 1,
+   "keepHuntsWhenBoardFull": true
+  },
+  "guidedTraining": true
+ },
+ "ui": {
+  "continue": "blockclover.prelude.ui.continue",
+  "farewell": "blockclover.prelude.ui.farewell",
+  "suggested_level": "blockclover.prelude.ui.suggested_level",
+  "where": "blockclover.prelude.ui.where",
+  "gate_held": "blockclover.prelude.ui.gate_held",
+  "month_gate": "blockclover.prelude.ui.month_gate",
+  "month_gate_training": "blockclover.prelude.ui.month_gate_training",
+  "chapter_end": "blockclover.prelude.ui.chapter_end",
+  "needs_level": "blockclover.prelude.ui.needs_level",
+  "lost": "blockclover.prelude.ui.lost",
+  "montage_xp": "blockclover.prelude.ui.montage_xp",
+  "montage_levels": "blockclover.prelude.ui.montage_levels",
+  "montage_points": "blockclover.prelude.ui.montage_points",
+  "sleep_where": "blockclover.prelude.ui.sleep_where",
+  "rested": "blockclover.prelude.ui.rested",
+  "wait_person": "blockclover.prelude.ui.wait_person",
+  "wait_time": "blockclover.prelude.ui.wait_time",
+  "wait_rest": "blockclover.prelude.ui.wait_rest",
+  "rest_this_evening": "blockclover.prelude.ui.rest_this_evening",
+  "rest_next_evening": "blockclover.prelude.ui.rest_next_evening",
+  "quest_started": "blockclover.prelude.ui.quest_started",
+  "quest_done": "blockclover.prelude.ui.quest_done",
+  "hidden_found": "blockclover.prelude.ui.hidden_found",
+  "level_up": "blockclover.prelude.ui.level_up",
+  "event_started": "blockclover.prelude.ui.event_started",
+  "stock_food": "blockclover.prelude.ui.stock_food",
+  "drill_pays": "blockclover.prelude.ui.drill_pays"
+ },
+ "lab": {
+  "hub": "well",
+  "grindDrill": "dummies",
+  "drillMonth": "april",
+  "bookFlag": "grimoire.anti_magic"
+ },
+ "parts": [
+  {
+   "id": "part1",
+   "title": "blockclover.prelude.part.part1",
+   "closesOn": "prelude/m4"
+  },
+  {
+   "id": "part2",
+   "title": "blockclover.prelude.part.part2"
+  },
+  {
+   "id": "part3",
+   "title": "blockclover.prelude.part.part3"
+  }
+ ],
+ "months": [
+  {
+   "id": "march",
+   "name": "blockclover.prelude.month.march",
+   "part": "part2",
+   "closesOn": "prelude/m7",
+   "montage": "blockclover.prelude.montage.march",
+   "cutscene": {
+    "id": "montage_march",
+    "title": "March montage",
+    "why": "Opening of the montage that closes the month: training and chores in quick shots before the summary card.",
+    "seconds": 12
+   }
+  },
+  {
+   "id": "april",
+   "name": "blockclover.prelude.month.april",
+   "part": "part3",
+   "closesOn": "prelude/apr_water",
+   "montage": "blockclover.prelude.montage.april",
+   "cutscene": {
+    "id": "montage_april",
+    "title": "April montage",
+    "why": "Opening of the montage that closes the month: training and chores in quick shots before the summary card.",
+    "seconds": 12
+   }
+  },
+  {
+   "id": "may",
+   "name": "blockclover.prelude.month.may",
+   "part": "part3",
+   "closesOn": "prelude/may_mark",
+   "montage": "blockclover.prelude.montage.may",
+   "cutscene": {
+    "id": "montage_may",
+    "title": "May montage",
+    "why": "Opening of the montage that closes the month: training and chores in quick shots before the summary card.",
+    "seconds": 12
+   }
+  },
+  {
+   "id": "june",
+   "name": "blockclover.prelude.month.june",
+   "part": "part3",
+   "closesOn": "prelude/jun_grow",
+   "montage": "blockclover.prelude.montage.june",
+   "cutscene": {
+    "id": "montage_june",
+    "title": "June montage",
+    "why": "Opening of the montage that closes the month: training and chores in quick shots before the summary card.",
+    "seconds": 12
+   }
+  },
+  {
+   "id": "july",
+   "name": "blockclover.prelude.month.july",
+   "part": "part3",
+   "closesOn": "prelude/jul_wolves",
+   "montage": "blockclover.prelude.montage.july",
+   "cutscene": {
+    "id": "montage_july",
+    "title": "July montage",
+    "why": "Opening of the montage that closes the month: training and chores in quick shots before the summary card.",
+    "seconds": 12
+   }
+  },
+  {
+   "id": "august",
+   "name": "blockclover.prelude.month.august",
+   "part": "part3",
+   "closesOn": "prelude/aug_spar",
+   "montage": "blockclover.prelude.montage.august",
+   "cutscene": {
+    "id": "montage_august",
+    "title": "August montage",
+    "why": "Opening of the montage that closes the month: training and chores in quick shots before the summary card.",
+    "seconds": 12
+   }
+  },
+  {
+   "id": "september",
+   "name": "blockclover.prelude.month.september",
+   "part": "part3",
+   "closesOn": "prelude/sep_sendoff",
+   "montage": "blockclover.prelude.montage.september",
+   "cutscene": {
+    "id": "montage_september",
+    "title": "September montage",
+    "why": "Opening of the montage that closes the month: training and chores in quick shots before the summary card.",
+    "seconds": 12
+   }
+  }
+ ],
+ "periods": [
+  {
+   "id": "morning",
+   "from": 6,
+   "to": 12,
+   "name": "blockclover.prelude.period.morning",
+   "when": "blockclover.prelude.period.morning.when"
+  },
+  {
+   "id": "afternoon",
+   "from": 12,
+   "to": 18,
+   "name": "blockclover.prelude.period.afternoon",
+   "when": "blockclover.prelude.period.afternoon.when"
+  },
+  {
+   "id": "evening",
+   "from": 18,
+   "to": 22,
+   "name": "blockclover.prelude.period.evening",
+   "when": "blockclover.prelude.period.evening.when"
+  },
+  {
+   "id": "night",
+   "from": 22,
+   "to": 6,
+   "name": "blockclover.prelude.period.night",
+   "when": "blockclover.prelude.period.night.when"
+  }
+ ],
+ "places": [
+  {
+   "id": "orphanage",
+   "name": "blockclover.prelude.place.orphanage",
+   "x": 79,
+   "z": 66
+  },
+  {
+   "id": "church",
+   "name": "blockclover.prelude.place.church",
+   "x": 83,
+   "z": 35
+  },
+  {
+   "id": "church_door",
+   "name": "blockclover.prelude.place.church_door",
+   "x": 64,
+   "z": 37
+  },
+  {
+   "id": "stove",
+   "name": "blockclover.prelude.place.stove",
+   "x": 73,
+   "z": 48
+  },
+  {
+   "id": "fence",
+   "name": "blockclover.prelude.place.fence",
+   "x": 62,
+   "z": 36
+  },
+  {
+   "id": "bell_tower",
+   "name": "blockclover.prelude.place.bell_tower",
+   "x": 87,
+   "z": 38
+  },
+  {
+   "id": "laundry",
+   "name": "blockclover.prelude.place.laundry",
+   "x": 104,
+   "z": 63
+  },
+  {
+   "id": "yard",
+   "name": "blockclover.prelude.place.yard",
+   "x": 121,
+   "z": 56
+  },
+  {
+   "id": "yard_gate",
+   "name": "blockclover.prelude.place.yard_gate",
+   "x": 113,
+   "z": 57
+  },
+  {
+   "id": "well",
+   "name": "blockclover.prelude.place.well",
+   "x": 0,
+   "z": 3
+  },
+  {
+   "id": "square",
+   "name": "blockclover.prelude.place.square",
+   "x": 24,
+   "z": -10
+  },
+  {
+   "id": "f_s1",
+   "name": "blockclover.prelude.place.f_s1",
+   "x": -8,
+   "z": 165
+  },
+  {
+   "id": "f_s2",
+   "name": "blockclover.prelude.place.f_s2",
+   "x": 39,
+   "z": 156
+  },
+  {
+   "id": "f_sv",
+   "name": "blockclover.prelude.place.f_sv",
+   "x": -72,
+   "z": 100
+  },
+  {
+   "id": "farmstead",
+   "name": "blockclover.prelude.place.farmstead",
+   "x": -176,
+   "z": 17
+  },
+  {
+   "id": "overlook",
+   "name": "blockclover.prelude.place.overlook",
+   "x": 70,
+   "z": -86,
+   "explore": true
+  },
+  {
+   "id": "tower_road",
+   "name": "blockclover.prelude.place.tower_road",
+   "x": 40,
+   "z": -74
+  },
+  {
+   "id": "lane",
+   "name": "blockclover.prelude.place.lane",
+   "x": 147,
+   "z": -200
+  },
+  {
+   "id": "tower_doors",
+   "name": "blockclover.prelude.place.tower_doors",
+   "x": 196,
+   "z": -201
+  },
+  {
+   "id": "tower",
+   "name": "blockclover.prelude.place.tower",
+   "x": 222,
+   "z": -200,
+   "explore": true
+  },
+  {
+   "id": "tower_cellar",
+   "name": "blockclover.prelude.place.tower_cellar",
+   "x": 257,
+   "z": -184
+  },
+  {
+   "id": "tower_roof",
+   "name": "blockclover.prelude.place.tower_roof",
+   "x": 226,
+   "z": -182
+  },
+  {
+   "id": "skull",
+   "name": "blockclover.prelude.place.skull",
+   "x": -419,
+   "z": 10,
+   "explore": true
+  },
+  {
+   "id": "rib_edge",
+   "name": "blockclover.prelude.place.rib_edge",
+   "x": -528,
+   "z": 5
+  },
+  {
+   "id": "bandit_camp",
+   "name": "blockclover.prelude.place.bandit_camp",
+   "x": -295,
+   "z": -79
+  },
+  {
+   "id": "rib_forest",
+   "name": "blockclover.prelude.place.rib_forest",
+   "x": -560,
+   "z": 30,
+   "explore": true
+  },
+  {
+   "id": "east_gate",
+   "name": "blockclover.prelude.place.east_gate",
+   "x": 766,
+   "z": 86
+  },
+  {
+   "id": "hill_camp_south",
+   "name": "blockclover.prelude.place.hill_camp_south",
+   "x": -96,
+   "z": 225
+  },
+  {
+   "id": "hill_camp_southwest",
+   "name": "blockclover.prelude.place.hill_camp_southwest",
+   "x": -230,
+   "z": 192
+  },
+  {
+   "id": "hill_camp_north",
+   "name": "blockclover.prelude.place.hill_camp_north",
+   "x": -85,
+   "z": -165
+  },
+  {
+   "id": "skull_clue_cache",
+   "name": "blockclover.prelude.place.skull_clue_cache",
+   "x": -452,
+   "z": 32
+  },
+  {
+   "id": "skull_bandit_nook",
+   "name": "blockclover.prelude.place.skull_bandit_nook",
+   "x": -436,
+   "z": -19
+  },
+  {
+   "id": "skull_crypt",
+   "name": "blockclover.prelude.place.skull_crypt",
+   "x": -466,
+   "z": 26,
+   "dungeon": true
+  },
+  {
+   "id": "rib_bandit_hideout",
+   "name": "blockclover.prelude.place.rib_bandit_hideout",
+   "x": -677,
+   "z": -12
+  },
+  {
+   "id": "rib_captain_arena",
+   "name": "blockclover.prelude.place.rib_captain_arena",
+   "x": -741,
+   "z": 11
+  },
+  {
+   "id": "rib_spine_overlook",
+   "name": "blockclover.prelude.place.rib_spine_overlook",
+   "x": -855,
+   "z": 11
+  },
+  {
+   "id": "hill_stronghold",
+   "name": "blockclover.prelude.place.hill_stronghold",
+   "x": -185,
+   "z": 242
+  }
+ ],
+ "npcs": [
+  {
+   "id": "lily",
+   "name": "blockclover.prelude.npc.lily",
+   "preset": "commoner",
+   "tint": "#3f5f9a",
+   "home": "orphanage",
+   "windows": [
+    "morning"
+   ],
+   "hint": "blockclover.prelude.npc.lily.hint",
+   "idle": "lily_idle"
+  },
+  {
+   "id": "orsi",
+   "name": "blockclover.prelude.npc.orsi",
+   "preset": "commoner",
+   "tint": "#5b4a3a",
+   "home": "church",
+   "windows": [
+    "evening"
+   ],
+   "hint": "blockclover.prelude.npc.orsi.hint",
+   "idle": "orsi_idle"
+  },
+  {
+   "id": "asta",
+   "name": "blockclover.prelude.npc.asta",
+   "preset": "asta",
+   "tint": "#3a3a3a",
+   "home": "yard",
+   "windows": [
+    "morning",
+    "afternoon",
+    "evening"
+   ],
+   "hint": "blockclover.prelude.npc.asta.hint",
+   "idle": "asta_idle"
+  },
+  {
+   "id": "yuno",
+   "name": "blockclover.prelude.npc.yuno",
+   "preset": "yuno",
+   "tint": "#2e4a5a",
+   "home": "fence",
+   "windows": [
+    "afternoon"
+   ],
+   "hint": "blockclover.prelude.npc.yuno.hint",
+   "idle": "yuno_idle"
+  },
+  {
+   "id": "nash",
+   "name": "blockclover.prelude.npc.nash",
+   "preset": "commoner",
+   "tint": "#a8462c",
+   "home": "orphanage",
+   "windows": [
+    "morning",
+    "afternoon"
+   ],
+   "hint": "blockclover.prelude.npc.nash.hint",
+   "idle": "nash_idle"
+  },
+  {
+   "id": "recca",
+   "name": "blockclover.prelude.npc.recca",
+   "preset": "commoner",
+   "tint": "#4f97c0",
+   "home": "laundry",
+   "windows": [
+    "morning",
+    "afternoon"
+   ],
+   "hint": "blockclover.prelude.npc.recca.hint",
+   "idle": null
+  },
+  {
+   "id": "hollo",
+   "name": "blockclover.prelude.npc.hollo",
+   "preset": "commoner",
+   "tint": "#86855a",
+   "home": "orphanage",
+   "windows": [
+    "morning",
+    "afternoon",
+    "evening"
+   ],
+   "hint": "blockclover.prelude.npc.hollo.hint",
+   "idle": "hollo_idle"
+  },
+  {
+   "id": "aruru",
+   "name": "blockclover.prelude.npc.aruru",
+   "preset": "commoner",
+   "tint": "#c48aa8",
+   "home": "orphanage",
+   "windows": [
+    "morning",
+    "afternoon"
+   ],
+   "hint": "blockclover.prelude.npc.aruru.hint",
+   "idle": null
+  },
+  {
+   "id": "farmer",
+   "name": "blockclover.prelude.npc.farmer",
+   "preset": "commoner",
+   "tint": "#7a6a3a",
+   "home": "farmstead",
+   "windows": [
+    "morning",
+    "afternoon"
+   ],
+   "hint": "blockclover.prelude.npc.farmer.hint",
+   "idle": null
+  },
+  {
+   "id": "drouot",
+   "name": "blockclover.prelude.npc.drouot",
+   "preset": "commoner",
+   "tint": "#8f8672",
+   "home": "tower",
+   "windows": [
+    "morning",
+    "afternoon",
+    "evening"
+   ],
+   "hint": "blockclover.prelude.npc.drouot.hint",
+   "idle": null
+  },
+  {
+   "id": "merchant",
+   "name": "blockclover.prelude.npc.merchant",
+   "preset": "commoner",
+   "tint": "#9a6b2f",
+   "home": "well",
+   "windows": [
+    "morning",
+    "afternoon"
+   ],
+   "hint": "blockclover.prelude.npc.merchant.hint",
+   "idle": null
+  },
+  {
+   "id": "knight",
+   "name": "blockclover.prelude.npc.knight",
+   "preset": "commoner",
+   "tint": "#2f3f6a",
+   "home": "well",
+   "windows": [
+    "morning",
+    "afternoon",
+    "evening"
+   ],
+   "hint": "blockclover.prelude.npc.knight.hint",
+   "idle": null
+  },
+  {
+   "id": "child",
+   "name": "blockclover.prelude.npc.child",
+   "preset": "commoner",
+   "tint": "#d0a070",
+   "home": "rib_forest",
+   "windows": [
+    "morning",
+    "afternoon",
+    "evening"
+   ],
+   "hint": "blockclover.prelude.npc.child.hint",
+   "idle": null
+  }
+ ],
+ "enemies": [
+  {
+   "id": "boar",
+   "name": "blockclover.prelude.enemy.boar",
+   "kind": "standard",
+   "levels": [
+    2,
+    11
+   ],
+   "owner": "external",
+   "usedIn": [
+    "prelude/m4",
+    "prelude/apr_water",
+    "prelude/jun_grow",
+    "prelude/ev_boar",
+    "prelude/er_tusks"
+   ]
+  },
+  {
+   "id": "chain_bandit",
+   "name": "blockclover.prelude.enemy.chain_bandit",
+   "kind": "elite",
+   "levels": [
+    5,
+    5
+   ],
+   "owner": "to_build",
+   "usedIn": [
+    "prelude/m7"
+   ]
+  },
+  {
+   "id": "wolf",
+   "name": "blockclover.prelude.enemy.wolf",
+   "kind": "standard",
+   "levels": [
+    6,
+    13
+   ],
+   "owner": "to_build",
+   "usedIn": [
+    "prelude/may_west_fence",
+    "prelude/jul_wolves",
+    "prelude/sep_gate_patrol",
+    "prelude/er_pelts"
+   ]
+  },
+  {
+   "id": "bandit",
+   "name": "blockclover.prelude.enemy.bandit",
+   "kind": "standard",
+   "levels": [
+    4,
+    13
+   ],
+   "owner": "to_build",
+   "usedIn": [
+    "prelude/jun_grow",
+    "prelude/jun_tower_road",
+    "prelude/jun_whisper",
+    "prelude/jul_wolves",
+    "prelude/jul_pouch",
+    "prelude/aug_lane_watch",
+    "prelude/apr_ridge_scouts",
+    "prelude/aug_skull_crypt",
+    "prelude/aug_stronghold"
+   ]
+  },
+  {
+   "id": "bandit_leader",
+   "name": "blockclover.prelude.enemy.bandit_leader",
+   "kind": "elite",
+   "levels": [
+    8,
+    9
+   ],
+   "owner": "to_build",
+   "usedIn": [
+    "prelude/jul_wolves",
+    "prelude/aug_skull_crypt",
+    "prelude/aug_stronghold"
+   ]
+  },
+  {
+   "id": "boar_matriarch",
+   "name": "blockclover.prelude.enemy.boar_matriarch",
+   "kind": "elite",
+   "levels": [
+    7,
+    7
+   ],
+   "owner": "to_build",
+   "usedIn": []
+  }
+ ],
+ "moves": [
+  {
+   "id": "hage_three_leaf_mana_bolt",
+   "name": "Three-leaf grimoire spell",
+   "user": "player",
+   "book": "Hage three-leaf",
+   "kind": "spell",
+   "status": "in_game",
+   "firstEpisode": null,
+   "source": "Not an anime spell: the three-leaf book's spell (D-076).",
+   "uses": [
+    {
+     "at": "prelude/m4/s5",
+     "does": "clear the boars; fists do too"
+    },
+    {
+     "at": "prelude/m7/s2",
+     "does": "first cast in a real fight: beat the chain bandit beside Asta and Yuno"
+    },
+    {
+     "at": "prelude/m4/s2c",
+     "does": "hit the yard targets"
+    },
+    {
+     "at": "prelude/m4/s2d",
+     "does": "hit three different swinging targets in the introductory lesson"
+    },
+    {
+     "at": "prelude/jul_wolves/s3",
+     "does": "drive off wolves at the forest edge"
+    },
+    {
+     "at": "prelude/jul_wolves/s4",
+     "does": "beat the bandit crew at their camp"
+    },
+    {
+     "at": "prelude/jul_wolves/s5",
+     "does": "beat the bandit leader (elite) at his mana test"
+    },
+    {
+     "at": "prelude/aug_spar/s2",
+     "does": "win best-of-three duels against Asta"
+    },
+    {
+     "at": "prelude/aug_spar/s4",
+     "does": "win best-of-three duels against Yuno"
+    }
+   ]
+  },
+  {
+   "id": "noelle_sea_dragons_waterball",
+   "name": "Sea Dragon's Waterball",
+   "user": "player",
+   "book": "Noelle three-leaf",
+   "kind": "spell",
+   "status": "in_game",
+   "firstEpisode": 7,
+   "rolledBook": true,
+   "source": "Noelle, ep 7 (moves lab catalog). The tower's roll (D-156) can give her book now, so its page is the prelude's, ahead of canon.",
+   "uses": [
+    {
+     "at": "prelude/m4/s5",
+     "does": "clear the boars; fists do too"
+    },
+    {
+     "at": "prelude/m7/s2",
+     "does": "first cast in a real fight: beat the chain bandit beside Asta and Yuno"
+    },
+    {
+     "at": "prelude/m4/s2c",
+     "does": "the lesson page: hit the yard targets"
+    },
+    {
+     "at": "prelude/m4/s2d",
+     "does": "hit three different swinging targets in the introductory lesson"
+    },
+    {
+     "at": "prelude/jul_wolves/s3",
+     "does": "drive off wolves at the forest edge"
+    },
+    {
+     "at": "prelude/jul_wolves/s4",
+     "does": "beat the bandit crew at their camp"
+    },
+    {
+     "at": "prelude/jul_wolves/s5",
+     "does": "beat the bandit leader (elite) at his mana test"
+    },
+    {
+     "at": "prelude/aug_spar/s2",
+     "does": "win best-of-three duels against Asta"
+    },
+    {
+     "at": "prelude/aug_spar/s4",
+     "does": "win best-of-three duels against Yuno"
+    }
+   ]
+  },
+  {
+   "id": "magna_exploding_fireball",
+   "name": "Exploding Fireball",
+   "user": "player",
+   "book": "Magna three-leaf",
+   "kind": "spell",
+   "status": "in_game",
+   "firstEpisode": 6,
+   "rolledBook": true,
+   "source": "Magna, ep 6 (moves lab catalog). The tower's roll (D-156) can give his book now, so its page is the prelude's, ahead of canon.",
+   "uses": [
+    {
+     "at": "prelude/m4/s5",
+     "does": "clear the boars; fists do too"
+    },
+    {
+     "at": "prelude/m7/s2",
+     "does": "first cast in a real fight: beat the chain bandit beside Asta and Yuno"
+    },
+    {
+     "at": "prelude/m4/s2c",
+     "does": "the lesson page: hit the yard targets"
+    },
+    {
+     "at": "prelude/m4/s2d",
+     "does": "hit three different swinging targets in the introductory lesson"
+    },
+    {
+     "at": "prelude/jul_wolves/s3",
+     "does": "drive off wolves at the forest edge"
+    },
+    {
+     "at": "prelude/jul_wolves/s4",
+     "does": "beat the bandit crew at their camp"
+    },
+    {
+     "at": "prelude/jul_wolves/s5",
+     "does": "beat the bandit leader (elite) at his mana test"
+    },
+    {
+     "at": "prelude/aug_spar/s2",
+     "does": "win best-of-three duels against Asta"
+    },
+    {
+     "at": "prelude/aug_spar/s4",
+     "does": "win best-of-three duels against Yuno"
+    }
+   ]
+  },
+  {
+   "id": "mimosa_flowerbud_shot",
+   "name": "Flowerfield",
+   "user": "player",
+   "book": "Mimosa three-leaf",
+   "kind": "spell",
+   "status": "in_game",
+   "firstEpisode": null,
+   "rolledBook": true,
+   "source": "Original Plant Magic starter. Mimosa sweeps petals through opponents and heals allies standing in the flowers.",
+   "uses": [
+    {
+     "at": "prelude/m4/s5",
+     "does": "brush opponents with damaging petals and heal allies in the field"
+    },
+    {
+     "at": "prelude/m7/s2",
+     "does": "brush opponents with damaging petals and heal allies in the field"
+    },
+    {
+     "at": "prelude/m4/s2c",
+     "does": "send the traveling flowers through each fixed face"
+    },
+    {
+     "at": "prelude/m4/s2d",
+     "does": "reach each of the three different swinging faces with the traveling meadow"
+    },
+    {
+     "at": "prelude/jul_wolves/s3",
+     "does": "brush opponents with damaging petals and heal allies in the field"
+    },
+    {
+     "at": "prelude/jul_wolves/s4",
+     "does": "brush opponents with damaging petals and heal allies in the field"
+    },
+    {
+     "at": "prelude/jul_wolves/s5",
+     "does": "brush opponents with damaging petals and heal allies in the field"
+    },
+    {
+     "at": "prelude/aug_spar/s2",
+     "does": "brush opponents with damaging petals and heal allies in the field"
+    },
+    {
+     "at": "prelude/aug_spar/s4",
+     "does": "brush opponents with damaging petals and heal allies in the field"
+    }
+   ]
+  },
+  {
+   "id": "mimosa_flower_of_truth",
+   "name": "Flower of Truth",
+   "user": "player",
+   "book": "Mimosa three-leaf",
+   "kind": "spell",
+   "status": "in_game",
+   "firstEpisode": 13,
+   "rolledBook": true,
+   "source": "Mimosa uses Flower of Truth in anime episode 13. Her page opens at level 3 after The Church Hearth. The field roots up to three opponents, or wraps the practice face Mimosa aims at.",
+   "uses": [
+    {
+     "at": "prelude/m4/s5",
+     "does": "root the boars; fists do too"
+    },
+    {
+     "at": "prelude/m7/s2",
+     "does": "first cast in a real fight: root the chain bandit beside Asta and Yuno"
+    },
+    {
+     "at": "prelude/m4/s2c",
+     "does": "root the fixed targets in the first spell lesson"
+    },
+    {
+     "at": "prelude/m4/s2d",
+     "does": "hit three different swinging targets in the introductory lesson"
+    },
+    {
+     "at": "prelude/jul_wolves/s3",
+     "does": "drive off wolves at the forest edge"
+    },
+    {
+     "at": "prelude/jul_wolves/s4",
+     "does": "beat the bandit crew at their camp"
+    },
+    {
+     "at": "prelude/jul_wolves/s5",
+     "does": "beat the bandit leader (elite) at his mana test"
+    },
+    {
+     "at": "prelude/aug_spar/s2",
+     "does": "win best-of-three duels against Asta"
+    },
+    {
+     "at": "prelude/aug_spar/s4",
+     "does": "win best-of-three duels against Yuno"
+    }
+   ]
+  },
+  {
+   "id": "sekke_mana_blast",
+   "name": "Mana Blast",
+   "user": "player",
+   "book": "Sekke three-leaf",
+   "kind": "spell",
+   "status": "in_game",
+   "firstEpisode": 4,
+   "rolledBook": true,
+   "source": "Sekke, ep 4 (moves lab catalog). The tower's roll (D-156) can give his book.",
+   "uses": [
+    {
+     "at": "prelude/m4/s5",
+     "does": "clear the boars; fists do too"
+    },
+    {
+     "at": "prelude/m7/s2",
+     "does": "first cast in a real fight: beat the chain bandit beside Asta and Yuno"
+    },
+    {
+     "at": "prelude/m4/s2c",
+     "does": "the lesson page: hit the yard targets"
+    },
+    {
+     "at": "prelude/m4/s2d",
+     "does": "hit three different swinging targets in the introductory lesson"
+    },
+    {
+     "at": "prelude/jul_wolves/s3",
+     "does": "drive off wolves at the forest edge"
+    },
+    {
+     "at": "prelude/jul_wolves/s4",
+     "does": "beat the bandit crew at their camp"
+    },
+    {
+     "at": "prelude/jul_wolves/s5",
+     "does": "beat the bandit leader (elite) at his mana test"
+    },
+    {
+     "at": "prelude/aug_spar/s2",
+     "does": "win best-of-three duels against Asta"
+    },
+    {
+     "at": "prelude/aug_spar/s4",
+     "does": "win best-of-three duels against Yuno"
+    }
+   ]
+  },
+  {
+   "id": "heath_heavenly_ice_fang",
+   "name": "Heavenly Ice Fang",
+   "user": "player",
+   "book": "Heath three-leaf",
+   "kind": "spell",
+   "status": "in_game",
+   "firstEpisode": 10,
+   "rolledBook": true,
+   "source": "Heath, ep 10 (moves lab catalog). His first page: it rises to the raised targets in his lessons. The tower's roll (D-156) can give his book now, ahead of canon.",
+   "uses": [
+    {
+     "at": "prelude/m4/s5",
+     "does": "clear the boars; fists do too"
+    },
+    {
+     "at": "prelude/m7/s2",
+     "does": "first cast in a real fight: beat the chain bandit beside Asta and Yuno"
+    },
+    {
+     "at": "prelude/m4/s2c",
+     "does": "the lesson page: hit the yard targets"
+    },
+    {
+     "at": "prelude/m4/s2d",
+     "does": "hit three different swinging targets in the introductory lesson"
+    },
+    {
+     "at": "prelude/jul_wolves/s3",
+     "does": "drive off wolves at the forest edge"
+    },
+    {
+     "at": "prelude/jul_wolves/s4",
+     "does": "beat the bandit crew at their camp"
+    },
+    {
+     "at": "prelude/jul_wolves/s5",
+     "does": "beat the bandit leader (elite) at his mana test"
+    },
+    {
+     "at": "prelude/aug_spar/s2",
+     "does": "win best-of-three duels against Asta"
+    },
+    {
+     "at": "prelude/aug_spar/s4",
+     "does": "win best-of-three duels against Yuno"
+    }
+   ]
+  },
+  {
+   "id": "lotus_smoke_garden",
+   "name": "Smoke Garden of Usurpation",
+   "user": "player",
+   "book": "Lotus three-leaf",
+   "kind": "spell",
+   "status": "in_game",
+   "firstEpisode": 15,
+   "rolledBook": true,
+   "source": "Lotus, ep 15 (moves lab catalog). A smoke field set down up to 8 blocks off; the drills count it once as it opens. The tower's roll (D-156) can give his book now, ahead of canon.",
+   "uses": [
+    {
+     "at": "prelude/m4/s5",
+     "does": "clear the boars; fists do too"
+    },
+    {
+     "at": "prelude/m7/s2",
+     "does": "first cast in a real fight: beat the chain bandit beside Asta and Yuno"
+    },
+    {
+     "at": "prelude/m4/s2c",
+     "does": "the lesson page: set the smoke on the yard targets"
+    },
+    {
+     "at": "prelude/m4/s2d",
+     "does": "hit three different swinging targets in the introductory lesson"
+    },
+    {
+     "at": "prelude/jul_wolves/s3",
+     "does": "drive off wolves at the forest edge"
+    },
+    {
+     "at": "prelude/jul_wolves/s4",
+     "does": "beat the bandit crew at their camp"
+    },
+    {
+     "at": "prelude/jul_wolves/s5",
+     "does": "beat the bandit leader (elite) at his mana test"
+    },
+    {
+     "at": "prelude/aug_spar/s2",
+     "does": "win best-of-three duels against Asta"
+    },
+    {
+     "at": "prelude/aug_spar/s4",
+     "does": "win best-of-three duels against Yuno"
+    }
+   ]
+  },
+  {
+   "id": "mars_harpe",
+   "name": "Harpe",
+   "user": "player",
+   "book": "Mars three-leaf",
+   "kind": "spell",
+   "status": "in_game",
+   "firstEpisode": 18,
+   "rolledBook": true,
+   "source": "Mars, ep 18 (moves lab catalog). The tower's roll (D-156) can give his book now, so its page is the prelude's, ahead of canon.",
+   "uses": [
+    {
+     "at": "prelude/m4/s5",
+     "does": "clear the boars; fists do too"
+    },
+    {
+     "at": "prelude/m7/s2",
+     "does": "first cast in a real fight: beat the chain bandit beside Asta and Yuno"
+    },
+    {
+     "at": "prelude/m4/s2c",
+     "does": "the lesson page: hit the yard targets"
+    },
+    {
+     "at": "prelude/m4/s2d",
+     "does": "hit three different swinging targets in the introductory lesson"
+    },
+    {
+     "at": "prelude/jul_wolves/s3",
+     "does": "drive off wolves at the forest edge"
+    },
+    {
+     "at": "prelude/jul_wolves/s4",
+     "does": "beat the bandit crew at their camp"
+    },
+    {
+     "at": "prelude/jul_wolves/s5",
+     "does": "beat the bandit leader (elite) at his mana test"
+    },
+    {
+     "at": "prelude/aug_spar/s2",
+     "does": "win best-of-three duels against Asta"
+    },
+    {
+     "at": "prelude/aug_spar/s4",
+     "does": "win best-of-three duels against Yuno"
+    }
+   ]
+  },
+  {
+   "id": "yuno_towering_tornado",
+   "name": "Towering Tornado",
+   "user": [
+    "player",
+    "yuno"
+   ],
+   "book": "Yuno four-leaf",
+   "kind": "spell",
+   "status": "in_game",
+   "firstEpisode": 5,
+   "source": "Yuno, Entrance Exam (ep 5), research table B row 8. The four-leaf player gets it in the prelude instead of Wind Blades Shower.",
+   "uses": [
+    {
+     "at": "prelude/m7/s2",
+     "does": "first cast in a real fight: a tornado beside the chain bandit flings him off the candidates"
+    },
+    {
+     "at": "prelude/m4/s2c",
+     "does": "spin a tornado up beside each yard target"
+    },
+    {
+     "at": "prelude/m4/s2d",
+     "does": "hit three different swinging targets in the introductory lesson"
+    },
+    {
+     "at": "prelude/jul_wolves/s3",
+     "does": "drive off wolves at the forest edge"
+    },
+    {
+     "at": "prelude/jul_wolves/s4",
+     "does": "beat the bandit crew at their camp"
+    },
+    {
+     "at": "prelude/jul_wolves/s5",
+     "does": "beat the bandit leader (elite) at his mana test"
+    },
+    {
+     "at": "prelude/aug_spar/s2",
+     "does": "win best-of-three duels against Asta"
+    },
+    {
+     "at": "prelude/aug_spar/s4",
+     "does": "win best-of-three duels against Yuno"
+    },
+    {
+     "at": "prelude/aug_spar/s4",
+     "does": "Yuno duels you: a telegraphed tornado spawns beside you; step out of it"
+    }
+   ]
+  },
+  {
+   "id": "yuno_swift_white_hawk",
+   "name": "Swift White Hawk",
+   "user": [
+    "player",
+    "yuno"
+   ],
+   "book": "Yuno four-leaf",
+   "kind": "spell",
+   "status": "in_game",
+   "firstEpisode": 5,
+   "source": "Yuno, Entrance Exam (ep 5), research table B row 10.",
+   "uses": [
+    {
+     "at": "prelude/jul_wolves/s3",
+     "does": "hawk dives on the wolves at the forest edge"
+    },
+    {
+     "at": "prelude/jul_wolves/s4",
+     "does": "hawk dives on the bandit crew at their camp"
+    },
+    {
+     "at": "prelude/jul_wolves/s5",
+     "does": "hawk dive on the bandit leader (elite) at his mana test"
+    },
+    {
+     "at": "prelude/aug_spar/s2",
+     "does": "duel Asta: his sword cancels the hawk, so dodge and recast"
+    },
+    {
+     "at": "prelude/aug_spar/s4",
+     "does": "duel Yuno hawk against hawk"
+    },
+    {
+     "at": "prelude/jul_wolves/s3",
+     "does": "Yuno fights beside you: his hawk dives on the wolves"
+    },
+    {
+     "at": "prelude/aug_spar/s4",
+     "does": "Yuno duels you: a dodgeable, telegraphed hawk dive"
+    }
+   ]
+  },
+  {
+   "id": "asta_draw_and_slash",
+   "name": "Draw and Slash (anti-magic, spends the Anti Magic gauge)",
+   "user": "player",
+   "book": "Asta five-leaf",
+   "kind": "melee",
+   "status": "to_build",
+   "firstEpisode": 1,
+   "source": "The player's form of Asta's Demon-Slayer Sword (ep 1 in the research table; drawn against Revchi), D-077.",
+   "uses": [
+    {
+     "at": "prelude/m7/s2",
+     "does": "first swing in a real fight: beat the chain bandit beside Asta and Yuno"
+    },
+    {
+     "at": "prelude/m4/s2c",
+     "does": "hit the yard targets"
+    },
+    {
+     "at": "prelude/m4/s2d",
+     "does": "hit three different swinging targets in the introductory lesson"
+    },
+    {
+     "at": "prelude/jul_wolves/s3",
+     "does": "drive off wolves at the forest edge"
+    },
+    {
+     "at": "prelude/jul_wolves/s4",
+     "does": "beat the bandit crew at their camp"
+    },
+    {
+     "at": "prelude/jul_wolves/s5",
+     "does": "beat the bandit leader (elite) at his mana test"
+    },
+    {
+     "at": "prelude/aug_spar/s2",
+     "does": "win best-of-three duels against Asta"
+    },
+    {
+     "at": "prelude/aug_spar/s4",
+     "does": "win best-of-three duels against Yuno"
+    }
+   ]
+  },
+  {
+   "id": "player_fists",
+   "name": "Plain fists (vanilla punch)",
+   "user": "player",
+   "book": "none needed",
+   "kind": "melee",
+   "status": "external",
+   "firstEpisode": null,
+   "source": "Not an anime spell: the vanilla Minecraft empty-hand attack. Replaces the Black Bull Scrap combo, a post-exam Black Bulls move.",
+   "uses": [
+    {
+     "at": "prelude/m4/s2",
+     "does": "punch the straw dummies"
+    },
+    {
+     "at": "prelude/m4/s5",
+     "does": "clear the boars, with or without the book's spell"
+    },
+    {
+     "at": "prelude/ev_boar/s1",
+     "does": "drive the boar out of the lane"
+    }
+   ]
+  },
+  {
+   "id": "asta_demon_slayer_sword",
+   "name": "Demon-Slayer Sword",
+   "user": "asta",
+   "kind": "mode",
+   "status": "in_game",
+   "firstEpisode": 1,
+   "source": "Asta, eps 1-2 (research table B row 4 says ep 1); cancels Revchi's chains in ep 2.",
+   "uses": [
+    {
+     "at": "prelude/m7/s2",
+     "does": "Asta draws the sword and cuts the chains binding Yuno"
+    },
+    {
+     "at": "prelude/aug_spar/s2",
+     "does": "Asta draws the sword for the duel; it cancels your spells on contact"
+    }
+   ]
+  },
+  {
+   "id": "asta_demon_slayer",
+   "name": "Demon-Slayer Combo",
+   "user": "asta",
+   "kind": "melee",
+   "status": "lab_only",
+   "firstEpisode": 5,
+   "source": "Asta's plain-form greatsword swings, Entrance Exam (ep 5) per the moves lab catalog.",
+   "uses": [
+    {
+     "at": "prelude/aug_spar/s2",
+     "does": "duel: three telegraphed, dodgeable greatsword swings"
+    }
+   ]
+  },
+  {
+   "id": "revchi_iron_chain_binding",
+   "name": "Magic Binding Iron Chain Formation",
+   "user": "chain_bandit",
+   "kind": "enemy_attack",
+   "status": "in_game",
+   "firstEpisode": 1,
+   "source": "Revchi Salik, ep 1 (again ep 2), research section A.",
+   "uses": [
+    {
+     "at": "prelude/m7/s2",
+     "does": "binds Yuno at the start as in ep 1, then a dodgeable, telegraphed chain bind at you (roots, the look stays free)"
+    }
+   ]
+  },
+  {
+   "id": "revchi_pitless_viper",
+   "name": "Dance of the Pitless Viper",
+   "user": "chain_bandit",
+   "kind": "enemy_attack",
+   "status": "in_game",
+   "firstEpisode": 1,
+   "source": "Revchi Salik, ep 1, research section A.",
+   "uses": [
+    {
+     "at": "prelude/m7/s2",
+     "does": "dodgeable, telegraphed snake-head chain strikes"
+    }
+   ]
+  },
+  {
+   "id": "boar_charge",
+   "name": "Boar charge",
+   "user": "boar",
+   "kind": "enemy_attack",
+   "status": "external",
+   "firstEpisode": null,
+   "source": "Not an anime spell: the boar is an external mob.",
+   "uses": [
+    {
+     "at": "prelude/m4/s5",
+     "does": "dodgeable, telegraphed charge"
+    },
+    {
+     "at": "prelude/ev_boar/s1",
+     "does": "dodgeable, telegraphed charge"
+    }
+   ]
+  },
+  {
+   "id": "boar_matriarch_charge",
+   "name": "Matriarch charge and stomp",
+   "user": "boar_matriarch",
+   "kind": "enemy_attack",
+   "status": "to_build",
+   "firstEpisode": null,
+   "source": "Not an anime spell: elite boar.",
+   "uses": [
+    {
+     "at": "prelude/jul_matriarch/s2",
+     "does": "bait the charge and answer during recovery"
+    }
+   ]
+  },
+  {
+   "id": "wolf_pounce_bite",
+   "name": "Wolf pounce and bite",
+   "user": "wolf",
+   "kind": "enemy_attack",
+   "status": "to_build",
+   "firstEpisode": null,
+   "source": "Not an anime spell: wolf.",
+   "uses": [
+    {
+     "at": "prelude/jul_wolves/s3",
+     "does": "standard: a telegraphed pounce, then a bite"
+    }
+   ]
+  },
+  {
+   "id": "bandit_strike",
+   "name": "Bandit strike",
+   "user": "bandit",
+   "kind": "enemy_attack",
+   "status": "to_build",
+   "firstEpisode": null,
+   "source": "Not an anime spell: generic bandit melee.",
+   "uses": [
+    {
+     "at": "prelude/jul_wolves/s4",
+     "does": "standard: a telegraphed melee swing"
+    }
+   ]
+  },
+  {
+   "id": "bandit_mana_shot",
+   "name": "Bandit mana shot",
+   "user": "bandit",
+   "kind": "enemy_attack",
+   "status": "to_build",
+   "firstEpisode": null,
+   "source": "Not an anime spell: the one basic magic shot a generic bandit has.",
+   "uses": [
+    {
+     "at": "prelude/jul_wolves/s4",
+     "does": "standard: a basic, telegraphed magic shot"
+    }
+   ]
+  },
+  {
+   "id": "bandit_leader_mana_test",
+   "name": "Mana test (measuring lash)",
+   "user": "bandit_leader",
+   "kind": "enemy_attack",
+   "status": "to_build",
+   "firstEpisode": null,
+   "source": "Not an anime spell: a generic bandit move that borrows the canon idea of a chain reading a target's magic (Revchi's unnamed read, ep 1); not Revchi's spell.",
+   "uses": [
+    {
+     "at": "prelude/jul_wolves/s5",
+     "does": "elite: a telegraphed, dodgeable mana lash that measures your mana; any stun is dodgeable"
+    }
+   ]
+  }
+ ],
+ "lockedMoves": [
+  {
+   "id": "yuno_wind_blades_shower",
+   "name": "Wind Blades Shower",
+   "user": "player",
+   "book": "Yuno four-leaf",
+   "kind": "spell",
+   "status": "in_game",
+   "locked": true,
+   "firstEpisode": 14,
+   "source": "Yuno, ep 14 (research table B row 30).",
+   "unlocks": "later chapter (TBD by the user)"
+  },
+  {
+   "id": "yuno_spirit_dive",
+   "name": "Spirit Dive",
+   "user": "player",
+   "book": "Yuno four-leaf",
+   "kind": "mode",
+   "status": "in_game",
+   "locked": true,
+   "firstEpisode": 84,
+   "source": "Yuno, half form, ep 84 per the moves lab catalog; far past the research range (eps 1-15).",
+   "unlocks": "later chapter (TBD by the user)"
+  },
+  {
+   "id": "asta_black_form",
+   "name": "Black Form (half)",
+   "user": "player",
+   "book": "Asta five-leaf",
+   "kind": "mode",
+   "status": "lab_only",
+   "locked": true,
+   "firstEpisode": 63,
+   "source": "Asta, first half Black Form in the Vetto fight, eps 63-64 per the moves lab catalog.",
+   "unlocks": "later chapter (TBD by the user)"
+  }
+ ],
+ "drills": [
+  {
+   "id": "dummies",
+   "name": "blockclover.prelude.drill.dummies",
+   "spots": 4,
+   "cap": 6,
+   "need": 24,
+   "progressLabel": "blockclover.quest.tracker.progress.dummies",
+   "place": "yard",
+   "enemies": 3,
+   "daily": true,
+   "minutes": 4
+  },
+  {
+   "id": "hill_loop",
+   "name": "blockclover.prelude.drill.hill_loop",
+   "place": "overlook",
+   "enemies": 3,
+   "daily": true,
+   "minutes": 4
+  },
+  {
+   "id": "log_carry",
+   "name": "blockclover.prelude.drill.log_carry",
+   "spots": 1,
+   "cap": 3,
+   "need": 3,
+   "progressLabel": "blockclover.quest.tracker.progress.log_carry",
+   "place": "yard",
+   "enemies": 3,
+   "daily": true,
+   "minutes": 4
+  },
+  {
+   "id": "cast_targets",
+   "name": "blockclover.prelude.drill.cast_targets",
+   "spots": 5,
+   "cap": 1,
+   "need": 5,
+   "progressLabel": "blockclover.quest.tracker.progress.cast_targets",
+   "place": "yard",
+   "enemies": 2,
+   "daily": false,
+   "minutes": 4
+  },
+  {
+   "id": "mana_rest",
+   "name": "blockclover.prelude.drill.mana_rest",
+   "spots": 1,
+   "cap": 8,
+   "need": 8,
+   "progressLabel": "blockclover.quest.tracker.progress.mana_rest",
+   "place": "yard",
+   "enemies": 1,
+   "daily": false,
+   "minutes": 4
+  },
+  {
+   "id": "cast_range",
+   "name": "blockclover.prelude.drill.cast_range",
+   "spots": 5,
+   "cap": 1,
+   "need": 5,
+   "progressLabel": "blockclover.quest.tracker.progress.cast_range",
+   "rangeDistance": 8,
+   "place": "yard",
+   "enemies": 0,
+   "daily": false,
+   "minutes": 3
+  },
+  {
+   "id": "moving_target",
+   "name": "blockclover.prelude.drill.moving_target",
+   "spots": 3,
+   "cap": 1,
+   "need": 3,
+   "progressLabel": "blockclover.quest.tracker.progress.moving_target",
+   "place": "yard",
+   "enemies": 0,
+   "daily": false,
+   "minutes": 3
+  },
+  {
+   "id": "spar_asta",
+   "name": "blockclover.prelude.drill.spar_asta",
+   "place": "square",
+   "enemies": 0,
+   "daily": false,
+   "minutes": 3
+  },
+  {
+   "id": "spar_yuno",
+   "name": "blockclover.prelude.drill.spar_yuno",
+   "place": "square",
+   "enemies": 0,
+   "daily": false,
+   "minutes": 3
+  },
+  {
+   "id": "scare_crows",
+   "name": "blockclover.prelude.drill.scare_crows",
+   "spots": 5,
+   "cap": 1,
+   "need": 5,
+   "progressLabel": "blockclover.quest.tracker.progress.scare_crows",
+   "place": "f_s1",
+   "enemies": 0,
+   "daily": false,
+   "minutes": 3
+  },
+  {
+   "id": "mana_storm",
+   "name": "blockclover.prelude.drill.mana_storm",
+   "spots": 5,
+   "cap": 1,
+   "need": 5,
+   "progressLabel": "blockclover.quest.tracker.progress.mana_storm",
+   "place": "yard",
+   "enemies": 3,
+   "daily": false,
+   "minutes": 4
+  },
+  {
+   "id": "spar_asta_may",
+   "name": "blockclover.prelude.drill.spar_asta_may",
+   "place": "square",
+   "enemies": 0,
+   "daily": false,
+   "minutes": 3
+  },
+  {
+   "id": "spar_passing_knight",
+   "name": "blockclover.prelude.q.sep_final_trial.action",
+   "place": "skull",
+   "daily": false,
+   "enemies": 0,
+   "minutes": 4
+  }
+ ],
+ "crops": [
+  {
+   "id": "tato",
+   "name": "blockclover.prelude.crop.tato",
+   "field": "f_s1",
+   "stockTitle": "blockclover.prelude.crop.tato.stock",
+   "hint": "blockclover.prelude.crop.tato.hint"
+  },
+  {
+   "id": "wheat",
+   "name": "blockclover.prelude.crop.wheat",
+   "field": "f_s2",
+   "stockTitle": "blockclover.prelude.crop.wheat.stock",
+   "hint": "blockclover.prelude.crop.wheat.hint"
+  },
+  {
+   "id": "carrot",
+   "name": "blockclover.prelude.crop.carrot",
+   "field": "f_s1",
+   "stockTitle": "blockclover.prelude.crop.carrot.stock",
+   "hint": "blockclover.prelude.crop.carrot.hint"
+  },
+  {
+   "id": "moguro",
+   "name": "blockclover.prelude.crop.moguro",
+   "field": "f_sv",
+   "stockTitle": "blockclover.prelude.crop.moguro.stock",
+   "hint": "blockclover.prelude.crop.moguro.hint"
+  }
+ ],
+ "dishes": [
+  {
+   "id": "tato_tempura",
+   "name": "blockclover.prelude.dish.tato_tempura",
+   "needs": {
+    "tato": 1,
+    "wheat": 1
+   }
+  },
+  {
+   "id": "moguro_juice",
+   "name": "blockclover.prelude.dish.moguro_juice",
+   "needs": {
+    "moguro": 3
+   }
+  },
+  {
+   "id": "stewed_tatoes",
+   "name": "blockclover.prelude.dish.stewed_tatoes",
+   "needs": {
+    "tato": 1,
+    "carrot": 1
+   }
+  },
+  {
+   "id": "hearth_flatbread",
+   "name": "blockclover.prelude.dish.hearth_flatbread",
+   "needs": {
+    "wheat": 1
+   }
+  }
+ ],
+ "items": [
+  {
+   "id": "bell_pebble",
+   "name": "blockclover.prelude.item.bell_pebble"
+  },
+  {
+   "id": "king_pebble",
+   "name": "blockclover.prelude.item.king_pebble"
+  },
+  {
+   "id": "drouot_quill",
+   "name": "blockclover.prelude.item.drouot_quill"
+  },
+  {
+   "id": "starlit_page",
+   "name": "blockclover.prelude.item.starlit_page"
+  },
+  {
+   "id": "lily_charm",
+   "name": "blockclover.prelude.item.lily_charm"
+  },
+  {
+   "id": "orsi_bread",
+   "name": "blockclover.prelude.item.orsi_bread"
+  },
+  {
+   "id": "asta_wrap",
+   "name": "blockclover.prelude.item.asta_wrap"
+  },
+  {
+   "id": "yuno_feather",
+   "name": "blockclover.prelude.item.yuno_feather"
+  },
+  {
+   "id": "boar_tusk",
+   "name": "blockclover.prelude.item.boar_tusk"
+  },
+  {
+   "id": "wolf_pelt",
+   "name": "blockclover.prelude.item.wolf_pelt"
+  },
+  {
+   "id": "hollo_pouch",
+   "name": "blockclover.prelude.item.hollo_pouch"
+  },
+  {
+   "id": "bell_tower_key",
+   "name": "blockclover.prelude.item.bell_tower_key"
+  },
+  {
+   "id": "skull_clue_notes",
+   "name": "blockclover.prelude.item.skull_clue_notes"
+  },
+  {
+   "id": "drouot_stash",
+   "name": "blockclover.prelude.item.drouot_stash"
+  },
+  {
+   "id": "crypt_relic",
+   "name": "blockclover.prelude.item.crypt_relic"
+  },
+  {
+   "id": "stronghold_orders",
+   "name": "blockclover.prelude.item.stronghold_orders"
+  }
+ ],
+ "quests": [
+  {
+   "id": "prelude/m6",
+   "kind": "main",
+   "month": "march",
+   "title": "blockclover.prelude.q.m6.title",
+   "summary": "blockclover.prelude.q.m6.summary",
+   "giver": "drouot",
+   "reward": {
+    "enemies": 8,
+    "loot": {
+     "tier": "T1",
+     "slot": "armour",
+     "runeChance": 0,
+     "firstClear": "gear_tbd_ceremony_baseline",
+     "repeatChance": 0,
+     "baseline": true
+    }
+   },
+   "hint": "blockclover.prelude.q.m6.hint",
+   "steps": [
+    {
+     "id": "s2",
+     "type": "reach",
+     "text": "blockclover.prelude.q.m6.s2",
+     "place": "tower",
+     "minutes": 3,
+     "waypoint": {
+      "place": "tower"
+     }
+    },
+    {
+     "id": "s3",
+     "type": "ceremony_received",
+     "text": "blockclover.prelude.q.m6.s3",
+     "place": "tower",
+     "minutes": 8,
+     "waypoint": {
+      "place": "tower"
+     },
+     "cutscene": {
+      "id": "grimoire_ceremony",
+      "title": "The grimoire ceremony",
+      "why": "The tower hands out the grimoires: the story opens here. Already built: the ceremony itself.",
+      "seconds": 60,
+      "at": "start",
+      "existing": true
+     }
+    },
+    {
+     "id": "s4",
+     "type": "talk",
+     "text": "blockclover.prelude.q.m6.s4",
+     "npc": "drouot",
+     "dialogue": "m6_drouot",
+     "place": "tower",
+     "window": "any",
+     "minutes": 1,
+     "waypoint": {
+      "npc": "drouot"
+     }
+    },
+    {
+     "id": "s5",
+     "type": "reach",
+     "text": "blockclover.prelude.q.m6.s5",
+     "place": "tower_road",
+     "minutes": 6,
+     "waypoint": {
+      "place": "tower_road"
+     }
+    },
+    {
+     "id": "s6",
+     "type": "reach",
+     "text": "blockclover.prelude.q.m6.s6",
+     "place": "church_door",
+     "minutes": 3,
+     "waypoint": {
+      "place": "church_door"
+     }
+    }
+   ]
+  },
+  {
+   "id": "prelude/m1",
+   "kind": "main",
+   "month": "march",
+   "title": "blockclover.prelude.q.m1.title",
+   "summary": "blockclover.prelude.q.m1.summary",
+   "giver": "lily",
+   "prereq": [
+    "prelude/m6"
+   ],
+   "reward": {
+    "enemies": 3
+   },
+   "hint": "blockclover.prelude.q.m1.hint",
+   "steps": [
+    {
+     "id": "s1",
+     "type": "talk",
+     "text": "blockclover.prelude.q.m1.s1",
+     "npc": "lily",
+     "dialogue": "m1_lily",
+     "gives": {
+      "hearth_flatbread": 3
+     },
+     "place": "orphanage",
+     "window": "any",
+     "minutes": 3,
+     "waypoint": {
+      "npc": "lily"
+     },
+     "cutscene": {
+      "id": "home_with_a_book",
+      "title": "Home with a book",
+      "why": "The player comes down from the tower with the new book: first look at the church house and at Lily.",
+      "seconds": 25,
+      "at": "start"
+     }
+    },
+    {
+     "id": "s1b",
+     "type": "eat",
+     "text": "blockclover.prelude.q.m1.s1b",
+     "place": "orphanage",
+     "minutes": 2,
+     "waypoint": {
+      "npc": "lily",
+      "hint": "blockclover.prelude.q.m1.s1b.hint"
+     }
+    },
+    {
+     "id": "s2",
+     "type": "talk",
+     "text": "blockclover.prelude.q.m1.s2",
+     "npc": "orsi",
+     "dialogue": "m1_orsi",
+     "place": "church",
+     "window": "any",
+     "minutes": 4,
+     "waypoint": {
+      "npc": "orsi"
+     },
+     "cutscene": {
+      "id": "orsi_tale",
+      "title": "The first Wizard King",
+      "why": "Orsi tells of the demon and the first Wizard King (ep 1 opening), over the Skull on the horizon.",
+      "seconds": 40,
+      "at": "end"
+     }
+    },
+    {
+     "id": "s3",
+     "type": "open_journal",
+     "text": "blockclover.prelude.q.m1.s3",
+     "place": "church",
+     "minutes": 1,
+     "waypoint": {
+      "place": "church"
+     }
+    },
+    {
+     "id": "s4",
+     "type": "reach",
+     "text": "blockclover.prelude.q.m1.s4",
+     "place": "church_door",
+     "minutes": 2,
+     "waypoint": {
+      "place": "church_door"
+     }
+    }
+   ]
+  },
+  {
+   "id": "prelude/m2",
+   "kind": "main",
+   "month": "march",
+   "title": "blockclover.prelude.q.m2.title",
+   "summary": "blockclover.prelude.q.m2.summary",
+   "giver": "recca",
+   "prereq": [
+    "prelude/m1"
+   ],
+   "reward": {
+    "enemies": 4
+   },
+   "hint": "blockclover.prelude.q.m2.hint",
+   "steps": [
+    {
+     "id": "s1",
+     "type": "talk",
+     "text": "blockclover.prelude.q.m2.s1",
+     "npc": "recca",
+     "dialogue": "m2_recca",
+     "place": "f_s1",
+     "minutes": 2,
+     "waypoint": {
+      "npc": "recca"
+     },
+     "window": "any"
+    },
+    {
+     "id": "s2",
+     "type": "farm_visit",
+     "text": "blockclover.prelude.q.m2.s2",
+     "place": "f_s1",
+     "minutes": 3,
+     "waypoint": {
+      "place": "f_s1",
+      "hint": "blockclover.prelude.q.m2.visit.hint"
+     }
+    },
+    {
+     "id": "s3",
+     "type": "gather",
+     "text": "blockclover.prelude.q.m2.s3",
+     "crop": "tato",
+     "count": 1,
+     "field": "f_s1",
+     "minutes": 1,
+     "waypoint": {
+      "place": "f_s1",
+      "hint": "blockclover.prelude.q.m2.visit.hint"
+     }
+    },
+    {
+     "id": "s4",
+     "type": "gather",
+     "text": "blockclover.prelude.q.m2.s4",
+     "crop": "wheat",
+     "count": 1,
+     "field": "f_s2",
+     "minutes": 1,
+     "waypoint": {
+      "place": "f_s2",
+      "hint": "blockclover.prelude.q.m2.visit.hint"
+     }
+    },
+    {
+     "id": "s5",
+     "type": "gather",
+     "text": "blockclover.prelude.q.m2.s5",
+     "crop": "moguro",
+     "count": 3,
+     "field": "f_sv",
+     "minutes": 3,
+     "waypoint": {
+      "place": "f_sv",
+      "hint": "blockclover.prelude.q.m2.s5.hint"
+     }
+    }
+   ]
+  },
+  {
+   "id": "prelude/m3",
+   "kind": "main",
+   "month": "march",
+   "title": "blockclover.prelude.q.m3.title",
+   "summary": "blockclover.prelude.q.m3.summary",
+   "giver": "lily",
+   "prereq": [
+    "prelude/m2"
+   ],
+   "reward": {
+    "enemies": 4
+   },
+   "hint": "blockclover.prelude.q.m3.hint",
+   "steps": [
+    {
+     "id": "s1",
+     "type": "talk",
+     "text": "blockclover.prelude.q.m3.s1",
+     "npc": "lily",
+     "dialogue": "m3_lily",
+     "place": "stove",
+     "minutes": 2,
+     "waypoint": {
+      "npc": "lily"
+     },
+     "window": "any"
+    },
+    {
+     "id": "s2",
+     "type": "cook",
+     "text": "blockclover.prelude.q.m3.s2",
+     "place": "stove",
+     "dish": "tato_tempura",
+     "minutes": 3,
+     "waypoint": {
+      "place": "stove"
+     }
+    },
+    {
+     "id": "s3",
+     "type": "cook",
+     "text": "blockclover.prelude.q.m3.s3",
+     "place": "stove",
+     "dish": "moguro_juice",
+     "minutes": 3,
+     "waypoint": {
+      "place": "stove"
+     }
+    },
+    {
+     "id": "s4",
+     "type": "talk",
+     "text": "blockclover.prelude.q.m3.s4",
+     "npc": "nash",
+     "dialogue": "m3_nash",
+     "place": "orphanage",
+     "minutes": 1,
+     "waypoint": {
+      "npc": "nash"
+     },
+     "window": "any"
+    },
+    {
+     "id": "s5",
+     "type": "talk",
+     "text": "blockclover.prelude.q.m3.s5",
+     "npc": "hollo",
+     "dialogue": "m3_hollo",
+     "place": "orphanage",
+     "minutes": 1,
+     "waypoint": {
+      "npc": "hollo"
+     },
+     "window": "any"
+    }
+   ]
+  },
+  {
+   "id": "prelude/m4",
+   "kind": "main",
+   "month": "march",
+   "title": "blockclover.prelude.q.m4.title",
+   "summary": "blockclover.prelude.q.m4.summary",
+   "giver": "orsi",
+   "prereq": [
+    "prelude/m3",
+    "prelude/m6"
+   ],
+   "reward": {
+    "enemies": 3
+   },
+   "hint": "blockclover.prelude.q.m4.hint",
+   "steps": [
+    {
+     "id": "s1",
+     "type": "talk",
+     "text": "blockclover.prelude.q.m4.s1",
+     "npc": "orsi",
+     "dialogue": "m4_orsi",
+     "place": "church",
+     "minutes": 2,
+     "waypoint": {
+      "npc": "orsi"
+     },
+     "window": "any"
+    },
+    {
+     "id": "s2",
+     "type": "drill",
+     "text": "blockclover.prelude.q.m4.s2",
+     "place": "yard",
+     "drill": "dummies",
+     "minutes": 4,
+     "waypoint": {
+      "place": "yard"
+     },
+     "moves": [
+      "player_fists"
+     ]
+    },
+    {
+     "id": "s2b",
+     "type": "talk",
+     "text": "blockclover.prelude.q.m4.s2b",
+     "npc": "lily",
+     "dialogue": "m4_lily",
+     "place": "yard",
+     "window": "any",
+     "minutes": 2,
+     "waypoint": {
+      "npc": "lily"
+     }
+    },
+    {
+     "id": "s2c",
+     "type": "drill",
+     "text": "blockclover.prelude.q.m4.s2c",
+     "alt": [
+      {
+       "if": [
+        {
+         "type": "notFlag",
+         "flag": "grimoire.received"
+        }
+       ],
+       "text": "blockclover.prelude.q.m4.s2c.nobook"
+      },
+      {
+       "if": [
+        {
+         "type": "flag",
+         "flag": "grimoire.book.luck"
+        }
+       ],
+       "text": "blockclover.prelude.q.m4.s2c.luck"
+      },
+      {
+       "if": [
+        {
+         "type": "flag",
+         "flag": "grimoire.anti_magic"
+        }
+       ],
+       "text": "blockclover.prelude.q.m4.s2c.anti"
+      },
+      {
+       "if": [
+        {
+         "type": "flag",
+         "flag": "grimoire.book.mimosa"
+        }
+       ],
+       "text": "blockclover.prelude.q.m4.s2c.mimosa"
+      },
+      {
+       "if": [
+        {
+         "type": "flag",
+         "flag": "grimoire.book.heath"
+        }
+       ],
+       "text": "blockclover.prelude.q.m4.s2c.heath"
+      },
+      {
+       "if": [
+        {
+         "type": "flag",
+         "flag": "grimoire.book.lotus"
+        }
+       ],
+       "text": "blockclover.prelude.q.m4.s2c.lotus"
+      },
+      {
+       "if": [
+        {
+         "type": "flag",
+         "flag": "grimoire.book.revchi"
+        }
+       ],
+       "text": "blockclover.prelude.q.m4.s2c.revchi"
+      }
+     ],
+     "place": "yard",
+     "drill": "cast_targets",
+     "minutes": 4,
+     "waypoint": {
+      "place": "yard",
+      "hint": "blockclover.prelude.q.m4.s2c.where"
+     },
+     "moves": [
+      "hage_three_leaf_mana_bolt",
+      "noelle_sea_dragons_waterball",
+      "magna_exploding_fireball",
+      "mimosa_flowerbud_shot",
+      "mimosa_flower_of_truth",
+      "sekke_mana_blast",
+      "heath_heavenly_ice_fang",
+      "lotus_smoke_garden",
+      "mars_harpe",
+      "yuno_towering_tornado",
+      "asta_draw_and_slash"
+     ]
+    },
+    {
+     "id": "s2d",
+     "type": "drill",
+     "text": "blockclover.prelude.q.m4.s2d",
+     "place": "yard",
+     "drill": "moving_target",
+     "minutes": 4,
+     "waypoint": {
+      "place": "yard",
+      "hint": "blockclover.prelude.q.m4.s2d.where"
+     },
+     "moves": [
+      "hage_three_leaf_mana_bolt",
+      "noelle_sea_dragons_waterball",
+      "magna_exploding_fireball",
+      "mimosa_flowerbud_shot",
+      "mimosa_flower_of_truth",
+      "sekke_mana_blast",
+      "heath_heavenly_ice_fang",
+      "lotus_smoke_garden",
+      "mars_harpe",
+      "yuno_towering_tornado",
+      "asta_draw_and_slash"
+     ],
+     "alt": [
+      {
+       "if": [
+        {
+         "type": "notFlag",
+         "flag": "grimoire.received"
+        }
+       ],
+       "text": "blockclover.prelude.q.m4.s2c.nobook"
+      },
+      {
+       "if": [
+        {
+         "type": "flag",
+         "flag": "grimoire.book.luck"
+        }
+       ],
+       "text": "blockclover.prelude.q.m4.s2d.luck"
+      },
+      {
+       "if": [
+        {
+         "type": "flag",
+         "flag": "grimoire.anti_magic"
+        }
+       ],
+       "text": "blockclover.prelude.q.m4.s2d.anti"
+      },
+      {
+       "if": [
+        {
+         "type": "flag",
+         "flag": "grimoire.book.mimosa"
+        }
+       ],
+       "text": "blockclover.prelude.q.m4.s2d.mimosa"
+      },
+      {
+       "if": [
+        {
+         "type": "flag",
+         "flag": "grimoire.book.heath"
+        }
+       ],
+       "text": "blockclover.prelude.q.m4.s2d.heath"
+      },
+      {
+       "if": [
+        {
+         "type": "flag",
+         "flag": "grimoire.book.lotus"
+        }
+       ],
+       "text": "blockclover.prelude.q.m4.s2d.lotus"
+      },
+      {
+       "if": [
+        {
+         "type": "flag",
+         "flag": "grimoire.book.revchi"
+        }
+       ],
+       "text": "blockclover.prelude.q.m4.s2d.revchi"
+      }
+     ]
+    },
+    {
+     "id": "s2e",
+     "type": "spend_points",
+     "text": "blockclover.prelude.q.m4.s2e",
+     "place": "yard",
+     "minutes": 2,
+     "waypoint": {
+      "place": "yard"
+     }
+    },
+    {
+     "id": "s3",
+     "type": "talk",
+     "text": "blockclover.prelude.q.m4.s3",
+     "alt": [
+      {
+       "if": [
+        {
+         "type": "flag",
+         "flag": "prelude.race.again"
+        }
+       ],
+       "text": "blockclover.prelude.q.m4.s3.again"
+      }
+     ],
+     "npc": "nash",
+     "dialogue": "m4_nash",
+     "place": "yard_gate",
+     "minutes": 1,
+     "waypoint": {
+      "npc": "nash"
+     },
+     "window": "any"
+    },
+    {
+     "id": "s3b",
+     "type": "drill",
+     "text": "blockclover.prelude.q.m4.s3b",
+     "place": "overlook",
+     "drill": "hill_loop",
+     "minutes": 3,
+     "waypoint": {
+      "place": "overlook"
+     }
+    },
+    {
+     "id": "s3c",
+     "type": "talk",
+     "text": "blockclover.prelude.q.m4.s3c",
+     "npc": "nash",
+     "dialogue": "m4_nash_top",
+     "place": "overlook",
+     "minutes": 1,
+     "waypoint": {
+      "npc": "nash"
+     },
+     "window": "any"
+    },
+    {
+     "id": "s5",
+     "type": "kill",
+     "text": "blockclover.prelude.q.m4.s5",
+     "place": "f_sv",
+     "enemy": "boar",
+     "levels": [
+      2,
+      3
+     ],
+     "count": 4,
+     "minutes": 8,
+     "waypoint": {
+      "place": "f_sv"
+     },
+     "moves": [
+      "hage_three_leaf_mana_bolt",
+      "noelle_sea_dragons_waterball",
+      "magna_exploding_fireball",
+      "mimosa_flowerbud_shot",
+      "mimosa_flower_of_truth",
+      "sekke_mana_blast",
+      "heath_heavenly_ice_fang",
+      "lotus_smoke_garden",
+      "mars_harpe",
+      "player_fists",
+      "boar_charge"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "prelude/m5",
+   "kind": "main",
+   "month": "march",
+   "title": "blockclover.prelude.q.m5.title",
+   "summary": "blockclover.prelude.q.m5.summary",
+   "giver": "orsi",
+   "prereq": [
+    "prelude/m4"
+   ],
+   "reward": {
+    "enemies": 8
+   },
+   "hint": "blockclover.prelude.q.m5.hint",
+   "steps": [
+    {
+     "id": "s1",
+     "type": "talk",
+     "text": "blockclover.prelude.q.m5.s1",
+     "npc": "orsi",
+     "dialogue": "m5_orsi",
+     "place": "church",
+     "minutes": 2,
+     "waypoint": {
+      "npc": "orsi"
+     }
+    },
+    {
+     "id": "s2",
+     "type": "talk",
+     "text": "blockclover.prelude.q.m5.s2",
+     "npc": "asta",
+     "dialogue": "m5_asta",
+     "leaveAfterTalk": true,
+     "place": "fence",
+     "window": "evening",
+     "minutes": 2,
+     "waypoint": {
+      "npc": "asta"
+     }
+    },
+    {
+     "id": "s3",
+     "type": "talk",
+     "text": "blockclover.prelude.q.m5.s3",
+     "npc": "yuno",
+     "dialogue": "m5_yuno",
+     "place": "fence",
+     "window": "evening",
+     "minutes": 2,
+     "waypoint": {
+      "npc": "yuno"
+     },
+     "cutscene": {
+      "id": "oath_at_the_skull",
+      "title": "The oath at the fence",
+      "why": "Books in hand, Asta and Yuno face the Skull and renew their promise to become Wizard King.",
+      "seconds": 40,
+      "at": "end"
+     }
+    },
+    {
+     "id": "s4",
+     "type": "sleep",
+     "text": "blockclover.prelude.q.m5.s4",
+     "place": "orphanage",
+     "minutes": 1,
+     "waypoint": {
+      "place": "orphanage"
+     }
+    }
+   ]
+  },
+  {
+   "id": "prelude/m7",
+   "kind": "main",
+   "month": "march",
+   "title": "blockclover.prelude.q.m7.title",
+   "summary": "blockclover.prelude.q.m7.summary",
+   "giver": "lily",
+   "prereq": [
+    "prelude/m5",
+    "prelude/m6"
+   ],
+   "reward": {
+    "enemies": 18
+   },
+   "hint": "blockclover.prelude.q.m7.hint",
+   "steps": [
+    {
+     "id": "s0",
+     "type": "talk",
+     "text": "blockclover.prelude.q.m7.s0",
+     "npc": "lily",
+     "dialogue": "m7_lily",
+     "place": "orphanage",
+     "window": "any",
+     "minutes": 1,
+     "waypoint": {
+      "npc": "lily"
+     }
+    },
+    {
+     "id": "s1",
+     "type": "reach",
+     "text": "blockclover.prelude.q.m7.s1",
+     "place": "lane",
+     "minutes": 10,
+     "waypoint": {
+      "place": "lane"
+     },
+     "cutscene": {
+      "id": "chains_in_the_lane",
+      "title": "Revchi's ambush",
+      "why": "Chains close the walled lane and Revchi goes for the four-leaf book (ep 1).",
+      "seconds": 35,
+      "at": "end"
+     }
+    },
+    {
+     "id": "s2",
+     "type": "kill",
+     "text": "blockclover.prelude.q.m7.s2",
+     "place": "lane",
+     "enemy": "chain_bandit",
+     "levels": [
+      5
+     ],
+     "count": 1,
+     "minutes": 8,
+     "waypoint": {
+      "place": "lane"
+     },
+     "moves": [
+      "hage_three_leaf_mana_bolt",
+      "noelle_sea_dragons_waterball",
+      "magna_exploding_fireball",
+      "mimosa_flowerbud_shot",
+      "mimosa_flower_of_truth",
+      "sekke_mana_blast",
+      "heath_heavenly_ice_fang",
+      "lotus_smoke_garden",
+      "mars_harpe",
+      "yuno_towering_tornado",
+      "asta_draw_and_slash",
+      "asta_demon_slayer_sword",
+      "revchi_iron_chain_binding",
+      "revchi_pitless_viper"
+     ],
+     "cutscene": {
+      "id": "five_leaf_sword",
+      "title": "The five-leaf sword",
+      "why": "Asta refuses to give up; the black book opens and he draws the Demon-Slayer Sword (ep 1-2).",
+      "seconds": 45,
+      "at": "end"
+     }
+    },
+    {
+     "id": "after_asta",
+     "type": "talk",
+     "text": "blockclover.prelude.q.m7.after_asta",
+     "npc": "asta",
+     "dialogue": "m7_after_asta",
+     "place": "lane",
+     "window": "any",
+     "minutes": 0,
+     "waypoint": {
+      "npc": "asta"
+     }
+    },
+    {
+     "id": "after_yuno",
+     "type": "talk",
+     "text": "blockclover.prelude.q.m7.after_yuno",
+     "npc": "yuno",
+     "dialogue": "m7_after_yuno",
+     "place": "lane",
+     "window": "any",
+     "minutes": 0,
+     "waypoint": {
+      "npc": "yuno"
+     }
+    },
+    {
+     "id": "departure",
+     "type": "companions_depart",
+     "text": "blockclover.prelude.q.m7.departure",
+     "place": "lane",
+     "minutes": 0,
+     "waypoint": {
+      "place": "lane"
+     }
+    }
+   ]
+  },
+  {
+   "id": "prelude/apr_water",
+   "kind": "main",
+   "month": "april",
+   "title": "blockclover.prelude.q.apr_water.title",
+   "summary": "blockclover.prelude.q.apr_water.summary",
+   "giver": "lily",
+   "prereq": [
+    "prelude/m7"
+   ],
+   "reward": {
+    "enemies": 6,
+    "trust": {
+     "lily": 1
+    }
+   },
+   "hint": "blockclover.prelude.q.apr_water.hint",
+   "steps": [
+    {
+     "id": "overlook",
+     "type": "reach",
+     "place": "overlook",
+     "waypoint": {
+      "place": "overlook"
+     },
+     "minutes": 3,
+     "text": "blockclover.prelude.q.apr_water.overlook"
+    },
+    {
+     "id": "skull",
+     "type": "reach",
+     "place": "skull",
+     "waypoint": {
+      "place": "skull"
+     },
+     "minutes": 4,
+     "text": "blockclover.prelude.q.apr_water.skull"
+    },
+    {
+     "id": "fight",
+     "type": "kill",
+     "enemy": "boar",
+     "levels": [
+      5,
+      5
+     ],
+     "count": 2,
+     "ownerFight": true,
+     "fighterKits": [
+      "boar",
+      "boar"
+     ],
+     "place": "skull",
+     "waypoint": {
+      "place": "skull"
+     },
+     "minutes": 4,
+     "text": "blockclover.prelude.q.apr_water.fight"
+    },
+    {
+     "id": "report",
+     "type": "talk",
+     "npc": "lily",
+     "place": "yard",
+     "dialogue": "apr_water_report",
+     "window": "any",
+     "waypoint": {
+      "npc": "lily"
+     },
+     "minutes": 2,
+     "text": "blockclover.prelude.q.apr_water.report"
+    }
+   ]
+  },
+  {
+   "id": "prelude/apr_bell_key",
+   "kind": "hidden",
+   "month": "april",
+   "title": "blockclover.prelude.q.apr_bell_key.title",
+   "summary": "blockclover.prelude.q.apr_bell_key.summary",
+   "giver": "hollo",
+   "trigger": {
+    "type": "dialogue",
+    "npc": "hollo",
+    "dialogue": "hollo_idle",
+    "hint": "blockclover.prelude.q.apr_bell_key.clue"
+   },
+   "reward": {
+    "enemies": 3,
+    "items": [
+     "bell_pebble"
+    ],
+    "loot": {
+     "tier": "T2",
+     "slot": "ring",
+     "runeChance": 0.25,
+     "firstClear": "gear_tbd_apr_bell_key",
+     "repeatChance": 0
+    }
+   },
+   "steps": [
+    {
+     "id": "s1",
+     "type": "recover",
+     "place": "bell_tower",
+     "item": "bell_tower_key",
+     "count": 1,
+     "waypoint": {
+      "place": "bell_tower"
+     },
+     "minutes": 3,
+     "text": "blockclover.prelude.q.apr_bell_key.s1"
+    },
+    {
+     "id": "s2",
+     "type": "talk",
+     "text": "blockclover.prelude.q.apr_bell_key.s2",
+     "npc": "hollo",
+     "dialogue": "h_bell_hollo",
+     "place": "orphanage",
+     "minutes": 1,
+     "waypoint": {
+      "npc": "hollo"
+     },
+     "takes": {
+      "bell_tower_key": 1
+     }
+    }
+   ]
+  },
+  {
+   "id": "prelude/may_mark",
+   "kind": "main",
+   "month": "may",
+   "title": "blockclover.prelude.q.may_mark.title",
+   "summary": "blockclover.prelude.q.may_mark.summary",
+   "giver": "nash",
+   "prereq": [
+    "prelude/apr_water"
+   ],
+   "reward": {
+    "enemies": 6,
+    "trust": {
+     "nash": 1,
+     "recca": 1
+    }
+   },
+   "hint": "blockclover.prelude.q.may_mark.hint",
+   "steps": [
+    {
+     "id": "s1",
+     "type": "talk",
+     "npc": "nash",
+     "place": "yard",
+     "dialogue": "may_mark_s1",
+     "window": "any",
+     "waypoint": {
+      "npc": "nash"
+     },
+     "minutes": 2,
+     "text": "blockclover.prelude.q.may_mark.s1"
+    },
+    {
+     "id": "s2",
+     "type": "field_deed",
+     "place": "tower_road",
+     "waypoint": {
+      "place": "tower_road",
+      "anchor": "lane_start"
+     },
+     "minutes": 7,
+     "text": "blockclover.prelude.q.may_mark.s2",
+     "deed": "runner",
+     "bankable": false,
+     "creditAnchor": "lane_start",
+     "landmarks": [
+      "lookout_fire"
+     ],
+     "creditRadius": 60
+    },
+    {
+     "id": "report",
+     "type": "talk",
+     "npc": "nash",
+     "place": "yard",
+     "dialogue": "may_mark_report",
+     "window": "any",
+     "waypoint": {
+      "npc": "nash"
+     },
+     "minutes": 2,
+     "text": "blockclover.prelude.q.may_mark.report"
+    }
+   ]
+  },
+  {
+   "id": "prelude/may_first_to_yield",
+   "kind": "side",
+   "month": "may",
+   "title": "blockclover.prelude.q.may_first_to_yield.title",
+   "summary": "blockclover.prelude.q.may_first_to_yield.summary",
+   "giver": "asta",
+   "prereq": [
+    "prelude/may_mark"
+   ],
+   "reward": {
+    "enemies": 2,
+    "trust": {
+     "asta": 1
+    },
+    "loot": {
+     "tier": "T1",
+     "slot": "trinket",
+     "runeChance": 0.1,
+     "firstClear": "gear_tbd_may_first_to_yield",
+     "repeatChance": 0
+    }
+   },
+   "steps": [
+    {
+     "id": "offer",
+     "type": "talk",
+     "npc": "asta",
+     "place": "square",
+     "dialogue": "may_first_to_yield_offer",
+     "window": "any",
+     "waypoint": {
+      "npc": "asta"
+     },
+     "minutes": 2,
+     "text": "blockclover.prelude.q.may_first_to_yield.offer"
+    },
+    {
+     "id": "fight",
+     "type": "field_deed",
+     "place": "square",
+     "waypoint": {
+      "place": "square"
+     },
+     "minutes": 3,
+     "text": "blockclover.prelude.q.may_first_to_yield.fight",
+     "deed": "footwork",
+     "bankable": false,
+     "creditRadius": 60
+    },
+    {
+     "id": "return",
+     "type": "talk",
+     "npc": "asta",
+     "place": "square",
+     "dialogue": "may_first_to_yield_return",
+     "window": "any",
+     "waypoint": {
+      "npc": "asta"
+     },
+     "minutes": 2,
+     "text": "blockclover.prelude.q.may_first_to_yield.return"
+    }
+   ],
+   "offerThroughMonth": "may"
+  },
+  {
+   "id": "prelude/may_west_fence",
+   "kind": "side",
+   "month": "may",
+   "title": "blockclover.prelude.q.may_west_fence.title",
+   "summary": "blockclover.prelude.q.may_west_fence.summary",
+   "giver": "farmer",
+   "prereq": [
+    "prelude/may_mark"
+   ],
+   "reward": {
+    "enemies": 2,
+    "trust": {
+     "farmer": 1
+    },
+    "loot": {
+     "tier": "T1",
+     "slot": "trinket",
+     "runeChance": 0.1,
+     "firstClear": "gear_tbd_may_west_fence",
+     "repeatChance": 0
+    }
+   },
+   "steps": [
+    {
+     "id": "offer",
+     "type": "talk",
+     "text": "blockclover.prelude.q.may_west_fence.offer",
+     "npc": "farmer",
+     "dialogue": "may_west_fence_offer",
+     "place": "farmstead",
+     "window": "any",
+     "minutes": 1,
+     "waypoint": {
+      "npc": "farmer"
+     }
+    },
+    {
+     "id": "fight",
+     "text": "blockclover.prelude.q.may_west_fence.fight",
+     "type": "kill",
+     "enemy": "wolf",
+     "count": 2,
+     "fighterKits": [
+      "wolf",
+      "road_wolf"
+     ],
+     "levels": [
+      6,
+      6
+     ],
+     "ownerFight": true,
+     "oneAtATime": true,
+     "minutes": 4,
+     "place": "farmstead",
+     "waypoint": {
+      "place": "farmstead"
+     }
+    },
+    {
+     "id": "return",
+     "type": "talk",
+     "text": "blockclover.prelude.q.may_west_fence.return",
+     "npc": "farmer",
+     "dialogue": "may_west_fence_return",
+     "place": "farmstead",
+     "window": "any",
+     "minutes": 1,
+     "waypoint": {
+      "npc": "farmer"
+     }
+    }
+   ],
+   "offerThroughMonth": "may"
+  },
+  {
+   "id": "prelude/jun_grow",
+   "kind": "main",
+   "month": "june",
+   "title": "blockclover.prelude.q.jun_grow.title",
+   "summary": "blockclover.prelude.q.jun_grow.summary",
+   "giver": "lily",
+   "prereq": [
+    "prelude/may_mark"
+   ],
+   "reward": {
+    "enemies": 6,
+    "trust": {
+     "lily": 1
+    }
+   },
+   "hint": "blockclover.prelude.q.jun_grow.hint",
+   "steps": [
+    {
+     "id": "s1",
+     "type": "talk",
+     "npc": "lily",
+     "place": "orphanage",
+     "dialogue": "jun_grow_s1",
+     "window": "any",
+     "waypoint": {
+      "npc": "lily"
+     },
+     "minutes": 2,
+     "text": "blockclover.prelude.q.jun_grow.s1"
+    },
+    {
+     "id": "s2",
+     "type": "talk",
+     "npc": "farmer",
+     "place": "farmstead",
+     "dialogue": "jun_grow_s2",
+     "window": "any",
+     "waypoint": {
+      "npc": "farmer"
+     },
+     "minutes": 2,
+     "text": "blockclover.prelude.q.jun_grow.s2"
+    },
+    {
+     "id": "camp",
+     "type": "kill",
+     "enemy": "bandit",
+     "levels": [
+      6,
+      6
+     ],
+     "count": 2,
+     "ownerFight": true,
+     "fighterKits": [
+      "bandit",
+      "bandit"
+     ],
+     "place": "hill_camp_southwest",
+     "waypoint": {
+      "place": "hill_camp_southwest"
+     },
+     "minutes": 7,
+     "text": "blockclover.prelude.q.jun_grow.camp"
+    },
+    {
+     "id": "approach",
+     "type": "reach",
+     "place": "skull",
+     "waypoint": {
+      "place": "skull"
+     },
+     "minutes": 5,
+     "text": "blockclover.prelude.q.jun_grow.approach"
+    },
+    {
+     "id": "fight",
+     "type": "kill",
+     "enemy": "boar",
+     "levels": [
+      6,
+      6
+     ],
+     "count": 2,
+     "ownerFight": true,
+     "fighterKits": [
+      "boar",
+      "boar"
+     ],
+     "place": "skull",
+     "waypoint": {
+      "place": "skull"
+     },
+     "minutes": 7,
+     "text": "blockclover.prelude.q.jun_grow.fight"
+    },
+    {
+     "id": "report",
+     "type": "talk",
+     "npc": "farmer",
+     "place": "farmstead",
+     "dialogue": "jun_grow_report",
+     "window": "any",
+     "waypoint": {
+      "npc": "farmer"
+     },
+     "minutes": 2,
+     "text": "blockclover.prelude.q.jun_grow.report"
+    }
+   ]
+  },
+  {
+   "id": "prelude/jun_tower_road",
+   "kind": "side",
+   "month": "june",
+   "giver": "merchant",
+   "title": "blockclover.prelude.q.jun_tower_road.title",
+   "summary": "blockclover.prelude.q.jun_tower_road.summary",
+   "prereq": [
+    "prelude/may_mark"
+   ],
+   "reward": {
+    "enemies": 2,
+    "trust": {
+     "merchant": 1
+    },
+    "loot": {
+     "tier": "T1",
+     "slot": "trinket",
+     "runeChance": 0.1,
+     "firstClear": "gear_tbd_jun_tower_road",
+     "repeatChance": 0
+    }
+   },
+   "steps": [
+    {
+     "id": "offer",
+     "type": "talk",
+     "npc": "merchant",
+     "place": "well",
+     "dialogue": "jun_tower_road_offer",
+     "window": "any",
+     "waypoint": {
+      "npc": "merchant"
+     },
+     "minutes": 2,
+     "text": "blockclover.prelude.q.jun_tower_road.offer"
+    },
+    {
+     "id": "bandit",
+     "type": "kill",
+     "enemy": "bandit",
+     "levels": [
+      6
+     ],
+     "count": 1,
+     "ownerFight": true,
+     "fighterKits": [
+      "bandit"
+     ],
+     "place": "tower_road",
+     "waypoint": {
+      "place": "tower_road"
+     },
+     "minutes": 3,
+     "text": "blockclover.prelude.q.jun_tower_road.bandit"
+    },
+    {
+     "id": "ridge",
+     "type": "kill",
+     "enemy": "bandit",
+     "levels": [
+      6,
+      6
+     ],
+     "count": 2,
+     "ownerFight": true,
+     "fighterKits": [
+      "bandit",
+      "bandit"
+     ],
+     "place": "hill_camp_north",
+     "waypoint": {
+      "place": "hill_camp_north"
+     },
+     "minutes": 4,
+     "text": "blockclover.prelude.q.jun_tower_road.ridge"
+    },
+    {
+     "id": "report",
+     "type": "talk",
+     "npc": "merchant",
+     "place": "well",
+     "dialogue": "jun_tower_road_report",
+     "window": "any",
+     "waypoint": {
+      "npc": "merchant"
+     },
+     "minutes": 2,
+     "text": "blockclover.prelude.q.jun_tower_road.report"
+    }
+   ]
+  },
+  {
+   "id": "prelude/jun_whisper",
+   "kind": "hidden",
+   "month": "june",
+   "title": "blockclover.prelude.q.jun_whisper.title",
+   "summary": "blockclover.prelude.q.jun_whisper.summary",
+   "trigger": {
+    "type": "reach",
+    "place": "skull",
+    "hint": "blockclover.prelude.q.jun_whisper.clue"
+   },
+   "reward": {
+    "enemies": 3,
+    "items": [
+     "king_pebble"
+    ],
+    "loot": {
+     "tier": "T2",
+     "slot": "necklace",
+     "runeChance": 0.25,
+     "firstClear": "gear_tbd_jun_whisper",
+     "repeatChance": 0
+    }
+   },
+   "steps": [
+    {
+     "id": "ambush",
+     "type": "kill",
+     "enemy": "bandit",
+     "levels": [
+      6,
+      6
+     ],
+     "count": 2,
+     "ownerFight": true,
+     "fighterKits": [
+      "bandit",
+      "bandit"
+     ],
+     "place": "skull_bandit_nook",
+     "waypoint": {
+      "place": "skull_bandit_nook"
+     },
+     "minutes": 4,
+     "text": "blockclover.prelude.q.jun_whisper.ambush"
+    },
+    {
+     "id": "cache",
+     "type": "recover",
+     "place": "skull_clue_cache",
+     "item": "skull_clue_notes",
+     "count": 1,
+     "waypoint": {
+      "place": "skull_clue_cache",
+      "anchor": "clue_cache"
+     },
+     "minutes": 3,
+     "text": "blockclover.prelude.q.jun_whisper.cache"
+    },
+    {
+     "id": "crypt",
+     "type": "reach",
+     "place": "skull_crypt",
+     "waypoint": {
+      "place": "skull_crypt"
+     },
+     "minutes": 3,
+     "text": "blockclover.prelude.q.jun_whisper.crypt"
+    },
+    {
+     "id": "report",
+     "type": "talk",
+     "npc": "orsi",
+     "place": "church",
+     "dialogue": "jun_whisper_report",
+     "window": "any",
+     "waypoint": {
+      "npc": "orsi"
+     },
+     "minutes": 2,
+     "text": "blockclover.prelude.q.jun_whisper.report",
+     "takes": {
+      "skull_clue_notes": 1
+     }
+    }
+   ],
+   "giver": "orsi"
+  },
+  {
+   "id": "prelude/jul_wolves",
+   "kind": "main",
+   "month": "july",
+   "title": "blockclover.prelude.q.jul_wolves.title",
+   "summary": "blockclover.prelude.q.jul_wolves.summary",
+   "giver": "orsi",
+   "prereq": [
+    "prelude/jun_grow"
+   ],
+   "suggestedLevel": 7,
+   "reward": {
+    "enemies": 6,
+    "trust": {
+     "orsi": 1,
+     "yuno": 1
+    }
+   },
+   "hint": "blockclover.prelude.q.jul_wolves.hint",
+   "steps": [
+    {
+     "id": "s1",
+     "type": "talk",
+     "npc": "orsi",
+     "place": "church",
+     "dialogue": "jul_wolves_s1",
+     "window": "any",
+     "waypoint": {
+      "npc": "orsi"
+     },
+     "minutes": 2,
+     "text": "blockclover.prelude.q.jul_wolves.s1"
+    },
+    {
+     "id": "s2",
+     "type": "talk",
+     "npc": "yuno",
+     "place": "rib_edge",
+     "dialogue": "jul_wolves_s2",
+     "window": "any",
+     "waypoint": {
+      "npc": "yuno"
+     },
+     "minutes": 2,
+     "text": "blockclover.prelude.q.jul_wolves.s2"
+    },
+    {
+     "id": "s3",
+     "type": "kill",
+     "enemy": "wolf",
+     "levels": [
+      7,
+      7
+     ],
+     "count": 2,
+     "ownerFight": true,
+     "fighterKits": [
+      "wolf",
+      "wolf"
+     ],
+     "place": "rib_edge",
+     "waypoint": {
+      "place": "rib_edge"
+     },
+     "minutes": 6,
+     "text": "blockclover.prelude.q.jul_wolves.s3",
+     "moves": [
+      "hage_three_leaf_mana_bolt",
+      "noelle_sea_dragons_waterball",
+      "magna_exploding_fireball",
+      "mimosa_flowerbud_shot",
+      "mimosa_flower_of_truth",
+      "sekke_mana_blast",
+      "heath_heavenly_ice_fang",
+      "lotus_smoke_garden",
+      "mars_harpe",
+      "yuno_towering_tornado",
+      "yuno_swift_white_hawk",
+      "asta_draw_and_slash",
+      "wolf_pounce_bite"
+     ]
+    },
+    {
+     "id": "s4",
+     "type": "kill",
+     "enemy": "bandit",
+     "levels": [
+      7,
+      7
+     ],
+     "count": 2,
+     "ownerFight": true,
+     "fighterKits": [
+      "bandit",
+      "bandit"
+     ],
+     "place": "rib_bandit_hideout",
+     "waypoint": {
+      "place": "rib_bandit_hideout"
+     },
+     "minutes": 7,
+     "text": "blockclover.prelude.q.jul_wolves.s4",
+     "moves": [
+      "hage_three_leaf_mana_bolt",
+      "noelle_sea_dragons_waterball",
+      "magna_exploding_fireball",
+      "mimosa_flowerbud_shot",
+      "mimosa_flower_of_truth",
+      "sekke_mana_blast",
+      "heath_heavenly_ice_fang",
+      "lotus_smoke_garden",
+      "mars_harpe",
+      "yuno_towering_tornado",
+      "yuno_swift_white_hawk",
+      "asta_draw_and_slash",
+      "bandit_strike",
+      "bandit_mana_shot"
+     ]
+    },
+    {
+     "id": "s5",
+     "type": "kill",
+     "enemy": "bandit_leader",
+     "levels": [
+      8
+     ],
+     "count": 1,
+     "ownerFight": true,
+     "fighterKits": [
+      "bandit_leader",
+      "bandit",
+      "bandit"
+     ],
+     "place": "rib_captain_arena",
+     "waypoint": {
+      "place": "rib_captain_arena"
+     },
+     "minutes": 9,
+     "text": "blockclover.prelude.q.jul_wolves.s5",
+     "fighterRoles": [
+      "captain",
+      "captain_escort",
+      "captain_escort"
+     ],
+     "moves": [
+      "hage_three_leaf_mana_bolt",
+      "noelle_sea_dragons_waterball",
+      "magna_exploding_fireball",
+      "mimosa_flowerbud_shot",
+      "mimosa_flower_of_truth",
+      "sekke_mana_blast",
+      "heath_heavenly_ice_fang",
+      "lotus_smoke_garden",
+      "mars_harpe",
+      "yuno_towering_tornado",
+      "yuno_swift_white_hawk",
+      "asta_draw_and_slash",
+      "bandit_leader_mana_test"
+     ]
+    },
+    {
+     "id": "s6",
+     "type": "reach",
+     "place": "rib_spine_overlook",
+     "waypoint": {
+      "place": "rib_spine_overlook"
+     },
+     "minutes": 3,
+     "text": "blockclover.prelude.q.jul_wolves.s6"
+    },
+    {
+     "id": "s7",
+     "type": "talk",
+     "npc": "yuno",
+     "place": "rib_spine_overlook",
+     "dialogue": "jul_wolves_s7",
+     "window": "any",
+     "waypoint": {
+      "npc": "yuno"
+     },
+     "minutes": 2,
+     "text": "blockclover.prelude.q.jul_wolves.s7"
+    }
+   ]
+  },
+  {
+   "id": "prelude/jul_matriarch",
+   "kind": "hidden",
+   "month": "august",
+   "title": "blockclover.prelude.q.jul_matriarch.title",
+   "summary": "blockclover.prelude.q.jul_matriarch.summary",
+   "giver": "farmer",
+   "reward": {
+    "enemies": 2,
+    "loot": {
+     "tier": "T2",
+     "slot": "armour",
+     "runeChance": 0.25,
+     "firstClear": "gear_tbd_jul_matriarch",
+     "repeatChance": 0
+    }
+   },
+   "steps": [
+    {
+     "id": "s2",
+     "type": "field_deed",
+     "place": "skull",
+     "waypoint": {
+      "place": "skull",
+      "anchor": "wallow"
+     },
+     "minutes": 8,
+     "text": "blockclover.prelude.q.jul_matriarch.s2",
+     "deed": "matriarch",
+     "bankable": true,
+     "creditAnchor": "boar_boss",
+     "creditRadius": 60,
+     "moves": [
+      "boar_matriarch_charge"
+     ]
+    },
+    {
+     "id": "report",
+     "type": "talk",
+     "npc": "farmer",
+     "place": "farmstead",
+     "dialogue": "jul_matriarch_report",
+     "window": "any",
+     "waypoint": {
+      "npc": "farmer"
+     },
+     "minutes": 2,
+     "text": "blockclover.prelude.q.jul_matriarch.report"
+    }
+   ],
+   "trigger": {
+    "type": "reach",
+    "place": "skull",
+    "anchor": "wallow"
+   }
+  },
+  {
+   "id": "prelude/jul_pouch",
+   "kind": "side",
+   "month": "july",
+   "giver": "hollo",
+   "title": "blockclover.prelude.q.jul_pouch.title",
+   "summary": "blockclover.prelude.q.jul_pouch.summary",
+   "prereq": [
+    "prelude/jun_grow"
+   ],
+   "reward": {
+    "enemies": 2,
+    "trust": {
+     "hollo": 1
+    },
+    "loot": {
+     "tier": "T1",
+     "slot": "trinket",
+     "runeChance": 0.1,
+     "firstClear": "gear_tbd_jul_pouch",
+     "repeatChance": 0
+    }
+   },
+   "steps": [
+    {
+     "id": "offer",
+     "type": "talk",
+     "text": "blockclover.prelude.q.jul_pouch.offer",
+     "dialogue": "jul_pouch_offer",
+     "npc": "hollo",
+     "place": "orphanage",
+     "waypoint": {
+      "npc": "hollo"
+     },
+     "window": "any",
+     "minutes": 1
+    },
+    {
+     "id": "thief",
+     "type": "kill",
+     "text": "blockclover.prelude.q.jul_pouch.thief",
+     "enemy": "bandit",
+     "levels": [
+      7
+     ],
+     "count": 1,
+     "fighterKits": [
+      "bandit"
+     ],
+     "place": "bandit_camp",
+     "waypoint": {
+      "place": "bandit_camp"
+     },
+     "minutes": 4,
+     "ownerFight": true,
+     "opponentName": "blockclover.prelude.q.jul_pouch.thief_name"
+    },
+    {
+     "id": "pouch",
+     "type": "recover",
+     "text": "blockclover.prelude.q.jul_pouch.pouch",
+     "item": "hollo_pouch",
+     "count": 1,
+     "place": "bandit_camp",
+     "waypoint": {
+      "place": "bandit_camp"
+     },
+     "minutes": 1
+    },
+    {
+     "id": "report",
+     "type": "talk",
+     "text": "blockclover.prelude.q.jul_pouch.report",
+     "dialogue": "jul_pouch_report",
+     "npc": "hollo",
+     "place": "orphanage",
+     "waypoint": {
+      "npc": "hollo"
+     },
+     "window": "any",
+     "minutes": 1,
+     "takes": {
+      "hollo_pouch": 1
+     }
+    }
+   ]
+  },
+  {
+   "id": "prelude/aug_spar",
+   "kind": "main",
+   "month": "august",
+   "title": "blockclover.prelude.q.aug_spar.title",
+   "summary": "blockclover.prelude.q.aug_spar.summary",
+   "giver": "asta",
+   "prereq": [
+    "prelude/jul_wolves"
+   ],
+   "reward": {
+    "enemies": 6,
+    "trust": {
+     "asta": 1,
+     "yuno": 1
+    }
+   },
+   "hint": "blockclover.prelude.q.aug_spar.hint",
+   "steps": [
+    {
+     "id": "s1",
+     "type": "talk",
+     "text": "blockclover.prelude.q.aug_spar.s1",
+     "npc": "asta",
+     "dialogue": "aug_asta",
+     "place": "square",
+     "window": "any",
+     "minutes": 2,
+     "waypoint": {
+      "npc": "asta"
+     }
+    },
+    {
+     "id": "s2",
+     "type": "drill",
+     "text": "blockclover.prelude.q.aug_spar.s2",
+     "place": "square",
+     "drill": "spar_asta",
+     "count": 2,
+     "minutes": 8,
+     "waypoint": {
+      "place": "square"
+     },
+     "moves": [
+      "hage_three_leaf_mana_bolt",
+      "noelle_sea_dragons_waterball",
+      "magna_exploding_fireball",
+      "mimosa_flowerbud_shot",
+      "mimosa_flower_of_truth",
+      "sekke_mana_blast",
+      "heath_heavenly_ice_fang",
+      "lotus_smoke_garden",
+      "mars_harpe",
+      "yuno_towering_tornado",
+      "yuno_swift_white_hawk",
+      "asta_draw_and_slash",
+      "asta_demon_slayer_sword",
+      "asta_demon_slayer"
+     ]
+    },
+    {
+     "id": "s3",
+     "type": "talk",
+     "text": "blockclover.prelude.q.aug_spar.s3",
+     "npc": "yuno",
+     "dialogue": "aug_yuno",
+     "place": "square",
+     "minutes": 2,
+     "waypoint": {
+      "npc": "yuno"
+     }
+    },
+    {
+     "id": "s4",
+     "type": "drill",
+     "text": "blockclover.prelude.q.aug_spar.s4",
+     "place": "square",
+     "drill": "spar_yuno",
+     "count": 2,
+     "minutes": 8,
+     "waypoint": {
+      "place": "square"
+     },
+     "moves": [
+      "hage_three_leaf_mana_bolt",
+      "noelle_sea_dragons_waterball",
+      "magna_exploding_fireball",
+      "mimosa_flowerbud_shot",
+      "mimosa_flower_of_truth",
+      "sekke_mana_blast",
+      "heath_heavenly_ice_fang",
+      "lotus_smoke_garden",
+      "mars_harpe",
+      "yuno_towering_tornado",
+      "yuno_swift_white_hawk",
+      "asta_draw_and_slash"
+     ],
+     "cutscene": {
+      "id": "sparring_promise",
+      "title": "Rivals at the ring",
+      "why": "After the last bout the three promise to meet again at the Entrance Exam.",
+      "seconds": 20,
+      "at": "end"
+     }
+    }
+   ]
+  },
+  {
+   "id": "prelude/aug_letter",
+   "kind": "side",
+   "month": "august",
+   "title": "blockclover.prelude.q.aug_letter.title",
+   "summary": "blockclover.prelude.q.aug_letter.summary",
+   "giver": "hollo",
+   "reward": {
+    "enemies": 2,
+    "loot": {
+     "tier": "T1",
+     "slot": "ring",
+     "runeChance": 0,
+     "firstClear": "gear_tbd_aug_letter",
+     "repeatChance": 0
+    }
+   },
+   "steps": [
+    {
+     "id": "s1",
+     "type": "talk",
+     "text": "blockclover.prelude.q.aug_letter.s1",
+     "npc": "hollo",
+     "dialogue": "aug_hollo",
+     "place": "orphanage",
+     "minutes": 1,
+     "waypoint": {
+      "npc": "hollo"
+     }
+    },
+    {
+     "id": "s2",
+     "type": "talk",
+     "text": "blockclover.prelude.q.aug_letter.s2",
+     "npc": "merchant",
+     "dialogue": "aug_merchant",
+     "place": "well",
+     "minutes": 3,
+     "waypoint": {
+      "npc": "merchant"
+     }
+    }
+   ]
+  },
+  {
+   "id": "prelude/aug_lane_watch",
+   "kind": "side",
+   "month": "august",
+   "title": "blockclover.prelude.q.aug_lane_watch.title",
+   "summary": "blockclover.prelude.q.aug_lane_watch.summary",
+   "giver": "nash",
+   "reward": {
+    "enemies": 2,
+    "loot": {
+     "tier": "T1",
+     "slot": "trinket",
+     "runeChance": 0.1,
+     "firstClear": "gear_tbd_aug_lane_watch",
+     "repeatChance": 0
+    }
+   },
+   "steps": [
+    {
+     "id": "offer",
+     "type": "talk",
+     "text": "blockclover.prelude.q.aug_lane_watch.offer",
+     "place": "yard",
+     "minutes": 1,
+     "waypoint": {
+      "npc": "nash"
+     },
+     "npc": "nash",
+     "dialogue": "aug_lane_watch"
+    },
+    {
+     "id": "fight",
+     "type": "kill",
+     "text": "blockclover.prelude.q.aug_lane_watch.fight",
+     "ownerFight": true,
+     "place": "lane",
+     "minutes": 4,
+     "waypoint": {
+      "place": "lane"
+     },
+     "enemy": "bandit",
+     "levels": [
+      7,
+      8
+     ],
+     "count": 2
+    }
+   ]
+  },
+  {
+   "id": "prelude/aug_stash",
+   "kind": "hidden",
+   "month": "august",
+   "title": "blockclover.prelude.q.aug_stash.title",
+   "summary": "blockclover.prelude.q.aug_stash.summary",
+   "trigger": {
+    "type": "reach",
+    "place": "tower_cellar"
+   },
+   "reward": {
+    "enemies": 3,
+    "items": [
+     "drouot_quill"
+    ],
+    "loot": {
+     "tier": "T2",
+     "slot": "armour",
+     "runeChance": 0.25,
+     "firstClear": "gear_tbd_aug_stash",
+     "repeatChance": 0
+    }
+   },
+   "steps": [
+    {
+     "id": "s1",
+     "type": "recover",
+     "place": "tower_cellar",
+     "item": "drouot_stash",
+     "count": 1,
+     "waypoint": {
+      "place": "tower_cellar",
+      "anchor": "stash"
+     },
+     "minutes": 3,
+     "text": "blockclover.prelude.q.aug_stash.s1"
+    }
+   ]
+  },
+  {
+   "id": "prelude/aug_roof",
+   "kind": "hidden",
+   "month": "august",
+   "title": "blockclover.prelude.q.aug_roof.title",
+   "summary": "blockclover.prelude.q.aug_roof.summary",
+   "trigger": {
+    "type": "reach",
+    "place": "tower_roof"
+   },
+   "reward": {
+    "enemies": 4,
+    "items": [
+     "starlit_page"
+    ],
+    "loot": {
+     "tier": "T3",
+     "slot": "trinket",
+     "runeChance": 1,
+     "firstClear": "gear_tbd_aug_roof",
+     "repeatChance": 0
+    }
+   },
+   "steps": [
+    {
+     "id": "s1",
+     "type": "reach",
+     "place": "tower_roof",
+     "waypoint": {
+      "place": "tower_roof"
+     },
+     "minutes": 3,
+     "text": "blockclover.prelude.q.aug_roof.s1"
+    }
+   ]
+  },
+  {
+   "id": "prelude/sep_inspect",
+   "kind": "main",
+   "month": "september",
+   "title": "blockclover.prelude.q.sep_inspect.title",
+   "summary": "blockclover.prelude.q.sep_inspect.summary",
+   "giver": "drouot",
+   "prereq": [
+    "prelude/aug_spar"
+   ],
+   "reward": {
+    "enemies": 3,
+    "trust": {
+     "drouot": 1
+    }
+   },
+   "hint": "blockclover.prelude.q.sep_inspect.hint",
+   "steps": [
+    {
+     "id": "s1",
+     "type": "reach",
+     "text": "blockclover.prelude.q.sep_inspect.s1",
+     "place": "tower",
+     "minutes": 8,
+     "waypoint": {
+      "place": "tower"
+     }
+    },
+    {
+     "id": "s2",
+     "type": "talk",
+     "text": "blockclover.prelude.q.sep_inspect.s2",
+     "npc": "drouot",
+     "dialogue": "sep_drouot",
+     "place": "tower",
+     "minutes": 4,
+     "waypoint": {
+      "npc": "drouot"
+     },
+     "cutscene": {
+      "id": "drouot_inspection",
+      "title": "Drouot's inspection",
+      "why": "Drouot turns the pages, names the exam and shuts the book.",
+      "seconds": 30,
+      "at": "end"
+     }
+    }
+   ]
+  },
+  {
+   "id": "prelude/sep_final_trial",
+   "kind": "main",
+   "month": "september",
+   "giver": "drouot",
+   "prereq": [
+    "prelude/sep_inspect"
+   ],
+   "beforeCompletion": "prelude/sep_sendoff",
+   "title": "blockclover.prelude.q.sep_final_trial.title",
+   "summary": "blockclover.prelude.q.sep_final_trial.summary",
+   "hint": "blockclover.prelude.q.sep_final_trial.hint",
+   "reward": {
+    "enemies": 2
+   },
+   "steps": [
+    {
+     "id": "brief",
+     "type": "talk",
+     "npc": "drouot",
+     "place": "tower",
+     "minutes": 1,
+     "text": "blockclover.prelude.q.sep_final_trial.brief",
+     "dialogue": "sep_trial_brief",
+     "window": "any",
+     "waypoint": {
+      "npc": "drouot"
+     }
+    },
+    {
+     "id": "meet",
+     "type": "talk",
+     "npc": "knight",
+     "place": "skull",
+     "minutes": 2,
+     "text": "blockclover.prelude.q.sep_final_trial.meet",
+     "dialogue": "sep_trial_meet",
+     "window": "any",
+     "waypoint": {
+      "npc": "knight"
+     }
+    },
+    {
+     "id": "bout",
+     "type": "drill",
+     "drill": "spar_passing_knight",
+     "count": 1,
+     "ownerFight": true,
+     "fighterKits": [
+      "hage_trial_knight"
+     ],
+     "levels": [
+      8
+     ],
+     "opponentName": "blockclover.prelude.q.sep_final_trial.knight",
+     "place": "skull",
+     "minutes": 4,
+     "waypoint": {
+      "place": "skull"
+     },
+     "text": "blockclover.prelude.q.sep_final_trial.bout"
+    },
+    {
+     "id": "verdict",
+     "type": "talk",
+     "npc": "knight",
+     "place": "skull",
+     "minutes": 1,
+     "text": "blockclover.prelude.q.sep_final_trial.verdict",
+     "dialogue": "sep_trial_verdict",
+     "window": "any",
+     "waypoint": {
+      "npc": "knight"
+     }
+    }
+   ]
+  },
+  {
+   "id": "prelude/sep_sendoff",
+   "kind": "main",
+   "month": "september",
+   "title": "blockclover.prelude.q.sep_sendoff.title",
+   "summary": "blockclover.prelude.q.sep_sendoff.summary",
+   "giver": "orsi",
+   "prereq": [
+    "prelude/sep_inspect",
+    "prelude/sep_final_trial"
+   ],
+   "reward": {
+    "enemies": 1,
+    "trust": {
+     "lily": 1,
+     "orsi": 1,
+     "asta": 1
+    },
+    "items": [
+     "lily_charm",
+     "orsi_bread",
+     "asta_wrap",
+     "yuno_feather"
+    ]
+   },
+   "hint": "blockclover.prelude.q.sep_sendoff.hint",
+   "steps": [
+    {
+     "id": "s1",
+     "type": "talk",
+     "text": "blockclover.prelude.q.sep_sendoff.s1",
+     "npc": "orsi",
+     "dialogue": "sep_orsi",
+     "place": "church",
+     "keepsakes": [
+      "orsi_bread"
+     ],
+     "minutes": 3,
+     "waypoint": {
+      "npc": "orsi"
+     },
+     "cutscene": {
+      "id": "last_supper",
+      "title": "The send-off supper",
+      "why": "Everyone at one table over tatoes, the last night in Hage.",
+      "seconds": 25,
+      "at": "end"
+     }
+    },
+    {
+     "id": "s2",
+     "type": "eat",
+     "text": "blockclover.prelude.q.sep_sendoff.s2",
+     "place": "stove",
+     "minutes": 3,
+     "waypoint": {
+      "place": "stove",
+      "hint": "blockclover.prelude.q.m3.s6.hint"
+     }
+    },
+    {
+     "id": "s3",
+     "type": "sleep",
+     "text": "blockclover.prelude.q.sep_sendoff.s3",
+     "place": "orphanage",
+     "minutes": 1,
+     "waypoint": {
+      "place": "orphanage"
+     }
+    },
+    {
+     "id": "s4",
+     "type": "talk",
+     "text": "blockclover.prelude.q.sep_sendoff.s4",
+     "npc": "lily",
+     "dialogue": "sep_lily",
+     "place": "orphanage",
+     "keepsakes": [
+      "lily_charm"
+     ],
+     "minutes": 3,
+     "waypoint": {
+      "npc": "lily"
+     }
+    },
+    {
+     "id": "s5",
+     "type": "level_at_least",
+     "text": "blockclover.prelude.q.sep_sendoff.s5",
+     "place": "yard",
+     "level": 8,
+     "minutes": 0,
+     "waypoint": {
+      "place": "yard"
+     }
+    },
+    {
+     "id": "s6",
+     "type": "reach",
+     "text": "blockclover.prelude.q.sep_sendoff.s6",
+     "respawnPlace": "east_gate",
+     "place": "east_gate",
+     "minutes": 12,
+     "waypoint": {
+      "place": "east_gate"
+     },
+     "cutscene": {
+      "id": "dawn_send_off",
+      "title": "The send-off at dawn",
+      "why": "The church waves from the fence as the player takes the eastern road.",
+      "seconds": 40,
+      "at": "start"
+     }
+    }
+   ]
+  },
+  {
+   "id": "prelude/sep_goodbyes",
+   "kind": "side",
+   "month": "september",
+   "title": "blockclover.prelude.q.sep_goodbyes.title",
+   "summary": "blockclover.prelude.q.sep_goodbyes.summary",
+   "giver": "hollo",
+   "reward": {
+    "enemies": 2,
+    "loot": {
+     "tier": "T1",
+     "slot": "necklace",
+     "runeChance": 0,
+     "firstClear": "gear_tbd_sep_goodbyes",
+     "repeatChance": 0
+    }
+   },
+   "steps": [
+    {
+     "id": "s1",
+     "type": "talk",
+     "text": "blockclover.prelude.q.sep_goodbyes.s1",
+     "npc": "nash",
+     "dialogue": "bye_nash",
+     "place": "orphanage",
+     "minutes": 1,
+     "waypoint": {
+      "npc": "nash"
+     }
+    },
+    {
+     "id": "s2",
+     "type": "talk",
+     "text": "blockclover.prelude.q.sep_goodbyes.s2",
+     "npc": "recca",
+     "dialogue": "bye_recca",
+     "place": "laundry",
+     "minutes": 1,
+     "waypoint": {
+      "npc": "recca"
+     }
+    },
+    {
+     "id": "s3",
+     "type": "talk",
+     "text": "blockclover.prelude.q.sep_goodbyes.s3",
+     "npc": "hollo",
+     "dialogue": "bye_hollo",
+     "place": "orphanage",
+     "minutes": 1,
+     "waypoint": {
+      "npc": "hollo"
+     }
+    },
+    {
+     "id": "s4",
+     "type": "talk",
+     "text": "blockclover.prelude.q.sep_goodbyes.s4",
+     "npc": "aruru",
+     "dialogue": "bye_aruru",
+     "place": "orphanage",
+     "minutes": 1,
+     "waypoint": {
+      "npc": "aruru"
+     }
+    }
+   ]
+  },
+  {
+   "id": "prelude/sep_gate_patrol",
+   "kind": "side",
+   "month": "september",
+   "title": "blockclover.prelude.q.sep_gate_patrol.title",
+   "summary": "blockclover.prelude.q.sep_gate_patrol.summary",
+   "giver": "nash",
+   "reward": {
+    "enemies": 2,
+    "loot": {
+     "tier": "T1",
+     "slot": "trinket",
+     "runeChance": 0.1,
+     "firstClear": "gear_tbd_sep_gate_patrol",
+     "repeatChance": 0
+    }
+   },
+   "steps": [
+    {
+     "id": "offer",
+     "type": "talk",
+     "text": "blockclover.prelude.q.sep_gate_patrol.offer",
+     "place": "yard",
+     "minutes": 1,
+     "waypoint": {
+      "npc": "nash"
+     },
+     "npc": "nash",
+     "dialogue": "sep_gate_patrol"
+    },
+    {
+     "id": "fight",
+     "type": "kill",
+     "text": "blockclover.prelude.q.sep_gate_patrol.fight",
+     "ownerFight": true,
+     "place": "east_gate",
+     "minutes": 4,
+     "waypoint": {
+      "place": "east_gate"
+     },
+     "enemy": "wolf",
+     "levels": [
+      8,
+      8
+     ],
+     "count": 2
+    }
+   ]
+  },
+  {
+   "id": "prelude/ev_boar",
+   "kind": "event",
+   "title": "blockclover.prelude.q.ev_boar.title",
+   "summary": "blockclover.prelude.q.ev_boar.summary",
+   "months": [
+    "april",
+    "may",
+    "june",
+    "july",
+    "august",
+    "september"
+   ],
+   "reward": {
+    "enemies": 1,
+    "loot": {
+     "tier": "T1",
+     "slot": "any",
+     "runeChance": 0,
+     "firstClear": "gear_tbd_ev_boar",
+     "repeatChance": 0
+    }
+   },
+   "steps": [
+    {
+     "id": "s1",
+     "type": "kill",
+     "text": "blockclover.prelude.q.ev_boar.s1",
+     "place": "well",
+     "enemy": "boar",
+     "heldHint": "blockclover.prelude.q.ev_boar.s1.held",
+     "levels": [
+      5
+     ],
+     "count": 1,
+     "minutes": 3,
+     "waypoint": {
+      "place": "well"
+     },
+     "moves": [
+      "player_fists",
+      "boar_charge"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "prelude/ev_child",
+   "kind": "event",
+   "title": "blockclover.prelude.q.ev_child.title",
+   "summary": "blockclover.prelude.q.ev_child.summary",
+   "months": [
+    "july",
+    "august"
+   ],
+   "reward": {
+    "enemies": 1,
+    "loot": {
+     "tier": "T1",
+     "slot": "any",
+     "runeChance": 0,
+     "firstClear": "gear_tbd_ev_child",
+     "repeatChance": 0
+    }
+   },
+   "steps": [
+    {
+     "id": "s1",
+     "type": "talk",
+     "text": "blockclover.prelude.q.ev_child.s1",
+     "npc": "child",
+     "dialogue": "ev_child",
+     "place": "rib_forest",
+     "minutes": 2,
+     "waypoint": {
+      "npc": "child"
+     }
+    },
+    {
+     "id": "s2",
+     "type": "reach",
+     "text": "blockclover.prelude.q.ev_child.s2",
+     "place": "well",
+     "minutes": 4,
+     "waypoint": {
+      "place": "well"
+     }
+    }
+   ]
+  },
+  {
+   "id": "prelude/ev_merchant",
+   "kind": "event",
+   "title": "blockclover.prelude.q.ev_merchant.title",
+   "summary": "blockclover.prelude.q.ev_merchant.summary",
+   "months": [
+    "april",
+    "may",
+    "june",
+    "july",
+    "august",
+    "september"
+   ],
+   "reward": {
+    "enemies": 1,
+    "loot": {
+     "tier": "T1",
+     "slot": "any",
+     "runeChance": 0,
+     "firstClear": "gear_tbd_ev_merchant",
+     "repeatChance": 0
+    }
+   },
+   "steps": [
+    {
+     "id": "s1",
+     "type": "talk",
+     "text": "blockclover.prelude.q.ev_merchant.s1",
+     "npc": "merchant",
+     "dialogue": "ev_merchant",
+     "place": "well",
+     "minutes": 2,
+     "waypoint": {
+      "npc": "merchant"
+     }
+    }
+   ]
+  },
+  {
+   "id": "prelude/ev_knight",
+   "kind": "event",
+   "title": "blockclover.prelude.q.ev_knight.title",
+   "summary": "blockclover.prelude.q.ev_knight.summary",
+   "months": [
+    "august",
+    "september"
+   ],
+   "reward": {
+    "enemies": 1,
+    "loot": {
+     "tier": "T1",
+     "slot": "any",
+     "runeChance": 0,
+     "firstClear": "gear_tbd_ev_knight",
+     "repeatChance": 0
+    }
+   },
+   "steps": [
+    {
+     "id": "s1",
+     "type": "talk",
+     "text": "blockclover.prelude.q.ev_knight.s1",
+     "npc": "knight",
+     "dialogue": "ev_knight",
+     "place": "well",
+     "minutes": 2,
+     "waypoint": {
+      "npc": "knight"
+     }
+    }
+   ]
+  },
+  {
+   "id": "prelude/er_tusks",
+   "kind": "errand",
+   "month": "march",
+   "title": "blockclover.prelude.q.er_tusks.title",
+   "summary": "blockclover.prelude.q.er_tusks.summary",
+   "giver": "farmer",
+   "prereq": [
+    "prelude/m4"
+   ],
+   "reward": {
+    "enemies": 0.5,
+    "trust": {
+     "farmer": 1
+    },
+    "gift": "stewed_tatoes"
+   },
+   "steps": [
+    {
+     "id": "s1",
+     "type": "talk",
+     "text": "blockclover.prelude.er.farmer.take",
+     "npc": "farmer",
+     "dialogue": "er_tusks_take",
+     "place": "farmstead",
+     "minutes": 1,
+     "waypoint": {
+      "npc": "farmer"
+     }
+    },
+    {
+     "id": "s2",
+     "type": "kill",
+     "text": "blockclover.prelude.q.er_tusks.s2",
+     "place": "f_sv",
+     "enemy": "boar",
+     "levels": [
+      3,
+      4
+     ],
+     "count": 3,
+     "item": "boar_tusk",
+     "minutes": 6,
+     "waypoint": {
+      "place": "f_sv"
+     },
+     "ownerFightFromMonth": "june",
+     "fighterKitsFromMonth": "june",
+     "fighterKits": [
+      "road_boar",
+      "escort_boar",
+      "road_boar"
+     ]
+    },
+    {
+     "id": "s3",
+     "type": "talk",
+     "text": "blockclover.prelude.q.er_tusks.s3",
+     "npc": "farmer",
+     "dialogue": "er_tusks_give",
+     "place": "farmstead",
+     "takes": {
+      "boar_tusk": 3
+     },
+     "minutes": 1,
+     "waypoint": {
+      "npc": "farmer"
+     }
+    }
+   ]
+  },
+  {
+   "id": "prelude/er_pelts",
+   "kind": "errand",
+   "month": "march",
+   "title": "blockclover.prelude.q.er_pelts.title",
+   "summary": "blockclover.prelude.q.er_pelts.summary",
+   "giver": "farmer",
+   "prereq": [
+    "prelude/m4"
+   ],
+   "minLevel": 6,
+   "reward": {
+    "enemies": 0.5,
+    "trust": {
+     "farmer": 1
+    },
+    "gift": "stewed_tatoes"
+   },
+   "steps": [
+    {
+     "id": "s1",
+     "type": "talk",
+     "text": "blockclover.prelude.er.farmer.take",
+     "npc": "farmer",
+     "dialogue": "er_pelts_take",
+     "place": "farmstead",
+     "minutes": 1,
+     "waypoint": {
+      "npc": "farmer"
+     }
+    },
+    {
+     "id": "s2",
+     "type": "kill",
+     "text": "blockclover.prelude.q.er_pelts.s2",
+     "place": "rib_edge",
+     "enemy": "wolf",
+     "levels": [
+      6,
+      7
+     ],
+     "count": 2,
+     "item": "wolf_pelt",
+     "dropChance": 0.75,
+     "minutes": 6,
+     "waypoint": {
+      "place": "rib_edge"
+     },
+     "ownerFightFromMonth": "june"
+    },
+    {
+     "id": "s3",
+     "type": "talk",
+     "text": "blockclover.prelude.q.er_pelts.s3",
+     "npc": "farmer",
+     "dialogue": "er_pelts_give",
+     "place": "farmstead",
+     "takes": {
+      "wolf_pelt": 2
+     },
+     "minutes": 1,
+     "waypoint": {
+      "npc": "farmer"
+     }
+    }
+   ]
+  },
+  {
+   "id": "prelude/may_waybill",
+   "kind": "side",
+   "month": "may",
+   "giver": "merchant",
+   "title": "blockclover.prelude.q.may_waybill.title",
+   "summary": "blockclover.prelude.q.may_waybill.summary",
+   "reward": {
+    "enemies": 2
+   },
+   "steps": [
+    {
+     "id": "s1",
+     "type": "talk",
+     "npc": "merchant",
+     "place": "well",
+     "dialogue": "may_waybill_s1",
+     "window": "any",
+     "waypoint": {
+      "npc": "merchant"
+     },
+     "minutes": 2,
+     "text": "blockclover.prelude.q.may_waybill.s1"
+    },
+    {
+     "id": "trail",
+     "type": "reach",
+     "place": "bandit_camp",
+     "anchor": "trail_ash",
+     "skipFlag": "hage.field.waybill",
+     "waypoint": {
+      "place": "bandit_camp",
+      "anchor": "trail_ash"
+     },
+     "minutes": 2,
+     "text": "blockclover.prelude.q.may_waybill.trail"
+    },
+    {
+     "id": "s2",
+     "type": "field_deed",
+     "place": "bandit_camp",
+     "waypoint": {
+      "place": "bandit_camp",
+      "anchor": "entrance"
+     },
+     "minutes": 4,
+     "text": "blockclover.prelude.q.may_waybill.s2",
+     "deed": "waybill",
+     "bankable": true,
+     "creditAnchor": "loot_stand",
+     "landmarks": [
+      "trail_ash",
+      "entrance",
+      "loot_stand"
+     ],
+     "creditRadius": 16
+    },
+    {
+     "id": "report",
+     "type": "talk",
+     "npc": "merchant",
+     "place": "well",
+     "dialogue": "may_waybill_report",
+     "window": "any",
+     "waypoint": {
+      "npc": "merchant"
+     },
+     "minutes": 2,
+     "text": "blockclover.prelude.q.may_waybill.report"
+    }
+   ]
+  },
+  {
+   "id": "prelude/jun_fence_prowler",
+   "kind": "side",
+   "month": "june",
+   "giver": "farmer",
+   "title": "blockclover.prelude.q.jun_fence_prowler.title",
+   "summary": "blockclover.prelude.q.jun_fence_prowler.summary",
+   "reward": {
+    "enemies": 2
+   },
+   "steps": [
+    {
+     "id": "s1",
+     "type": "talk",
+     "npc": "farmer",
+     "place": "farmstead",
+     "dialogue": "jun_fence_prowler_s1",
+     "window": "any",
+     "waypoint": {
+      "npc": "farmer"
+     },
+     "minutes": 2,
+     "text": "blockclover.prelude.q.jun_fence_prowler.s1"
+    },
+    {
+     "id": "s2",
+     "type": "field_deed",
+     "place": "f_sv",
+     "waypoint": {
+      "place": "f_sv",
+      "anchor": "prowler_tracks"
+     },
+     "minutes": 5,
+     "text": "blockclover.prelude.q.jun_fence_prowler.s2",
+     "deed": "prowler",
+     "bankable": true,
+     "creditAnchor": "prowler_spawn",
+     "creditRadius": 60
+    },
+    {
+     "id": "s3",
+     "type": "talk",
+     "npc": "farmer",
+     "place": "farmstead",
+     "dialogue": "jun_fence_prowler_s3",
+     "window": "any",
+     "waypoint": {
+      "npc": "farmer"
+     },
+     "minutes": 2,
+     "text": "blockclover.prelude.q.jun_fence_prowler.s3"
+    }
+   ]
+  },
+  {
+   "id": "prelude/jul_ridge_pack",
+   "kind": "side",
+   "month": "july",
+   "giver": "farmer",
+   "title": "blockclover.prelude.q.jul_ridge_pack.title",
+   "summary": "blockclover.prelude.q.jul_ridge_pack.summary",
+   "reward": {
+    "enemies": 2
+   },
+   "steps": [
+    {
+     "id": "offer",
+     "type": "talk",
+     "npc": "farmer",
+     "place": "farmstead",
+     "dialogue": "jul_ridge_pack_offer",
+     "window": "any",
+     "waypoint": {
+      "npc": "farmer"
+     },
+     "minutes": 2,
+     "text": "blockclover.prelude.q.jul_ridge_pack.offer"
+    },
+    {
+     "id": "rescue",
+     "type": "field_deed",
+     "place": "rib_edge",
+     "waypoint": {
+      "place": "rib_edge",
+      "anchor": "wolf_den"
+     },
+     "minutes": 7,
+     "text": "blockclover.prelude.q.jul_ridge_pack.rescue",
+     "deed": "ridge",
+     "bankable": true,
+     "creditAnchor": "escape_point",
+     "landmarks": [
+      "dropped_pack"
+     ],
+     "creditRadius": 16
+    },
+    {
+     "id": "return",
+     "type": "talk",
+     "npc": "farmer",
+     "place": "farmstead",
+     "dialogue": "jul_ridge_pack_return",
+     "window": "any",
+     "waypoint": {
+      "npc": "farmer"
+     },
+     "minutes": 2,
+     "text": "blockclover.prelude.q.jul_ridge_pack.return"
+    }
+   ]
+  },
+  {
+   "id": "prelude/jul_yuno_practice",
+   "kind": "side",
+   "month": "july",
+   "giver": "yuno",
+   "title": "blockclover.prelude.q.jul_yuno_practice.title",
+   "summary": "blockclover.prelude.q.jul_yuno_practice.summary",
+   "reward": {
+    "enemies": 2
+   },
+   "steps": [
+    {
+     "id": "offer",
+     "type": "talk",
+     "npc": "yuno",
+     "place": "yard",
+     "dialogue": "jul_yuno_practice_offer",
+     "window": "any",
+     "waypoint": {
+      "npc": "yuno"
+     },
+     "minutes": 2,
+     "text": "blockclover.prelude.q.jul_yuno_practice.offer"
+    },
+    {
+     "id": "fight",
+     "type": "field_deed",
+     "place": "yard",
+     "waypoint": {
+      "place": "yard"
+     },
+     "minutes": 3,
+     "text": "blockclover.prelude.q.jul_yuno_practice.fight",
+     "deed": "wind_spar",
+     "bankable": false,
+     "creditRadius": 60
+    },
+    {
+     "id": "return",
+     "type": "talk",
+     "npc": "yuno",
+     "place": "yard",
+     "dialogue": "jul_yuno_practice_return",
+     "window": "any",
+     "waypoint": {
+      "npc": "yuno"
+     },
+     "minutes": 2,
+     "text": "blockclover.prelude.q.jul_yuno_practice.return"
+    }
+   ]
+  },
+  {
+   "id": "prelude/jul_cairn_bobcat",
+   "kind": "hidden",
+   "month": "july",
+   "giver": "farmer",
+   "title": "blockclover.prelude.q.jul_cairn_bobcat.title",
+   "summary": "blockclover.prelude.q.jul_cairn_bobcat.summary",
+   "reward": {
+    "enemies": 2
+   },
+   "steps": [
+    {
+     "id": "drive_off",
+     "type": "field_deed",
+     "place": "rib_forest",
+     "waypoint": {
+      "place": "rib_forest",
+      "anchor": "boss_entry"
+     },
+     "minutes": 6,
+     "text": "blockclover.prelude.q.jul_cairn_bobcat.drive_off",
+     "deed": "den_bobcat",
+     "bankable": true,
+     "creditAnchor": "boss_spawn",
+     "landmarks": [
+      "boss_cairn"
+     ],
+     "creditRadius": 60
+    },
+    {
+     "id": "report",
+     "type": "talk",
+     "npc": "farmer",
+     "place": "farmstead",
+     "dialogue": "jul_cairn_bobcat_report",
+     "window": "any",
+     "waypoint": {
+      "npc": "farmer"
+     },
+     "minutes": 2,
+     "text": "blockclover.prelude.q.jul_cairn_bobcat.report"
+    }
+   ],
+   "trigger": {
+    "type": "reach",
+    "place": "rib_forest",
+    "anchor": "boss_entry"
+   }
+  },
+  {
+   "id": "prelude/apr_ridge_scouts",
+   "kind": "side",
+   "month": "april",
+   "giver": "lily",
+   "title": "blockclover.prelude.q.apr_ridge_scouts.title",
+   "summary": "blockclover.prelude.q.apr_ridge_scouts.summary",
+   "reward": {
+    "enemies": 2,
+    "loot": {
+     "tier": "T1",
+     "slot": "armour",
+     "runeChance": 0,
+     "firstClear": "gear_tbd_apr_laundry",
+     "repeatChance": 0
+    }
+   },
+   "steps": [
+    {
+     "id": "s1",
+     "type": "talk",
+     "npc": "lily",
+     "place": "orphanage",
+     "dialogue": "apr_ridge_scouts_s1",
+     "window": "any",
+     "waypoint": {
+      "npc": "lily"
+     },
+     "minutes": 2,
+     "text": "blockclover.prelude.q.apr_ridge_scouts.s1"
+    },
+    {
+     "id": "scout",
+     "type": "reach",
+     "place": "hill_camp_south",
+     "waypoint": {
+      "place": "hill_camp_south"
+     },
+     "minutes": 3,
+     "text": "blockclover.prelude.q.apr_ridge_scouts.scout"
+    },
+    {
+     "id": "fight",
+     "type": "kill",
+     "enemy": "bandit",
+     "levels": [
+      4,
+      4
+     ],
+     "count": 2,
+     "ownerFight": true,
+     "fighterKits": [
+      "bandit",
+      "bandit"
+     ],
+     "place": "hill_camp_south",
+     "waypoint": {
+      "place": "hill_camp_south"
+     },
+     "minutes": 4,
+     "text": "blockclover.prelude.q.apr_ridge_scouts.fight"
+    },
+    {
+     "id": "report",
+     "type": "talk",
+     "npc": "lily",
+     "place": "orphanage",
+     "dialogue": "apr_ridge_scouts_report",
+     "window": "any",
+     "waypoint": {
+      "npc": "lily"
+     },
+     "minutes": 2,
+     "text": "blockclover.prelude.q.apr_ridge_scouts.report"
+    }
+   ]
+  },
+  {
+   "id": "prelude/aug_skull_crypt",
+   "kind": "side",
+   "month": "august",
+   "giver": "drouot",
+   "title": "blockclover.prelude.q.aug_skull_crypt.title",
+   "summary": "blockclover.prelude.q.aug_skull_crypt.summary",
+   "reward": {
+    "enemies": 3
+   },
+   "steps": [
+    {
+     "id": "offer",
+     "type": "talk",
+     "npc": "drouot",
+     "place": "tower",
+     "dialogue": "aug_skull_crypt_offer",
+     "window": "any",
+     "waypoint": {
+      "npc": "drouot"
+     },
+     "minutes": 2,
+     "text": "blockclover.prelude.q.aug_skull_crypt.offer"
+    },
+    {
+     "id": "enter",
+     "type": "reach",
+     "place": "skull_crypt",
+     "waypoint": {
+      "place": "skull_crypt"
+     },
+     "minutes": 3,
+     "text": "blockclover.prelude.q.aug_skull_crypt.enter"
+    },
+    {
+     "id": "guards",
+     "type": "kill",
+     "enemy": "bandit",
+     "levels": [
+      8,
+      8
+     ],
+     "count": 2,
+     "ownerFight": true,
+     "fighterKits": [
+      "bandit",
+      "bandit"
+     ],
+     "place": "skull_crypt",
+     "waypoint": {
+      "place": "skull_crypt"
+     },
+     "minutes": 4,
+     "text": "blockclover.prelude.q.aug_skull_crypt.guards"
+    },
+    {
+     "id": "warden",
+     "type": "kill",
+     "enemy": "bandit_leader",
+     "levels": [
+      9
+     ],
+     "count": 1,
+     "ownerFight": true,
+     "fighterKits": [
+      "bandit_leader"
+     ],
+     "place": "skull_crypt",
+     "waypoint": {
+      "place": "skull_crypt"
+     },
+     "minutes": 5,
+     "text": "blockclover.prelude.q.aug_skull_crypt.warden"
+    },
+    {
+     "id": "relic",
+     "type": "recover",
+     "place": "skull_crypt",
+     "item": "crypt_relic",
+     "count": 1,
+     "waypoint": {
+      "place": "skull_crypt",
+      "anchor": "relic_coffer"
+     },
+     "minutes": 2,
+     "text": "blockclover.prelude.q.aug_skull_crypt.relic"
+    },
+    {
+     "id": "report",
+     "type": "talk",
+     "npc": "drouot",
+     "place": "tower",
+     "dialogue": "aug_skull_crypt_report",
+     "window": "any",
+     "waypoint": {
+      "npc": "drouot"
+     },
+     "minutes": 2,
+     "text": "blockclover.prelude.q.aug_skull_crypt.report",
+     "takes": {
+      "crypt_relic": 1
+     }
+    }
+   ],
+   "prereq": [
+    "prelude/jun_grow"
+   ],
+   "suggestedLevel": 8
+  },
+  {
+   "id": "prelude/aug_stronghold",
+   "kind": "side",
+   "month": "august",
+   "giver": "nash",
+   "title": "blockclover.prelude.q.aug_stronghold.title",
+   "summary": "blockclover.prelude.q.aug_stronghold.summary",
+   "reward": {
+    "enemies": 4
+   },
+   "steps": [
+    {
+     "id": "offer",
+     "type": "talk",
+     "npc": "nash",
+     "place": "yard",
+     "dialogue": "aug_stronghold_offer",
+     "window": "any",
+     "waypoint": {
+      "npc": "nash"
+     },
+     "minutes": 2,
+     "text": "blockclover.prelude.q.aug_stronghold.offer"
+    },
+    {
+     "id": "approach",
+     "type": "reach",
+     "place": "hill_stronghold",
+     "waypoint": {
+      "place": "hill_stronghold",
+      "anchor": "gate"
+     },
+     "minutes": 3,
+     "text": "blockclover.prelude.q.aug_stronghold.approach"
+    },
+    {
+     "id": "gate",
+     "type": "kill",
+     "enemy": "bandit",
+     "levels": [
+      8,
+      8,
+      8
+     ],
+     "count": 3,
+     "ownerFight": true,
+     "fighterKits": [
+      "bandit",
+      "hage_camp_ember",
+      "bandit"
+     ],
+     "place": "hill_stronghold",
+     "waypoint": {
+      "place": "hill_stronghold",
+      "anchor": "gate_2"
+     },
+     "minutes": 5,
+     "text": "blockclover.prelude.q.aug_stronghold.gate"
+    },
+    {
+     "id": "yard",
+     "type": "kill",
+     "enemy": "bandit",
+     "levels": [
+      8,
+      8,
+      8,
+      8
+     ],
+     "count": 4,
+     "ownerFight": true,
+     "fighterKits": [
+      "bandit",
+      "hage_camp_ember",
+      "hage_camp_gale",
+      "bandit"
+     ],
+     "place": "hill_stronghold",
+     "waypoint": {
+      "place": "hill_stronghold",
+      "anchor": "yard_centre"
+     },
+     "minutes": 6,
+     "text": "blockclover.prelude.q.aug_stronghold.yard"
+    },
+    {
+     "id": "boss",
+     "type": "kill",
+     "enemy": "bandit_leader",
+     "levels": [
+      9
+     ],
+     "count": 1,
+     "ownerFight": true,
+     "fighterKits": [
+      "hage_stronghold_boss",
+      "hage_camp_ember",
+      "hage_camp_gale"
+     ],
+     "place": "hill_stronghold",
+     "waypoint": {
+      "place": "hill_stronghold",
+      "anchor": "boss_room"
+     },
+     "minutes": 7,
+     "text": "blockclover.prelude.q.aug_stronghold.boss",
+     "opponentName": "blockclover.prelude.enemy.hage_stronghold_boss"
+    },
+    {
+     "id": "aftermath",
+     "type": "recover",
+     "place": "hill_stronghold",
+     "item": "stronghold_orders",
+     "count": 1,
+     "waypoint": {
+      "place": "hill_stronghold",
+      "anchor": "loot"
+     },
+     "minutes": 2,
+     "text": "blockclover.prelude.q.aug_stronghold.aftermath"
+    },
+    {
+     "id": "report",
+     "type": "talk",
+     "npc": "nash",
+     "place": "yard",
+     "dialogue": "aug_stronghold_report",
+     "window": "any",
+     "waypoint": {
+      "npc": "nash"
+     },
+     "minutes": 2,
+     "text": "blockclover.prelude.q.aug_stronghold.report",
+     "takes": {
+      "stronghold_orders": 1
+     }
+    }
+   ],
+   "prereq": [
+    "prelude/jul_wolves"
+   ],
+   "suggestedLevel": 8
+  }
+ ],
+ "dialogues": {
+  "er_tusks_take": {
+   "start": "n1",
+   "nodes": {
+    "n1": {
+     "speaker": "farmer",
+     "text": "blockclover.prelude.dlg.er_tusks.take"
+    }
+   }
+  },
+  "er_tusks_give": {
+   "start": "n1",
+   "nodes": {
+    "n1": {
+     "speaker": "farmer",
+     "text": "blockclover.prelude.dlg.er_tusks.give"
+    }
+   }
+  },
+  "er_pelts_take": {
+   "start": "n1",
+   "nodes": {
+    "n1": {
+     "speaker": "farmer",
+     "text": "blockclover.prelude.dlg.er_pelts.take"
+    }
+   }
+  },
+  "er_pelts_give": {
+   "start": "n1",
+   "nodes": {
+    "n1": {
+     "speaker": "farmer",
+     "text": "blockclover.prelude.dlg.er_pelts.give"
+    }
+   }
+  },
+  "er_tatoes_take": {
+   "start": "n1",
+   "nodes": {
+    "n1": {
+     "speaker": "aruru",
+     "text": "blockclover.prelude.dlg.er_tatoes.take"
+    }
+   }
+  },
+  "er_tatoes_give": {
+   "start": "n1",
+   "nodes": {
+    "n1": {
+     "speaker": "aruru",
+     "text": "blockclover.prelude.dlg.er_tatoes.give"
+    }
+   }
+  },
+  "er_carrots_take": {
+   "start": "n1",
+   "nodes": {
+    "n1": {
+     "speaker": "nash",
+     "text": "blockclover.prelude.dlg.er_carrots.take"
+    }
+   }
+  },
+  "er_carrots_give": {
+   "start": "n1",
+   "nodes": {
+    "n1": {
+     "speaker": "nash",
+     "text": "blockclover.prelude.dlg.er_carrots.give"
+    }
+   }
+  },
+  "er_wheat_take": {
+   "start": "n1",
+   "nodes": {
+    "n1": {
+     "speaker": "recca",
+     "text": "blockclover.prelude.dlg.er_wheat.take"
+    }
+   }
+  },
+  "er_wheat_give": {
+   "start": "n1",
+   "nodes": {
+    "n1": {
+     "speaker": "recca",
+     "text": "blockclover.prelude.dlg.er_wheat.give"
+    }
+   }
+  },
+  "er_tempura_take": {
+   "start": "n1",
+   "nodes": {
+    "n1": {
+     "speaker": "nash",
+     "text": "blockclover.prelude.dlg.er_tempura.take"
+    }
+   }
+  },
+  "er_tempura_give": {
+   "start": "n1",
+   "nodes": {
+    "n1": {
+     "speaker": "nash",
+     "text": "blockclover.prelude.dlg.er_tempura.give"
+    }
+   }
+  },
+  "er_stew_take": {
+   "start": "n1",
+   "nodes": {
+    "n1": {
+     "speaker": "aruru",
+     "text": "blockclover.prelude.dlg.er_stew.take"
+    }
+   }
+  },
+  "er_stew_give": {
+   "start": "n1",
+   "nodes": {
+    "n1": {
+     "speaker": "aruru",
+     "text": "blockclover.prelude.dlg.er_stew.give"
+    }
+   }
+  },
+  "er_firewood_take": {
+   "start": "n1",
+   "nodes": {
+    "n1": {
+     "speaker": "recca",
+     "text": "blockclover.prelude.dlg.er_firewood.take"
+    }
+   }
+  },
+  "er_firewood_give": {
+   "start": "n1",
+   "nodes": {
+    "n1": {
+     "speaker": "recca",
+     "text": "blockclover.prelude.dlg.er_firewood.give"
+    }
+   }
+  },
+  "er_practice_take": {
+   "start": "n1",
+   "nodes": {
+    "n1": {
+     "speaker": "nash",
+     "text": "blockclover.prelude.dlg.er_practice.take"
+    }
+   }
+  },
+  "er_practice_give": {
+   "start": "n1",
+   "nodes": {
+    "n1": {
+     "speaker": "nash",
+     "text": "blockclover.prelude.dlg.er_practice.give"
+    }
+   }
+  },
+  "m4_nash_top": {
+   "start": "n1",
+   "nodes": {
+    "n1": {
+     "speaker": "nash",
+     "text": "blockclover.prelude.dlg.m4_nash_top.n1",
+     "alt": [
+      {
+       "if": [
+        {
+         "type": "flag",
+         "flag": "prelude.race.beat"
+        }
+       ],
+       "text": "blockclover.prelude.dlg.m4_nash_top.n1.won"
+      }
+     ],
+     "next": "n2"
+    },
+    "n2": {
+     "speaker": "nash",
+     "text": "blockclover.prelude.dlg.m4_nash_top.n2",
+     "alt": [
+      {
+       "if": [
+        {
+         "type": "flag",
+         "flag": "prelude.race.beat"
+        }
+       ],
+       "text": "blockclover.prelude.dlg.m4_nash_top.n2.won"
+      }
+     ],
+     "next": "n3"
+    },
+    "n3": {
+     "speaker": "nash",
+     "text": "blockclover.prelude.dlg.m4_nash_top.n3"
+    }
+   }
+  },
+  "m4_lily": {
+   "start": "n1",
+   "nodes": {
+    "n1": {
+     "speaker": "lily",
+     "text": "blockclover.prelude.dlg.m4_lily.n1",
+     "next": "n2"
+    },
+    "n2": {
+     "speaker": "lily",
+     "text": "blockclover.prelude.dlg.m4_lily.n2",
+     "alt": [
+      {
+       "if": [
+        {
+         "type": "flag",
+         "flag": "grimoire.anti_magic"
+        }
+       ],
+       "text": "blockclover.prelude.dlg.m4_lily.n2.anti"
+      },
+      {
+       "if": [
+        {
+         "type": "flag",
+         "flag": "grimoire.book.mimosa"
+        }
+       ],
+       "text": "blockclover.prelude.dlg.m4_lily.n2.mimosa"
+      },
+      {
+       "if": [
+        {
+         "type": "flag",
+         "flag": "grimoire.book.heath"
+        }
+       ],
+       "text": "blockclover.prelude.dlg.m4_lily.n2.heath"
+      },
+      {
+       "if": [
+        {
+         "type": "flag",
+         "flag": "grimoire.book.lotus"
+        }
+       ],
+       "text": "blockclover.prelude.dlg.m4_lily.n2.lotus"
+      },
+      {
+       "if": [
+        {
+         "type": "flag",
+         "flag": "grimoire.book.revchi"
+        }
+       ],
+       "text": "blockclover.prelude.dlg.m4_lily.n2.revchi"
+      }
+     ],
+     "next": "n3"
+    },
+    "n3": {
+     "speaker": "lily",
+     "text": "blockclover.prelude.dlg.m4_lily.n3",
+     "alt": [
+      {
+       "if": [
+        {
+         "type": "flag",
+         "flag": "grimoire.anti_magic"
+        }
+       ],
+       "text": "blockclover.prelude.dlg.m4_lily.n3.anti"
+      }
+     ],
+     "next": "n4"
+    },
+    "n4": {
+     "speaker": "lily",
+     "text": "blockclover.prelude.dlg.m4_lily.n4"
+    }
+   }
+  },
+  "m6_drouot": {
+   "start": "n1",
+   "nodes": {
+    "n1": {
+     "speaker": "drouot",
+     "text": "blockclover.prelude.dlg.m6_drouot.n1",
+     "next": "n2",
+     "alt": [
+      {
+       "if": [
+        {
+         "type": "flag",
+         "flag": "grimoire.five_leaf"
+        }
+       ],
+       "text": "blockclover.prelude.dlg.m6_drouot.n1.five_leaf"
+      },
+      {
+       "if": [
+        {
+         "type": "flag",
+         "flag": "grimoire.anti_magic"
+        }
+       ],
+       "text": "blockclover.prelude.dlg.m6_drouot.n1.five_leaf"
+      },
+      {
+       "if": [
+        {
+         "type": "flag",
+         "flag": "grimoire.book.asta"
+        }
+       ],
+       "text": "blockclover.prelude.dlg.m6_drouot.n1.five_leaf"
+      },
+      {
+       "if": [
+        {
+         "type": "flag",
+         "flag": "grimoire.four_leaf"
+        }
+       ],
+       "text": "blockclover.prelude.dlg.m6_drouot.n1.four_leaf"
+      },
+      {
+       "if": [
+        {
+         "type": "flag",
+         "flag": "grimoire.book.yuno"
+        }
+       ],
+       "text": "blockclover.prelude.dlg.m6_drouot.n1.four_leaf"
+      }
+     ]
+    },
+    "n2": {
+     "speaker": "drouot",
+     "text": "blockclover.prelude.dlg.m6_drouot.n2",
+     "alt": [
+      {
+       "if": [
+        {
+         "type": "flag",
+         "flag": "grimoire.five_leaf"
+        }
+       ],
+       "text": "blockclover.prelude.dlg.m6_drouot.n2.five_leaf"
+      },
+      {
+       "if": [
+        {
+         "type": "flag",
+         "flag": "grimoire.anti_magic"
+        }
+       ],
+       "text": "blockclover.prelude.dlg.m6_drouot.n2.five_leaf"
+      },
+      {
+       "if": [
+        {
+         "type": "flag",
+         "flag": "grimoire.book.asta"
+        }
+       ],
+       "text": "blockclover.prelude.dlg.m6_drouot.n2.five_leaf"
+      },
+      {
+       "if": [
+        {
+         "type": "flag",
+         "flag": "grimoire.four_leaf"
+        }
+       ],
+       "text": "blockclover.prelude.dlg.m6_drouot.n2.four_leaf"
+      },
+      {
+       "if": [
+        {
+         "type": "flag",
+         "flag": "grimoire.book.yuno"
+        }
+       ],
+       "text": "blockclover.prelude.dlg.m6_drouot.n2.four_leaf"
+      }
+     ]
+    }
+   }
+  },
+  "m7_after_asta": {
+   "start": "n1",
+   "nodes": {
+    "n1": {
+     "speaker": "asta",
+     "text": "blockclover.prelude.dlg.m7_after_asta.n1"
+    }
+   }
+  },
+  "m7_after_yuno": {
+   "start": "n1",
+   "nodes": {
+    "n1": {
+     "speaker": "yuno",
+     "text": "blockclover.prelude.dlg.m7_after_yuno.n1"
+    }
+   }
+  },
+  "m7_lily": {
+   "start": "n1",
+   "nodes": {
+    "n1": {
+     "speaker": "lily",
+     "text": "blockclover.prelude.dlg.m7_lily.n1",
+     "next": "n2"
+    },
+    "n2": {
+     "speaker": "lily",
+     "text": "blockclover.prelude.dlg.m7_lily.n2"
+    }
+   }
+  },
+  "m1_lily": {
+   "start": "n1",
+   "nodes": {
+    "n1": {
+     "speaker": "lily",
+     "text": "blockclover.prelude.dlg.m1_lily.n1",
+     "next": "n1b"
+    },
+    "n1b": {
+     "speaker": "lily",
+     "text": "blockclover.prelude.dlg.m1_lily.n1b",
+     "next": "n2"
+    },
+    "n2": {
+     "speaker": "lily",
+     "text": "blockclover.prelude.dlg.m1_lily.n2"
+    }
+   }
+  },
+  "m1_orsi": {
+   "start": "n1",
+   "nodes": {
+    "n1": {
+     "speaker": "orsi",
+     "text": "blockclover.prelude.dlg.m1_orsi.n1",
+     "next": "n2"
+    },
+    "n2": {
+     "speaker": "orsi",
+     "text": "blockclover.prelude.dlg.m1_orsi.n2",
+     "next": "n3"
+    },
+    "n3": {
+     "speaker": "orsi",
+     "text": "blockclover.prelude.dlg.m1_orsi.n3",
+     "next": "n4"
+    },
+    "n4": {
+     "speaker": "orsi",
+     "text": "blockclover.prelude.dlg.m1_orsi.n4",
+     "next": "n5"
+    },
+    "n5": {
+     "speaker": "orsi",
+     "text": "blockclover.prelude.dlg.m1_orsi.n5",
+     "replies": [
+      {
+       "text": "blockclover.prelude.dlg.m1_orsi.r1",
+       "next": "r1_6"
+      },
+      {
+       "text": "blockclover.prelude.dlg.m1_orsi.r2",
+       "next": "r2_8"
+      }
+     ]
+    },
+    "r1_6": {
+     "speaker": "orsi",
+     "text": "blockclover.prelude.dlg.m1_orsi.r1_6",
+     "next": "r1_7"
+    },
+    "r1_7": {
+     "speaker": "orsi",
+     "text": "blockclover.prelude.dlg.m1_orsi.r1_7"
+    },
+    "r2_8": {
+     "speaker": "orsi",
+     "text": "blockclover.prelude.dlg.m1_orsi.r2_8"
+    }
+   }
+  },
+  "m2_recca": {
+   "start": "n1",
+   "nodes": {
+    "n1": {
+     "speaker": "recca",
+     "text": "blockclover.prelude.dlg.m2_recca.n1",
+     "next": "n2"
+    },
+    "n2": {
+     "speaker": "recca",
+     "text": "blockclover.prelude.dlg.m2_recca.n2",
+     "next": "n3"
+    },
+    "n3": {
+     "speaker": "recca",
+     "text": "blockclover.prelude.dlg.m2_recca.n3"
+    }
+   }
+  },
+  "m3_lily": {
+   "start": "n1",
+   "nodes": {
+    "n1": {
+     "speaker": "lily",
+     "text": "blockclover.prelude.dlg.m3_lily.n1",
+     "next": "n2"
+    },
+    "n2": {
+     "speaker": "lily",
+     "text": "blockclover.prelude.dlg.m3_lily.n2"
+    }
+   }
+  },
+  "m3_nash": {
+   "start": "n1",
+   "nodes": {
+    "n1": {
+     "speaker": "nash",
+     "text": "blockclover.prelude.dlg.m3_nash.n1"
+    }
+   }
+  },
+  "m3_hollo": {
+   "start": "n1",
+   "nodes": {
+    "n1": {
+     "speaker": "hollo",
+     "text": "blockclover.prelude.dlg.m3_hollo.n1"
+    }
+   }
+  },
+  "m4_orsi": {
+   "start": "n1",
+   "nodes": {
+    "n1": {
+     "speaker": "orsi",
+     "text": "blockclover.prelude.dlg.m4_orsi.n1",
+     "next": "n2"
+    },
+    "n2": {
+     "speaker": "orsi",
+     "text": "blockclover.prelude.dlg.m4_orsi.n2",
+     "next": "n3"
+    },
+    "n3": {
+     "speaker": "orsi",
+     "text": "blockclover.prelude.dlg.m4_orsi.n3"
+    }
+   }
+  },
+  "m4_nash": {
+   "start": "n1",
+   "nodes": {
+    "n1": {
+     "speaker": "nash",
+     "text": "blockclover.prelude.dlg.m4_nash.n1",
+     "alt": [
+      {
+       "if": [
+        {
+         "type": "flag",
+         "flag": "prelude.race.again"
+        }
+       ],
+       "text": "blockclover.prelude.dlg.m4_nash.again"
+      }
+     ],
+     "next": "n2"
+    },
+    "n2": {
+     "speaker": "nash",
+     "text": "blockclover.prelude.dlg.m4_nash.n2"
+    }
+   }
+  },
+  "m5_orsi": {
+   "start": "n1",
+   "nodes": {
+    "n1": {
+     "speaker": "orsi",
+     "text": "blockclover.prelude.dlg.m5_orsi.n1",
+     "next": "n2"
+    },
+    "n2": {
+     "speaker": "orsi",
+     "text": "blockclover.prelude.dlg.m5_orsi.n2"
+    }
+   }
+  },
+  "m5_asta": {
+   "start": "n1",
+   "nodes": {
+    "n1": {
+     "speaker": "asta",
+     "text": "blockclover.prelude.dlg.m5_asta.n1",
+     "replies": [
+      {
+       "text": "blockclover.prelude.dlg.m5_asta.r1",
+       "next": "r1_2"
+      },
+      {
+       "text": "blockclover.prelude.dlg.m5_asta.r2",
+       "next": "r2_3"
+      }
+     ]
+    },
+    "r1_2": {
+     "speaker": "asta",
+     "text": "blockclover.prelude.dlg.m5_asta.r1_2"
+    },
+    "r2_3": {
+     "speaker": "asta",
+     "text": "blockclover.prelude.dlg.m5_asta.r2_3"
+    }
+   }
+  },
+  "m5_yuno": {
+   "start": "n1",
+   "nodes": {
+    "n1": {
+     "speaker": "yuno",
+     "text": "blockclover.prelude.dlg.m5_yuno.n1",
+     "next": "n2"
+    },
+    "n2": {
+     "speaker": "yuno",
+     "text": "blockclover.prelude.dlg.m5_yuno.n2"
+    }
+   }
+  },
+  "apr_lily": {
+   "start": "n1",
+   "nodes": {
+    "n1": {
+     "speaker": "lily",
+     "text": "blockclover.prelude.dlg.apr_lily.n1",
+     "next": "n2"
+    },
+    "n2": {
+     "speaker": "lily",
+     "text": "blockclover.prelude.dlg.apr_lily.n2"
+    }
+   }
+  },
+  "apr_laundry_lily": {
+   "start": "n1",
+   "nodes": {
+    "n1": {
+     "speaker": "lily",
+     "text": "blockclover.prelude.dlg.apr_laundry_lily.n1"
+    }
+   }
+  },
+  "apr_laundry_yuno": {
+   "start": "n1",
+   "nodes": {
+    "n1": {
+     "speaker": "yuno",
+     "text": "blockclover.prelude.dlg.apr_laundry_yuno.n1",
+     "next": "n2"
+    },
+    "n2": {
+     "speaker": "yuno",
+     "text": "blockclover.prelude.dlg.apr_laundry_yuno.n2"
+    }
+   }
+  },
+  "hollo_idle": {
+   "start": "n1",
+   "nodes": {
+    "n1": {
+     "speaker": "hollo",
+     "text": "blockclover.prelude.dlg.hollo_idle.n1",
+     "replies": [
+      {
+       "text": "blockclover.prelude.dlg.hollo_idle.r1",
+       "if": [
+        {
+         "type": "monthAtLeast",
+         "month": "april"
+        },
+        {
+         "type": "questNotStarted",
+         "quest": "prelude/apr_bell_key"
+        }
+       ],
+       "do": [
+        {
+         "type": "discover",
+         "quest": "prelude/apr_bell_key"
+        }
+       ],
+       "next": "r1_2"
+      },
+      {
+       "text": "blockclover.prelude.dlg.hollo_idle.r2"
+      }
+     ]
+    },
+    "r1_2": {
+     "speaker": "hollo",
+     "text": "blockclover.prelude.dlg.hollo_idle.r1_2"
+    }
+   }
+  },
+  "h_bell_hollo": {
+   "start": "n1",
+   "nodes": {
+    "n1": {
+     "speaker": "hollo",
+     "text": "blockclover.prelude.dlg.h_bell_hollo.n1",
+     "next": "n2"
+    },
+    "n2": {
+     "speaker": "hollo",
+     "text": "blockclover.prelude.dlg.h_bell_hollo.n2"
+    }
+   }
+  },
+  "may_nash": {
+   "start": "n1",
+   "nodes": {
+    "n1": {
+     "speaker": "nash",
+     "text": "blockclover.prelude.dlg.may_nash.n1",
+     "next": "n2"
+    },
+    "n2": {
+     "speaker": "recca",
+     "text": "blockclover.prelude.dlg.may_nash.n2"
+    }
+   }
+  },
+  "may_chores_recca": {
+   "start": "n1",
+   "nodes": {
+    "n1": {
+     "speaker": "recca",
+     "text": "blockclover.prelude.dlg.may_chores_recca.n1",
+     "next": "n2"
+    },
+    "n2": {
+     "speaker": "recca",
+     "text": "blockclover.prelude.dlg.may_chores_recca.n2"
+    }
+   }
+  },
+  "jun_lily": {
+   "start": "n1",
+   "nodes": {
+    "n1": {
+     "speaker": "lily",
+     "text": "blockclover.prelude.dlg.jun_lily.n1",
+     "next": "n2"
+    },
+    "n2": {
+     "speaker": "lily",
+     "text": "blockclover.prelude.dlg.jun_lily.n2"
+    }
+   }
+  },
+  "jun_farmer": {
+   "start": "n1",
+   "nodes": {
+    "n1": {
+     "speaker": "farmer",
+     "text": "blockclover.prelude.dlg.jun_farmer.n1",
+     "next": "n2"
+    },
+    "n2": {
+     "speaker": "farmer",
+     "text": "blockclover.prelude.dlg.jun_farmer.n2"
+    }
+   }
+  },
+  "jun_aruru": {
+   "start": "n1",
+   "nodes": {
+    "n1": {
+     "speaker": "aruru",
+     "text": "blockclover.prelude.dlg.jun_aruru.n1",
+     "next": "n2"
+    },
+    "n2": {
+     "speaker": "aruru",
+     "text": "blockclover.prelude.dlg.jun_aruru.n2"
+    }
+   }
+  },
+  "jul_orsi": {
+   "start": "n1",
+   "nodes": {
+    "n1": {
+     "speaker": "orsi",
+     "text": "blockclover.prelude.dlg.jul_orsi.n1",
+     "next": "n2"
+    },
+    "n2": {
+     "speaker": "orsi",
+     "text": "blockclover.prelude.dlg.jul_orsi.n2"
+    }
+   }
+  },
+  "jul_yuno": {
+   "start": "n1",
+   "nodes": {
+    "n1": {
+     "speaker": "yuno",
+     "text": "blockclover.prelude.dlg.jul_yuno.n1",
+     "next": "n2"
+    },
+    "n2": {
+     "speaker": "yuno",
+     "text": "blockclover.prelude.dlg.jul_yuno.n2"
+    }
+   }
+  },
+  "jul_farmer": {
+   "start": "n1",
+   "nodes": {
+    "n1": {
+     "speaker": "farmer",
+     "text": "blockclover.prelude.dlg.jul_farmer.n1",
+     "next": "n2"
+    },
+    "n2": {
+     "speaker": "farmer",
+     "text": "blockclover.prelude.dlg.jul_farmer.n2"
+    }
+   }
+  },
+  "aug_asta": {
+   "start": "n1",
+   "nodes": {
+    "n1": {
+     "speaker": "asta",
+     "text": "blockclover.prelude.dlg.aug_asta.n1",
+     "next": "n2"
+    },
+    "n2": {
+     "speaker": "asta",
+     "text": "blockclover.prelude.dlg.aug_asta.n2"
+    }
+   }
+  },
+  "aug_yuno": {
+   "start": "n1",
+   "nodes": {
+    "n1": {
+     "speaker": "yuno",
+     "text": "blockclover.prelude.dlg.aug_yuno.n1"
+    }
+   }
+  },
+  "aug_hollo": {
+   "start": "n1",
+   "nodes": {
+    "n1": {
+     "speaker": "hollo",
+     "text": "blockclover.prelude.dlg.aug_hollo.n1"
+    }
+   }
+  },
+  "aug_merchant": {
+   "start": "n1",
+   "nodes": {
+    "n1": {
+     "speaker": "merchant",
+     "text": "blockclover.prelude.dlg.aug_merchant.n1"
+    }
+   }
+  },
+  "sep_drouot": {
+   "start": "n1",
+   "nodes": {
+    "n1": {
+     "speaker": "drouot",
+     "text": "blockclover.prelude.dlg.sep_drouot.n1",
+     "next": "n2",
+     "alt": [
+      {
+       "if": [
+        {
+         "type": "flag",
+         "flag": "grimoire.five_leaf"
+        }
+       ],
+       "text": "blockclover.prelude.dlg.sep_drouot.n1.five_leaf"
+      },
+      {
+       "if": [
+        {
+         "type": "flag",
+         "flag": "grimoire.anti_magic"
+        }
+       ],
+       "text": "blockclover.prelude.dlg.sep_drouot.n1.five_leaf"
+      },
+      {
+       "if": [
+        {
+         "type": "flag",
+         "flag": "grimoire.book.asta"
+        }
+       ],
+       "text": "blockclover.prelude.dlg.sep_drouot.n1.five_leaf"
+      },
+      {
+       "if": [
+        {
+         "type": "flag",
+         "flag": "grimoire.four_leaf"
+        }
+       ],
+       "text": "blockclover.prelude.dlg.sep_drouot.n1.four_leaf"
+      },
+      {
+       "if": [
+        {
+         "type": "flag",
+         "flag": "grimoire.book.yuno"
+        }
+       ],
+       "text": "blockclover.prelude.dlg.sep_drouot.n1.four_leaf"
+      }
+     ]
+    },
+    "n2": {
+     "speaker": "drouot",
+     "text": "blockclover.prelude.dlg.sep_drouot.n2",
+     "next": "n3"
+    },
+    "n3": {
+     "speaker": "drouot",
+     "text": "blockclover.prelude.dlg.sep_drouot.n3"
+    }
+   }
+  },
+  "sep_orsi": {
+   "start": "n1",
+   "nodes": {
+    "n1": {
+     "speaker": "orsi",
+     "text": "blockclover.prelude.dlg.sep_orsi.n1",
+     "next": "n2"
+    },
+    "n2": {
+     "speaker": "orsi",
+     "text": "blockclover.prelude.dlg.sep_orsi.n2"
+    }
+   }
+  },
+  "sep_lily": {
+   "start": "n1",
+   "nodes": {
+    "n1": {
+     "speaker": "lily",
+     "text": "blockclover.prelude.dlg.sep_lily.n1",
+     "next": "n2"
+    },
+    "n2": {
+     "speaker": "lily",
+     "text": "blockclover.prelude.dlg.sep_lily.n2"
+    }
+   }
+  },
+  "bye_nash": {
+   "start": "n1",
+   "nodes": {
+    "n1": {
+     "speaker": "nash",
+     "text": "blockclover.prelude.dlg.bye_nash.n1"
+    }
+   }
+  },
+  "bye_recca": {
+   "start": "n1",
+   "nodes": {
+    "n1": {
+     "speaker": "recca",
+     "text": "blockclover.prelude.dlg.bye_recca.n1"
+    }
+   }
+  },
+  "bye_hollo": {
+   "start": "n1",
+   "nodes": {
+    "n1": {
+     "speaker": "hollo",
+     "text": "blockclover.prelude.dlg.bye_hollo.n1"
+    }
+   }
+  },
+  "bye_aruru": {
+   "start": "n1",
+   "nodes": {
+    "n1": {
+     "speaker": "aruru",
+     "text": "blockclover.prelude.dlg.bye_aruru.n1"
+    }
+   }
+  },
+  "ev_child": {
+   "start": "n1",
+   "nodes": {
+    "n1": {
+     "speaker": "child",
+     "text": "blockclover.prelude.dlg.ev_child.n1",
+     "replies": [
+      {
+       "text": "blockclover.prelude.dlg.ev_child.r1"
+      }
+     ]
+    }
+   }
+  },
+  "ev_merchant": {
+   "start": "n1",
+   "nodes": {
+    "n1": {
+     "speaker": "merchant",
+     "text": "blockclover.prelude.dlg.ev_merchant.n1",
+     "replies": [
+      {
+       "text": "blockclover.prelude.dlg.ev_merchant.r_accept",
+       "next": "n2"
+      },
+      {
+       "text": "blockclover.prelude.may.reply.later",
+       "decline": true
+      }
+     ]
+    },
+    "n2": {
+     "speaker": "merchant",
+     "text": "blockclover.prelude.dlg.ev_merchant.n2"
+    }
+   }
+  },
+  "ev_knight": {
+   "start": "n1",
+   "nodes": {
+    "n1": {
+     "speaker": "knight",
+     "text": "blockclover.prelude.dlg.ev_knight.n1",
+     "replies": [
+      {
+       "text": "blockclover.prelude.dlg.ev_knight.r_accept",
+       "next": "n2"
+      },
+      {
+       "text": "blockclover.prelude.may.reply.later",
+       "decline": true
+      }
+     ]
+    },
+    "n2": {
+     "speaker": "knight",
+     "text": "blockclover.prelude.dlg.ev_knight.n2"
+    }
+   }
+  },
+  "lily_idle": {
+   "start": "n1",
+   "nodes": {
+    "n1": {
+     "speaker": "lily",
+     "text": "blockclover.prelude.dlg.lily_idle.n1"
+    }
+   }
+  },
+  "orsi_idle": {
+   "start": "n1",
+   "nodes": {
+    "n1": {
+     "speaker": "orsi",
+     "text": "blockclover.prelude.dlg.orsi_idle.n1"
+    }
+   }
+  },
+  "asta_idle": {
+   "start": "n1",
+   "nodes": {
+    "n1": {
+     "speaker": "asta",
+     "text": "blockclover.prelude.dlg.asta_idle.n1"
+    }
+   }
+  },
+  "yuno_idle": {
+   "start": "n1",
+   "nodes": {
+    "n1": {
+     "speaker": "yuno",
+     "text": "blockclover.prelude.dlg.yuno_idle.n1"
+    }
+   }
+  },
+  "nash_idle": {
+   "start": "n1",
+   "nodes": {
+    "n1": {
+     "speaker": "nash",
+     "text": "blockclover.prelude.dlg.nash_idle.n1",
+     "replies": [
+      {
+       "text": "blockclover.prelude.dlg.nash_idle.no"
+      },
+      {
+       "text": "blockclover.prelude.dlg.nash_idle.race",
+       "if": [
+        {
+         "type": "questDone",
+         "quest": "prelude/m4"
+        }
+       ],
+       "do": [
+        {
+         "type": "race"
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  "jun_clear": {
+   "start": "n1",
+   "nodes": {
+    "n1": {
+     "speaker": "farmer",
+     "text": "blockclover.prelude.dlg.jun_clear.n1"
+    }
+   }
+  },
+  "aug_lane_watch": {
+   "start": "n1",
+   "nodes": {
+    "n1": {
+     "speaker": "nash",
+     "text": "blockclover.prelude.dlg.aug_lane_watch.n1"
+    }
+   }
+  },
+  "sep_gate_patrol": {
+   "start": "n1",
+   "nodes": {
+    "n1": {
+     "speaker": "nash",
+     "text": "blockclover.prelude.dlg.sep_gate_patrol.n1"
+    }
+   }
+  },
+  "may_first_to_yield_offer": {
+   "start": "n1",
+   "nodes": {
+    "n1": {
+     "speaker": "asta",
+     "text": "blockclover.prelude.q.may_first_to_yield.offer_line",
+     "replies": [
+      {
+       "text": "blockclover.prelude.q.may_first_to_yield.offer_accept"
+      },
+      {
+       "text": "blockclover.prelude.may.reply.later",
+       "decline": true
+      }
+     ]
+    }
+   }
+  },
+  "may_first_to_yield_return": {
+   "start": "n1",
+   "nodes": {
+    "n1": {
+     "speaker": "asta",
+     "text": "blockclover.prelude.q.may_first_to_yield.return_line"
+    }
+   }
+  },
+  "may_west_fence_offer": {
+   "start": "n1",
+   "nodes": {
+    "n1": {
+     "speaker": "farmer",
+     "text": "blockclover.prelude.dlg.may_west_fence_offer.n1",
+     "replies": [
+      {
+       "text": "blockclover.prelude.dlg.may_west_fence_offer.n1.accept"
+      },
+      {
+       "text": "blockclover.prelude.may.reply.later",
+       "decline": true
+      }
+     ]
+    }
+   }
+  },
+  "may_west_fence_return": {
+   "start": "n1",
+   "nodes": {
+    "n1": {
+     "speaker": "farmer",
+     "text": "blockclover.prelude.dlg.may_west_fence_return.n1"
+    }
+   }
+  },
+  "jun_tower_road_offer": {
+   "start": "n1",
+   "nodes": {
+    "n1": {
+     "speaker": "merchant",
+     "text": "blockclover.prelude.q.jun_tower_road.offer_line",
+     "replies": [
+      {
+       "text": "blockclover.prelude.q.jun_tower_road.offer_accept"
+      },
+      {
+       "text": "blockclover.prelude.may.reply.later",
+       "decline": true
+      }
+     ]
+    }
+   }
+  },
+  "jun_tower_road_report": {
+   "start": "n1",
+   "nodes": {
+    "n1": {
+     "speaker": "merchant",
+     "text": "blockclover.prelude.q.jun_tower_road.report_line"
+    }
+   }
+  },
+  "jul_pouch_offer": {
+   "start": "n1",
+   "nodes": {
+    "n1": {
+     "speaker": "hollo",
+     "text": "blockclover.prelude.dlg.jul_pouch_offer",
+     "replies": [
+      {
+       "text": "blockclover.prelude.dlg.jul_pouch_offer.accept"
+      },
+      {
+       "text": "blockclover.prelude.season.later",
+       "decline": true
+      }
+     ]
+    }
+   }
+  },
+  "jul_pouch_report": {
+   "start": "n1",
+   "nodes": {
+    "n1": {
+     "speaker": "hollo",
+     "text": "blockclover.prelude.dlg.jul_pouch_report"
+    }
+   }
+  },
+  "sep_trial_brief": {
+   "start": "n1",
+   "nodes": {
+    "n1": {
+     "speaker": "drouot",
+     "text": "blockclover.prelude.q.sep_final_trial.brief_line"
+    }
+   }
+  },
+  "sep_trial_meet": {
+   "start": "n1",
+   "nodes": {
+    "n1": {
+     "speaker": "knight",
+     "text": "blockclover.prelude.q.sep_final_trial.meet_line"
+    }
+   }
+  },
+  "sep_trial_verdict": {
+   "start": "n1",
+   "nodes": {
+    "n1": {
+     "speaker": "knight",
+     "text": "blockclover.prelude.q.sep_final_trial.verdict_line"
+    }
+   }
+  },
+  "apr_water_report": {
+   "start": "n1",
+   "nodes": {
+    "n1": {
+     "speaker": "lily",
+     "text": "blockclover.prelude.q.apr_water.report_line"
+    }
+   }
+  },
+  "may_mark_s1": {
+   "start": "n1",
+   "nodes": {
+    "n1": {
+     "speaker": "nash",
+     "text": "blockclover.prelude.q.may_mark.s1_line"
+    }
+   }
+  },
+  "may_mark_report": {
+   "start": "n1",
+   "nodes": {
+    "n1": {
+     "speaker": "nash",
+     "text": "blockclover.prelude.q.may_mark.report_line"
+    }
+   }
+  },
+  "may_waybill_s1": {
+   "start": "n1",
+   "nodes": {
+    "n1": {
+     "speaker": "merchant",
+     "text": "blockclover.prelude.q.may_waybill.s1_line",
+     "replies": [
+      {
+       "text": "blockclover.prelude.q.may_waybill.s1_accept",
+       "if": [
+        {
+         "type": "notFlag",
+         "flag": "hage.field.waybill"
+        }
+       ]
+      },
+      {
+       "text": "blockclover.prelude.q.may_waybill.s1_banked_reply",
+       "if": [
+        {
+         "type": "flag",
+         "flag": "hage.field.waybill"
+        }
+       ],
+       "next": "n2_banked"
+      },
+      {
+       "text": "blockclover.prelude.may.reply.later",
+       "decline": true
+      }
+     ]
+    },
+    "n2_banked": {
+     "speaker": "merchant",
+     "text": "blockclover.prelude.q.may_waybill.s1_banked_ack"
+    }
+   }
+  },
+  "may_waybill_report": {
+   "start": "n1",
+   "nodes": {
+    "n1": {
+     "speaker": "merchant",
+     "text": "blockclover.prelude.q.may_waybill.report_line"
+    }
+   }
+  },
+  "jun_fence_prowler_s1": {
+   "start": "n1",
+   "nodes": {
+    "n1": {
+     "speaker": "farmer",
+     "text": "blockclover.prelude.q.jun_fence_prowler.s1_line",
+     "replies": [
+      {
+       "text": "blockclover.prelude.q.jun_fence_prowler.s1_accept",
+       "if": [
+        {
+         "type": "notFlag",
+         "flag": "hage.field.prowler"
+        }
+       ]
+      },
+      {
+       "text": "blockclover.prelude.q.jun_fence_prowler.s1_banked_reply",
+       "if": [
+        {
+         "type": "flag",
+         "flag": "hage.field.prowler"
+        }
+       ],
+       "next": "n2_banked"
+      },
+      {
+       "text": "blockclover.prelude.may.reply.later",
+       "decline": true
+      }
+     ]
+    },
+    "n2_banked": {
+     "speaker": "farmer",
+     "text": "blockclover.prelude.q.jun_fence_prowler.s1_banked_ack"
+    }
+   }
+  },
+  "jun_fence_prowler_s3": {
+   "start": "n1",
+   "nodes": {
+    "n1": {
+     "speaker": "farmer",
+     "text": "blockclover.prelude.q.jun_fence_prowler.s3_line"
+    }
+   }
+  },
+  "jul_ridge_pack_offer": {
+   "start": "n1",
+   "nodes": {
+    "n1": {
+     "speaker": "farmer",
+     "text": "blockclover.prelude.q.jul_ridge_pack.offer_line",
+     "replies": [
+      {
+       "text": "blockclover.prelude.q.jul_ridge_pack.offer_accept",
+       "if": [
+        {
+         "type": "notFlag",
+         "flag": "hage.field.ridge"
+        }
+       ]
+      },
+      {
+       "text": "blockclover.prelude.q.jul_ridge_pack.offer_banked_reply",
+       "if": [
+        {
+         "type": "flag",
+         "flag": "hage.field.ridge"
+        }
+       ],
+       "next": "n2_banked"
+      },
+      {
+       "text": "blockclover.prelude.may.reply.later",
+       "decline": true
+      }
+     ]
+    },
+    "n2_banked": {
+     "speaker": "farmer",
+     "text": "blockclover.prelude.q.jul_ridge_pack.offer_banked_ack"
+    }
+   }
+  },
+  "jul_ridge_pack_return": {
+   "start": "n1",
+   "nodes": {
+    "n1": {
+     "speaker": "farmer",
+     "text": "blockclover.prelude.q.jul_ridge_pack.return_line"
+    }
+   }
+  },
+  "jul_yuno_practice_offer": {
+   "start": "n1",
+   "nodes": {
+    "n1": {
+     "speaker": "yuno",
+     "text": "blockclover.prelude.q.jul_yuno_practice.offer_line",
+     "replies": [
+      {
+       "text": "blockclover.prelude.q.jul_yuno_practice.offer_accept"
+      },
+      {
+       "text": "blockclover.prelude.may.reply.later",
+       "decline": true
+      }
+     ]
+    }
+   }
+  },
+  "jul_yuno_practice_return": {
+   "start": "n1",
+   "nodes": {
+    "n1": {
+     "speaker": "yuno",
+     "text": "blockclover.prelude.q.jul_yuno_practice.return_line"
+    }
+   }
+  },
+  "jul_cairn_bobcat_report": {
+   "start": "n1",
+   "nodes": {
+    "n1": {
+     "speaker": "farmer",
+     "text": "blockclover.prelude.q.jul_cairn_bobcat.report_line"
+    }
+   }
+  },
+  "jul_matriarch_report": {
+   "start": "n1",
+   "nodes": {
+    "n1": {
+     "speaker": "farmer",
+     "text": "blockclover.prelude.q.jul_matriarch.report_line"
+    }
+   }
+  },
+  "apr_ridge_scouts_s1": {
+   "start": "n1",
+   "nodes": {
+    "n1": {
+     "speaker": "lily",
+     "text": "blockclover.prelude.q.apr_ridge_scouts.s1_line",
+     "replies": [
+      {
+       "text": "blockclover.prelude.q.apr_ridge_scouts.s1_accept"
+      },
+      {
+       "text": "blockclover.prelude.may.reply.later",
+       "decline": true
+      }
+     ]
+    }
+   }
+  },
+  "apr_ridge_scouts_report": {
+   "start": "n1",
+   "nodes": {
+    "n1": {
+     "speaker": "lily",
+     "text": "blockclover.prelude.q.apr_ridge_scouts.report_line"
+    }
+   }
+  },
+  "jun_grow_s1": {
+   "start": "n1",
+   "nodes": {
+    "n1": {
+     "speaker": "lily",
+     "text": "blockclover.prelude.q.jun_grow.s1_line"
+    }
+   }
+  },
+  "jun_grow_s2": {
+   "start": "n1",
+   "nodes": {
+    "n1": {
+     "speaker": "farmer",
+     "text": "blockclover.prelude.q.jun_grow.s2_line"
+    }
+   }
+  },
+  "jun_grow_report": {
+   "start": "n1",
+   "nodes": {
+    "n1": {
+     "speaker": "farmer",
+     "text": "blockclover.prelude.q.jun_grow.report_line"
+    }
+   }
+  },
+  "jun_whisper_report": {
+   "start": "n1",
+   "nodes": {
+    "n1": {
+     "speaker": "orsi",
+     "text": "blockclover.prelude.q.jun_whisper.report_line"
+    }
+   }
+  },
+  "jul_wolves_s1": {
+   "start": "n1",
+   "nodes": {
+    "n1": {
+     "speaker": "orsi",
+     "text": "blockclover.prelude.q.jul_wolves.s1_line"
+    }
+   }
+  },
+  "jul_wolves_s2": {
+   "start": "n1",
+   "nodes": {
+    "n1": {
+     "speaker": "yuno",
+     "text": "blockclover.prelude.q.jul_wolves.s2_line"
+    }
+   }
+  },
+  "jul_wolves_s7": {
+   "start": "n1",
+   "nodes": {
+    "n1": {
+     "speaker": "yuno",
+     "text": "blockclover.prelude.q.jul_wolves.s7_line"
+    }
+   }
+  },
+  "aug_skull_crypt_offer": {
+   "start": "n1",
+   "nodes": {
+    "n1": {
+     "speaker": "drouot",
+     "text": "blockclover.prelude.q.aug_skull_crypt.offer_line",
+     "replies": [
+      {
+       "text": "blockclover.prelude.q.aug_skull_crypt.offer_accept"
+      },
+      {
+       "text": "blockclover.prelude.may.reply.later",
+       "decline": true
+      }
+     ]
+    }
+   }
+  },
+  "aug_skull_crypt_report": {
+   "start": "n1",
+   "nodes": {
+    "n1": {
+     "speaker": "drouot",
+     "text": "blockclover.prelude.q.aug_skull_crypt.report_line"
+    }
+   }
+  },
+  "aug_stronghold_offer": {
+   "start": "n1",
+   "nodes": {
+    "n1": {
+     "speaker": "nash",
+     "text": "blockclover.prelude.q.aug_stronghold.offer_line",
+     "replies": [
+      {
+       "text": "blockclover.prelude.q.aug_stronghold.offer_accept"
+      },
+      {
+       "text": "blockclover.prelude.may.reply.later",
+       "decline": true
+      }
+     ]
+    }
+   }
+  },
+  "aug_stronghold_report": {
+   "start": "n1",
+   "nodes": {
+    "n1": {
+     "speaker": "nash",
+     "text": "blockclover.prelude.q.aug_stronghold.report_line"
+    }
+   }
+  }
+ },
+ "lang": {
+  "blockclover.prelude.place.orphanage": "",
+  "blockclover.prelude.place.church": "",
+  "blockclover.prelude.place.church_door": "",
+  "blockclover.prelude.place.stove": "",
+  "blockclover.prelude.place.fence": "",
+  "blockclover.prelude.place.bell_tower": "",
+  "blockclover.prelude.place.laundry": "",
+  "blockclover.prelude.place.yard": "",
+  "blockclover.prelude.place.yard_gate": "",
+  "blockclover.prelude.place.well": "",
+  "blockclover.prelude.place.square": "",
+  "blockclover.prelude.place.f_s1": "",
+  "blockclover.prelude.place.f_s2": "",
+  "blockclover.prelude.place.f_sv": "",
+  "blockclover.prelude.place.farmstead": "",
+  "blockclover.prelude.place.overlook": "",
+  "blockclover.prelude.place.tower_road": "",
+  "blockclover.prelude.place.lane": "",
+  "blockclover.prelude.place.tower_doors": "",
+  "blockclover.prelude.place.tower": "",
+  "blockclover.prelude.place.tower_cellar": "",
+  "blockclover.prelude.place.tower_roof": "",
+  "blockclover.prelude.place.skull": "",
+  "blockclover.prelude.place.rib_edge": "",
+  "blockclover.prelude.place.bandit_camp": "",
+  "blockclover.prelude.place.rib_forest": "",
+  "blockclover.prelude.place.east_gate": "",
+  "blockclover.prelude.period.morning": "",
+  "blockclover.prelude.period.afternoon": "",
+  "blockclover.prelude.period.evening": "",
+  "blockclover.prelude.period.night": "",
+  "blockclover.prelude.period.morning.when": "",
+  "blockclover.prelude.period.afternoon.when": "",
+  "blockclover.prelude.period.evening.when": "",
+  "blockclover.prelude.period.night.when": "",
+  "blockclover.prelude.npc.lily": "",
+  "blockclover.prelude.npc.lily.hint": "",
+  "blockclover.prelude.npc.orsi": "",
+  "blockclover.prelude.npc.orsi.hint": "",
+  "blockclover.prelude.npc.asta": "",
+  "blockclover.prelude.npc.asta.hint": "",
+  "blockclover.prelude.npc.yuno": "",
+  "blockclover.prelude.npc.yuno.hint": "",
+  "blockclover.prelude.npc.nash": "",
+  "blockclover.prelude.npc.nash.hint": "",
+  "blockclover.prelude.npc.recca": "",
+  "blockclover.prelude.npc.recca.hint": "",
+  "blockclover.prelude.npc.hollo": "",
+  "blockclover.prelude.npc.hollo.hint": "",
+  "blockclover.prelude.npc.aruru": "",
+  "blockclover.prelude.npc.aruru.hint": "",
+  "blockclover.prelude.npc.farmer": "",
+  "blockclover.prelude.npc.farmer.hint": "",
+  "blockclover.prelude.npc.drouot": "",
+  "blockclover.prelude.npc.drouot.hint": "",
+  "blockclover.prelude.npc.merchant": "",
+  "blockclover.prelude.npc.merchant.hint": "",
+  "blockclover.prelude.npc.knight": "",
+  "blockclover.prelude.npc.knight.hint": "",
+  "blockclover.prelude.npc.child": "",
+  "blockclover.prelude.npc.child.hint": "",
+  "blockclover.prelude.enemy.boar": "",
+  "blockclover.prelude.enemy.chain_bandit": "",
+  "blockclover.prelude.enemy.wolf": "",
+  "blockclover.prelude.enemy.bandit": "",
+  "blockclover.prelude.enemy.bandit_leader": "",
+  "blockclover.prelude.enemy.boar_matriarch": "",
+  "blockclover.prelude.drill.dummies": "",
+  "blockclover.prelude.drill.hill_loop": "",
+  "blockclover.prelude.drill.log_carry": "",
+  "blockclover.quest.tracker.progress.dummies": "",
+  "blockclover.quest.tracker.progress.log_carry": "",
+  "blockclover.quest.tracker.progress.cast_targets": "",
+  "blockclover.quest.tracker.progress.cast_range": "",
+  "blockclover.quest.tracker.progress.moving_target": "",
+  "blockclover.quest.tracker.progress.mana_rest": "",
+  "blockclover.quest.tracker.progress.scare_crows": "",
+  "blockclover.quest.tracker.progress.mana_storm": "",
+  "blockclover.quest.tracker.progress.spars": "",
+  "blockclover.quest.tracker.progress.boar_tusk": "",
+  "blockclover.quest.tracker.progress.wolf_pelt": "",
+  "blockclover.quest.tracker.progress.held": "",
+  "blockclover.quest.tracker.progress.kills": "",
+  "blockclover.quest.tracker.progress.crops": "",
+  "blockclover.quest.tracker.progress.cargo": "",
+  "blockclover.quest.tracker.progress.iron": "",
+  "blockclover.quest.tracker.progress.deer": "",
+  "blockclover.quest.tracker.progress.meat": "",
+  "blockclover.quest.tracker.progress.round": "",
+  "blockclover.quest.tracker.progress.total": "",
+  "blockclover.quest.drill_hint.repeat_fixed": "",
+  "blockclover.quest.drill_hint.repeat_swing": "",
+  "blockclover.quest.drill_hint.wrong_fixed": "",
+  "blockclover.quest.drill_hint.wrong_swing": "",
+  "blockclover.quest.drill_hint.too_close": "",
+  "blockclover.prelude.drill.cast_targets": "",
+  "blockclover.prelude.drill.mana_rest": "",
+  "blockclover.prelude.drill.cast_range": "",
+  "blockclover.prelude.drill.moving_target": "",
+  "blockclover.prelude.drill.spar_asta": "",
+  "blockclover.prelude.drill.spar_yuno": "",
+  "blockclover.prelude.drill.scare_crows": "",
+  "blockclover.prelude.drill.mana_storm": "",
+  "blockclover.prelude.crop.tato": "",
+  "blockclover.prelude.crop.tato.stock": "",
+  "blockclover.prelude.crop.tato.hint": "",
+  "blockclover.prelude.crop.wheat": "",
+  "blockclover.prelude.crop.wheat.stock": "",
+  "blockclover.prelude.crop.wheat.hint": "",
+  "blockclover.prelude.crop.carrot": "",
+  "blockclover.prelude.crop.carrot.stock": "",
+  "blockclover.prelude.crop.carrot.hint": "",
+  "blockclover.prelude.crop.moguro": "",
+  "blockclover.prelude.crop.moguro.stock": "",
+  "blockclover.prelude.crop.moguro.hint": "",
+  "blockclover.prelude.dish.tato_tempura": "",
+  "blockclover.prelude.dish.moguro_juice": "",
+  "blockclover.prelude.dish.stewed_tatoes": "",
+  "blockclover.prelude.dish.hearth_flatbread": "",
+  "blockclover.prelude.item.bell_pebble": "",
+  "blockclover.prelude.item.king_pebble": "",
+  "blockclover.prelude.item.drouot_quill": "",
+  "blockclover.prelude.item.starlit_page": "",
+  "blockclover.prelude.item.lily_charm": "",
+  "blockclover.prelude.item.orsi_bread": "",
+  "blockclover.prelude.item.asta_wrap": "",
+  "blockclover.prelude.item.yuno_feather": "",
+  "blockclover.prelude.dlg.m6_drouot.n1": "",
+  "blockclover.prelude.dlg.m6_drouot.n2": "",
+  "blockclover.prelude.dlg.m1_lily.n1": "",
+  "blockclover.prelude.dlg.m1_lily.n1b": "",
+  "blockclover.prelude.dlg.m1_lily.n2": "",
+  "blockclover.prelude.dlg.m1_orsi.n1": "",
+  "blockclover.prelude.dlg.m1_orsi.n2": "",
+  "blockclover.prelude.dlg.m1_orsi.n3": "",
+  "blockclover.prelude.dlg.m1_orsi.n4": "",
+  "blockclover.prelude.dlg.m1_orsi.n5": "",
+  "blockclover.prelude.dlg.m1_orsi.r1": "",
+  "blockclover.prelude.dlg.m1_orsi.r1_6": "",
+  "blockclover.prelude.dlg.m1_orsi.r1_7": "",
+  "blockclover.prelude.dlg.m1_orsi.r2": "",
+  "blockclover.prelude.dlg.m1_orsi.r2_8": "",
+  "blockclover.prelude.dlg.m2_recca.n1": "",
+  "blockclover.prelude.dlg.m2_recca.n2": "",
+  "blockclover.prelude.dlg.m2_recca.n3": "",
+  "blockclover.prelude.dlg.m3_lily.n1": "",
+  "blockclover.prelude.dlg.m3_lily.n2": "",
+  "blockclover.prelude.dlg.m3_nash.n1": "",
+  "blockclover.prelude.dlg.m3_hollo.n1": "",
+  "blockclover.prelude.dlg.m4_orsi.n1": "",
+  "blockclover.prelude.dlg.m4_orsi.n2": "",
+  "blockclover.prelude.dlg.m4_orsi.n3": "",
+  "blockclover.prelude.dlg.m5_orsi.n1": "",
+  "blockclover.prelude.dlg.m5_orsi.n2": "",
+  "blockclover.prelude.dlg.m5_asta.n1": "",
+  "blockclover.prelude.dlg.m5_asta.r1": "",
+  "blockclover.prelude.dlg.m5_asta.r1_2": "",
+  "blockclover.prelude.dlg.m5_asta.r2": "",
+  "blockclover.prelude.dlg.m5_asta.r2_3": "",
+  "blockclover.prelude.dlg.m5_yuno.n1": "",
+  "blockclover.prelude.dlg.m5_yuno.n2": "",
+  "blockclover.prelude.dlg.m7_lily.n1": "",
+  "blockclover.prelude.dlg.m7_lily.n2": "",
+  "blockclover.prelude.dlg.m4_lily.n1": "",
+  "blockclover.prelude.dlg.m4_lily.n2": "",
+  "blockclover.prelude.dlg.m4_lily.n2.anti": "",
+  "blockclover.prelude.dlg.m4_lily.n3": "",
+  "blockclover.prelude.dlg.m4_lily.n3.anti": "",
+  "blockclover.prelude.dlg.m4_lily.n4": "",
+  "blockclover.prelude.dlg.m4_nash_top.n1": "",
+  "blockclover.prelude.dlg.m4_nash_top.n1.won": "",
+  "blockclover.prelude.dlg.m4_nash_top.n2": "",
+  "blockclover.prelude.dlg.m4_nash_top.n2.won": "",
+  "blockclover.prelude.dlg.m4_nash_top.n3": "",
+  "blockclover.prelude.dlg.er_tusks.take": "",
+  "blockclover.prelude.dlg.er_tusks.give": "",
+  "blockclover.prelude.dlg.er_pelts.take": "",
+  "blockclover.prelude.dlg.er_pelts.give": "",
+  "blockclover.prelude.dlg.er_tatoes.take": "",
+  "blockclover.prelude.dlg.er_tatoes.give": "",
+  "blockclover.prelude.dlg.er_carrots.take": "",
+  "blockclover.prelude.dlg.er_carrots.give": "",
+  "blockclover.prelude.dlg.er_wheat.take": "",
+  "blockclover.prelude.dlg.er_wheat.give": "",
+  "blockclover.prelude.dlg.er_tempura.take": "",
+  "blockclover.prelude.dlg.er_tempura.give": "",
+  "blockclover.prelude.dlg.er_stew.take": "",
+  "blockclover.prelude.dlg.er_stew.give": "",
+  "blockclover.prelude.dlg.er_firewood.take": "",
+  "blockclover.prelude.dlg.er_firewood.give": "",
+  "blockclover.prelude.dlg.er_practice.take": "",
+  "blockclover.prelude.dlg.er_practice.give": "",
+  "blockclover.prelude.dlg.apr_lily.n1": "",
+  "blockclover.prelude.dlg.apr_lily.n2": "",
+  "blockclover.prelude.dlg.apr_laundry_lily.n1": "",
+  "blockclover.prelude.dlg.apr_laundry_yuno.n1": "",
+  "blockclover.prelude.dlg.apr_laundry_yuno.n2": "",
+  "blockclover.prelude.dlg.hollo_idle.n1": "",
+  "blockclover.prelude.dlg.hollo_idle.r1": "",
+  "blockclover.prelude.dlg.hollo_idle.r1_2": "",
+  "blockclover.prelude.dlg.hollo_idle.r2": "",
+  "blockclover.prelude.dlg.h_bell_hollo.n1": "",
+  "blockclover.prelude.dlg.h_bell_hollo.n2": "",
+  "blockclover.prelude.dlg.may_nash.n1": "",
+  "blockclover.prelude.dlg.may_nash.n2": "",
+  "blockclover.prelude.dlg.may_chores_recca.n1": "",
+  "blockclover.prelude.dlg.may_chores_recca.n2": "",
+  "blockclover.prelude.dlg.jun_lily.n1": "",
+  "blockclover.prelude.dlg.jun_lily.n2": "",
+  "blockclover.prelude.dlg.jun_farmer.n1": "",
+  "blockclover.prelude.dlg.jun_farmer.n2": "",
+  "blockclover.prelude.dlg.jun_aruru.n1": "",
+  "blockclover.prelude.dlg.jun_aruru.n2": "",
+  "blockclover.prelude.dlg.jul_orsi.n1": "",
+  "blockclover.prelude.dlg.jul_orsi.n2": "",
+  "blockclover.prelude.dlg.jul_yuno.n1": "",
+  "blockclover.prelude.dlg.jul_yuno.n2": "",
+  "blockclover.prelude.dlg.jul_farmer.n1": "",
+  "blockclover.prelude.dlg.jul_farmer.n2": "",
+  "blockclover.prelude.dlg.aug_asta.n1": "",
+  "blockclover.prelude.dlg.aug_asta.n2": "",
+  "blockclover.prelude.dlg.aug_yuno.n1": "",
+  "blockclover.prelude.dlg.aug_hollo.n1": "",
+  "blockclover.prelude.dlg.aug_merchant.n1": "",
+  "blockclover.prelude.dlg.sep_drouot.n1": "",
+  "blockclover.prelude.dlg.sep_drouot.n2": "",
+  "blockclover.prelude.dlg.sep_drouot.n3": "",
+  "blockclover.prelude.dlg.sep_orsi.n1": "",
+  "blockclover.prelude.dlg.sep_orsi.n2": "",
+  "blockclover.prelude.dlg.sep_lily.n1": "",
+  "blockclover.prelude.dlg.sep_lily.n2": "",
+  "blockclover.prelude.dlg.bye_nash.n1": "",
+  "blockclover.prelude.dlg.bye_recca.n1": "",
+  "blockclover.prelude.dlg.bye_hollo.n1": "",
+  "blockclover.prelude.dlg.bye_aruru.n1": "",
+  "blockclover.prelude.dlg.ev_child.n1": "",
+  "blockclover.prelude.dlg.ev_child.r1": "",
+  "blockclover.prelude.dlg.ev_merchant.n1": "",
+  "blockclover.prelude.dlg.ev_knight.n1": "",
+  "blockclover.prelude.dlg.ev_knight.n2": "",
+  "blockclover.prelude.dlg.lily_idle.n1": "",
+  "blockclover.prelude.dlg.orsi_idle.n1": "",
+  "blockclover.prelude.dlg.asta_idle.n1": "",
+  "blockclover.prelude.dlg.yuno_idle.n1": "",
+  "blockclover.prelude.dlg.m4_nash.n1": "",
+  "blockclover.prelude.dlg.m4_nash.again": "",
+  "blockclover.prelude.dlg.m4_nash.n2": "",
+  "blockclover.prelude.dlg.nash_idle.n1": "",
+  "blockclover.prelude.dlg.nash_idle.no": "",
+  "blockclover.prelude.dlg.nash_idle.race": "",
+  "blockclover.prelude.race.meet": "",
+  "blockclover.prelude.race.ahead": "",
+  "blockclover.prelude.race.behind": "",
+  "blockclover.prelude.race.top": "",
+  "blockclover.prelude.race.won": "",
+  "blockclover.prelude.race.won_again": "",
+  "blockclover.prelude.race.lost": "",
+  "blockclover.prelude.race.bye": "",
+  "blockclover.prelude.race.off": "",
+  "blockclover.prelude.race.count_3": "",
+  "blockclover.prelude.race.count_2": "",
+  "blockclover.prelude.race.count_1": "",
+  "blockclover.prelude.race.go": "",
+  "blockclover.prelude.q.m1.title": "",
+  "blockclover.prelude.q.m1.summary": "",
+  "blockclover.prelude.q.m1.hint": "",
+  "blockclover.prelude.q.m1.s1": "",
+  "blockclover.prelude.q.m1.s1b": "",
+  "blockclover.prelude.q.m1.s1b.hint": "",
+  "blockclover.prelude.bread.more": "",
+  "blockclover.prelude.q.m1.s2": "",
+  "blockclover.prelude.q.m1.s3": "",
+  "blockclover.prelude.q.m1.s4": "",
+  "blockclover.prelude.q.m2.title": "",
+  "blockclover.prelude.q.m2.summary": "",
+  "blockclover.prelude.q.m2.hint": "",
+  "blockclover.prelude.q.m2.s1": "",
+  "blockclover.prelude.q.m2.s2": "",
+  "blockclover.prelude.q.m2.visit.hint": "",
+  "blockclover.prelude.q.m2.s3": "",
+  "blockclover.prelude.q.m2.s4": "",
+  "blockclover.prelude.q.m2.s5": "",
+  "blockclover.prelude.q.m2.s5.hint": "",
+  "blockclover.prelude.q.m3.title": "",
+  "blockclover.prelude.q.m3.summary": "",
+  "blockclover.prelude.q.m3.hint": "",
+  "blockclover.prelude.q.m3.s1": "",
+  "blockclover.prelude.q.m3.s2": "",
+  "blockclover.prelude.q.m3.s3": "",
+  "blockclover.prelude.q.m3.s4": "",
+  "blockclover.prelude.q.m3.s5": "",
+  "blockclover.prelude.q.m3.s6.hint": "",
+  "blockclover.prelude.q.m4.title": "",
+  "blockclover.prelude.q.m4.summary": "",
+  "blockclover.prelude.q.m4.hint": "",
+  "blockclover.prelude.q.m4.s1": "",
+  "blockclover.prelude.q.m4.s2": "",
+  "blockclover.prelude.q.m4.s2b": "",
+  "blockclover.prelude.q.m4.s2c.luck": "",
+  "blockclover.prelude.q.m4.s2d.luck": "",
+  "blockclover.prelude.q.apr_water.s2.luck": "",
+  "blockclover.prelude.q.apr_water.s2.anti": "",
+  "blockclover.prelude.q.may_mark.s2.luck": "",
+  "blockclover.prelude.q.may_mark.s2.anti": "",
+  "blockclover.prelude.q.m4.s2c": "",
+  "blockclover.prelude.q.m4.s2c.anti": "",
+  "blockclover.prelude.q.m4.s2c.nobook": "",
+  "blockclover.prelude.q.m4.s2d": "",
+  "blockclover.prelude.q.m4.s2d.anti": "",
+  "blockclover.prelude.q.m4.s2c.mimosa": "",
+  "blockclover.prelude.q.m4.s2c.heath": "",
+  "blockclover.prelude.q.m4.s2d.mimosa": "",
+  "blockclover.prelude.q.m4.s2d.heath": "",
+  "blockclover.prelude.q.apr_water.s2.mimosa": "",
+  "blockclover.prelude.q.apr_water.s2.heath": "",
+  "blockclover.prelude.q.may_mark.s2.mimosa": "",
+  "blockclover.prelude.q.may_mark.s2.heath": "",
+  "blockclover.prelude.dlg.m4_lily.n2.mimosa": "",
+  "blockclover.prelude.dlg.m4_lily.n2.heath": "",
+  "blockclover.prelude.q.m4.s2e": "",
+  "blockclover.prelude.q.m4.s3c": "",
+  "blockclover.prelude.q.m4.s3": "",
+  "blockclover.prelude.q.m4.s3.again": "",
+  "blockclover.prelude.q.m4.s3b": "",
+  "blockclover.prelude.q.m4.s4": "",
+  "blockclover.prelude.q.m4.s5": "",
+  "blockclover.prelude.er.farmer.take": "",
+  "blockclover.prelude.er.farmer.give": "",
+  "blockclover.prelude.er.aruru.take": "",
+  "blockclover.prelude.er.aruru.give": "",
+  "blockclover.prelude.er.nash.take": "",
+  "blockclover.prelude.er.nash.give": "",
+  "blockclover.prelude.er.recca.take": "",
+  "blockclover.prelude.er.recca.give": "",
+  "blockclover.prelude.q.er_tusks.title": "",
+  "blockclover.prelude.q.er_tusks.summary": "",
+  "blockclover.prelude.q.er_tusks.s3": "",
+  "blockclover.prelude.q.er_tusks.s2": "",
+  "blockclover.prelude.q.er_pelts.title": "",
+  "blockclover.prelude.q.er_pelts.summary": "",
+  "blockclover.prelude.q.er_pelts.s3": "",
+  "blockclover.prelude.q.er_pelts.s2": "",
+  "blockclover.prelude.q.er_tatoes.title": "",
+  "blockclover.prelude.q.er_tatoes.summary": "",
+  "blockclover.prelude.q.er_tatoes.s2": "",
+  "blockclover.prelude.q.er_carrots.title": "",
+  "blockclover.prelude.q.er_carrots.summary": "",
+  "blockclover.prelude.q.er_carrots.s2": "",
+  "blockclover.prelude.q.er_wheat.title": "",
+  "blockclover.prelude.q.er_wheat.summary": "",
+  "blockclover.prelude.q.er_wheat.s2": "",
+  "blockclover.prelude.q.er_tempura.title": "",
+  "blockclover.prelude.q.er_tempura.summary": "",
+  "blockclover.prelude.q.er_tempura.s2": "",
+  "blockclover.prelude.q.er_stew.title": "",
+  "blockclover.prelude.q.er_stew.summary": "",
+  "blockclover.prelude.q.er_stew.s2": "",
+  "blockclover.prelude.q.er_firewood.title": "",
+  "blockclover.prelude.q.er_firewood.summary": "",
+  "blockclover.prelude.q.er_firewood.s2": "",
+  "blockclover.prelude.q.er_practice.title": "",
+  "blockclover.prelude.q.er_practice.summary": "",
+  "blockclover.prelude.q.er_practice.s2": "",
+  "blockclover.prelude.ui.stock_food": "",
+  "blockclover.prelude.ui.drill_pays": "",
+  "blockclover.prelude.item.boar_tusk": "",
+  "blockclover.prelude.item.wolf_pelt": "",
+  "blockclover.prelude.q.m5.title": "",
+  "blockclover.prelude.q.m5.summary": "",
+  "blockclover.prelude.q.m5.hint": "",
+  "blockclover.prelude.q.m5.s1": "",
+  "blockclover.prelude.q.m5.s2": "",
+  "blockclover.prelude.q.m5.s3": "",
+  "blockclover.prelude.q.m5.s4": "",
+  "blockclover.prelude.q.m6.title": "",
+  "blockclover.prelude.q.m6.summary": "",
+  "blockclover.prelude.q.m6.hint": "",
+  "blockclover.prelude.q.m6.s2": "",
+  "blockclover.prelude.q.m6.s3": "",
+  "blockclover.prelude.q.m6.s4": "",
+  "blockclover.prelude.q.m6.s5": "",
+  "blockclover.prelude.q.m6.s6": "",
+  "blockclover.prelude.q.m7.title": "",
+  "blockclover.prelude.q.m7.summary": "",
+  "blockclover.prelude.q.m7.hint": "",
+  "blockclover.prelude.q.m7.s0": "",
+  "blockclover.prelude.q.m7.s1": "",
+  "blockclover.prelude.q.m7.s2": "",
+  "blockclover.prelude.q.m7.after_asta": "",
+  "blockclover.prelude.q.m7.after_yuno": "",
+  "blockclover.prelude.q.m7.departure": "",
+  "blockclover.prelude.dlg.m7_after_asta.n1": "",
+  "blockclover.prelude.dlg.m7_after_yuno.n1": "",
+  "blockclover.prelude.q.apr_water.title": "",
+  "blockclover.prelude.q.apr_water.summary": "",
+  "blockclover.prelude.q.apr_water.hint": "",
+  "blockclover.prelude.q.apr_water.s1": "",
+  "blockclover.prelude.q.apr_water.s2": "",
+  "blockclover.prelude.q.apr_laundry.title": "",
+  "blockclover.prelude.q.apr_laundry.summary": "",
+  "blockclover.prelude.q.apr_laundry.s1": "",
+  "blockclover.prelude.q.apr_laundry.s2": "",
+  "blockclover.prelude.q.apr_bell_key.title": "",
+  "blockclover.prelude.q.apr_bell_key.summary": "",
+  "blockclover.prelude.q.apr_bell_key.s1": "",
+  "blockclover.prelude.q.apr_bell_key.s2": "",
+  "blockclover.prelude.q.may_mark.title": "",
+  "blockclover.prelude.q.may_mark.summary": "",
+  "blockclover.prelude.q.may_mark.hint": "",
+  "blockclover.prelude.q.may_mark.s1": "",
+  "blockclover.prelude.q.may_mark.s2": "",
+  "blockclover.prelude.q.may_chores.title": "",
+  "blockclover.prelude.q.may_chores.summary": "",
+  "blockclover.prelude.q.may_chores.s1": "",
+  "blockclover.prelude.q.may_chores.s2": "",
+  "blockclover.prelude.q.jun_grow.title": "",
+  "blockclover.prelude.q.jun_grow.summary": "",
+  "blockclover.prelude.q.jun_grow.hint": "",
+  "blockclover.prelude.q.jun_grow.s1": "",
+  "blockclover.prelude.q.jun_grow.s2": "",
+  "blockclover.prelude.q.jun_festival.title": "",
+  "blockclover.prelude.q.jun_festival.summary": "",
+  "blockclover.prelude.q.jun_festival.s1": "",
+  "blockclover.prelude.q.jun_festival.s2": "",
+  "blockclover.prelude.q.jun_festival.s3": "",
+  "blockclover.prelude.q.jun_whisper.title": "",
+  "blockclover.prelude.q.jun_whisper.summary": "",
+  "blockclover.prelude.q.jun_whisper.s1": "",
+  "blockclover.prelude.q.jul_wolves.title": "",
+  "blockclover.prelude.q.jul_wolves.summary": "",
+  "blockclover.prelude.q.jul_wolves.hint": "",
+  "blockclover.prelude.q.jul_wolves.s1": "",
+  "blockclover.prelude.q.jul_wolves.s2": "",
+  "blockclover.prelude.q.jul_wolves.s3": "",
+  "blockclover.prelude.q.jul_wolves.s4": "",
+  "blockclover.prelude.q.jul_wolves.s5": "",
+  "blockclover.prelude.q.jul_wolves.s6": "",
+  "blockclover.prelude.q.jul_matriarch.title": "",
+  "blockclover.prelude.q.jul_matriarch.summary": "",
+  "blockclover.prelude.q.jul_matriarch.s1": "",
+  "blockclover.prelude.q.jul_matriarch.s2": "",
+  "blockclover.prelude.q.aug_spar.title": "",
+  "blockclover.prelude.q.aug_spar.summary": "",
+  "blockclover.prelude.q.aug_spar.hint": "",
+  "blockclover.prelude.q.aug_spar.s1": "",
+  "blockclover.prelude.q.aug_spar.s2": "",
+  "blockclover.prelude.q.aug_spar.s3": "",
+  "blockclover.prelude.q.aug_spar.s4": "",
+  "blockclover.prelude.q.aug_letter.title": "",
+  "blockclover.prelude.q.aug_letter.summary": "",
+  "blockclover.prelude.q.aug_letter.s1": "",
+  "blockclover.prelude.q.aug_letter.s2": "",
+  "blockclover.prelude.q.aug_stash.title": "",
+  "blockclover.prelude.q.aug_stash.summary": "",
+  "blockclover.prelude.q.aug_stash.s1": "",
+  "blockclover.prelude.q.aug_roof.title": "",
+  "blockclover.prelude.q.aug_roof.summary": "",
+  "blockclover.prelude.q.aug_roof.s1": "",
+  "blockclover.prelude.q.sep_inspect.title": "",
+  "blockclover.prelude.q.sep_inspect.summary": "",
+  "blockclover.prelude.q.sep_inspect.hint": "",
+  "blockclover.prelude.q.sep_inspect.s1": "",
+  "blockclover.prelude.q.sep_inspect.s2": "",
+  "blockclover.prelude.q.sep_sendoff.title": "",
+  "blockclover.prelude.q.sep_sendoff.summary": "",
+  "blockclover.prelude.q.sep_sendoff.hint": "",
+  "blockclover.prelude.q.sep_sendoff.s1": "",
+  "blockclover.prelude.q.sep_sendoff.s2": "",
+  "blockclover.prelude.q.sep_sendoff.s3": "",
+  "blockclover.prelude.q.sep_sendoff.s4": "",
+  "blockclover.prelude.q.sep_sendoff.s5": "",
+  "blockclover.prelude.q.sep_sendoff.s6": "",
+  "blockclover.prelude.q.sep_goodbyes.title": "",
+  "blockclover.prelude.q.sep_goodbyes.summary": "",
+  "blockclover.prelude.q.sep_goodbyes.s1": "",
+  "blockclover.prelude.q.sep_goodbyes.s2": "",
+  "blockclover.prelude.q.sep_goodbyes.s3": "",
+  "blockclover.prelude.q.sep_goodbyes.s4": "",
+  "blockclover.prelude.q.ev_crops.title": "",
+  "blockclover.prelude.q.ev_crops.summary": "",
+  "blockclover.prelude.q.ev_crops.s1": "",
+  "blockclover.prelude.q.ev_boar.title": "",
+  "blockclover.prelude.q.ev_boar.summary": "",
+  "blockclover.prelude.q.ev_boar.s1": "",
+  "blockclover.prelude.q.ev_boar.s1.held": "",
+  "blockclover.prelude.q.ev_child.title": "",
+  "blockclover.prelude.q.ev_child.summary": "",
+  "blockclover.prelude.q.ev_child.s1": "",
+  "blockclover.prelude.q.ev_child.s2": "",
+  "blockclover.prelude.q.ev_merchant.title": "",
+  "blockclover.prelude.q.ev_merchant.summary": "",
+  "blockclover.prelude.q.ev_merchant.s1": "",
+  "blockclover.prelude.q.ev_knight.title": "",
+  "blockclover.prelude.q.ev_knight.summary": "",
+  "blockclover.prelude.q.ev_knight.s1": "",
+  "blockclover.prelude.q.ev_storm.title": "",
+  "blockclover.prelude.q.ev_storm.summary": "",
+  "blockclover.prelude.q.ev_storm.s1": "",
+  "blockclover.prelude.month.march": "",
+  "blockclover.prelude.montage.march": "",
+  "blockclover.prelude.month.april": "",
+  "blockclover.prelude.montage.april": "",
+  "blockclover.prelude.month.may": "",
+  "blockclover.prelude.montage.may": "",
+  "blockclover.prelude.month.june": "",
+  "blockclover.prelude.montage.june": "",
+  "blockclover.prelude.month.july": "",
+  "blockclover.prelude.montage.july": "",
+  "blockclover.prelude.month.august": "",
+  "blockclover.prelude.montage.august": "",
+  "blockclover.prelude.month.september": "",
+  "blockclover.prelude.montage.september": "",
+  "blockclover.prelude.part.part1": "",
+  "blockclover.prelude.part.part2": "",
+  "blockclover.prelude.part.part3": "",
+  "blockclover.prelude.ui.continue": "",
+  "blockclover.prelude.ui.farewell": "",
+  "blockclover.prelude.ui.suggested_level": "",
+  "blockclover.prelude.ui.where": "",
+  "blockclover.prelude.ui.gate_held": "",
+  "blockclover.prelude.ui.month_gate": "",
+  "blockclover.prelude.ui.month_gate_training": "",
+  "blockclover.prelude.ui.chapter_end": "",
+  "blockclover.prelude.ui.needs_level": "",
+  "blockclover.prelude.ui.lost": "",
+  "blockclover.prelude.ui.montage_xp": "",
+  "blockclover.prelude.ui.montage_levels": "",
+  "blockclover.prelude.ui.montage_points": "",
+  "blockclover.prelude.ui.sleep_where": "",
+  "blockclover.prelude.ui.rested": "",
+  "blockclover.prelude.ui.wait_person": "",
+  "blockclover.prelude.ui.wait_time": "",
+  "blockclover.prelude.ui.wait_rest": "",
+  "blockclover.prelude.ui.rest_this_evening": "",
+  "blockclover.prelude.ui.rest_next_evening": "",
+  "blockclover.prelude.ui.quest_started": "",
+  "blockclover.prelude.ui.quest_done": "",
+  "blockclover.prelude.ui.hidden_found": "",
+  "blockclover.prelude.ui.level_up": "",
+  "blockclover.prelude.ui.event_started": "",
+  "blockclover.prelude.title": "",
+  "blockclover.prelude.dlg.jun_clear.n1": "",
+  "blockclover.prelude.q.jun_grow.approach": "",
+  "blockclover.prelude.q.jun_grow.fight": "",
+  "blockclover.prelude.q.jun_grow.report": "",
+  "blockclover.prelude.dlg.aug_lane_watch.n1": "",
+  "blockclover.prelude.q.aug_lane_watch.title": "",
+  "blockclover.prelude.q.aug_lane_watch.summary": "",
+  "blockclover.prelude.q.aug_lane_watch.offer": "",
+  "blockclover.prelude.q.aug_lane_watch.fight": "",
+  "blockclover.prelude.dlg.sep_gate_patrol.n1": "",
+  "blockclover.prelude.q.sep_gate_patrol.title": "",
+  "blockclover.prelude.q.sep_gate_patrol.summary": "",
+  "blockclover.prelude.q.sep_gate_patrol.offer": "",
+  "blockclover.prelude.q.sep_gate_patrol.fight": "",
+  "blockclover.prelude.q.may_first_to_yield.title": "",
+  "blockclover.prelude.q.may_first_to_yield.summary": "",
+  "blockclover.prelude.q.may_first_to_yield.offer": "",
+  "blockclover.prelude.dlg.may_first_to_yield_offer.n1": "",
+  "blockclover.prelude.dlg.may_first_to_yield_offer.n2": "",
+  "blockclover.prelude.q.may_first_to_yield.return": "",
+  "blockclover.prelude.dlg.may_first_to_yield_return.n1": "",
+  "blockclover.prelude.q.may_first_to_yield.fight": "",
+  "blockclover.prelude.q.may_west_fence.title": "",
+  "blockclover.prelude.q.may_west_fence.summary": "",
+  "blockclover.prelude.q.may_west_fence.offer": "",
+  "blockclover.prelude.dlg.may_west_fence_offer.n1": "",
+  "blockclover.prelude.q.may_west_fence.return": "",
+  "blockclover.prelude.dlg.may_west_fence_return.n1": "",
+  "blockclover.prelude.q.may_west_fence.fight": "",
+  "blockclover.prelude.drill.spar_asta_may": "",
+  "blockclover.prelude.q.may_first_to_yield.ring_occupied": "",
+  "blockclover.prelude.dlg.may_first_to_yield_offer.n2.accept": "",
+  "blockclover.prelude.may.reply.later": "",
+  "blockclover.prelude.dlg.may_west_fence_offer.n1.accept": "",
+  "item.blockclover.hollo_pouch": "",
+  "blockclover.prelude.pouch.no_room": "",
+  "blockclover.prelude.season.later": "",
+  "blockclover.prelude.item.hollo_pouch": "",
+  "blockclover.quest.tracker.progress.hollo_pouch": "",
+  "blockclover.prelude.q.jun_tower_road.title": "",
+  "blockclover.prelude.q.jun_tower_road.summary": "",
+  "blockclover.prelude.q.jun_tower_road.offer": "",
+  "blockclover.prelude.dlg.jun_tower_road_offer": "",
+  "blockclover.prelude.dlg.jun_tower_road_offer.accept": "",
+  "blockclover.prelude.q.jun_tower_road.bandit": "",
+  "blockclover.prelude.q.jun_tower_road.bandit_name": "",
+  "blockclover.prelude.q.jun_tower_road.lookout": "",
+  "blockclover.prelude.q.jun_tower_road.lookout_name": "",
+  "blockclover.prelude.q.jun_tower_road.report": "",
+  "blockclover.prelude.dlg.jun_tower_road_report": "",
+  "blockclover.prelude.q.jul_pouch.title": "",
+  "blockclover.prelude.q.jul_pouch.summary": "",
+  "blockclover.prelude.q.jul_pouch.offer": "",
+  "blockclover.prelude.dlg.jul_pouch_offer": "",
+  "blockclover.prelude.dlg.jul_pouch_offer.accept": "",
+  "blockclover.prelude.q.jul_pouch.thief": "",
+  "blockclover.prelude.q.jul_pouch.thief_name": "",
+  "blockclover.prelude.q.jul_pouch.pouch": "",
+  "blockclover.prelude.q.jul_pouch.report": "",
+  "blockclover.prelude.dlg.jul_pouch_report": "",
+  "blockclover.prelude.q.sep_final_trial.title": "",
+  "blockclover.prelude.q.sep_final_trial.summary": "",
+  "blockclover.prelude.q.sep_final_trial.hint": "",
+  "blockclover.prelude.q.sep_final_trial.brief": "",
+  "blockclover.prelude.q.sep_final_trial.brief_line": "",
+  "blockclover.prelude.q.sep_final_trial.meet": "",
+  "blockclover.prelude.q.sep_final_trial.meet_line": "",
+  "blockclover.prelude.q.sep_final_trial.bout": "",
+  "blockclover.prelude.q.sep_final_trial.action": "",
+  "blockclover.prelude.q.sep_final_trial.knight": "",
+  "blockclover.prelude.q.sep_final_trial.verdict": "",
+  "blockclover.prelude.q.sep_final_trial.verdict_line": "",
+  "blockclover.prelude.q.m4.s2c.where": "",
+  "blockclover.prelude.q.m4.s2d.where": "",
+  "blockclover.prelude.dlg.m4_lily.n2.lotus": "",
+  "blockclover.prelude.q.m4.s2c.lotus": "",
+  "blockclover.prelude.q.m4.s2d.lotus": "",
+  "blockclover.prelude.dlg.m4_lily.n2.revchi": "",
+  "blockclover.prelude.q.m4.s2c.revchi": "",
+  "blockclover.prelude.q.m4.s2d.revchi": "",
+  "blockclover.prelude.q.apr_water.overlook": "",
+  "blockclover.prelude.q.apr_water.skull": "",
+  "blockclover.prelude.q.apr_water.fight": "",
+  "blockclover.prelude.q.apr_water.report_line": "",
+  "blockclover.prelude.q.apr_water.report": "",
+  "blockclover.prelude.q.apr_bell_key.clue": "",
+  "blockclover.prelude.field.bonus.runner": "",
+  "blockclover.prelude.field.bonus.matriarch": "",
+  "blockclover.prelude.q.may_mark.s1_line": "",
+  "blockclover.prelude.q.may_mark.report_line": "",
+  "blockclover.prelude.q.may_mark.report": "",
+  "blockclover.prelude.q.may_first_to_yield.offer_line": "",
+  "blockclover.prelude.q.may_first_to_yield.offer_accept": "",
+  "blockclover.prelude.q.may_first_to_yield.return_line": "",
+  "blockclover.prelude.q.may_waybill.title": "",
+  "blockclover.prelude.q.may_waybill.summary": "",
+  "blockclover.prelude.q.may_waybill.s1_line": "",
+  "blockclover.prelude.q.may_waybill.s1_accept": "",
+  "blockclover.prelude.q.may_waybill.s1_banked_reply": "",
+  "blockclover.prelude.q.may_waybill.s1_banked_ack": "",
+  "blockclover.prelude.q.may_waybill.s1": "",
+  "blockclover.prelude.q.may_waybill.trail": "",
+  "blockclover.prelude.q.may_waybill.s2": "",
+  "blockclover.prelude.q.may_waybill.report_line": "",
+  "blockclover.prelude.q.may_waybill.report": "",
+  "blockclover.prelude.q.jun_fence_prowler.title": "",
+  "blockclover.prelude.q.jun_fence_prowler.summary": "",
+  "blockclover.prelude.q.jun_fence_prowler.s1_line": "",
+  "blockclover.prelude.q.jun_fence_prowler.s1_accept": "",
+  "blockclover.prelude.q.jun_fence_prowler.s1_banked_reply": "",
+  "blockclover.prelude.q.jun_fence_prowler.s1_banked_ack": "",
+  "blockclover.prelude.q.jun_fence_prowler.s1": "",
+  "blockclover.prelude.q.jun_fence_prowler.s2": "",
+  "blockclover.prelude.q.jun_fence_prowler.s3_line": "",
+  "blockclover.prelude.q.jun_fence_prowler.s3": "",
+  "blockclover.prelude.q.jul_ridge_pack.title": "",
+  "blockclover.prelude.q.jul_ridge_pack.summary": "",
+  "blockclover.prelude.q.jul_ridge_pack.offer_line": "",
+  "blockclover.prelude.q.jul_ridge_pack.offer_accept": "",
+  "blockclover.prelude.q.jul_ridge_pack.offer_banked_reply": "",
+  "blockclover.prelude.q.jul_ridge_pack.offer_banked_ack": "",
+  "blockclover.prelude.q.jul_ridge_pack.offer": "",
+  "blockclover.prelude.q.jul_ridge_pack.rescue": "",
+  "blockclover.prelude.q.jul_ridge_pack.return_line": "",
+  "blockclover.prelude.q.jul_ridge_pack.return": "",
+  "blockclover.prelude.dlg.ev_merchant.r_accept": "",
+  "blockclover.prelude.dlg.ev_merchant.n2": "",
+  "blockclover.prelude.dlg.ev_knight.r_accept": "",
+  "blockclover.prelude.field.prowler_won_organic": "",
+  "blockclover.prelude.field.waybill_won_organic": "",
+  "blockclover.prelude.field.ridge_won_organic": "",
+  "blockclover.prelude.field.bobcat_won_organic": "",
+  "blockclover.prelude.field.matriarch_won_organic": "",
+  "blockclover.prelude.q.jul_yuno_practice.title": "",
+  "blockclover.prelude.q.jul_yuno_practice.summary": "",
+  "blockclover.prelude.q.jul_yuno_practice.offer_line": "",
+  "blockclover.prelude.q.jul_yuno_practice.offer_accept": "",
+  "blockclover.prelude.q.jul_yuno_practice.offer": "",
+  "blockclover.prelude.q.jul_yuno_practice.fight": "",
+  "blockclover.prelude.q.jul_yuno_practice.return_line": "",
+  "blockclover.prelude.q.jul_yuno_practice.return": "",
+  "blockclover.prelude.q.jul_cairn_bobcat.title": "",
+  "blockclover.prelude.q.jul_cairn_bobcat.summary": "",
+  "blockclover.prelude.q.jul_cairn_bobcat.drive_off": "",
+  "blockclover.prelude.q.jul_cairn_bobcat.report_line": "",
+  "blockclover.prelude.q.jul_cairn_bobcat.report": "",
+  "blockclover.prelude.q.jul_matriarch.report_line": "",
+  "blockclover.prelude.q.jul_matriarch.report": "",
+  "blockclover.prelude.place.hill_camp_south": "",
+  "blockclover.prelude.place.hill_camp_southwest": "",
+  "blockclover.prelude.place.hill_camp_north": "",
+  "blockclover.prelude.place.skull_clue_cache": "",
+  "blockclover.prelude.place.skull_bandit_nook": "",
+  "blockclover.prelude.place.skull_crypt": "",
+  "blockclover.prelude.place.rib_bandit_hideout": "",
+  "blockclover.prelude.place.rib_captain_arena": "",
+  "blockclover.prelude.place.rib_spine_overlook": "",
+  "blockclover.prelude.place.hill_stronghold": "",
+  "blockclover.prelude.item.bell_tower_key": "",
+  "blockclover.prelude.item.skull_clue_notes": "",
+  "blockclover.prelude.item.drouot_stash": "",
+  "blockclover.prelude.item.crypt_relic": "",
+  "blockclover.prelude.item.stronghold_orders": "",
+  "blockclover.quest.tracker.progress.bell_tower_key": "",
+  "blockclover.quest.tracker.progress.skull_clue_notes": "",
+  "blockclover.quest.tracker.progress.drouot_stash": "",
+  "blockclover.quest.tracker.progress.crypt_relic": "",
+  "blockclover.quest.tracker.progress.stronghold_orders": "",
+  "blockclover.prelude.enemy.hage_stronghold_boss": "",
+  "blockclover.prelude.q.apr_ridge_scouts.title": "",
+  "blockclover.prelude.q.apr_ridge_scouts.summary": "",
+  "blockclover.prelude.q.apr_ridge_scouts.s1_line": "",
+  "blockclover.prelude.q.apr_ridge_scouts.s1_accept": "",
+  "blockclover.prelude.q.apr_ridge_scouts.s1": "",
+  "blockclover.prelude.q.apr_ridge_scouts.scout": "",
+  "blockclover.prelude.q.apr_ridge_scouts.fight": "",
+  "blockclover.prelude.q.apr_ridge_scouts.report_line": "",
+  "blockclover.prelude.q.apr_ridge_scouts.report": "",
+  "blockclover.prelude.q.jun_grow.s1_line": "",
+  "blockclover.prelude.q.jun_grow.s2_line": "",
+  "blockclover.prelude.q.jun_grow.camp": "",
+  "blockclover.prelude.q.jun_grow.report_line": "",
+  "blockclover.prelude.q.jun_tower_road.offer_line": "",
+  "blockclover.prelude.q.jun_tower_road.offer_accept": "",
+  "blockclover.prelude.q.jun_tower_road.ridge": "",
+  "blockclover.prelude.q.jun_tower_road.report_line": "",
+  "blockclover.prelude.q.jun_whisper.clue": "",
+  "blockclover.prelude.q.jun_whisper.ambush": "",
+  "blockclover.prelude.q.jun_whisper.cache": "",
+  "blockclover.prelude.q.jun_whisper.crypt": "",
+  "blockclover.prelude.q.jun_whisper.report_line": "",
+  "blockclover.prelude.q.jun_whisper.report": "",
+  "blockclover.prelude.q.jul_wolves.s1_line": "",
+  "blockclover.prelude.q.jul_wolves.s2_line": "",
+  "blockclover.prelude.q.jul_wolves.s7_line": "",
+  "blockclover.prelude.q.jul_wolves.s7": "",
+  "blockclover.prelude.q.aug_skull_crypt.title": "",
+  "blockclover.prelude.q.aug_skull_crypt.summary": "",
+  "blockclover.prelude.q.aug_skull_crypt.offer_line": "",
+  "blockclover.prelude.q.aug_skull_crypt.offer_accept": "",
+  "blockclover.prelude.q.aug_skull_crypt.offer": "",
+  "blockclover.prelude.q.aug_skull_crypt.enter": "",
+  "blockclover.prelude.q.aug_skull_crypt.guards": "",
+  "blockclover.prelude.q.aug_skull_crypt.warden": "",
+  "blockclover.prelude.q.aug_skull_crypt.relic": "",
+  "blockclover.prelude.q.aug_skull_crypt.report_line": "",
+  "blockclover.prelude.q.aug_skull_crypt.report": "",
+  "blockclover.prelude.q.aug_stronghold.title": "",
+  "blockclover.prelude.q.aug_stronghold.summary": "",
+  "blockclover.prelude.q.aug_stronghold.offer_line": "",
+  "blockclover.prelude.q.aug_stronghold.offer_accept": "",
+  "blockclover.prelude.q.aug_stronghold.offer": "",
+  "blockclover.prelude.q.aug_stronghold.approach": "",
+  "blockclover.prelude.q.aug_stronghold.gate": "",
+  "blockclover.prelude.q.aug_stronghold.yard": "",
+  "blockclover.prelude.q.aug_stronghold.boss": "",
+  "blockclover.prelude.q.aug_stronghold.aftermath": "",
+  "blockclover.prelude.q.aug_stronghold.report_line": "",
+  "blockclover.prelude.q.aug_stronghold.report": "",
+  "blockclover.prelude.dlg.m6_drouot.n1.four_leaf": "",
+  "blockclover.prelude.dlg.m6_drouot.n1.five_leaf": "",
+  "blockclover.prelude.dlg.m6_drouot.n2.four_leaf": "",
+  "blockclover.prelude.dlg.m6_drouot.n2.five_leaf": "",
+  "blockclover.prelude.dlg.sep_drouot.n1.four_leaf": "",
+  "blockclover.prelude.dlg.sep_drouot.n1.five_leaf": ""
+ }
+}

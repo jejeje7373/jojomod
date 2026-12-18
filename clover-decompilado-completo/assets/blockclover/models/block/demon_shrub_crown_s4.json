@@ -1,0 +1,138 @@
+{
+  "parent": "minecraft:block/block",
+  "textures": {
+    "leaf_a": "blockclover:block/demon_shrub_leaf_a",
+    "leaf_b": "blockclover:block/demon_shrub_leaf_b",
+    "leaf_bloom": "blockclover:block/demon_shrub_leaf_bloom",
+    "particle": "blockclover:block/demon_shrub_leaf_a"
+  },
+  "elements": [
+    {
+      "from": [
+        -1,
+        0,
+        7.85
+      ],
+      "to": [
+        17,
+        10.5,
+        8.15
+      ],
+      "faces": {
+        "north": {
+          "texture": "#leaf_a",
+          "uv": [
+            0,
+            5.5,
+            16,
+            16
+          ]
+        },
+        "south": {
+          "texture": "#leaf_a",
+          "uv": [
+            0,
+            5.5,
+            16,
+            16
+          ]
+        }
+      },
+      "shade": false,
+      "rotation": {
+        "origin": [
+          8,
+          5,
+          8
+        ],
+        "axis": "y",
+        "angle": 32
+      }
+    },
+    {
+      "from": [
+        -1,
+        0,
+        7.85
+      ],
+      "to": [
+        17,
+        10.5,
+        8.15
+      ],
+      "faces": {
+        "north": {
+          "texture": "#leaf_b",
+          "uv": [
+            0,
+            5.5,
+            16,
+            16
+          ]
+        },
+        "south": {
+          "texture": "#leaf_b",
+          "uv": [
+            0,
+            5.5,
+            16,
+            16
+          ]
+        }
+      },
+      "shade": false,
+      "rotation": {
+        "origin": [
+          8,
+          5,
+          8
+        ],
+        "axis": "y",
+        "angle": -52
+      }
+    },
+    {
+      "from": [
+        -1,
+        4.85,
+        -1
+      ],
+      "to": [
+        17,
+        5.15,
+        17
+      ],
+      "faces": {
+        "up": {
+          "texture": "#leaf_a",
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ]
+        },
+        "down": {
+          "texture": "#leaf_a",
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ]
+        }
+      },
+      "shade": false,
+      "rotation": {
+        "origin": [
+          8,
+          5,
+          8
+        ],
+        "axis": "x",
+        "angle": -15
+      }
+    }
+  ],
+  "ambientocclusion": false
+}

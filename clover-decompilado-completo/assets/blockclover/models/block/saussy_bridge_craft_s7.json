@@ -1,0 +1,159 @@
+{
+  "parent": "minecraft:block/block",
+  "textures": {
+    "curtain": "blockclover:block/saussy_curtain_wall",
+    "iron": "blockclover:block/saussy_iron_trim",
+    "lit": "blockclover:block/saussy_lit_glass",
+    "particle": "blockclover:block/saussy_fieldstone",
+    "quoin": "blockclover:block/saussy_quoin_stone",
+    "stone": "blockclover:block/saussy_fieldstone",
+    "wet": "blockclover:block/saussy_wet_stone"
+  },
+  "elements": [
+    {
+      "from": [
+        0,
+        0,
+        6
+      ],
+      "to": [
+        16,
+        16,
+        16
+      ],
+      "faces": {
+        "north": {
+          "texture": "#wet",
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ]
+        },
+        "south": {
+          "texture": "#wet",
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ]
+        },
+        "east": {
+          "texture": "#wet",
+          "uv": [
+            0,
+            0,
+            10,
+            16
+          ]
+        },
+        "west": {
+          "texture": "#wet",
+          "uv": [
+            6,
+            0,
+            16,
+            16
+          ]
+        },
+        "up": {
+          "texture": "#wet",
+          "uv": [
+            0,
+            6,
+            16,
+            16
+          ]
+        },
+        "down": {
+          "texture": "#wet",
+          "uv": [
+            0,
+            0,
+            16,
+            10
+          ]
+        }
+      }
+    },
+    {
+      "from": [
+        0,
+        0,
+        1.5
+      ],
+      "to": [
+        16,
+        12.5,
+        9.5
+      ],
+      "faces": {
+        "north": {
+          "texture": "#wet",
+          "uv": [
+            0,
+            3.5,
+            16,
+            16
+          ]
+        },
+        "south": {
+          "texture": "#wet",
+          "uv": [
+            0,
+            3.5,
+            16,
+            16
+          ]
+        },
+        "east": {
+          "texture": "#wet",
+          "uv": [
+            6.5,
+            3.5,
+            14.5,
+            16
+          ]
+        },
+        "west": {
+          "texture": "#wet",
+          "uv": [
+            1.5,
+            3.5,
+            9.5,
+            16
+          ]
+        },
+        "up": {
+          "texture": "#wet",
+          "uv": [
+            0,
+            1.5,
+            16,
+            9.5
+          ]
+        },
+        "down": {
+          "texture": "#wet",
+          "uv": [
+            0,
+            6.5,
+            16,
+            14.5
+          ]
+        }
+      },
+      "rotation": {
+        "origin": [
+          8,
+          6,
+          6
+        ],
+        "axis": "x",
+        "angle": -22.5
+      }
+    }
+  ]
+}

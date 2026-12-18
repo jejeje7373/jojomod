@@ -1,0 +1,98 @@
+{
+  "parent": "minecraft:block/block",
+  "textures": {
+    "bark": "blockclover:block/hage_birch_twig",
+    "core": "blockclover:block/hage_birch_core",
+    "fringe": "blockclover:block/hage_birch_fringe",
+    "mantle": "blockclover:block/hage_birch_mantle",
+    "particle": "blockclover:block/hage_birch_core",
+    "rings": "blockclover:block/hage_birch_endgrain",
+    "shoot": "blockclover:block/hage_birch_shoot",
+    "spray": "blockclover:block/hage_birch_spray"
+  },
+  "elements": [
+    {
+      "from": [
+        0.5,
+        10,
+        15
+      ],
+      "to": [
+        15.5,
+        28,
+        15
+      ],
+      "faces": {
+        "south": {
+          "texture": "#spray",
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ]
+        },
+        "north": {
+          "texture": "#spray",
+          "uv": [
+            16,
+            0,
+            0,
+            16
+          ]
+        }
+      },
+      "rotation": {
+        "origin": [
+          8,
+          10,
+          15
+        ],
+        "x": -130,
+        "y": 11
+      }
+    },
+    {
+      "from": [
+        1.5,
+        11,
+        13
+      ],
+      "to": [
+        14.5,
+        25,
+        13
+      ],
+      "faces": {
+        "south": {
+          "texture": "#spray",
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ]
+        },
+        "north": {
+          "texture": "#spray",
+          "uv": [
+            16,
+            0,
+            0,
+            16
+          ]
+        }
+      },
+      "rotation": {
+        "origin": [
+          8,
+          11,
+          13
+        ],
+        "x": -89,
+        "y": -49
+      }
+    }
+  ],
+  "ambientocclusion": false
+}

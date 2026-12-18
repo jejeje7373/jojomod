@@ -1,0 +1,179 @@
+{
+  "parent": "minecraft:block/block",
+  "textures": {
+    "leaf_a": "blockclover:block/saussy_oak_leaf",
+    "leaf_b": "blockclover:block/saussy_oak_leaf_shade",
+    "leaf_hi": "blockclover:block/saussy_oak_leaf_hi",
+    "particle": "blockclover:block/saussy_oak_leaf"
+  },
+  "elements": [
+    {
+      "from": [
+        -3,
+        -2,
+        7.85
+      ],
+      "to": [
+        19,
+        18,
+        8.15
+      ],
+      "faces": {
+        "north": {
+          "texture": "#leaf_a",
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ]
+        },
+        "south": {
+          "texture": "#leaf_a",
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ]
+        }
+      },
+      "rotation": {
+        "origin": [
+          8,
+          8,
+          8
+        ],
+        "axis": "y",
+        "angle": 35
+      },
+      "shade": false
+    },
+    {
+      "from": [
+        -3,
+        -2,
+        7.85
+      ],
+      "to": [
+        19,
+        18,
+        8.15
+      ],
+      "faces": {
+        "north": {
+          "texture": "#leaf_b",
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ]
+        },
+        "south": {
+          "texture": "#leaf_b",
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ]
+        }
+      },
+      "rotation": {
+        "origin": [
+          8,
+          8,
+          8
+        ],
+        "axis": "y",
+        "angle": -45
+      },
+      "shade": false
+    },
+    {
+      "from": [
+        -2.5,
+        8.85,
+        -2.5
+      ],
+      "to": [
+        18.5,
+        9.15,
+        18.5
+      ],
+      "faces": {
+        "up": {
+          "texture": "#leaf_hi",
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ]
+        },
+        "down": {
+          "texture": "#leaf_hi",
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ]
+        }
+      },
+      "rotation": {
+        "origin": [
+          8,
+          9,
+          8
+        ],
+        "axis": "x",
+        "angle": 18
+      },
+      "shade": false
+    },
+    {
+      "from": [
+        -2,
+        4.85,
+        -2
+      ],
+      "to": [
+        18,
+        5.15,
+        18
+      ],
+      "faces": {
+        "up": {
+          "texture": "#leaf_b",
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ]
+        },
+        "down": {
+          "texture": "#leaf_b",
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ]
+        }
+      },
+      "rotation": {
+        "origin": [
+          8,
+          5,
+          8
+        ],
+        "axis": "z",
+        "angle": -18
+      },
+      "shade": false
+    }
+  ]
+}

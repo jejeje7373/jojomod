@@ -1,0 +1,234 @@
+{
+  "parent": "minecraft:block/block",
+  "textures": {
+    "ivy_dense": "blockclover:block/saussy_ivy_dense",
+    "ivy_tips": "blockclover:block/saussy_ivy_tips",
+    "leaf_a": "blockclover:block/saussy_oak_leaf",
+    "leaf_b": "blockclover:block/saussy_oak_leaf_shade",
+    "leaf_hi": "blockclover:block/saussy_oak_leaf_hi",
+    "particle": "blockclover:block/saussy_oak_leaf",
+    "wet": "blockclover:block/saussy_wet_stone"
+  },
+  "elements": [
+    {
+      "from": [
+        2.5,
+        0,
+        3
+      ],
+      "to": [
+        13.5,
+        5.2,
+        13
+      ],
+      "faces": {
+        "north": {
+          "texture": "#wet",
+          "uv": [
+            2.5,
+            10.8,
+            13.5,
+            16
+          ]
+        },
+        "south": {
+          "texture": "#wet",
+          "uv": [
+            2.5,
+            10.8,
+            13.5,
+            16
+          ]
+        },
+        "east": {
+          "texture": "#wet",
+          "uv": [
+            3,
+            10.8,
+            13,
+            16
+          ]
+        },
+        "west": {
+          "texture": "#wet",
+          "uv": [
+            3,
+            10.8,
+            13,
+            16
+          ]
+        },
+        "up": {
+          "texture": "#wet",
+          "uv": [
+            2.5,
+            3,
+            13.5,
+            13
+          ]
+        },
+        "down": {
+          "texture": "#wet",
+          "uv": [
+            2.5,
+            3,
+            13.5,
+            13
+          ]
+        }
+      }
+    },
+    {
+      "from": [
+        4,
+        4.8,
+        4.2
+      ],
+      "to": [
+        12,
+        6.2,
+        11.8
+      ],
+      "faces": {
+        "north": {
+          "texture": "#leaf_b",
+          "uv": [
+            4,
+            9.8,
+            12,
+            11.2
+          ]
+        },
+        "south": {
+          "texture": "#leaf_b",
+          "uv": [
+            4,
+            9.8,
+            12,
+            11.2
+          ]
+        },
+        "east": {
+          "texture": "#leaf_b",
+          "uv": [
+            4.2,
+            9.8,
+            11.8,
+            11.2
+          ]
+        },
+        "west": {
+          "texture": "#leaf_b",
+          "uv": [
+            4.2,
+            9.8,
+            11.8,
+            11.2
+          ]
+        },
+        "up": {
+          "texture": "#leaf_b",
+          "uv": [
+            4,
+            4.2,
+            12,
+            11.8
+          ]
+        },
+        "down": {
+          "texture": "#leaf_b",
+          "uv": [
+            4,
+            4.2,
+            12,
+            11.8
+          ]
+        }
+      }
+    },
+    {
+      "from": [
+        1,
+        0,
+        7.85
+      ],
+      "to": [
+        15,
+        11,
+        8.15
+      ],
+      "faces": {
+        "north": {
+          "texture": "#leaf_hi",
+          "uv": [
+            1,
+            5,
+            15,
+            16
+          ]
+        },
+        "south": {
+          "texture": "#leaf_hi",
+          "uv": [
+            1,
+            5,
+            15,
+            16
+          ]
+        }
+      },
+      "rotation": {
+        "origin": [
+          8,
+          5,
+          8
+        ],
+        "axis": "y",
+        "angle": 42
+      },
+      "shade": false
+    },
+    {
+      "from": [
+        1,
+        0,
+        7.85
+      ],
+      "to": [
+        15,
+        11,
+        8.15
+      ],
+      "faces": {
+        "north": {
+          "texture": "#leaf_a",
+          "uv": [
+            1,
+            5,
+            15,
+            16
+          ]
+        },
+        "south": {
+          "texture": "#leaf_a",
+          "uv": [
+            1,
+            5,
+            15,
+            16
+          ]
+        }
+      },
+      "rotation": {
+        "origin": [
+          8,
+          5,
+          8
+        ],
+        "axis": "y",
+        "angle": -45
+      },
+      "shade": false
+    }
+  ]
+}

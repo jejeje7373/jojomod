@@ -1,0 +1,112 @@
+{
+  "_note": "Ordinary town residents' looks: per-kind pools of appearance_catalog.json options. Read by com.blockclover.npc.ResidentLooks and the character lab's crowd page (tools/labs/character/js/resident-looks.js); the picker is ported line for line. Main-character and signature story-NPC hair, faces, colours and outfits are left out on purpose (docs/systems/APPEARANCE.md, Resident looks).",
+  "version": 1,
+  "attempts": 64,
+  "nearFields": ["hairStyle", "hairColor", "outfit", "skinTone"],
+  "nearLimit": 3,
+  "nearGroups": { "hairStyle": { "low_bun": "drawn_back", "back_braid": "drawn_back", "tied_back": "drawn_back" } },
+  "outfitLimit": 3,
+  "roleGroups": {
+    "child": "child",
+    "elder": "elder",
+    "guard": "guard", "watch": "guard", "magic_knight": "guard", "royal_guard": "guard"
+  },
+  "defaultGroup": "adult",
+  "groups": {
+    "adult": ["man", "woman"],
+    "elder": ["old_man", "old_woman"],
+    "child": ["boy", "girl"],
+    "guard": ["guard"]
+  },
+  "roleOutfits": {
+    "farmer": ["hage_field_russet", "hage_field_sage", "commoner", "hage_madder_tunic", "hage_ochre_jerkin", "hage_linen_apron"],
+    "porter": ["hage_field_russet", "hage_field_sage", "commoner", "hage_madder_tunic", "hage_ochre_jerkin"],
+    "carter": ["hage_field_russet", "hage_field_sage", "hage_madder_tunic", "hage_ochre_jerkin"],
+    "miller": ["hage_field_sage", "hage_field_russet", "hage_ochre_jerkin", "hage_linen_apron"],
+    "joiner": ["hage_field_sage", "hage_field_russet", "hage_ochre_jerkin", "hage_madder_tunic"],
+    "wheelwright": ["hage_field_sage", "hage_field_russet", "hage_ochre_jerkin", "hage_madder_tunic"],
+    "cooper": ["hage_field_sage", "hage_field_russet", "hage_ochre_jerkin", "hage_madder_tunic"],
+    "scholar": ["hage_field_sage", "commoner", "hage_slate_shawl", "hage_madder_tunic"],
+    "clerk": ["hage_field_sage", "commoner", "hage_slate_shawl", "hage_madder_tunic"],
+    "herald": ["hage_field_blue", "commoner", "hage_madder_tunic"]
+  },
+  "kinds": {
+    "man": {
+      "skinTone": ["fair", "light", "warm", "tan", "brown", "deep"],
+      "hairStyle": ["swept", "tousled_crop", "side_crop", "close_crop", "seihi", "marx", "heath"],
+      "hairColor": ["black", "brown", "sandy", "auburn", "dark_blond", "wheat_blond", "soot_black", "weathered_umber"],
+      "eyeShape": ["sharp", "narrow", "kind", "weathered"],
+      "eyeColor": ["brown", "brown", "charcoal", "grey", "blue", "green"],
+      "outfit": ["hage_madder_tunic", "hage_ochre_jerkin", "hage_field_sage", "commoner", "hage_field_russet", "hage_field_blue"],
+      "facialHair": ["none", "none", "none", "none", "kaiser", "orsi"],
+      "headpiece": ["none"],
+      "scale": [96, 100, 103]
+    },
+    "woman": {
+      "skinTone": ["fair", "light", "warm", "tan", "brown", "deep"],
+      "hairStyle": ["rades_zombie_lank", "low_bun", "salim", "tied_back", "side_crop", "tousled_crop", "old_woman", "back_braid"],
+      "hairColor": ["black", "brown", "sandy", "auburn", "dark_blond", "wheat_blond", "soot_black", "weathered_umber"],
+      "eyeShape": ["weathered", "kind", "sharp", "narrow"],
+      "eyeColor": ["brown", "brown", "charcoal", "grey", "blue", "green"],
+      "outfit": ["hage_field_russet", "hage_madder_tunic", "torn_shawl", "hage_linen_apron", "hage_ochre_jerkin", "hage_slate_shawl", "hage_field_sage", "hage_linen_apron", "hage_field_blue", "hage_slate_shawl", "commoner"],
+      "facialHair": ["none"],
+      "headpiece": ["none"],
+      "scale": [93, 95, 97]
+    },
+    "old_man": {
+      "skinTone": ["fair", "light", "warm", "tan", "brown", "deep"],
+      "hairStyle": ["side_crop", "close_crop", "swept", "seihi"],
+      "hairColor": ["grey", "grey", "grey", "weathered_umber"],
+      "eyeShape": ["weathered", "narrow", "kind"],
+      "eyeColor": ["brown", "charcoal", "grey"],
+      "outfit": ["hage_ochre_jerkin", "commoner", "hage_field_russet", "hage_field_sage", "hage_madder_tunic"],
+      "facialHair": ["drouot", "orsi", "kaiser", "none"],
+      "headpiece": ["none"],
+      "scale": [94, 97]
+    },
+    "old_woman": {
+      "skinTone": ["fair", "light", "warm", "tan", "brown", "deep"],
+      "hairStyle": ["salim", "old_woman", "low_bun", "back_braid", "rades_zombie_lank"],
+      "hairColor": ["grey", "grey", "weathered_umber"],
+      "eyeShape": ["old_woman", "kind", "weathered"],
+      "eyeColor": ["brown", "charcoal", "grey"],
+      "outfit": ["hage_slate_shawl", "old_woman", "hage_field_russet", "torn_shawl", "hage_linen_apron"],
+      "facialHair": ["none"],
+      "headpiece": ["none", "old_woman_hood"],
+      "scale": [90, 93]
+    },
+    "boy": {
+      "skinTone": ["fair", "light", "warm", "tan", "brown", "deep"],
+      "hairStyle": ["close_crop", "tousled_crop", "marx", "swept"],
+      "hairColor": ["black", "brown", "sandy", "auburn", "dark_blond", "wheat_blond"],
+      "eyeShape": ["kind", "sharp"],
+      "eyeColor": ["brown", "charcoal", "grey", "blue", "green"],
+      "outfit": ["hage_field_blue", "commoner", "hage_ochre_jerkin", "hage_field_sage", "hage_field_russet", "hage_madder_tunic"],
+      "facialHair": ["none"],
+      "headpiece": ["none"],
+      "scale": [60, 63, 66]
+    },
+    "girl": {
+      "skinTone": ["fair", "light", "warm", "tan", "brown", "deep"],
+      "hairStyle": ["marx", "tied_back", "back_braid", "old_woman", "salim", "low_bun", "rades_zombie_lank"],
+      "hairColor": ["black", "brown", "sandy", "auburn", "dark_blond", "wheat_blond"],
+      "eyeShape": ["kind", "narrow", "sharp"],
+      "eyeColor": ["brown", "charcoal", "grey", "blue", "green"],
+      "outfit": ["hage_field_russet", "hage_field_blue", "hage_linen_apron", "hage_madder_tunic", "hage_slate_shawl", "commoner", "hage_field_sage"],
+      "facialHair": ["none"],
+      "headpiece": ["none"],
+      "scale": [58, 61, 64]
+    },
+    "guard": {
+      "skinTone": ["fair", "light", "warm", "tan", "brown", "deep"],
+      "hairStyle": ["close_crop", "side_crop", "swept", "heath"],
+      "hairColor": ["black", "brown", "sandy", "dark_blond", "soot_black"],
+      "eyeShape": ["sharp", "narrow"],
+      "eyeColor": ["brown", "charcoal", "grey"],
+      "outfit": ["hage_field_blue"],
+      "facialHair": ["none", "none", "kaiser"],
+      "headpiece": ["none"],
+      "scale": [100, 103]
+    }
+  }
+}

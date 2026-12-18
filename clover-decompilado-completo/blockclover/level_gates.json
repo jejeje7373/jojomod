@@ -1,0 +1,26 @@
+{
+  "_about": "Generated from tools/lab-common/quests/unlocks.json (opensGate, opensCap, holdWhy) by tools/labs/quest/unlock_doc.mjs (the quest lab's Save runs it too). Never edit by hand.",
+  "holds": [
+    {
+      "level": 10,
+      "kind": "stage_gate",
+      "step": "leave_hage",
+      "quest": "prelude/sep_sendoff",
+      "why": "Hage is the first Stage's story mission: the bar holds at the end of that Stage until the player finishes Hage and leaves for Kikka, so the village's own quests set the level the road starts from (D-167)."
+    },
+    {
+      "level": 13,
+      "kind": "story_cap",
+      "step": "exam",
+      "quest": null,
+      "why": "The road to Kikka must not outlevel the Entrance Exam: the bar holds just above the road's level until the exam is passed, so nobody arrives far stronger than the exam expects. Story Pace stops every player short of it, so it is a backstop: XP past a full bar would be lost, as at a gate (no reserve, D-167, D-169)."
+    },
+    {
+      "level": 20,
+      "kind": "stage_gate",
+      "step": "hage_rescue",
+      "quest": null,
+      "why": "The second Stage ends with the Hage rescue: the bar holds at the end of that Stage until Sister Lily is rescued, so the quests before the dungeon keep paying (D-167)."
+    }
+  ]
+}

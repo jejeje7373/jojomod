@@ -1,0 +1,137 @@
+{
+  "parent": "minecraft:block/block",
+  "textures": {
+    "leaf_a": "blockclover:block/saussy_oak_leaf",
+    "leaf_b": "blockclover:block/saussy_oak_leaf_shade",
+    "leaf_hi": "blockclover:block/saussy_oak_leaf_hi",
+    "particle": "blockclover:block/saussy_oak_leaf"
+  },
+  "elements": [
+    {
+      "from": [
+        -2.5,
+        -3.5,
+        6.85
+      ],
+      "to": [
+        18.5,
+        14.5,
+        7.15
+      ],
+      "faces": {
+        "north": {
+          "texture": "#leaf_b",
+          "uv": [
+            0,
+            1.5,
+            16,
+            16
+          ]
+        },
+        "south": {
+          "texture": "#leaf_b",
+          "uv": [
+            0,
+            1.5,
+            16,
+            16
+          ]
+        }
+      },
+      "rotation": {
+        "origin": [
+          8,
+          6,
+          7
+        ],
+        "axis": "x",
+        "angle": 15
+      },
+      "shade": false
+    },
+    {
+      "from": [
+        -2,
+        -2,
+        7.85
+      ],
+      "to": [
+        18,
+        15.5,
+        8.15
+      ],
+      "faces": {
+        "north": {
+          "texture": "#leaf_a",
+          "uv": [
+            0,
+            0.5,
+            16,
+            16
+          ]
+        },
+        "south": {
+          "texture": "#leaf_a",
+          "uv": [
+            0,
+            0.5,
+            16,
+            16
+          ]
+        }
+      },
+      "rotation": {
+        "origin": [
+          8,
+          7,
+          8
+        ],
+        "axis": "y",
+        "angle": 45
+      },
+      "shade": false
+    },
+    {
+      "from": [
+        -2,
+        -2,
+        7.85
+      ],
+      "to": [
+        18,
+        15.5,
+        8.15
+      ],
+      "faces": {
+        "north": {
+          "texture": "#leaf_b",
+          "uv": [
+            0,
+            0.5,
+            16,
+            16
+          ]
+        },
+        "south": {
+          "texture": "#leaf_b",
+          "uv": [
+            0,
+            0.5,
+            16,
+            16
+          ]
+        }
+      },
+      "rotation": {
+        "origin": [
+          8,
+          7,
+          8
+        ],
+        "axis": "y",
+        "angle": -45
+      },
+      "shade": false
+    }
+  ]
+}

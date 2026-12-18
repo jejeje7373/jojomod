@@ -1,0 +1,57 @@
+{
+  "kit": "sekke",
+  "status": "playable",
+  "moves": {
+    "blast": {
+      "move": "sekke_mana_blast", "slot": 1, "mana": 7, "cooldown": 80, "commit": 10, "busyTo": 11,
+      "summary": "Fire a needle fan up to 10 blocks while sprinting or jumping. It deals 9 damage once to each of up to three enemies. Solid cover stops the needles.",
+      "motion": [],
+      "range": 10, "hit": { "damage": 9, "targetCap": 3 }
+    },
+    "whip": {
+      "move": "sekke_mana_whip", "slot": 2, "mana": 12, "cooldown": 200, "commit": 37, "busyTo": 120,
+      "summary": "Re-aim between four lashes dealing 3, 3, 4 and 6 damage. The overhead lash pushes the enemy back 1.5 blocks. Between a snap and the next windup, press sprint or another ready page to end the string early.",
+      "motion": [{ "from": 0, "to": 120, "tier": "walk", "factor": 0.6, "sprint": false }],
+      "range": 13.48,
+      "lashes": [
+        { "windup": 30, "contact": 37, "damage": 3 },
+        { "windup": 52, "contact": 58, "damage": 3 },
+        { "windup": 78, "contact": 85, "damage": 4 },
+        { "windup": 112, "contact": 119, "damage": 6, "knock": 1.5 }
+      ],
+      "cancelBetweenLashes": ["sprintPress", "readyPage"]
+    },
+    "lizard": {
+      "move": "sekke_poison_lizard", "slot": 3, "mana": 10, "cooldown": 160, "commit": 24, "busyTo": 24,
+      "summary": "Move freely once the familiar leaves the book. It tracks a visible target along the ground with bounded turning before leaping to bite for 3 damage and one Venom stack, up to two per caster. Each deals 0.75 damage per second for 12 seconds. Another bite refreshes the duration. The puddle is harmless.",
+      "motion": [{ "from": 0, "to": 24, "tier": "walk", "factor": 0.7, "sprint": false }],
+      "range": 8, "leap": 39, "impact": 44, "hit": { "damage": 3 },
+      "tracking": { "range": 10, "maxTurnDegreesPerTick": 22, "freezeTicks": 2 },
+      "venom": { "stacksPerBite": 1, "maxStacks": 2, "perSecondPerStack": 0.75, "every": 20, "ticks": 240, "perCaster": true, "refreshDuration": true, "resetPulseOnRefresh": false }
+    },
+    "cannon": {
+      "move": "sekke_magnum_cannonball", "slot": 4, "mana": 24, "cooldown": 440, "commit": 45, "busyTo": 59,
+      "summary": "Aim while the 12-HP shell gathers, then hold your heading as eight spouts fire. Each enemy can take up to 12 damage across the volley, with 4 per direct hit or 2 per ground burst. Breaking the shell cancels unfired shots.",
+      "motion": [
+        { "from": 10, "to": 46, "tier": "plant", "factor": 0, "facing": "aim" },
+        { "from": 46, "to": 59, "tier": "plant", "factor": 0, "facing": "fixed" }
+      ],
+      "ward": { "start": 45, "end": 88, "hitPoints": 12 },
+      "fire": [46, 48, 49, 51, 52, 54, 55, 58],
+      "tracking": { "range": 12, "maxTurnDegreesPerTick": 10, "freezeTicks": 4 },
+      "hit": { "damage": 4, "volleyDamageCapPerTarget": 12 },
+      "splash": { "damage": 2, "radius": 1.25, "lobRadius": 1.5 }
+    },
+    "star": {
+      "move": "sekke_shooting_star", "slot": 5, "mana": 9, "cooldown": 280, "commit": 34, "busyTo": 62,
+      "summary": "Tap for a 3.5-block dash, or hold the cruise for up to 8.2 blocks. Ramming the first enemy deals 4 damage and pushes them 1 block. A full hold delays touchdown from 3.1 to 3.7 seconds.",
+      "motion": [
+        { "from": 14, "to": 34, "tier": "walk", "factor": 0.65, "sprint": false },
+        { "from": 34, "to": 62, "tier": "carried", "factor": 0 },
+        { "from": 62, "to": 74, "tier": "carried", "factor": 0, "held": true }
+      ],
+      "ride": { "launch": 34, "brake": 43, "stop": 46, "land": 62, "tapDistance": 3.5, "maxExtraCruise": 12 },
+      "hit": { "damage": 4, "knock": 1, "targetCap": 1 }
+    }
+  }
+}

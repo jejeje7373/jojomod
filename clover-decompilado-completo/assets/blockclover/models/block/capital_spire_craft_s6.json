@@ -1,0 +1,86 @@
+{
+  "parent": "minecraft:block/block",
+  "textures": {
+    "cornice": "blockclover:block/capital_sunlit_cornice",
+    "gold": "blockclover:block/capital_gilded_gold",
+    "particle": "blockclover:block/capital_rose_tiles",
+    "rose": "blockclover:block/capital_rose_tiles",
+    "russet": "blockclover:block/kikka_russet_tiles",
+    "tracery": "blockclover:block/capital_tracery_stone"
+  },
+  "elements": [
+    {
+      "from": [
+        -4,
+        0,
+        0
+      ],
+      "to": [
+        20,
+        4,
+        16
+      ],
+      "faces": {
+        "south": {
+          "texture": "#cornice"
+        },
+        "north": {
+          "texture": "#cornice"
+        },
+        "west": {
+          "texture": "#cornice"
+        },
+        "east": {
+          "texture": "#cornice"
+        },
+        "up": {
+          "texture": "#cornice"
+        },
+        "down": {
+          "texture": "#cornice"
+        }
+      }
+    },
+    {
+      "from": [
+        -4,
+        4,
+        0
+      ],
+      "to": [
+        20,
+        12,
+        16
+      ],
+      "faces": {
+        "south": {
+          "texture": "#russet"
+        },
+        "north": {
+          "texture": "#russet"
+        },
+        "west": {
+          "texture": "#russet"
+        },
+        "east": {
+          "texture": "#russet"
+        },
+        "up": {
+          "texture": "#russet"
+        },
+        "down": {
+          "texture": "#russet"
+        }
+      },
+      "rotation": {
+        "origin": [
+          8,
+          12,
+          16
+        ],
+        "axis": "x",
+        "angle": -22.5
+      }
+    }
+  ]
+}

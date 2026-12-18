@@ -1,0 +1,139 @@
+{
+  "parent": "minecraft:block/block",
+  "textures": {
+    "bark": "blockclover:block/hage_birch_twig",
+    "core": "blockclover:block/hage_birch_core",
+    "fringe": "blockclover:block/hage_birch_fringe",
+    "mantle": "blockclover:block/hage_birch_mantle",
+    "particle": "blockclover:block/hage_birch_core",
+    "rings": "blockclover:block/hage_birch_endgrain",
+    "shoot": "blockclover:block/hage_birch_shoot",
+    "spray": "blockclover:block/hage_birch_spray"
+  },
+  "elements": [
+    {
+      "from": [
+        -2.5,
+        11,
+        14
+      ],
+      "to": [
+        16.5,
+        31,
+        14
+      ],
+      "faces": {
+        "south": {
+          "texture": "#fringe",
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ]
+        },
+        "north": {
+          "texture": "#fringe",
+          "uv": [
+            16,
+            0,
+            0,
+            16
+          ]
+        }
+      },
+      "rotation": {
+        "origin": [
+          7,
+          11,
+          14
+        ],
+        "x": -120,
+        "y": -14
+      }
+    },
+    {
+      "from": [
+        0,
+        9,
+        12
+      ],
+      "to": [
+        16,
+        26,
+        12
+      ],
+      "faces": {
+        "south": {
+          "texture": "#fringe",
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ]
+        },
+        "north": {
+          "texture": "#fringe",
+          "uv": [
+            16,
+            0,
+            0,
+            16
+          ]
+        }
+      },
+      "rotation": {
+        "origin": [
+          8,
+          9,
+          12
+        ],
+        "x": -103,
+        "y": 47
+      }
+    },
+    {
+      "from": [
+        3,
+        11,
+        12
+      ],
+      "to": [
+        17,
+        26,
+        12
+      ],
+      "faces": {
+        "south": {
+          "texture": "#fringe",
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ]
+        },
+        "north": {
+          "texture": "#fringe",
+          "uv": [
+            16,
+            0,
+            0,
+            16
+          ]
+        }
+      },
+      "rotation": {
+        "origin": [
+          10,
+          11,
+          12
+        ],
+        "x": -142,
+        "y": -45
+      }
+    }
+  ],
+  "ambientocclusion": false
+}

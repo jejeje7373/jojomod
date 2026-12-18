@@ -1,0 +1,209 @@
+{
+ "format_version": "1.12.0",
+ "minecraft:geometry": [
+  {
+   "description": {
+    "identifier": "geometry.blockclover.tome_reversal.impact",
+    "texture_width": 40,
+    "texture_height": 40,
+    "visible_bounds_width": 2,
+    "visible_bounds_height": 2,
+    "visible_bounds_offset": [
+     0,
+     0.5,
+     0
+    ]
+   },
+   "bones": [
+    {
+     "name": "impact",
+     "pivot": [
+      0,
+      0,
+      0
+     ]
+    },
+    {
+     "name": "x0",
+     "parent": "impact",
+     "pivot": [
+      0,
+      0,
+      0
+     ],
+     "cubes": [
+      {
+       "origin": [
+        -8.5,
+        -8.5,
+        -0.5
+       ],
+       "size": [
+        17,
+        17,
+        1
+       ],
+       "uv": {
+        "west": {
+         "uv": [
+          0,
+          0
+         ],
+         "uv_size": [
+          1,
+          17
+         ]
+        },
+        "east": {
+         "uv": [
+          1,
+          0
+         ],
+         "uv_size": [
+          1,
+          17
+         ]
+        },
+        "north": {
+         "uv": [
+          2,
+          0
+         ],
+         "uv_size": [
+          17,
+          17
+         ]
+        },
+        "south": {
+         "uv": [
+          19,
+          0
+         ],
+         "uv_size": [
+          17,
+          17
+         ]
+        },
+        "up": {
+         "uv": [
+          0,
+          34
+         ],
+         "uv_size": [
+          17,
+          1
+         ]
+        },
+        "down": {
+         "uv": [
+          17,
+          34
+         ],
+         "uv_size": [
+          17,
+          1
+         ]
+        }
+       }
+      }
+     ]
+    },
+    {
+     "name": "x1",
+     "parent": "impact",
+     "pivot": [
+      0,
+      0,
+      0
+     ],
+     "cubes": [
+      {
+       "origin": [
+        -8.5,
+        -0.5,
+        -8.5
+       ],
+       "size": [
+        17,
+        1,
+        17
+       ],
+       "uv": {
+        "up": {
+         "uv": [
+          0,
+          17
+         ],
+         "uv_size": [
+          17,
+          17
+         ]
+        },
+        "down": {
+         "uv": [
+          17,
+          17
+         ],
+         "uv_size": [
+          17,
+          17
+         ]
+        },
+        "west": {
+         "uv": [
+          0,
+          35
+         ],
+         "uv_size": [
+          17,
+          1
+         ]
+        },
+        "east": {
+         "uv": [
+          17,
+          35
+         ],
+         "uv_size": [
+          17,
+          1
+         ]
+        },
+        "north": {
+         "uv": [
+          0,
+          36
+         ],
+         "uv_size": [
+          17,
+          1
+         ]
+        },
+        "south": {
+         "uv": [
+          17,
+          36
+         ],
+         "uv_size": [
+          17,
+          1
+         ]
+        }
+       },
+       "pivot": [
+        0,
+        0,
+        0
+       ],
+       "rotation": [
+        0,
+        -35,
+        25
+       ]
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

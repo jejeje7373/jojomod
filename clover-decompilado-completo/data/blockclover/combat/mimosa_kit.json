@@ -1,0 +1,70 @@
+{
+  "kit": "mimosa",
+  "about": "Mimosa's healer kit (docs/design/MIMOSA_KIT.md): every number js/kit-rules.js reads. Ticks (20 a second), blocks, fractions of max health; rate, regen and drain are per second, cones degrees. All placeholders. Movement while casting (README \"Kits\"): motion windows as kits/magna.json, {from, to, tier, factor} in the move's own beat ticks (a window runs from <= t < to; held: only while its part runs, a Robe-worn auto heal never); castAt is the beat tick its rules action lands on (the scene's script), so a cast begun at tick 0 and one started by its action share one timeline; worn: the Robe's (no sprint); occupant: inside a placed basket; truth.slow: after the bind, with the slow repeat rule of kits/magna.json. The cannon slows nobody: its push is only drawn. 'added' lists the values the design leaves open; 'bind' mirrors combat_table.json (checked by kit-rules.test.mjs).",
+  "added": ["touch.catchCone", "touch.holdCone", "castAt", "motion", "basket.radius", "placed.growTicks", "placed.aimCone", "truth.radius", "truth.bloomTicks", "truth.immune", "truth.mana", "truth.cooldown", "guidepost.growTicks", "cannon.chargeTicks", "cancelledByStun"],
+  "underFire": { "ticks": 100, "factor": 0.5 },
+  "bind": { "maxTicks": 60, "pressCut": 5, "pressGap": 3, "immune": 40 },
+  "slow": { "repeat": [1, 0.5, 0], "reset": 240 },
+  "moves": {
+    "flowerbud": { "move": "mimosa_flowerbud_shot", "castAt": 10, "maxSpeed": 0.30, "accel": 0.04, "range": 12, "duration": 60, "radius": 2.6, "heightTolerance": 2,
+      "pulseEvery": 10, "heal": 0.5, "damage": 1, "cooldown": 80, "mana": 6, "motion": [] },
+    "touch": { "move": "mimosa_healing_flower_touch", "range": 5, "breakRange": 7, "catchCone": 20, "holdCone": 60, "rate": 0.06, "selfRate": 0.03, "ticks": 80, "cooldown": 120, "mana": 12, "cancelledByStun": true,
+      "castAt": 18, "motion": [{ "from": 18, "to": 98, "tier": "walk", "factor": 0.4, "held": true }] },
+    "basket": { "move": "mimosa_dream_healing_flower_basket", "pool": 0.4, "cap": 0.3, "rate": 0.05, "ticks": 120, "radius": 1.75, "cooldown": 800, "mana": 25, "cancelledByStun": false,
+      "castAt": 56, "motion": [{ "from": 0, "to": 56, "tier": "plant", "factor": 0 }, { "from": 56, "to": 176, "tier": "plant", "factor": 0, "held": true }] },
+    "placed": { "range": 5, "growTicks": 20, "ticks": 400, "enterRange": 3, "aimCone": 45,
+      "castAt": 56, "motion": [{ "from": 0, "to": 56, "tier": "plant", "factor": 0 }], "occupant": { "tier": "plant", "factor": 0 } },
+    "truth": { "move": "mimosa_flower_of_truth", "tellTicks": 14, "radius": 3, "sproutRadius": 0.85, "heightTolerance": 2, "maxTargets": 3, "bindTicks": 40, "bloomTicks": 22, "damage": 6, "weaken": 0.3, "weakenTicks": 200, "repeatWindow": 360, "repeatFactor": 0.5, "immune": 200, "cooldown": 240, "mana": 15,
+      "slow": 0.4, "slowTicks": 30, "castAt": 24, "motion": [{ "from": 0, "to": 38, "tier": "walk", "factor": 0.5 }] },
+    "guidepost": { "move": "mimosa_magic_flower_guidepost", "ticks": 160, "growTicks": 14, "health": 20, "regen": 0.01, "regenRange": 10, "outlineRange": 30, "outlineTicks": 100, "markRange": 10, "mark": 0.1, "markTicks": 100, "cooldown": 600, "mana": 20,
+      "castAt": 44, "motion": [{ "from": 14, "to": 58, "tier": "plant", "factor": 0 }] },
+    "robe": { "move": "mimosa_princess_healing_flower_robe", "regen": 0.01, "drain": 2, "cooldown": 400, "healBonus": 0.25, "rangeBonus": 0.4, "weaken": 0.4, "mark": 0.15, "basketBonus": 0.25, "autoTargets": 2, "autoRange": 10, "autoRate": 0.04,
+      "castAt": 60, "motion": [{ "from": 0, "to": 60, "tier": "walk", "factor": 0.3 }], "worn": { "tier": "free", "factor": 1, "sprint": false } },
+    "cannon": { "move": "mimosa_magic_cannon_flower", "chargeTicks": 47, "damage": 14, "link": 0.25, "linkRange": 10, "cooldown": 240, "mana": 25, "cancelledByStun": true,
+      "castAt": 14, "motion": [{ "from": 14, "to": 61, "tier": "plant", "factor": 0 }, { "from": 61, "to": 76, "tier": "walk", "factor": 0.5 }] }
+  },
+  "scene": {
+    "attack": { "amount": 8, "spell": true },
+    "stunTicks": 20,
+    "fighters": [
+      { "id": "mimosa", "label": "Mimosa", "side": "a", "kind": "player", "castsSpells": true, "pos": [0, 0, 0], "maxHealth": 85.7, "healthShare": 0.7, "mana": 100 },
+      { "id": "ally1", "label": "Teammate A", "side": "a", "kind": "player", "castsSpells": true, "pos": [-2.4, 0, -3.2], "maxHealth": 85.7, "healthShare": 0.5, "mana": 100 },
+      { "id": "ally2", "label": "Teammate B", "side": "a", "kind": "player", "castsSpells": true, "pos": [3.2, 0, -4.6], "maxHealth": 85.7, "healthShare": 0.65, "mana": 100 },
+      { "id": "npc", "label": "Ally NPC", "side": "a", "kind": "npc", "castsSpells": false, "pos": [4.4, 0, -1.4], "maxHealth": 130, "healthShare": 0.8, "mana": 0 },
+      { "id": "foe1", "label": "Enemy A", "side": "b", "kind": "player", "castsSpells": true, "pos": [0, 0, -6], "maxHealth": 85.7, "healthShare": 1, "mana": 100 },
+      { "id": "foe2", "label": "Enemy B", "side": "b", "kind": "npc", "castsSpells": false, "pos": [-5.5, 0, -11.5], "maxHealth": 65, "healthShare": 1, "mana": 0 }
+    ],
+    "moves": {
+      "flowerbud": { "target": "foe1", "script": [] },
+      "touch": { "target": "ally1", "end": "rules", "script": [
+        { "at": "travel", "do": "touch", "id": "mimosa" },
+        { "at": "modeEnd", "do": "release", "id": "mimosa" }
+      ] },
+      "basket": { "target": "foe1", "end": "rules", "script": [
+        { "at": "impact", "do": "basket", "id": "mimosa" },
+        { "at": "impact+16", "do": "attack", "id": "foe1", "target": "mimosa" },
+        { "at": "impact+40", "do": "attack", "id": "foe2", "target": "mimosa" },
+        { "at": "modeEnd", "do": "leave", "id": "mimosa" }
+      ], "crouch": { "pos": [0.3, 0, -2.95], "script": [
+        { "at": "impact", "do": "placeBasket", "id": "mimosa" }
+      ] } },
+      "truth": { "target": "foe1", "script": [
+        { "at": "impact-14", "do": "truth", "id": "mimosa", "target": "foe1" },
+        { "at": "impact+45", "do": "attack", "id": "foe1", "target": "ally2" }
+      ] },
+      "guidepost": { "target": "foe1", "script": [
+        { "at": "travel", "do": "guidepost", "id": "mimosa", "pos": [0.6, 0, -2.1] },
+        { "at": "impact+20", "do": "attack", "id": "ally1", "target": "foe1" },
+        { "at": "impact+40", "do": "attack", "id": "foe1", "target": "ally2" }
+      ] },
+      "robe": { "target": "foe1", "script": [
+        { "at": "impact", "do": "robe", "id": "mimosa", "on": true },
+        { "at": "impact+12", "do": "touch", "id": "mimosa" },
+        { "at": "modeEnd", "do": "robe", "id": "mimosa", "on": false }
+      ] },
+      "cannon": { "target": "foe1", "marked": ["foe1"], "script": [
+        { "at": "release", "do": "cannon", "id": "mimosa", "target": "foe1" }
+      ] }
+    }
+  }
+}

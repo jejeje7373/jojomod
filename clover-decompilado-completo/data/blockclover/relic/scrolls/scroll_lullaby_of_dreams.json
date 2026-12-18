@@ -1,0 +1,27 @@
+{
+  "id": "scroll_lullaby_of_dreams",
+  "name": "relic.blockclover.scroll_lullaby_of_dreams",
+  "element": "dream",
+  "tier": 1,
+  "move": "scroll_lullaby_of_dreams",
+  "take": "mv_scroll_lullaby_of_dreams",
+  "cast": { "commit": 12, "release": 20, "end": 95 },
+  "art": { "item": "blockclover:scroll_lullaby_of_dreams" },
+  "sound": "scroll/lullaby_of_dreams",
+  "source": ["crate:mission"],
+  "npc": true,
+  "spell": {
+    "reachBlocks": 6,
+    "halfAngleDeg": 30,
+    "turnRateDegPerTick": 6,
+    "heightBelowBlocks": 1,
+    "heightAboveBlocks": 2.5,
+    "warnLeadTicks": 8,
+    "channelTicks": 45,
+    "sleepAfterTicks": 20,
+    "sleepTicks": 30,
+    "bossSlow": 0.3,
+    "bossSlowTicks": 30,
+    "immunityTicks": 40
+  }
+}

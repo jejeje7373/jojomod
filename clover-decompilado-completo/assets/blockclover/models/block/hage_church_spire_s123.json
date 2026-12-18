@@ -1,0 +1,91 @@
+{
+  "parent": "minecraft:block/block",
+  "textures": {
+    "hip": "blockclover:block/hage_spire_hip",
+    "particle": "blockclover:block/hage_plaster",
+    "plaster": "blockclover:block/hage_plaster",
+    "spire": "blockclover:block/spire_shingles",
+    "stone": "blockclover:block/church_stone"
+  },
+  "elements": [
+    {
+      "from": [
+        -1.7566,
+        0,
+        1.8534
+      ],
+      "to": [
+        14.9166,
+        16,
+        7.2934
+      ],
+      "faces": {
+        "north": {
+          "texture": "#plaster",
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ]
+        },
+        "south": {
+          "texture": "#plaster",
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ]
+        },
+        "east": {
+          "texture": "#plaster",
+          "uv": [
+            0,
+            0,
+            5.44,
+            16
+          ]
+        },
+        "west": {
+          "texture": "#plaster",
+          "uv": [
+            0,
+            0,
+            5.44,
+            16
+          ]
+        },
+        "up": {
+          "texture": "#plaster",
+          "uv": [
+            0,
+            0,
+            16,
+            5.44
+          ]
+        },
+        "down": {
+          "texture": "#plaster",
+          "uv": [
+            0,
+            0,
+            16,
+            5.44
+          ]
+        }
+      },
+      "rotation": {
+        "origin": [
+          6.58,
+          8,
+          4.5734
+        ],
+        "x": 0,
+        "y": 135,
+        "z": 0
+      }
+    }
+  ],
+  "ambientocclusion": false
+}

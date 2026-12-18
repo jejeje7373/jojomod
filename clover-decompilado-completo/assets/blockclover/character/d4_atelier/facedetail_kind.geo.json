@@ -1,0 +1,38 @@
+{
+  "format_version": "1.12.0",
+  "minecraft:geometry": [
+    {
+      "description": {
+        "identifier": "geometry.blockclover_d4_atelier_facedetail_kind",
+        "texture_width": 1,
+        "texture_height": 1,
+        "visible_bounds_width": 3,
+        "visible_bounds_height": 3.5,
+        "visible_bounds_offset": [0, 1.25, 0]
+      },
+      "bones": [
+        {
+          "name": "biped",
+          "pivot": [0, 0, 0]
+        },
+        {
+          "name": "bipedHead",
+          "parent": "biped",
+          "pivot": [0, 24, 0],
+          "cubes": [
+            {
+              "origin": [2.55, 26.55, -4.055],
+              "size": [0.15, 0.15, 0],
+              "uv": {
+                "north": {
+                  "uv": [0, 0],
+                  "uv_size": [1, 1]
+                }
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,3415 @@
+{
+  "version": 1,
+  "hitStun": {
+    "default": 7,
+    "playerCap": 8,
+    "playerGap": 10,
+    "mobCap": 30,
+    "mobGap": 8
+  },
+  "parry": {
+    "stun": 24,
+    "opening": 30,
+    "arc": 75
+  },
+  "guard": {
+    "damage": 0.25,
+    "arc": 75
+  },
+  "breakout": {
+    "blows": 5,
+    "window": 50,
+    "armour": 24
+  },
+  "bind": {
+    "maxTicks": 60,
+    "pressCut": 5,
+    "pressGap": 3,
+    "immune": 40
+  },
+  "spar": {
+    "floor": 0
+  },
+  "unarmed": {
+    "bonus": 3
+  },
+  "dodge": {
+    "mana": 5,
+    "defaultCooldownTicks": 70,
+    "defaultDistance": 2.2,
+    "defaultTravelTicks": 5,
+    "defaultMana": 0,
+    "shallowWaterScale": 0.65,
+    "shallowWaterMaxDepth": 0.4,
+    "ledgeAirDecay": 0.5
+  },
+  "closeAim": [
+    "yuno_towering_tornado",
+    "magna_prison_kill_buckshot",
+    "revchi_iron_chain_binding",
+    "revchi_pitless_viper",
+    "noelle_water_shield",
+    "noelle_sea_dragons_nest",
+    "heath_heavenly_ice_fang",
+    "heath_cage_of_infinite_hail",
+    "heath_rime_dial",
+    "mimosa_flowerbud_shot",
+    "mimosa_flower_of_truth",
+    "mimosa_dream_healing_flower_basket",
+    "mimosa_healing_flower_touch",
+    "lotus_smoke_garden",
+    "lotus_smoke_binding_cross_prison",
+    "lotus_degenerate_kings_smoke_prison",
+    "mars_talos_puppet_cluster",
+    "tome_confinement",
+    "tome_binding",
+    "scroll_falling_bell"
+  ],
+  "moves": {
+    "knight_piercing_ray": {
+      "shapes": [
+        {
+          "kind": "line",
+          "params": {
+            "cut": "beam",
+            "tell": 4,
+            "ahead": 1.94,
+            "near": 0.4,
+            "length": 28,
+            "beamHeight": 1.018
+          },
+          "radius": 0.9,
+          "from": "26",
+          "to": "33",
+          "damage": 10.5,
+          "knockback": 0.4
+        }
+      ]
+    },
+    "knight_divine_punishment": {
+      "shapes": [
+        {
+          "kind": "circle",
+          "params": {
+            "tell": 6,
+            "at": "aim"
+          },
+          "radius": 7,
+          "from": "46",
+          "to": "46",
+          "damage": 20,
+          "knockback": 0.8,
+          "hit": "orb"
+        },
+        {
+          "kind": "circle",
+          "params": {
+            "tell": 42,
+            "at": "aim",
+            "inner": 6.5
+          },
+          "radius": 7.5,
+          "from": "46",
+          "to": "46",
+          "damage": 7,
+          "knockback": 0.5,
+          "hit": "wave"
+        },
+        {
+          "kind": "circle",
+          "params": {
+            "tell": 43,
+            "at": "aim",
+            "inner": 7.08
+          },
+          "radius": 8.08,
+          "from": "47",
+          "to": "47",
+          "damage": 7,
+          "knockback": 0.5,
+          "hit": "wave"
+        },
+        {
+          "kind": "circle",
+          "params": {
+            "tell": 44,
+            "at": "aim",
+            "inner": 7.67
+          },
+          "radius": 8.67,
+          "from": "48",
+          "to": "48",
+          "damage": 7,
+          "knockback": 0.5,
+          "hit": "wave"
+        },
+        {
+          "kind": "circle",
+          "params": {
+            "tell": 45,
+            "at": "aim",
+            "inner": 8.25
+          },
+          "radius": 9.25,
+          "from": "49",
+          "to": "49",
+          "damage": 7,
+          "knockback": 0.5,
+          "hit": "wave"
+        },
+        {
+          "kind": "circle",
+          "params": {
+            "tell": 46,
+            "at": "aim",
+            "inner": 8.83
+          },
+          "radius": 9.83,
+          "from": "50",
+          "to": "50",
+          "damage": 7,
+          "knockback": 0.5,
+          "hit": "wave"
+        },
+        {
+          "kind": "circle",
+          "params": {
+            "tell": 47,
+            "at": "aim",
+            "inner": 9.42
+          },
+          "radius": 10.42,
+          "from": "51",
+          "to": "51",
+          "damage": 7,
+          "knockback": 0.5,
+          "hit": "wave"
+        },
+        {
+          "kind": "circle",
+          "params": {
+            "tell": 48,
+            "at": "aim",
+            "inner": 10
+          },
+          "radius": 11,
+          "from": "52",
+          "to": "52",
+          "damage": 7,
+          "knockback": 0.5,
+          "hit": "wave"
+        },
+        {
+          "kind": "circle",
+          "params": {
+            "tell": 49,
+            "at": "aim",
+            "inner": 10.58
+          },
+          "radius": 11.58,
+          "from": "53",
+          "to": "53",
+          "damage": 7,
+          "knockback": 0.5,
+          "hit": "wave"
+        },
+        {
+          "kind": "circle",
+          "params": {
+            "tell": 50,
+            "at": "aim",
+            "inner": 11.17
+          },
+          "radius": 12.17,
+          "from": "54",
+          "to": "54",
+          "damage": 7,
+          "knockback": 0.5,
+          "hit": "wave"
+        },
+        {
+          "kind": "circle",
+          "params": {
+            "tell": 51,
+            "at": "aim",
+            "inner": 11.75
+          },
+          "radius": 12.75,
+          "from": "55",
+          "to": "55",
+          "damage": 7,
+          "knockback": 0.5,
+          "hit": "wave"
+        },
+        {
+          "kind": "circle",
+          "params": {
+            "tell": 52,
+            "at": "aim",
+            "inner": 12.33
+          },
+          "radius": 13.33,
+          "from": "56",
+          "to": "56",
+          "damage": 7,
+          "knockback": 0.5,
+          "hit": "wave"
+        },
+        {
+          "kind": "circle",
+          "params": {
+            "tell": 53,
+            "at": "aim",
+            "inner": 12.92
+          },
+          "radius": 13.92,
+          "from": "57",
+          "to": "57",
+          "damage": 7,
+          "knockback": 0.5,
+          "hit": "wave"
+        },
+        {
+          "kind": "circle",
+          "params": {
+            "tell": 54,
+            "at": "aim",
+            "inner": 13.5
+          },
+          "radius": 14.5,
+          "from": "58",
+          "to": "58",
+          "damage": 7,
+          "knockback": 0.5,
+          "hit": "wave"
+        }
+      ]
+    },
+    "knight_sentencing_ring": {
+      "shapes": [
+        {
+          "kind": "bind",
+          "at": "target_feet",
+          "radius": 1.7,
+          "bind": 22,
+          "from": "22",
+          "to": "22"
+        },
+        {
+          "kind": "line",
+          "params": {
+            "tell": 38,
+            "near": 0.5,
+            "length": 10.5
+          },
+          "radius": 0.7,
+          "from": "52",
+          "to": "52",
+          "damage": 5.2,
+          "knockback": 0.5,
+          "hit": "thrust"
+        }
+      ]
+    },
+    "knight_radiant_burst": {
+      "shapes": [
+        {
+          "kind": "circle",
+          "hit": "burst",
+          "params": {
+            "tell": 4
+          },
+          "radius": 2,
+          "from": "20",
+          "to": "20",
+          "damage": 20,
+          "knockback": 1.1
+        },
+        {
+          "kind": "circle",
+          "hit": "burst",
+          "params": {
+            "tell": 4
+          },
+          "radius": 3.4,
+          "from": "20",
+          "to": "20",
+          "damage": 11,
+          "knockback": 1.1
+        }
+      ]
+    },
+    "knight_light_mantle": {
+      "shapes": []
+    },
+    "knight_judgment_whip_reverse": {
+      "shapes": [
+        {
+          "kind": "cone",
+          "params": {
+            "tell": 4,
+            "length": 7.5,
+            "angle": 70
+          },
+          "from": "22",
+          "to": "23",
+          "damage": 4.4,
+          "knockback": 0.45,
+          "hit": "sweep"
+        },
+        {
+          "kind": "cone",
+          "params": {
+            "tell": 23,
+            "length": 7.5,
+            "angle": 70
+          },
+          "from": "41",
+          "to": "42",
+          "damage": 4.4,
+          "knockback": 0.45,
+          "hit": "back"
+        }
+      ]
+    },
+    "knight_judgment_whip": {
+      "shapes": [
+        {
+          "kind": "cone",
+          "params": {
+            "tell": 4,
+            "length": 7.5,
+            "angle": 70
+          },
+          "from": "22",
+          "to": "23",
+          "damage": 4.4,
+          "knockback": 0.45,
+          "hit": "sweep"
+        }
+      ]
+    },
+    "knight_judgment_swords_late": {
+      "shapes": [
+        {
+          "kind": "line",
+          "params": {
+            "cut": "missile",
+            "fly": [
+              3,
+              4.2
+            ],
+            "tell": 6,
+            "at": "aim",
+            "right": 0,
+            "ahead": 0,
+            "turn": 180,
+            "length": 2.4
+          },
+          "radius": 0.6,
+          "from": "36",
+          "to": "36",
+          "damage": 6,
+          "knockback": 0.2,
+          "hit": "sword1"
+        },
+        {
+          "kind": "line",
+          "params": {
+            "cut": "missile",
+            "fly": [
+              3,
+              4.2
+            ],
+            "tell": 6,
+            "at": "aim",
+            "right": -3.4,
+            "ahead": 0.9,
+            "turn": 180,
+            "length": 2.4
+          },
+          "radius": 0.6,
+          "from": "40",
+          "to": "40",
+          "damage": 6,
+          "knockback": 0.2,
+          "hit": "sword2"
+        },
+        {
+          "kind": "line",
+          "params": {
+            "cut": "missile",
+            "fly": [
+              3,
+              4.2
+            ],
+            "tell": 6,
+            "at": "aim",
+            "right": 3.4,
+            "ahead": 0.9,
+            "turn": 180,
+            "length": 2.4
+          },
+          "radius": 0.6,
+          "from": "44",
+          "to": "44",
+          "damage": 6,
+          "knockback": 0.2,
+          "hit": "sword3"
+        },
+        {
+          "kind": "line",
+          "params": {
+            "cut": "missile",
+            "fly": [
+              3,
+              4.2
+            ],
+            "tell": 6,
+            "at": "aim",
+            "right": -1.7,
+            "ahead": -0.5,
+            "turn": 180,
+            "length": 2.4
+          },
+          "radius": 0.6,
+          "from": "48",
+          "to": "48",
+          "damage": 6,
+          "knockback": 0.2,
+          "hit": "sword4"
+        },
+        {
+          "kind": "line",
+          "params": {
+            "cut": "missile",
+            "fly": [
+              3,
+              4.2
+            ],
+            "tell": 6,
+            "at": "aim",
+            "right": 1.7,
+            "ahead": -0.5,
+            "turn": 180,
+            "length": 2.4
+          },
+          "radius": 0.6,
+          "from": "52",
+          "to": "52",
+          "damage": 6,
+          "knockback": 0.2,
+          "hit": "sword5"
+        }
+      ]
+    },
+    "knight_judgment_swords_early": {
+      "shapes": [
+        {
+          "kind": "line",
+          "params": {
+            "cut": "missile",
+            "fly": [
+              3,
+              4.2
+            ],
+            "tell": 6,
+            "at": "aim",
+            "right": 0,
+            "ahead": 0,
+            "turn": 180,
+            "length": 2.4
+          },
+          "radius": 0.6,
+          "from": "22",
+          "to": "22",
+          "damage": 6,
+          "knockback": 0.2,
+          "hit": "sword1"
+        },
+        {
+          "kind": "line",
+          "params": {
+            "cut": "missile",
+            "fly": [
+              3,
+              4.2
+            ],
+            "tell": 6,
+            "at": "aim",
+            "right": -3.4,
+            "ahead": 0.9,
+            "turn": 180,
+            "length": 2.4
+          },
+          "radius": 0.6,
+          "from": "26",
+          "to": "26",
+          "damage": 6,
+          "knockback": 0.2,
+          "hit": "sword2"
+        },
+        {
+          "kind": "line",
+          "params": {
+            "cut": "missile",
+            "fly": [
+              3,
+              4.2
+            ],
+            "tell": 6,
+            "at": "aim",
+            "right": 3.4,
+            "ahead": 0.9,
+            "turn": 180,
+            "length": 2.4
+          },
+          "radius": 0.6,
+          "from": "30",
+          "to": "30",
+          "damage": 6,
+          "knockback": 0.2,
+          "hit": "sword3"
+        },
+        {
+          "kind": "line",
+          "params": {
+            "cut": "missile",
+            "fly": [
+              3,
+              4.2
+            ],
+            "tell": 6,
+            "at": "aim",
+            "right": -1.7,
+            "ahead": -0.5,
+            "turn": 180,
+            "length": 2.4
+          },
+          "radius": 0.6,
+          "from": "34",
+          "to": "34",
+          "damage": 6,
+          "knockback": 0.2,
+          "hit": "sword4"
+        },
+        {
+          "kind": "line",
+          "params": {
+            "cut": "missile",
+            "fly": [
+              3,
+              4.2
+            ],
+            "tell": 6,
+            "at": "aim",
+            "right": 1.7,
+            "ahead": -0.5,
+            "turn": 180,
+            "length": 2.4
+          },
+          "radius": 0.6,
+          "from": "38",
+          "to": "38",
+          "damage": 6,
+          "knockback": 0.2,
+          "hit": "sword5"
+        }
+      ]
+    },
+    "knight_heaven_splitting_flash": {
+      "shapes": [
+        {
+          "kind": "circle",
+          "params": {
+            "tell": 2
+          },
+          "radius": 3.4,
+          "from": "22",
+          "to": "22",
+          "damage": 0,
+          "knockback": 1.2,
+          "hit": "push"
+        },
+        {
+          "kind": "line",
+          "params": {
+            "tell": 6,
+            "right": 4.5,
+            "ahead": 7.79,
+            "turn": 180,
+            "length": 15.59
+          },
+          "radius": 0.6,
+          "from": "36",
+          "to": "38",
+          "damage": 11,
+          "knockback": 0.5,
+          "hit": "beam"
+        },
+        {
+          "kind": "line",
+          "params": {
+            "tell": 6,
+            "right": 9,
+            "ahead": 0,
+            "turn": -120,
+            "length": 15.59
+          },
+          "radius": 0.6,
+          "from": "36",
+          "to": "38",
+          "damage": 11,
+          "knockback": 0.5,
+          "hit": "beam"
+        },
+        {
+          "kind": "line",
+          "params": {
+            "tell": 6,
+            "right": 4.5,
+            "ahead": -7.79,
+            "turn": -60,
+            "length": 15.59
+          },
+          "radius": 0.6,
+          "from": "36",
+          "to": "38",
+          "damage": 11,
+          "knockback": 0.5,
+          "hit": "beam"
+        },
+        {
+          "kind": "line",
+          "params": {
+            "tell": 6,
+            "right": -4.5,
+            "ahead": -7.79,
+            "turn": 0,
+            "length": 15.59
+          },
+          "radius": 0.6,
+          "from": "36",
+          "to": "38",
+          "damage": 11,
+          "knockback": 0.5,
+          "hit": "beam"
+        },
+        {
+          "kind": "line",
+          "params": {
+            "tell": 6,
+            "right": -9,
+            "ahead": 0,
+            "turn": 60,
+            "length": 15.59
+          },
+          "radius": 0.6,
+          "from": "36",
+          "to": "38",
+          "damage": 11,
+          "knockback": 0.5,
+          "hit": "beam"
+        },
+        {
+          "kind": "line",
+          "params": {
+            "tell": 6,
+            "right": -4.5,
+            "ahead": 7.79,
+            "turn": 120,
+            "length": 15.59
+          },
+          "radius": 0.6,
+          "from": "36",
+          "to": "38",
+          "damage": 11,
+          "knockback": 0.5,
+          "hit": "beam"
+        },
+        {
+          "kind": "circle",
+          "params": {
+            "tell": 6,
+            "right": 4.5,
+            "ahead": 7.79
+          },
+          "radius": 1.2,
+          "from": "36",
+          "to": "38",
+          "damage": 11,
+          "knockback": 0.5,
+          "hit": "beam"
+        },
+        {
+          "kind": "circle",
+          "params": {
+            "tell": 6,
+            "right": 9,
+            "ahead": 0
+          },
+          "radius": 1.2,
+          "from": "36",
+          "to": "38",
+          "damage": 11,
+          "knockback": 0.5,
+          "hit": "beam"
+        },
+        {
+          "kind": "circle",
+          "params": {
+            "tell": 6,
+            "right": 4.5,
+            "ahead": -7.79
+          },
+          "radius": 1.2,
+          "from": "36",
+          "to": "38",
+          "damage": 11,
+          "knockback": 0.5,
+          "hit": "beam"
+        },
+        {
+          "kind": "circle",
+          "params": {
+            "tell": 6,
+            "right": -4.5,
+            "ahead": -7.79
+          },
+          "radius": 1.2,
+          "from": "36",
+          "to": "38",
+          "damage": 11,
+          "knockback": 0.5,
+          "hit": "beam"
+        },
+        {
+          "kind": "circle",
+          "params": {
+            "tell": 6,
+            "right": -9,
+            "ahead": 0
+          },
+          "radius": 1.2,
+          "from": "36",
+          "to": "38",
+          "damage": 11,
+          "knockback": 0.5,
+          "hit": "beam"
+        },
+        {
+          "kind": "circle",
+          "params": {
+            "tell": 6,
+            "right": -4.5,
+            "ahead": 7.79
+          },
+          "radius": 1.2,
+          "from": "36",
+          "to": "38",
+          "damage": 11,
+          "knockback": 0.5,
+          "hit": "beam"
+        }
+      ]
+    },
+    "knight_flash_step": {
+      "shapes": []
+    },
+    "knight_awakening": {
+      "shapes": [
+        {
+          "kind": "circle",
+          "params": {
+            "hold": 68,
+            "tell": 10
+          },
+          "radius": 6,
+          "from": "30",
+          "to": "30",
+          "damage": 0,
+          "knockback": 2.2,
+          "hit": "push"
+        }
+      ]
+    },
+    "knight_arrows_of_judgment": {
+      "shapes": [
+        {
+          "kind": "circle",
+          "params": {
+            "reaim": true,
+            "cut": "missile",
+            "fly": [
+              6,
+              6
+            ],
+            "tell": 20,
+            "at": "aim",
+            "right": 0,
+            "ahead": 0
+          },
+          "radius": 2.2,
+          "from": "44",
+          "to": "44",
+          "damage": 4.4,
+          "knockback": 0.3,
+          "hit": "wave1"
+        },
+        {
+          "kind": "circle",
+          "params": {
+            "reaim": true,
+            "cut": "missile",
+            "fly": [
+              6,
+              6
+            ],
+            "tell": 20,
+            "at": "aim",
+            "right": 1.05,
+            "ahead": 5.19
+          },
+          "radius": 2.2,
+          "from": "44",
+          "to": "44",
+          "damage": 4.4,
+          "knockback": 0.3,
+          "hit": "wave1"
+        },
+        {
+          "kind": "circle",
+          "params": {
+            "reaim": true,
+            "cut": "missile",
+            "fly": [
+              6,
+              6
+            ],
+            "tell": 20,
+            "at": "aim",
+            "right": 4.74,
+            "ahead": 1.58
+          },
+          "radius": 2.2,
+          "from": "44",
+          "to": "44",
+          "damage": 4.4,
+          "knockback": 0.3,
+          "hit": "wave1"
+        },
+        {
+          "kind": "circle",
+          "params": {
+            "reaim": true,
+            "cut": "missile",
+            "fly": [
+              6,
+              6
+            ],
+            "tell": 20,
+            "at": "aim",
+            "right": 4.25,
+            "ahead": -3.8
+          },
+          "radius": 2.2,
+          "from": "44",
+          "to": "44",
+          "damage": 4.4,
+          "knockback": 0.3,
+          "hit": "wave1"
+        },
+        {
+          "kind": "circle",
+          "params": {
+            "reaim": true,
+            "cut": "missile",
+            "fly": [
+              6,
+              6
+            ],
+            "tell": 20,
+            "at": "aim",
+            "right": -1.06,
+            "ahead": -4.99
+          },
+          "radius": 2.2,
+          "from": "44",
+          "to": "44",
+          "damage": 4.4,
+          "knockback": 0.3,
+          "hit": "wave1"
+        },
+        {
+          "kind": "circle",
+          "params": {
+            "reaim": true,
+            "cut": "missile",
+            "fly": [
+              6,
+              6
+            ],
+            "tell": 20,
+            "at": "aim",
+            "right": -5.33,
+            "ahead": -1.72
+          },
+          "radius": 2.2,
+          "from": "44",
+          "to": "44",
+          "damage": 4.4,
+          "knockback": 0.3,
+          "hit": "wave1"
+        },
+        {
+          "kind": "circle",
+          "params": {
+            "reaim": true,
+            "cut": "missile",
+            "fly": [
+              6,
+              6
+            ],
+            "tell": 20,
+            "at": "aim",
+            "right": -3.85,
+            "ahead": 3.5
+          },
+          "radius": 2.2,
+          "from": "44",
+          "to": "44",
+          "damage": 4.4,
+          "knockback": 0.3,
+          "hit": "wave1"
+        },
+        {
+          "kind": "circle",
+          "params": {
+            "reaim": true,
+            "cut": "missile",
+            "fly": [
+              6,
+              6
+            ],
+            "tell": 30,
+            "at": "aim",
+            "right": 0,
+            "ahead": 0
+          },
+          "radius": 2.2,
+          "from": "54",
+          "to": "54",
+          "damage": 4.4,
+          "knockback": 0.3,
+          "hit": "wave2"
+        },
+        {
+          "kind": "circle",
+          "params": {
+            "reaim": true,
+            "cut": "missile",
+            "fly": [
+              6,
+              6
+            ],
+            "tell": 30,
+            "at": "aim",
+            "right": 3.91,
+            "ahead": 4.46
+          },
+          "radius": 2.2,
+          "from": "54",
+          "to": "54",
+          "damage": 4.4,
+          "knockback": 0.3,
+          "hit": "wave2"
+        },
+        {
+          "kind": "circle",
+          "params": {
+            "reaim": true,
+            "cut": "missile",
+            "fly": [
+              6,
+              6
+            ],
+            "tell": 30,
+            "at": "aim",
+            "right": 5.49,
+            "ahead": -1.11
+          },
+          "radius": 2.2,
+          "from": "54",
+          "to": "54",
+          "damage": 4.4,
+          "knockback": 0.3,
+          "hit": "wave2"
+        },
+        {
+          "kind": "circle",
+          "params": {
+            "reaim": true,
+            "cut": "missile",
+            "fly": [
+              6,
+              6
+            ],
+            "tell": 30,
+            "at": "aim",
+            "right": 2.02,
+            "ahead": -6.06
+          },
+          "radius": 2.2,
+          "from": "54",
+          "to": "54",
+          "damage": 4.4,
+          "knockback": 0.3,
+          "hit": "wave2"
+        },
+        {
+          "kind": "circle",
+          "params": {
+            "reaim": true,
+            "cut": "missile",
+            "fly": [
+              6,
+              6
+            ],
+            "tell": 30,
+            "at": "aim",
+            "right": -3.8,
+            "ahead": -4.26
+          },
+          "radius": 2.2,
+          "from": "54",
+          "to": "54",
+          "damage": 4.4,
+          "knockback": 0.3,
+          "hit": "wave2"
+        },
+        {
+          "kind": "circle",
+          "params": {
+            "reaim": true,
+            "cut": "missile",
+            "fly": [
+              6,
+              6
+            ],
+            "tell": 30,
+            "at": "aim",
+            "right": -6.14,
+            "ahead": 1.29
+          },
+          "radius": 2.2,
+          "from": "54",
+          "to": "54",
+          "damage": 4.4,
+          "knockback": 0.3,
+          "hit": "wave2"
+        },
+        {
+          "kind": "circle",
+          "params": {
+            "reaim": true,
+            "cut": "missile",
+            "fly": [
+              6,
+              6
+            ],
+            "tell": 30,
+            "at": "aim",
+            "right": -1.79,
+            "ahead": 5.54
+          },
+          "radius": 2.2,
+          "from": "54",
+          "to": "54",
+          "damage": 4.4,
+          "knockback": 0.3,
+          "hit": "wave2"
+        },
+        {
+          "kind": "circle",
+          "params": {
+            "reaim": true,
+            "cut": "missile",
+            "fly": [
+              6,
+              6
+            ],
+            "tell": 40,
+            "at": "aim",
+            "right": 0,
+            "ahead": 0
+          },
+          "radius": 2.2,
+          "from": "64",
+          "to": "64",
+          "damage": 4.4,
+          "knockback": 0.3,
+          "hit": "wave3"
+        },
+        {
+          "kind": "circle",
+          "params": {
+            "reaim": true,
+            "cut": "missile",
+            "fly": [
+              6,
+              6
+            ],
+            "tell": 40,
+            "at": "aim",
+            "right": 4.73,
+            "ahead": 1.57
+          },
+          "radius": 2.2,
+          "from": "64",
+          "to": "64",
+          "damage": 4.4,
+          "knockback": 0.3,
+          "hit": "wave3"
+        },
+        {
+          "kind": "circle",
+          "params": {
+            "reaim": true,
+            "cut": "missile",
+            "fly": [
+              6,
+              6
+            ],
+            "tell": 40,
+            "at": "aim",
+            "right": 3.5,
+            "ahead": -3.13
+          },
+          "radius": 2.2,
+          "from": "64",
+          "to": "64",
+          "damage": 4.4,
+          "knockback": 0.3,
+          "hit": "wave3"
+        },
+        {
+          "kind": "circle",
+          "params": {
+            "reaim": true,
+            "cut": "missile",
+            "fly": [
+              6,
+              6
+            ],
+            "tell": 40,
+            "at": "aim",
+            "right": -1.11,
+            "ahead": -5.24
+          },
+          "radius": 2.2,
+          "from": "64",
+          "to": "64",
+          "damage": 4.4,
+          "knockback": 0.3,
+          "hit": "wave3"
+        },
+        {
+          "kind": "circle",
+          "params": {
+            "reaim": true,
+            "cut": "missile",
+            "fly": [
+              6,
+              6
+            ],
+            "tell": 40,
+            "at": "aim",
+            "right": -4.56,
+            "ahead": -1.47
+          },
+          "radius": 2.2,
+          "from": "64",
+          "to": "64",
+          "damage": 4.4,
+          "knockback": 0.3,
+          "hit": "wave3"
+        },
+        {
+          "kind": "circle",
+          "params": {
+            "reaim": true,
+            "cut": "missile",
+            "fly": [
+              6,
+              6
+            ],
+            "tell": 40,
+            "at": "aim",
+            "right": -3.9,
+            "ahead": 3.54
+          },
+          "radius": 2.2,
+          "from": "64",
+          "to": "64",
+          "damage": 4.4,
+          "knockback": 0.3,
+          "hit": "wave3"
+        },
+        {
+          "kind": "circle",
+          "params": {
+            "reaim": true,
+            "cut": "missile",
+            "fly": [
+              6,
+              6
+            ],
+            "tell": 40,
+            "at": "aim",
+            "right": 1.05,
+            "ahead": 4.77
+          },
+          "radius": 2.2,
+          "from": "64",
+          "to": "64",
+          "damage": 4.4,
+          "knockback": 0.3,
+          "hit": "wave3"
+        }
+      ]
+    },
+    "bandit_flame_rope": {
+      "shapes": [
+        {
+          "kind": "line",
+          "params": {
+            "near": 1,
+            "length": 7,
+            "tell": 4
+          },
+          "from": "impact",
+          "to": "impact",
+          "radius": 0.6,
+          "damage": 2.55,
+          "stun": 8,
+          "knockback": 0
+        },
+        {
+          "kind": "bind",
+          "at": "target_feet",
+          "from": "impact",
+          "to": "impact",
+          "radius": 1.0,
+          "bind": 30
+        }
+      ]
+    },
+    "bandit_wind_cutter": {
+      "shapes": [
+        {
+          "kind": "line",
+          "params": {
+            "wardPath": "blade",
+            "wardRadius": 0.43,
+            "near": 0.5,
+            "length": 10,
+            "tell": 3
+          },
+          "from": "impact",
+          "to": "impact",
+          "radius": 0.45,
+          "damage": 5.1,
+          "stun": 8,
+          "knockback": 0.3
+        }
+      ]
+    },
+    "bandit_wind_step": {
+      "shapes": []
+    },
+    "bandit_water_bullet": {
+      "shapes": [
+        {
+          "kind": "line",
+          "params": {
+            "wardPath": "ball",
+            "wardRadius": 0.22,
+            "near": 0.5,
+            "length": 9,
+            "tell": 3
+          },
+          "from": "impact",
+          "to": "impact",
+          "radius": 0.5,
+          "damage": 5.1,
+          "stun": 8,
+          "knockback": 0.4
+        }
+      ]
+    },
+    "bandit_water_fist": {
+      "shapes": [
+        {
+          "kind": "circle",
+          "params": {
+            "tell": 4,
+            "at": "aim"
+          },
+          "from": "impact",
+          "to": "impact",
+          "radius": 2.2,
+          "damage": 6.38,
+          "stun": 14,
+          "knockback": 0.9
+        }
+      ]
+    },
+    "bandit_spark_bolt": {
+      "shapes": [
+        {
+          "kind": "line",
+          "params": {
+            "wardPath": "head",
+            "wardRadius": 0.13,
+            "near": 0.5,
+            "length": 10,
+            "tell": 3
+          },
+          "from": "impact",
+          "to": "impact",
+          "radius": 0.4,
+          "damage": 4.67,
+          "stun": 8,
+          "knockback": 0.3
+        }
+      ]
+    },
+    "bandit_thunder_ball": {
+      "shapes": [
+        {
+          "kind": "circle",
+          "params": {
+            "wardPath": "orb",
+            "wardRadius": 0.42,
+            "tell": 4,
+            "at": "aim"
+          },
+          "from": "impact",
+          "to": "impact",
+          "radius": 2.5,
+          "damage": 6.8,
+          "stun": 10,
+          "knockback": 0.5
+        }
+      ]
+    },
+    "bandit_static_stomp": {
+      "shapes": [
+        {
+          "kind": "circle",
+          "params": {
+            "tell": 3
+          },
+          "from": "impact",
+          "to": "impact",
+          "radius": 3,
+          "damage": 2.55,
+          "stun": 12,
+          "knockback": 0.5
+        }
+      ]
+    },
+    "bandit_lightning_step": {
+      "shapes": []
+    },
+    "bandit_stone_shot": {
+      "shapes": [
+        {
+          "kind": "line",
+          "params": {
+            "wardPath": "rock",
+            "wardRadius": 0.24,
+            "near": 0.5,
+            "length": 9,
+            "tell": 3
+          },
+          "from": "impact",
+          "to": "impact",
+          "radius": 0.55,
+          "damage": 5.95,
+          "stun": 8,
+          "knockback": 0.4
+        }
+      ]
+    },
+    "bandit_earth_spikes": {
+      "shapes": [
+        {
+          "kind": "line",
+          "params": {
+            "near": 1,
+            "length": 8,
+            "tell": 4
+          },
+          "from": "impact",
+          "to": "impact",
+          "radius": 0.7,
+          "damage": 5.52,
+          "stun": 10,
+          "knockback": 0.5
+        }
+      ]
+    },
+    "bandit_rock_wall": {
+      "shapes": []
+    },
+    "bandit_ice_shard": {
+      "shapes": [
+        {
+          "kind": "line",
+          "params": {
+            "wardPath": "shard",
+            "wardRadius": 0.17,
+            "near": 0.5,
+            "length": 10,
+            "tell": 3,
+            "slow": [
+              20,
+              1
+            ]
+          },
+          "from": "impact",
+          "to": "impact",
+          "radius": 0.4,
+          "damage": 5.1,
+          "stun": 8,
+          "knockback": 0.3
+        }
+      ]
+    },
+    "bandit_frost_patch": {
+      "shapes": [
+        {
+          "kind": "circle",
+          "params": {
+            "tell": 4,
+            "at": "aim",
+            "lingering": true,
+            "slow": [
+              60,
+              2
+            ]
+          },
+          "from": "impact",
+          "to": "impact+59",
+          "radius": 2.5,
+          "damage": 1.7,
+          "stun": 0,
+          "knockback": 0
+        }
+      ]
+    },
+    "bandit_icicle_rise": {
+      "shapes": [
+        {
+          "kind": "line",
+          "params": {
+            "near": 1,
+            "length": 5,
+            "tell": 4
+          },
+          "from": "impact",
+          "to": "impact",
+          "radius": 0.6,
+          "damage": 5.52,
+          "stun": 8,
+          "knockback": 0.3
+        }
+      ]
+    },
+    "hage_three_leaf_mana_bolt": {
+      "mana": 5,
+      "cooldown": 60,
+      "shapes": [
+        {
+          "kind": "path",
+          "fn": "bolt",
+          "from": "travel",
+          "to": "impact",
+          "radius": 0.5,
+          "damage": 8,
+          "stun": 7,
+          "knockback": 0.3,
+          "stops": true
+        }
+      ]
+    },
+    "yuno_towering_tornado": {
+      "shapes": [
+        {
+          "kind": "column",
+          "at": "target_feet",
+          "from": "travel",
+          "to": "travel+30",
+          "radius": 1.32,
+          "slope": 0.45,
+          "flare": 0.9,
+          "height": 7.5,
+          "rise": 8,
+          "every": 11,
+          "damage": 6,
+          "stun": 9,
+          "lift": 20
+        }
+      ]
+    },
+    "yuno_swift_white_hawk": {
+      "shapes": [
+        {
+          "kind": "path",
+          "fn": "hawk",
+          "from": "travel",
+          "to": "impact",
+          "radius": 0.95,
+          "damage": 13,
+          "stun": 8,
+          "knockback": 0.6,
+          "hit": "hawk"
+        },
+        {
+          "kind": "column",
+          "at": "target",
+          "from": "impact",
+          "to": "impact+2",
+          "radius": 2.1,
+          "base": -1.4,
+          "height": 2.8,
+          "damage": 13,
+          "stun": 8,
+          "knockback": 0.6,
+          "hit": "hawk"
+        }
+      ]
+    },
+    "revchi_iron_chain_binding": {
+      "shapes": [
+        {
+          "kind": "bind",
+          "at": "target_feet",
+          "from": "impact+15",
+          "to": "impact+15",
+          "radius": 0.75,
+          "bind": 22
+        }
+      ]
+    },
+    "revchi_pitless_viper": {
+      "shapes": [
+        {
+          "kind": "path",
+          "fn": "point",
+          "params": {
+            "v": 0
+          },
+          "from": "travel",
+          "to": "impact+2",
+          "radius": 0.35,
+          "damage": 3,
+          "stun": 6
+        },
+        {
+          "kind": "path",
+          "fn": "point",
+          "params": {
+            "v": 1
+          },
+          "from": "travel+1",
+          "to": "impact+4",
+          "radius": 0.35,
+          "damage": 3,
+          "stun": 6
+        },
+        {
+          "kind": "path",
+          "fn": "point",
+          "params": {
+            "v": 2
+          },
+          "from": "travel+2",
+          "to": "impact+6",
+          "radius": 0.35,
+          "damage": 3,
+          "stun": 6
+        },
+        {
+          "kind": "path",
+          "fn": "point",
+          "params": {
+            "v": 3
+          },
+          "from": "travel+3",
+          "to": "impact+8",
+          "radius": 0.35,
+          "damage": 3,
+          "stun": 6
+        },
+        {
+          "kind": "path",
+          "fn": "point",
+          "params": {
+            "v": 0
+          },
+          "from": "impact+12",
+          "to": "impact+15",
+          "radius": 0.35,
+          "damage": 7,
+          "stun": 8,
+          "knockback": 0.3,
+          "hit": "final"
+        },
+        {
+          "kind": "path",
+          "fn": "point",
+          "params": {
+            "v": 1
+          },
+          "from": "impact+12",
+          "to": "impact+15",
+          "radius": 0.35,
+          "damage": 7,
+          "stun": 8,
+          "knockback": 0.3,
+          "hit": "final"
+        },
+        {
+          "kind": "path",
+          "fn": "point",
+          "params": {
+            "v": 2
+          },
+          "from": "impact+12",
+          "to": "impact+15",
+          "radius": 0.35,
+          "damage": 7,
+          "stun": 8,
+          "knockback": 0.3,
+          "hit": "final"
+        },
+        {
+          "kind": "path",
+          "fn": "point",
+          "params": {
+            "v": 3
+          },
+          "from": "impact+12",
+          "to": "impact+15",
+          "radius": 0.35,
+          "damage": 7,
+          "stun": 8,
+          "knockback": 0.3,
+          "hit": "final"
+        }
+      ]
+    },
+    "lily_holy_fist_of_love": {
+      "shapes": [
+        {
+          "kind": "path",
+          "fn": "fist",
+          "from": "travel",
+          "to": "impact",
+          "radius": 0.75,
+          "damage": 10,
+          "stun": 10,
+          "knockback": 0.5,
+          "hit": "fist"
+        },
+        {
+          "kind": "sphere",
+          "at": "path:fist",
+          "from": "impact",
+          "to": "impact",
+          "radius": 1.05,
+          "damage": 10,
+          "stun": 10,
+          "knockback": 0.5,
+          "hit": "fist"
+        },
+        {
+          "kind": "column",
+          "at": "path:slam",
+          "from": "impact+0",
+          "to": "impact+2",
+          "radius": 1.4,
+          "height": 1,
+          "damage": 10,
+          "stun": 10,
+          "knockback": 0.5,
+          "hit": "fist"
+        },
+        {
+          "kind": "column",
+          "at": "path:slam",
+          "from": "impact+3",
+          "to": "impact+4",
+          "radius": 1.9,
+          "height": 1,
+          "damage": 10,
+          "stun": 10,
+          "knockback": 0.5,
+          "hit": "fist"
+        },
+        {
+          "kind": "column",
+          "at": "path:slam",
+          "from": "impact+5",
+          "to": "impact+6",
+          "radius": 2.4,
+          "height": 1,
+          "damage": 10,
+          "stun": 10,
+          "knockback": 0.5,
+          "hit": "fist"
+        }
+      ]
+    },
+    "yuno_wind_blades_shower": {
+      "shapes": [
+        {
+          "kind": "barrage",
+          "from": "travel",
+          "to": "impact+39",
+          "radius": 0.06,
+          "damage": 19,
+          "stun": 5,
+          "knockback": 0.4
+        }
+      ]
+    },
+    "yuno_crescent_kamaitachi": {
+      "mana": 12,
+      "cooldown": 100,
+      "shapes": [
+        {
+          "kind": "line",
+          "from": "travel+7",
+          "to": "travel+7",
+          "params": {
+            "length": 14
+          },
+          "radius": 0.9,
+          "damage": 4,
+          "stun": 4,
+          "knockback": 0
+        },
+        {
+          "kind": "line",
+          "from": "travel+11",
+          "to": "travel+11",
+          "params": {
+            "length": 14
+          },
+          "radius": 0.9,
+          "damage": 4,
+          "stun": 4,
+          "knockback": 0
+        },
+        {
+          "kind": "line",
+          "from": "travel+15",
+          "to": "travel+15",
+          "params": {
+            "length": 14
+          },
+          "radius": 0.9,
+          "damage": 4,
+          "stun": 4,
+          "knockback": 0
+        },
+        {
+          "kind": "line",
+          "from": "travel+19",
+          "to": "travel+19",
+          "params": {
+            "length": 14
+          },
+          "radius": 0.9,
+          "damage": 7,
+          "stun": 4,
+          "knockback": 0.3
+        }
+      ]
+    },
+    "magna_exploding_fireball": {
+      "shapes": [
+        {
+          "kind": "path",
+          "fn": "ball",
+          "params": {
+            "hover": 0.5,
+            "reach": 0.3,
+            "arc": 0.15
+          },
+          "from": "travel",
+          "to": "impact",
+          "radius": 0.38,
+          "damage": 11,
+          "stun": 9,
+          "knockback": 0.7,
+          "hit": "blast"
+        },
+        {
+          "kind": "column",
+          "at": "target_feet",
+          "from": "impact",
+          "to": "impact+8",
+          "radius": 3.5,
+          "height": 4,
+          "damage": 11,
+          "stun": 9,
+          "knockback": 0.7,
+          "hit": "blast"
+        }
+      ]
+    },
+    "luck_thunderclap_crumbling_orb": {
+      "shapes": [
+        {
+          "kind": "path",
+          "fn": "orb",
+          "params": {
+            "hand": "hand",
+            "shot": 0,
+            "aim": [
+              0.05,
+              0.1,
+              0.35
+            ],
+            "hold": 0.42
+          },
+          "from": "travel",
+          "to": "impact",
+          "radius": 0.35,
+          "damage": 4,
+          "stun": 6
+        },
+        {
+          "kind": "path",
+          "fn": "orb",
+          "params": {
+            "hand": "offhand",
+            "shot": 3,
+            "aim": [
+              -0.24,
+              0.42,
+              0.35
+            ],
+            "hold": 0.42
+          },
+          "from": "travel+3",
+          "to": "impact+3",
+          "radius": 0.35,
+          "damage": 4,
+          "stun": 6
+        },
+        {
+          "kind": "path",
+          "fn": "orb",
+          "params": {
+            "hand": "hand",
+            "shot": 6,
+            "aim": [
+              0.2,
+              -0.32,
+              0.35
+            ],
+            "hold": 0.42
+          },
+          "from": "travel+6",
+          "to": "impact+6",
+          "radius": 0.35,
+          "damage": 5,
+          "stun": 8,
+          "knockback": 0.4
+        }
+      ]
+    },
+    "bandit_mana_lash": {
+      "shapes": [
+        {
+          "kind": "column",
+          "at": "path:tile",
+          "params": {
+            "k0": 0
+          },
+          "from": "impact",
+          "to": "impact+2",
+          "radius": 0.8,
+          "height": 1.8,
+          "damage": 8,
+          "stun": 8,
+          "knockback": 0.3,
+          "hit": "lash"
+        },
+        {
+          "kind": "column",
+          "at": "path:tile",
+          "params": {
+            "k0": 0.5
+          },
+          "from": "impact",
+          "to": "impact+2",
+          "radius": 0.8,
+          "height": 1.8,
+          "damage": 8,
+          "stun": 8,
+          "knockback": 0.3,
+          "hit": "lash"
+        },
+        {
+          "kind": "column",
+          "at": "path:tile",
+          "params": {
+            "k0": 1
+          },
+          "from": "impact",
+          "to": "impact+2",
+          "radius": 0.8,
+          "height": 1.8,
+          "damage": 8,
+          "stun": 8,
+          "knockback": 0.3,
+          "hit": "lash"
+        },
+        {
+          "kind": "column",
+          "at": "path:tile",
+          "params": {
+            "k0": 1.5
+          },
+          "from": "impact",
+          "to": "impact+2",
+          "radius": 0.8,
+          "height": 1.8,
+          "damage": 8,
+          "stun": 8,
+          "knockback": 0.3,
+          "hit": "lash"
+        },
+        {
+          "kind": "column",
+          "at": "path:tile",
+          "params": {
+            "k0": 2
+          },
+          "from": "impact",
+          "to": "impact+2",
+          "radius": 0.8,
+          "height": 1.8,
+          "damage": 8,
+          "stun": 8,
+          "knockback": 0.3,
+          "hit": "lash"
+        },
+        {
+          "kind": "column",
+          "at": "path:tile",
+          "params": {
+            "k0": 2.5
+          },
+          "from": "impact",
+          "to": "impact+2",
+          "radius": 0.8,
+          "height": 1.8,
+          "damage": 8,
+          "stun": 8,
+          "knockback": 0.3,
+          "hit": "lash"
+        },
+        {
+          "kind": "column",
+          "at": "path:tile",
+          "params": {
+            "k0": 3
+          },
+          "from": "impact",
+          "to": "impact+2",
+          "radius": 0.8,
+          "height": 1.8,
+          "damage": 8,
+          "stun": 8,
+          "knockback": 0.3,
+          "hit": "lash"
+        },
+        {
+          "kind": "column",
+          "at": "path:tile",
+          "params": {
+            "k0": 3.5
+          },
+          "from": "impact",
+          "to": "impact+2",
+          "radius": 0.8,
+          "height": 1.8,
+          "damage": 8,
+          "stun": 8,
+          "knockback": 0.3,
+          "hit": "lash"
+        },
+        {
+          "kind": "column",
+          "at": "path:tile",
+          "params": {
+            "k0": 4
+          },
+          "from": "impact",
+          "to": "impact+2",
+          "radius": 0.8,
+          "height": 1.8,
+          "damage": 8,
+          "stun": 8,
+          "knockback": 0.3,
+          "hit": "lash"
+        },
+        {
+          "kind": "column",
+          "at": "path:tile",
+          "params": {
+            "k0": 4.5
+          },
+          "from": "impact",
+          "to": "impact+2",
+          "radius": 0.8,
+          "height": 1.8,
+          "damage": 8,
+          "stun": 8,
+          "knockback": 0.3,
+          "hit": "lash"
+        },
+        {
+          "kind": "column",
+          "at": "path:tile",
+          "params": {
+            "k0": 5
+          },
+          "from": "impact",
+          "to": "impact+2",
+          "radius": 0.8,
+          "height": 1.8,
+          "damage": 8,
+          "stun": 8,
+          "knockback": 0.3,
+          "hit": "lash"
+        },
+        {
+          "kind": "column",
+          "at": "path:tile",
+          "params": {
+            "k0": 5.5
+          },
+          "from": "impact",
+          "to": "impact+2",
+          "radius": 0.8,
+          "height": 1.8,
+          "damage": 8,
+          "stun": 8,
+          "knockback": 0.3,
+          "hit": "lash"
+        },
+        {
+          "kind": "column",
+          "at": "path:tile",
+          "params": {
+            "k0": 6
+          },
+          "from": "impact",
+          "to": "impact+2",
+          "radius": 0.8,
+          "height": 1.8,
+          "damage": 8,
+          "stun": 8,
+          "knockback": 0.3,
+          "hit": "lash"
+        }
+      ]
+    },
+    "asta_demon_slayer_leap_slam": {
+      "shapes": [],
+      "swing": {
+        "reach": 1.3,
+        "base": -0.6,
+        "top": 2,
+        "damage": 15,
+        "stun": 10,
+        "knockback": 0.7,
+        "lift": 0.25,
+        "before": 3,
+        "after": 2
+      }
+    },
+    "hunter_throwing_knife": {
+      "thrown": {
+        "launch": 11,
+        "speed": 1.45,
+        "range": 16.5,
+        "end": 18
+      },
+      "shapes": [
+        {
+          "kind": "ball",
+          "radius": 0.52,
+          "damage": 6,
+          "stun": 7,
+          "knockback": 0.2,
+          "stops": true
+        }
+      ]
+    },
+    "hunter_throwing_knife_quick": {
+      "thrown": {
+        "launch": 10,
+        "speed": 1.45,
+        "range": 16.5,
+        "end": 17
+      },
+      "shapes": [
+        {
+          "kind": "ball",
+          "radius": 0.52,
+          "damage": 5,
+          "stun": 7,
+          "knockback": 0.2,
+          "stops": true
+        }
+      ]
+    },
+    "hunter_snare": {
+      "thrown": {
+        "launch": 12,
+        "speed": 2.6,
+        "range": 14.5,
+        "end": 21
+      },
+      "shapes": [
+        {
+          "kind": "bind",
+          "radius": 1,
+          "bind": 14
+        }
+      ]
+    },
+    "mage_ember_bolt": {
+      "shapes": [
+        {
+          "kind": "line",
+          "params": {
+            "near": 0.5,
+            "length": 10.5,
+            "tell": 16
+          },
+          "from": "impact",
+          "to": "impact",
+          "radius": 0.82,
+          "damage": 9,
+          "stun": 8,
+          "knockback": 0.4
+        }
+      ]
+    },
+    "mage_flame_ring": {
+      "shapes": [
+        {
+          "kind": "circle",
+          "params": {
+            "tell": 14
+          },
+          "from": "impact",
+          "to": "impact",
+          "radius": 3.2,
+          "damage": 6.8,
+          "stun": 8,
+          "knockback": 0.6
+        }
+      ]
+    },
+    "mage_gale_fan": {
+      "shapes": [
+        {
+          "kind": "cone",
+          "params": {
+            "length": 7,
+            "angle": 40,
+            "tell": 16
+          },
+          "from": "impact",
+          "to": "impact",
+          "damage": 5.8,
+          "stun": 8,
+          "knockback": 0.5
+        }
+      ]
+    },
+    "mage_gust_push": {
+      "shapes": [
+        {
+          "kind": "circle",
+          "params": {
+            "tell": 4
+          },
+          "from": "impact",
+          "to": "impact",
+          "radius": 3.6,
+          "damage": 2.7,
+          "stun": 10,
+          "knockback": 1.4,
+          "breaksGuard": true
+        }
+      ]
+    },
+    "mage_water_lash": {
+      "shapes": [
+        {
+          "kind": "line",
+          "params": {
+            "near": 1.5,
+            "length": 9.5,
+            "tell": 14
+          },
+          "from": "impact",
+          "to": "impact",
+          "radius": 0.78,
+          "damage": 5.7,
+          "stun": 8,
+          "knockback": 0.3
+        }
+      ]
+    },
+    "mage_tide_ward": {
+      "shapes": [
+        {
+          "kind": "circle",
+          "params": {
+            "tell": 38,
+            "at": "aim"
+          },
+          "from": "impact",
+          "to": "impact",
+          "radius": 2.5,
+          "damage": 3.7,
+          "stun": 8,
+          "knockback": 0.8
+        }
+      ]
+    },
+    "mage_blaze_lance": {
+      "shapes": [
+        {
+          "kind": "line",
+          "params": {
+            "near": 0.5,
+            "length": 12.5,
+            "tell": 6
+          },
+          "from": "impact",
+          "to": "impact",
+          "radius": 0.85,
+          "damage": 12,
+          "stun": 6,
+          "knockback": 0.5
+        }
+      ]
+    },
+    "mage_cinder_burst": {
+      "shapes": [
+        {
+          "kind": "circle",
+          "params": {
+            "tell": 4
+          },
+          "from": "impact",
+          "to": "impact",
+          "radius": 3.4,
+          "damage": 8.8,
+          "stun": 7,
+          "knockback": 0.7
+        }
+      ]
+    },
+    "mage_inferno_wave": {
+      "shapes": [
+        {
+          "kind": "cone",
+          "params": {
+            "length": 9,
+            "angle": 24,
+            "tell": 9
+          },
+          "from": "impact",
+          "to": "impact",
+          "radius": 0,
+          "damage": 13.8,
+          "stun": 9,
+          "knockback": 0.9
+        }
+      ]
+    },
+    "warden_entrance": {
+      "shapes": []
+    },
+    "warden_vow_shift": {
+      "shapes": []
+    },
+    "warden_ink_lances": {
+      "shapes": [
+        {
+          "kind": "line",
+          "params": {
+            "cut": "missile",
+            "fly": [6, 1.5],
+            "tell": 18,
+            "near": 0.5,
+            "length": 21,
+            "turn": 0
+          },
+          "radius": 0.68,
+          "from": "30",
+          "to": "30",
+          "damage": 11,
+          "knockback": 0.3,
+          "hit": "lance1"
+        },
+        {
+          "kind": "line",
+          "params": {
+            "cut": "missile",
+            "fly": [6, 1.5],
+            "tell": 24,
+            "near": 0.5,
+            "length": 21,
+            "turn": 9
+          },
+          "radius": 0.68,
+          "from": "36",
+          "to": "36",
+          "damage": 6,
+          "knockback": 0.3,
+          "hit": "lance2"
+        },
+        {
+          "kind": "line",
+          "params": {
+            "cut": "missile",
+            "fly": [6, 1.5],
+            "tell": 30,
+            "near": 0.5,
+            "length": 21,
+            "turn": -9
+          },
+          "radius": 0.68,
+          "from": "42",
+          "to": "42",
+          "damage": 6,
+          "knockback": 0.3,
+          "hit": "lance3"
+        }
+      ]
+    },
+    "warden_folio_slam": {
+      "shapes": [
+        {
+          "kind": "cone",
+          "params": { "tell": 4, "length": 3.5, "angle": 50 },
+          "from": "15",
+          "to": "15",
+          "damage": 4,
+          "knockback": 0.9,
+          "breaksGuard": true,
+          "hit": "slam"
+        }
+      ]
+    },
+    "warden_reversal_release": {
+      "shapes": [
+        {
+          "kind": "line",
+          "params": { "cut": "missile", "fly": [4, 1.5], "tell": 2, "near": 0.5, "length": 16 },
+          "radius": 0.65,
+          "from": "12",
+          "to": "12",
+          "damage": 7,
+          "knockback": 0.4,
+          "hit": "returned"
+        }
+      ]
+    },
+    "warden_seal_brands": {
+      "shapes": [
+        { "kind": "circle", "params": { "tell": 7, "at": "aim", "right": 0, "ahead": 0 }, "radius": 2, "from": "20", "to": "20", "damage": 9, "knockback": 0.4, "hit": "brand1" },
+        { "kind": "circle", "params": { "tell": 10, "at": "aim", "right": 2.65, "ahead": 0 }, "radius": 2, "from": "23", "to": "23", "damage": 9, "knockback": 0.4, "hit": "brand2" },
+        { "kind": "circle", "params": { "tell": 13, "at": "aim", "right": -2.65, "ahead": 0 }, "radius": 2, "from": "26", "to": "26", "damage": 9, "knockback": 0.4, "hit": "brand3" }
+      ]
+    },
+    "warden_keepers_verdict": {
+      "shapes": [
+        { "kind": "circle", "params": { "tell": 2 }, "radius": 3, "from": "26", "to": "26", "damage": 14, "knockback": 0.8, "breaksGuard": true, "hit": "verdict" }
+      ]
+    },
+    "warden_three_vows": {
+      "shapes": [
+        { "kind": "circle", "params": { "tell": 13, "inner": 3 }, "radius": 6, "from": "30", "to": "30", "damage": 14, "knockback": 0.4, "hit": "vow1a" },
+        { "kind": "circle", "params": { "tell": 14, "inner": 9 }, "radius": 12, "from": "30", "to": "30", "damage": 14, "knockback": 0.4, "hit": "vow1b" },
+        { "kind": "circle", "params": { "tell": 36 }, "radius": 3, "from": "54", "to": "54", "damage": 14, "knockback": 0.4, "hit": "vow2a" },
+        { "kind": "circle", "params": { "tell": 37, "inner": 6 }, "radius": 9, "from": "54", "to": "54", "damage": 14, "knockback": 0.4, "hit": "vow2b" },
+        { "kind": "circle", "params": { "tell": 38, "inner": 12 }, "radius": 14.6, "from": "54", "to": "54", "damage": 14, "knockback": 0.4, "hit": "vow2c" },
+        { "kind": "circle", "params": { "tell": 61, "inner": 3 }, "radius": 6, "from": "78", "to": "78", "damage": 14, "knockback": 0.4, "hit": "vow3a" },
+        { "kind": "circle", "params": { "tell": 62, "inner": 9 }, "radius": 12, "from": "78", "to": "78", "damage": 14, "knockback": 0.4, "hit": "vow3b" }
+      ]
+    },
+    "tome_confinement": {
+      "shapes": [
+        { "kind": "circle", "params": { "tell": 17, "reaim": true, "at": "aim", "right": 0, "ahead": 0, "confine": [4.5, 160, 60] }, "radius": 4.5, "from": "22", "to": "22", "damage": 0.5, "knockback": 0, "hit": "walls" }
+      ]
+    },
+    "tome_binding": {
+      "shapes": [
+        { "kind": "circle", "params": { "tell": 12, "pull": [1.5, 10] }, "radius": 6, "from": "26", "to": "26", "damage": 3, "knockback": 0, "hit": "chains" }
+      ]
+    },
+    "vault_ink_dart": {
+      "thrown": { "launch": 8, "speed": 0.9, "range": 14, "end": 16 },
+      "shapes": [
+        { "kind": "ball", "radius": 0.3, "damage": 4.29, "stops": true, "hit": "dart" }
+      ]
+    },
+    "scroll_judgment_pillars": {
+      "shapes": [
+        { "kind": "circle", "params": { "tell": 8, "right": 0, "ahead": 2 }, "radius": 2, "from": "22", "to": "22", "damage": 9, "knockback": 0.4, "hit": "pillar1" },
+        { "kind": "circle", "params": { "tell": 14, "right": 0, "ahead": 4 }, "radius": 2, "from": "28", "to": "28", "damage": 9, "knockback": 0.4, "hit": "pillar2" },
+        { "kind": "circle", "params": { "tell": 20, "right": 0, "ahead": 6 }, "radius": 2, "from": "34", "to": "34", "damage": 9, "knockback": 0.4, "hit": "pillar3" },
+        { "kind": "circle", "params": { "tell": 26, "right": 0, "ahead": 8 }, "radius": 2, "from": "40", "to": "40", "damage": 9, "knockback": 0.4, "hit": "pillar4" },
+        { "kind": "circle", "params": { "tell": 32, "right": 0, "ahead": 10 }, "radius": 2, "from": "46", "to": "46", "damage": 9, "knockback": 0.4, "hit": "pillar5" }
+      ]
+    },
+    "scroll_glacier_breath": {
+      "shapes": [
+        { "kind": "cone", "params": { "tell": 6, "length": 8, "angle": 25, "slow": [10, 3] }, "from": "14", "to": "54", "every": 5, "damage": 1.5, "hit": "frost" }
+      ]
+    },
+    "scroll_desert_coffin": {
+      "shapes": [
+        { "kind": "circle", "params": { "tell": 20, "at": "aim", "root": 30 }, "radius": 3, "from": "36", "to": "36", "damage": 8, "knockback": 0, "hit": "coffin" }
+      ]
+    },
+    "scroll_abyssal_whirlpool": {
+      "shapes": [
+        { "kind": "circle", "params": { "tell": 20, "at": "aim", "slow": [10, 3] }, "radius": 4, "from": "30", "to": "110", "every": 10, "damage": 1, "knockback": 0, "hit": "pool" }
+      ]
+    },
+    "vault_mana_dust": {
+      "shapes": [
+        { "kind": "circle", "params": { "tell": 6, "at": "aim", "drain": 1 }, "radius": 1.5, "from": "14", "to": "74", "every": 5, "damage": 0.083, "knockback": 0, "hit": "dust" }
+      ]
+    },
+    "vault_chain_pull": {
+      "shapes": [
+        { "kind": "line", "params": { "tell": 2, "near": 0.5, "length": 8, "pull": [1.5, 0] }, "radius": 0.8, "from": "12", "to": "12", "damage": 2, "knockback": 0, "hit": "chain" }
+      ]
+    }
+  },
+  "poise": {
+    "drain": 1,
+    "every": 10,
+    "delay": 50,
+    "guard": 0.5,
+    "armour": 1.5,
+    "hand": 1,
+    "move": 2,
+    "stagger": 40,
+    "boss": 50
+  },
+  "swings": {
+    "asta_demon_slayer": {
+      "antiMagic": true,
+      "steps": [
+        {
+          "reach": 2.5,
+          "angle": 50,
+          "top": 3.2,
+          "damage": 8.5,
+          "stun": 8,
+          "knockback": 0.25
+        },
+        {
+          "reach": 2.5,
+          "angle": 150,
+          "top": 2.2,
+          "damage": 8.5,
+          "stun": 8,
+          "knockback": 0.25
+        },
+        {
+          "reach": 2.5,
+          "angle": 70,
+          "top": 3.4,
+          "damage": 12,
+          "stun": 10,
+          "knockback": 0.6,
+          "lift": 0.35
+        }
+      ]
+    },
+    "fighter_greatsword": {
+      "antiMagic": true,
+      "steps": [
+        {
+          "reach": 3.3,
+          "angle": 150,
+          "top": 2.4,
+          "before": 7,
+          "after": 4
+        },
+        {
+          "reach": 3.3,
+          "angle": 120,
+          "top": 3.2,
+          "before": 4,
+          "after": 4
+        },
+        {
+          "reach": 3.3,
+          "angle": 130,
+          "top": 3.4,
+          "before": 4,
+          "after": 4
+        },
+        {
+          "reach": 3.3,
+          "angle": 120,
+          "top": 3.2,
+          "before": 4,
+          "after": 4
+        },
+        {
+          "reach": 3.3,
+          "angle": 130,
+          "top": 3.4,
+          "before": 4,
+          "after": 4
+        }
+      ]
+    },
+    "fighter_greatsword_run": {
+      "antiMagic": true,
+      "steps": [
+        {
+          "reach": 3.3,
+          "angle": 90,
+          "top": 2.8,
+          "before": 4,
+          "after": 4
+        }
+      ]
+    },
+    "basic_brawl": {
+      "steps": [
+        {
+          "reach": 1.5,
+          "damage": 3.2,
+          "knockback": 0.1
+        },
+        {
+          "reach": 1.5,
+          "damage": 3.2,
+          "knockback": 0.1
+        },
+        {
+          "reach": 1.4,
+          "damage": 3.2,
+          "knockback": 0.1
+        },
+        {
+          "reach": 1.5,
+          "damage": 4,
+          "knockback": 0.15
+        },
+        {
+          "reach": 1.6,
+          "damage": 4.8,
+          "stun": 10,
+          "knockback": 0.4,
+          "poise": 2.5,
+          "breaksGuard": true
+        }
+      ]
+    }
+  },
+  "kits": {
+    "boar": {
+      "kind": "standard",
+      "side": "beasts",
+      "levels": {
+        "2": {
+          "health": 56,
+          "damage": 6.4,
+          "reaction": 14
+        },
+        "3": {
+          "health": 58,
+          "damage": 6.4,
+          "reaction": 13
+        },
+        "5": {
+          "health": 72,
+          "damage": 7.4,
+          "reaction": 12
+        }
+      }
+    },
+    "boar_matriarch": {
+      "kind": "elite",
+      "side": "beasts",
+      "levels": {
+        "7": {
+          "health": 228,
+          "damage": 4.2,
+          "reaction": 10
+        }
+      }
+    },
+    "wolf": {
+      "kind": "standard",
+      "side": "beasts",
+      "levels": {
+        "6": {
+          "health": 60,
+          "damage": 3.5,
+          "reaction": 11
+        },
+        "7": {
+          "health": 69,
+          "damage": 3.7,
+          "reaction": 10
+        }
+      }
+    },
+    "bandit": {
+      "kind": "standard",
+      "side": "bandits",
+      "moveScale": 0.48,
+      "recovery": 22,
+      "levels": {
+        "7": {
+          "health": 49,
+          "damage": 2,
+          "reaction": 10
+        }
+      },
+      "poise": 8
+    },
+    "bandit_leader": {
+      "kind": "elite",
+      "side": "bandits",
+      "moveScale": 0.66,
+      "recovery": 20,
+      "levels": {
+        "8": {
+          "health": 172,
+          "damage": 2.15,
+          "reaction": 8
+        }
+      },
+      "poise": 14
+    },
+    "chain_bandit": {
+      "kind": "elite",
+      "side": "bandits",
+      "moveScale": 0.88,
+      "recovery": 24,
+      "levels": {
+        "5": {
+          "health": 136,
+          "damage": 4.1,
+          "reaction": 11
+        }
+      }
+    },
+    "asta": {
+      "kind": "elite",
+      "side": "spar",
+      "spar": true,
+      "moveScale": 0.68,
+      "recovery": 20,
+      "levels": {
+        "8": {
+          "health": 195,
+          "damage": 2.75,
+          "reaction": 8
+        }
+      }
+    },
+    "yuno": {
+      "kind": "elite",
+      "side": "spar",
+      "spar": true,
+      "moveScale": 0.39,
+      "recovery": 20,
+      "levels": {
+        "8": {
+          "health": 108,
+          "damage": 3.3,
+          "reaction": 7
+        }
+      }
+    },
+    "asta_ally": {
+      "kind": "none",
+      "side": "allies",
+      "moveScale": 0.65,
+      "recovery": 24,
+      "levels": {
+        "5": {
+          "health": 130,
+          "damage": 4.2,
+          "reaction": 10
+        },
+        "8": {
+          "health": 160,
+          "damage": 4.8,
+          "reaction": 9
+        }
+      }
+    },
+    "yuno_ally": {
+      "kind": "none",
+      "side": "allies",
+      "moveScale": 0.65,
+      "recovery": 24,
+      "levels": {
+        "5": {
+          "health": 115,
+          "damage": 4.2,
+          "reaction": 10
+        },
+        "8": {
+          "health": 145,
+          "damage": 4.8,
+          "reaction": 9
+        }
+      }
+    },
+    "road_bandit": {
+      "kind": "standard",
+      "side": "bandits",
+      "moveScale": 0.88,
+      "recovery": 12,
+      "poise": 9,
+      "levels": {
+        "7": {
+          "health": 95,
+          "damage": 3.6,
+          "reaction": 7
+        },
+        "9": {
+          "health": 110,
+          "damage": 4.1,
+          "reaction": 7
+        },
+        "10": {
+          "health": 118,
+          "damage": 4.4,
+          "reaction": 7
+        }
+      }
+    },
+    "road_hunter": {
+      "kind": "standard",
+      "side": "bandits",
+      "recovery": 18,
+      "poise": 11,
+      "levels": {
+        "11": {
+          "health": 112,
+          "damage": 4.4,
+          "reaction": 7
+        },
+        "12": {
+          "health": 112,
+          "damage": 4.4,
+          "reaction": 7
+        }
+      }
+    },
+    "portal_warden": {
+      "kind": "standard",
+      "side": "guards",
+      "recovery": 22,
+      "poise": 8,
+      "levels": {
+        "11": {
+          "health": 116,
+          "damage": 3.61,
+          "reaction": 9
+        },
+        "12": {
+          "health": 124,
+          "damage": 3.83,
+          "reaction": 9
+        }
+      }
+    },
+    "portal_sentry": {
+      "kind": "standard",
+      "side": "guards",
+      "recovery": 22,
+      "poise": 6,
+      "levels": {
+        "11": {
+          "health": 98,
+          "damage": 3.39,
+          "reaction": 9
+        },
+        "12": {
+          "health": 105,
+          "damage": 3.61,
+          "reaction": 9
+        }
+      }
+    },
+    "temple_watchman": {
+      "kind": "standard",
+      "side": "guards",
+      "recovery": 22,
+      "poise": 12,
+      "levels": {
+        "11": {
+          "health": 105,
+          "damage": 3.15,
+          "reaction": 9
+        },
+        "12": {
+          "health": 113,
+          "damage": 3.35,
+          "reaction": 9
+        },
+        "13": {
+          "health": 121,
+          "damage": 3.55,
+          "reaction": 9
+        }
+      }
+    },
+    "temple_warden_shield": {
+      "kind": "standard",
+      "side": "guards",
+      "fighter": "portal_warden",
+      "recovery": 22,
+      "poise": 8,
+      "levels": {
+        "11": {
+          "health": 98,
+          "damage": 3.39,
+          "reaction": 9
+        },
+        "12": {
+          "health": 106,
+          "damage": 3.61,
+          "reaction": 8
+        },
+        "13": {
+          "health": 114,
+          "damage": 3.83,
+          "reaction": 8
+        }
+      }
+    },
+    "temple_warden_spear": {
+      "kind": "standard",
+      "side": "guards",
+      "fighter": "portal_sentry",
+      "recovery": 22,
+      "poise": 6,
+      "levels": {
+        "11": {
+          "health": 87,
+          "damage": 3.26,
+          "reaction": 9
+        },
+        "12": {
+          "health": 94,
+          "damage": 3.48,
+          "reaction": 8
+        },
+        "13": {
+          "health": 101,
+          "damage": 3.7,
+          "reaction": 8
+        }
+      }
+    },
+    "temple_warden_blade": {
+      "kind": "standard",
+      "side": "guards",
+      "fighter": "temple_watchman",
+      "recovery": 22,
+      "poise": 6,
+      "levels": {
+        "11": {
+          "health": 92,
+          "damage": 3.31,
+          "reaction": 9
+        },
+        "12": {
+          "health": 100,
+          "damage": 3.52,
+          "reaction": 8
+        },
+        "13": {
+          "health": 108,
+          "damage": 3.74,
+          "reaction": 8
+        }
+      }
+    },
+    "temple_keeper": {
+      "kind": "boss",
+      "side": "guards",
+      "recovery": 6,
+      "poise": 30,
+      "staggerTicks": 50,
+      "levels": {
+        "13": {
+          "health": 360,
+          "damage": 3.9,
+          "reaction": 7
+        }
+      }
+    },
+    "road_mage_fire": {
+      "kind": "standard",
+      "side": "mages",
+      "recovery": 4,
+      "poise": 12,
+      "levels": {
+        "13": {
+          "health": 118,
+          "damage": 7.3,
+          "reaction": 7
+        }
+      }
+    },
+    "road_mage_gale": {
+      "kind": "standard",
+      "side": "mages",
+      "recovery": 4,
+      "poise": 10,
+      "levels": {
+        "13": {
+          "health": 126,
+          "damage": 6.7,
+          "reaction": 7
+        }
+      }
+    },
+    "road_mage_water": {
+      "kind": "standard",
+      "side": "mages",
+      "recovery": 4,
+      "poise": 10,
+      "levels": {
+        "13": {
+          "health": 110,
+          "damage": 6.2,
+          "reaction": 7
+        }
+      }
+    },
+    "road_wolf": {
+      "kind": "standard",
+      "side": "beasts",
+      "poise": 4,
+      "levels": {
+        "9": {
+          "health": 87,
+          "damage": 4.1,
+          "reaction": 10
+        },
+        "10": {
+          "health": 96,
+          "damage": 4.3,
+          "reaction": 10
+        },
+        "11": {
+          "health": 105,
+          "damage": 4.5,
+          "reaction": 9
+        },
+        "12": {
+          "health": 114,
+          "damage": 4.7,
+          "reaction": 9
+        },
+        "13": {
+          "health": 123,
+          "damage": 4.9,
+          "reaction": 9
+        }
+      }
+    },
+    "escort_wolf": {
+      "kind": "standard",
+      "side": "beasts",
+      "fighter": "road_wolf",
+      "poise": 4,
+      "levels": {
+        "12": {
+          "health": 97,
+          "damage": 2.7,
+          "reaction": 9
+        },
+        "13": {
+          "health": 105,
+          "damage": 3.1,
+          "reaction": 9
+        }
+      }
+    },
+    "road_boar": {
+      "kind": "standard",
+      "side": "beasts",
+      "poise": 6,
+      "levels": {
+        "10": {
+          "health": 105,
+          "damage": 14,
+          "reaction": 11
+        },
+        "11": {
+          "health": 110,
+          "damage": 14.5,
+          "reaction": 11
+        },
+        "12": {
+          "health": 115,
+          "damage": 15,
+          "reaction": 10
+        },
+        "13": {
+          "health": 120,
+          "damage": 15.5,
+          "reaction": 10
+        }
+      }
+    },
+    "escort_boar": {
+      "kind": "standard",
+      "side": "beasts",
+      "fighter": "road_boar",
+      "poise": 6,
+      "levels": {
+        "13": {
+          "health": 120,
+          "damage": 15.5,
+          "reaction": 10
+        }
+      }
+    },
+    "bobcat": {
+      "kind": "standard",
+      "side": "beasts",
+      "poise": 3,
+      "levels": {
+        "9": {
+          "health": 84,
+          "damage": 6.5,
+          "reaction": 9
+        },
+        "10": {
+          "health": 90,
+          "damage": 6.9,
+          "reaction": 9
+        },
+        "11": {
+          "health": 96,
+          "damage": 7.3,
+          "reaction": 9
+        },
+        "12": {
+          "health": 102,
+          "damage": 7.7,
+          "reaction": 9
+        },
+        "13": {
+          "health": 108,
+          "damage": 8.1,
+          "reaction": 9
+        }
+      }
+    },
+    "hage_may_asta": {
+      "kind": "elite",
+      "side": "spar",
+      "spar": true,
+      "moveScale": 0.68,
+      "recovery": 20,
+      "levels": {
+        "8": {
+          "health": 195,
+          "damage": 2.75,
+          "reaction": 8
+        }
+      }
+    },
+    "hage_trial_knight": {
+      "kind": "boss",
+      "music": "knight",
+      "side": "spar",
+      "spar": true,
+      "poise": 40,
+      "staggerTicks": 40,
+      "recovery": 10,
+      "moveScale": 0.3321,
+      "levels": {
+        "8": {
+          "health": 490,
+          "damage": 0.902,
+          "reaction": 7
+        },
+        "9": {
+          "health": 498,
+          "damage": 0.902,
+          "reaction": 7
+        }
+      }
+    },
+    "hage_final_knight": {
+      "lab": true,
+      "kind": "boss",
+      "music": "knight",
+      "side": "spar",
+      "spar": true,
+      "poise": 40,
+      "staggerTicks": 40,
+      "recovery": 10,
+      "moveScale": 0.3321,
+      "levels": {
+        "8": {
+          "health": 490.0,
+          "damage": 0.902,
+          "reaction": 7
+        },
+        "9": {
+          "health": 498.0,
+          "damage": 0.902,
+          "reaction": 7
+        }
+      }
+    },
+    "hage_camp_ember": {
+      "kind": "standard",
+      "side": "bandits",
+      "moveScale": 1.05,
+      "poise": 10,
+      "recovery": 10,
+      "reaction": 6,
+      "levels": {
+        "5": {
+          "health": 115,
+          "damage": 3.2,
+          "reaction": 6
+        }
+      }
+    },
+    "hage_camp_gale": {
+      "kind": "standard",
+      "side": "bandits",
+      "moveScale": 1.1,
+      "poise": 10,
+      "recovery": 10,
+      "reaction": 6,
+      "levels": {
+        "5": {
+          "health": 135,
+          "damage": 3.4,
+          "reaction": 6
+        }
+      }
+    },
+    "hage_fence_prowler": {
+      "kind": "elite",
+      "side": "beasts",
+      "poise": 10,
+      "reaction": 8,
+      "levels": {
+        "6": {
+          "health": 98,
+          "damage": 4.5,
+          "reaction": 8
+        }
+      }
+    },
+    "hage_ridge_wolf": {
+      "kind": "elite",
+      "side": "beasts",
+      "poise": 12,
+      "reaction": 8,
+      "levels": {
+        "7": {
+          "health": 125,
+          "damage": 4.8,
+          "reaction": 8
+        }
+      }
+    },
+    "hage_rush_matriarch": {
+      "kind": "elite",
+      "side": "beasts",
+      "poise": 18,
+      "reaction": 8,
+      "levels": {
+        "8": {
+          "health": 185,
+          "damage": 10.5,
+          "reaction": 8
+        }
+      }
+    },
+    "hage_den_bobcat": {
+      "kind": "elite",
+      "side": "beasts",
+      "poise": 10,
+      "reaction": 8,
+      "levels": {
+        "7": {
+          "health": 108,
+          "damage": 4.2,
+          "reaction": 8
+        }
+      }
+    },
+    "hage_stronghold_boss": {
+      "kind": "boss",
+      "side": "bandits",
+      "moveScale": 0.86,
+      "poise": 16,
+      "staggerTicks": 46,
+      "recovery": 16,
+      "reaction": 8,
+      "levels": {
+        "9": {
+          "health": 152,
+          "damage": 3.3,
+          "reaction": 8
+        }
+      }
+    },
+    "vault_warden": {
+      "kind": "boss",
+      "music": "vault_warden",
+      "side": "vault",
+      "poise": 60,
+      "staggerTicks": 40,
+      "recovery": 10,
+      "moveScale": 0.39,
+      "levels": {
+        "10": {
+          "health": 622,
+          "damage": 1,
+          "reaction": 7
+        }
+      }
+    },
+    "vault_rune_husk": {
+      "kind": "standard",
+      "side": "vault",
+      "recovery": 12,
+      "poise": 16,
+      "levels": {
+        "9": {
+          "health": 62,
+          "damage": 0.85,
+          "reaction": 8
+        },
+        "10": {
+          "health": 68,
+          "damage": 0.9,
+          "reaction": 8
+        }
+      }
+    },
+    "vault_inkbound_scribe": {
+      "kind": "standard",
+      "side": "vault",
+      "recovery": 8,
+      "poise": 4,
+      "moveScale": 0.28,
+      "levels": {
+        "9": {
+          "health": 24,
+          "damage": 1,
+          "reaction": 7
+        },
+        "10": {
+          "health": 26,
+          "damage": 1.0,
+          "reaction": 7
+        }
+      }
+    },
+    "vault_ridge_hound": {
+      "kind": "standard",
+      "side": "vault",
+      "recovery": 8,
+      "poise": 5,
+      "levels": {
+        "9": {
+          "health": 32,
+          "damage": 3.2,
+          "reaction": 7
+        },
+        "10": {
+          "health": 36,
+          "damage": 3.4,
+          "reaction": 7
+        }
+      }
+    },
+    "vault_mana_moth": {
+      "kind": "standard",
+      "side": "vault",
+      "recovery": 6,
+      "poise": 2,
+      "levels": {
+        "9": {
+          "health": 16,
+          "damage": 1,
+          "reaction": 7
+        },
+        "10": {
+          "health": 18,
+          "damage": 1,
+          "reaction": 7
+        }
+      }
+    },
+    "vault_chain_warden": {
+      "kind": "elite",
+      "side": "vault",
+      "recovery": 14,
+      "poise": 24,
+      "staggerTicks": 40,
+      "moveScale": 0.54,
+      "levels": {
+        "9": {
+          "health": 84,
+          "damage": 0.68,
+          "reaction": 7
+        },
+        "10": {
+          "health": 90,
+          "damage": 0.72,
+          "reaction": 7
+        }
+      }
+    }
+  }
+}

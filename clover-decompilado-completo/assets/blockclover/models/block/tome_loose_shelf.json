@@ -1,0 +1,43 @@
+{
+  "parent": "minecraft:block/block",
+  "textures": {
+    "books": "blockclover:block/tome_loose_shelf_front",
+    "particle": "blockclover:block/tome_loose_shelf_front",
+    "wood": "blockclover:block/tome_dark_wood"
+  },
+  "elements": [
+    {
+      "from": [
+        0,
+        0,
+        0
+      ],
+      "to": [
+        16,
+        16,
+        16
+      ],
+      "faces": {
+        "north": {
+          "texture": "#books"
+        },
+        "south": {
+          "texture": "#books"
+        },
+        "east": {
+          "texture": "#books"
+        },
+        "west": {
+          "texture": "#books"
+        },
+        "up": {
+          "texture": "#wood"
+        },
+        "down": {
+          "texture": "#wood"
+        }
+      }
+    }
+  ],
+  "ambientocclusion": false
+}

@@ -1,0 +1,170 @@
+{
+  "bodyRadius": 0.3,
+  "walk": {
+    "speed": 0.216,
+    "sprint": 1.3
+  },
+  "bind": {
+    "maxTicks": 60,
+    "pressCut": 5,
+    "pressGap": 3,
+    "immune": 40
+  },
+  "slow": {
+    "repeat": [
+      1,
+      0.5,
+      0
+    ],
+    "reset": 240
+  },
+  "burn": {
+    "maxStacks": 3,
+    "ticks": 80,
+    "every": 10,
+    "perSecond": 0.6
+  },
+  "soak": {
+    "ticks": 120,
+    "lightning": 0.2
+  },
+  "dropCooldown": 0.5,
+  "nestDropCooldown": 0.5,
+  "stunDropsNest": true,
+  "moves": {
+    "waterball": {
+      "move": "noelle_sea_dragons_waterball",
+      "mana": 8,
+      "cooldown": 80,
+      "busyTo": 28,
+      "lands": 28,
+      "beats": {
+        "summon": 0,
+        "open": 4,
+        "flip": 7,
+        "glow": 10,
+        "release": 13,
+        "travel": 28,
+        "impact": 38,
+        "dissipate": 60,
+        "end": 88
+      },
+      "motion": [
+        {
+          "from": 13,
+          "to": 28,
+          "tier": "walk",
+          "factor": 0.6
+        }
+      ],
+      "hit": {
+        "damage": 10,
+        "knock": 3,
+        "knockTicks": 6,
+        "pathRadius": 0.45,
+        "height": 3
+      },
+      "splash": {
+        "damage": 6,
+        "radius": 3,
+        "full": 1.5,
+        "edge": 0.4
+      }
+    },
+    "shield": {
+      "move": "noelle_water_shield",
+      "mana": 14,
+      "cooldown": 240,
+      "busyTo": 30,
+      "lands": 30,
+      "beats": {
+        "summon": 0,
+        "open": 4,
+        "flip": 7,
+        "glow": 10,
+        "release": 13,
+        "travel": 22,
+        "impact": 30,
+        "dissipate": 68,
+        "end": 92
+      },
+      "motion": [
+        {
+          "from": 13,
+          "to": 30,
+          "tier": "walk",
+          "factor": 0.5
+        }
+      ],
+      "range": 12,
+      "tellAt": 13,
+      "closeAt": 30,
+      "ally": {
+        "pool": 0.2,
+        "ticks": 160,
+        "knock": 0.5
+      },
+      "drown": {
+        "radius": 2.5,
+        "ticks": 50,
+        "slow": 0.6,
+        "every": 10,
+        "damage": 1,
+        "bossSlow": 0.4
+      },
+      "burst": {
+        "radius": 2,
+        "push": 1,
+        "pushTicks": 4
+      }
+    },
+    "nest": {
+      "move": "noelle_sea_dragons_nest",
+      "mana": 25,
+      "drain": 2,
+      "cooldown": 600,
+      "busyTo": 24,
+      "lands": 24,
+      "beats": {
+        "summon": 0,
+        "open": 4,
+        "flip": 7,
+        "glow": 10,
+        "release": 14,
+        "travel": 22,
+        "impact": 24,
+        "dissipate": 54,
+        "end": 92
+      },
+      "motion": [
+        {
+          "from": 14,
+          "to": 24,
+          "tier": "plant",
+          "factor": 0
+        }
+      ],
+      "held": {
+        "tier": "walk",
+        "factor": 0.3
+      },
+      "radius": 5,
+      "drawnRadius": 8,
+      "ticks": 120,
+      "hitPoints": 12,
+      "cost": {
+        "light": 1,
+        "spell": 2,
+        "melee": 2,
+        "heavy": 4
+      },
+      "wall": 1,
+      "wade": 0.4,
+      "burst": {
+        "radius": 3,
+        "push": 1.5,
+        "pushTicks": 5
+      }
+    }
+  }
+}

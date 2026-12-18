@@ -1,0 +1,214 @@
+{
+  "parent": "minecraft:block/block",
+  "textures": {
+    "bronze": "blockclover:block/dungeon_gate_cast_edge",
+    "iron": "blockclover:block/dungeon_gate_tempered_steel",
+    "particle": "blockclover:block/dungeon_gate_tempered_steel",
+    "sheet_gate": "blockclover:block/dungeon_gate_relief_sheet",
+    "stone": "blockclover:block/dungeon_gate_dressed_return"
+  },
+  "elements": [
+    {
+      "from": [
+        24,
+        28,
+        18
+      ],
+      "to": [
+        30,
+        32,
+        23.75
+      ],
+      "faces": {
+        "north": {
+          "texture": "#sheet_gate",
+          "uv": [
+            5.916666666666667,
+            14,
+            5.666666666666667,
+            14.166666666666666
+          ]
+        }
+      },
+      "light_emission": 15
+    },
+    {
+      "from": [
+        20,
+        30,
+        18
+      ],
+      "to": [
+        24,
+        32,
+        23.75
+      ],
+      "faces": {
+        "north": {
+          "texture": "#sheet_gate",
+          "uv": [
+            5.666666666666667,
+            14,
+            5.5,
+            14.083333333333334
+          ]
+        }
+      },
+      "light_emission": 15
+    },
+    {
+      "from": [
+        24,
+        28,
+        18
+      ],
+      "to": [
+        26,
+        30,
+        23.75
+      ],
+      "faces": {
+        "west": {
+          "texture": "#bronze"
+        }
+      }
+    },
+    {
+      "from": [
+        24,
+        28,
+        18
+      ],
+      "to": [
+        26,
+        30,
+        23.75
+      ],
+      "faces": {
+        "down": {
+          "texture": "#bronze"
+        }
+      }
+    },
+    {
+      "from": [
+        26,
+        28,
+        18
+      ],
+      "to": [
+        28,
+        30,
+        23.75
+      ],
+      "faces": {
+        "down": {
+          "texture": "#bronze"
+        }
+      }
+    },
+    {
+      "from": [
+        28,
+        28,
+        18
+      ],
+      "to": [
+        30,
+        30,
+        23.75
+      ],
+      "faces": {
+        "east": {
+          "texture": "#bronze"
+        }
+      }
+    },
+    {
+      "from": [
+        28,
+        28,
+        18
+      ],
+      "to": [
+        30,
+        30,
+        23.75
+      ],
+      "faces": {
+        "down": {
+          "texture": "#bronze"
+        }
+      }
+    },
+    {
+      "from": [
+        20,
+        30,
+        18
+      ],
+      "to": [
+        22,
+        32,
+        23.75
+      ],
+      "faces": {
+        "west": {
+          "texture": "#bronze"
+        }
+      }
+    },
+    {
+      "from": [
+        20,
+        30,
+        18
+      ],
+      "to": [
+        22,
+        32,
+        23.75
+      ],
+      "faces": {
+        "down": {
+          "texture": "#bronze"
+        }
+      }
+    },
+    {
+      "from": [
+        22,
+        30,
+        18
+      ],
+      "to": [
+        24,
+        32,
+        23.75
+      ],
+      "faces": {
+        "down": {
+          "texture": "#bronze"
+        }
+      }
+    },
+    {
+      "from": [
+        28,
+        30,
+        18
+      ],
+      "to": [
+        30,
+        32,
+        23.75
+      ],
+      "faces": {
+        "east": {
+          "texture": "#bronze"
+        }
+      }
+    }
+  ],
+  "ambientocclusion": false
+}

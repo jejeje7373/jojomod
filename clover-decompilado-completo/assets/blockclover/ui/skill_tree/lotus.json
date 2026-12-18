@@ -1,0 +1,1009 @@
+{
+  "version": 2,
+  "book": "lotus",
+  "role": "Smoke Garden rewards keeping enemies inside its pulses. Cross Prison holds a target and can shield an ally.",
+  "branches": [
+    {
+      "id": "smoke_gardener",
+      "name": "Choking Garden",
+      "origin": {
+        "name": "Smoke Garden",
+        "pages": [
+          "lotus_smoke_garden"
+        ]
+      },
+      "purpose": "Hold foes in smoke"
+    },
+    {
+      "id": "quiet_escort",
+      "name": "No Clean Escape",
+      "origin": {
+        "name": "Smoke Garden",
+        "pages": [
+          "lotus_smoke_garden"
+        ]
+      },
+      "purpose": "Punish foes fleeing smoke"
+    },
+    {
+      "id": "cross_prison",
+      "name": "Binding Smoke",
+      "origin": {
+        "name": "Smoke Binding Cross Prison",
+        "pages": [
+          "lotus_smoke_binding_cross_prison"
+        ]
+      },
+      "purpose": "Protect allies on capture"
+    }
+  ],
+  "nodes": [
+    {
+      "id": "heavy_ash",
+      "name": "Slow Suffocation",
+      "branch": "smoke_gardener",
+      "type": "minor",
+      "level": 1,
+      "milestone": "grimoire",
+      "requires": [],
+      "pages": [
+        "lotus_smoke_garden"
+      ],
+      "exclusive": null,
+      "summary": "Add 1 damage to the third pulse of the owner's Garden on each enemy that actually takes all three.",
+      "effects": [
+        {
+          "hook": "lotus_heavy_ash",
+          "params": {
+            "bonus_hp": 1
+          },
+          "rule": "Add 1 damage to the third pulse of the owner's Garden on each enemy that actually takes all three.",
+          "paramDisplay": {
+            "bonus_hp": {
+              "label": "Third pulse bonus",
+              "visible": true,
+              "unit": "hp"
+            }
+          }
+        }
+      ],
+      "playerSummary": "Smoke Garden deals 1 more damage the third time it hits the same enemy.",
+      "modifies": "lotus_smoke_garden",
+      "compare": [
+        {
+          "label": "Total damage from 3 hits",
+          "before": 10,
+          "after": 11,
+          "unit": "hp",
+          "better": "up"
+        }
+      ]
+    },
+    {
+      "id": "coughing_fit",
+      "name": "Weakening Haze",
+      "branch": "quiet_escort",
+      "type": "minor",
+      "level": 1,
+      "milestone": "grimoire",
+      "requires": [],
+      "pages": [
+        "lotus_smoke_garden"
+      ],
+      "exclusive": null,
+      "summary": "The first contact of your Garden gives its victim 35 ticks of coughing. Its next direct hit on you loses 1.05 damage after its normal Exposure penalty. One charge per victim, refreshed by new contacts.",
+      "effects": [
+        {
+          "hook": "lotus_coughing_fit",
+          "params": {
+            "reduce_hp": 1.05,
+            "window_ticks": 35
+          },
+          "rule": "The first contact of your Garden gives its victim 35 ticks of coughing. Its next direct hit on you loses 1.05 damage after its normal Exposure penalty. One charge per victim, refreshed by new contacts.",
+          "paramDisplay": {
+            "reduce_hp": {
+              "label": "Damage prevented",
+              "visible": true,
+              "unit": "hp"
+            },
+            "window_ticks": {
+              "label": "Time protected",
+              "visible": true,
+              "unit": "ticks"
+            }
+          }
+        }
+      ],
+      "playerSummary": "After Smoke Garden hits an enemy, their next direct hit on you within 1.75 seconds deals 1.05 less damage."
+    },
+    {
+      "id": "choking_return",
+      "name": "Choking Return",
+      "branch": "quiet_escort",
+      "type": "modifier",
+      "level": 2,
+      "milestone": "grimoire",
+      "requires": [],
+      "pages": [
+        "lotus_smoke_garden"
+      ],
+      "exclusive": null,
+      "summary": "When a hostile still carrying at least 1 Smoke Exposure stack re-enters the owner's live Garden after leaving it, that Garden's next pulse on it deals +1.5 HP. Once per hostile per Garden.",
+      "effects": [
+        {
+          "hook": "lotus_choking_return",
+          "params": {
+            "bonus_hp": 1.5,
+            "min_existing_stacks": 1
+          },
+          "rule": "When a hostile still carrying at least 1 Smoke Exposure stack re-enters the owner's live Garden after leaving it, that Garden's next pulse on it deals +1.5 HP. Once per hostile per Garden.",
+          "paramDisplay": {
+            "bonus_hp": {
+              "label": "Bonus on return",
+              "visible": true,
+              "unit": "hp"
+            },
+            "min_existing_stacks": {
+              "label": "Exposure needed",
+              "visible": true,
+              "unit": "count"
+            }
+          }
+        }
+      ],
+      "playerSummary": "Smoke Garden deals 1.5 more damage on its next hit if an enemy returns before Smoke Exposure wears off. Once per enemy per cast.",
+      "modifies": "lotus_smoke_garden",
+      "compare": [
+        {
+          "label": "Extra damage on return",
+          "before": 0,
+          "after": 1.5,
+          "unit": "hp",
+          "better": "up"
+        }
+      ]
+    },
+    {
+      "id": "crosswind",
+      "name": "Slip the Haze",
+      "branch": "quiet_escort",
+      "type": "minor",
+      "level": 2,
+      "milestone": "grimoire",
+      "requires": [
+        "coughing_fit"
+      ],
+      "pages": [
+        "lotus_smoke_garden"
+      ],
+      "exclusive": null,
+      "summary": "Crossing out of your own live Garden grants 35% strafe speed for 40 ticks once per cast. Sprint speed and the original smoke remain unchanged.",
+      "effects": [
+        {
+          "hook": "lotus_crosswind",
+          "params": {
+            "boost_pct": 35,
+            "duration_ticks": 40
+          },
+          "rule": "Crossing out of your own live Garden grants 35% strafe speed for 40 ticks once per cast. Sprint speed and the original smoke remain unchanged.",
+          "paramDisplay": {
+            "boost_pct": {
+              "label": "Extra strafe speed",
+              "visible": true,
+              "unit": "pct"
+            },
+            "duration_ticks": {
+              "label": "Boost duration",
+              "visible": true,
+              "unit": "ticks"
+            }
+          }
+        }
+      ],
+      "playerSummary": "Leave your Smoke Garden to sidestep 35% faster for 2 seconds. Once per cast.",
+      "compare": [
+        {
+          "label": "Sidestep bonus",
+          "before": 0,
+          "after": 35,
+          "unit": "pct",
+          "better": "up"
+        }
+      ],
+      "modifies": "lotus_smoke_garden"
+    },
+    {
+      "id": "long_reach",
+      "name": "Drifting Garden",
+      "branch": "smoke_gardener",
+      "type": "modifier",
+      "level": 3,
+      "milestone": "grimoire",
+      "requires": [],
+      "pages": [
+        "lotus_smoke_garden"
+      ],
+      "exclusive": null,
+      "summary": "Increase Garden placement range by 1.25 blocks with terrain sight and a supported floor. Place its whole defender tell at the chosen centre.",
+      "effects": [
+        {
+          "hook": "lotus_long_reach",
+          "params": {
+            "range_add_blocks": 1.25
+          },
+          "rule": "Increase Garden placement range by 1.25 blocks with terrain sight and a supported floor. Place its whole defender tell at the chosen centre.",
+          "paramDisplay": {
+            "range_add_blocks": {
+              "label": "Extra cast range",
+              "visible": true,
+              "unit": "blocks"
+            }
+          }
+        }
+      ],
+      "playerSummary": "Cast Smoke Garden up to 9.25 blocks away. You must be able to see the ground there.",
+      "modifies": "lotus_smoke_garden",
+      "compare": [
+        {
+          "label": "Cast range",
+          "before": 8,
+          "after": 9.25,
+          "unit": "blocks",
+          "better": "up"
+        }
+      ]
+    },
+    {
+      "id": "shallow_breath",
+      "name": "Let Them Run",
+      "branch": "quiet_escort",
+      "type": "notable",
+      "level": 3,
+      "milestone": "grimoire",
+      "requires": [
+        "coughing_fit"
+      ],
+      "pages": [
+        "lotus_smoke_garden"
+      ],
+      "exclusive": null,
+      "summary": "If a hostile leaves your Garden after exactly one pulse and stays out until it ends, refund 3 mana once per cast, at most once in 220 ticks.",
+      "effects": [
+        {
+          "hook": "lotus_shallow_breath",
+          "params": {
+            "refund_mana": 3,
+            "icd_ticks": 220
+          },
+          "rule": "If a hostile leaves your Garden after exactly one pulse and stays out until it ends, refund 3 mana once per cast, at most once in 220 ticks.",
+          "paramDisplay": {
+            "refund_mana": {
+              "label": "Mana returned",
+              "visible": true,
+              "unit": "mana"
+            },
+            "icd_ticks": {
+              "label": "Refund cooldown",
+              "visible": true,
+              "unit": "ticks"
+            }
+          }
+        }
+      ],
+      "playerSummary": "Recover 3 mana if an enemy leaves Smoke Garden after 1 hit and stays out until it ends. Once per cast, up to once every 11 seconds.",
+      "modifies": "lotus_smoke_garden",
+      "compare": [
+        {
+          "label": "Garden cost if a foe leaves",
+          "before": 9,
+          "after": 6,
+          "unit": "mana",
+          "better": "down"
+        }
+      ]
+    },
+    {
+      "id": "stitch_the_root",
+      "name": "Garden Ambush",
+      "branch": "smoke_gardener",
+      "type": "modifier",
+      "level": 4,
+      "milestone": "first_lesson",
+      "requires": [],
+      "pages": [
+        "lotus_smoke_garden",
+        "lotus_smoke_binding_cross_prison"
+      ],
+      "exclusive": null,
+      "summary": "Cross landing on a target currently standing in the owner's Garden adds 0.8 contact damage once, subject to the ordinary guard and immunity outcome.",
+      "effects": [
+        {
+          "hook": "lotus_stitch_the_root",
+          "params": {
+            "bonus_hp": 0.8
+          },
+          "rule": "Cross landing on a target currently standing in the owner's Garden adds 0.8 contact damage once, subject to the ordinary guard and immunity outcome.",
+          "paramDisplay": {
+            "bonus_hp": {
+              "label": "Extra contact damage",
+              "visible": true,
+              "unit": "hp"
+            }
+          }
+        }
+      ],
+      "playerSummary": "Cross Prison deals 0.8 more damage when it hits an enemy inside your Smoke Garden.",
+      "modifies": "lotus_smoke_binding_cross_prison",
+      "compare": [
+        {
+          "label": "Cross Prison in smoke",
+          "before": 4,
+          "after": 4.8,
+          "unit": "hp",
+          "better": "up"
+        }
+      ]
+    },
+    {
+      "id": "sleeve_catch",
+      "name": "Unhurried Approach",
+      "branch": "cross_prison",
+      "type": "modifier",
+      "level": 4,
+      "milestone": "first_lesson",
+      "requires": [],
+      "pages": [
+        "lotus_smoke_binding_cross_prison"
+      ],
+      "exclusive": null,
+      "summary": "While approaching the plant in Cross, use 100% normal walk speed. The planted middle and exact capture window stay fixed.",
+      "effects": [
+        {
+          "hook": "lotus_sleeve_catch",
+          "params": {
+            "walk_pct": 100
+          },
+          "rule": "While approaching the plant in Cross, use 100% normal walk speed. The planted middle and exact capture window stay fixed.",
+          "paramDisplay": {
+            "walk_pct": {
+              "label": "Walk speed while casting",
+              "visible": true,
+              "unit": "pct"
+            }
+          }
+        }
+      ],
+      "playerSummary": "Walk at 100% speed before setting Cross Prison, up from 50%.",
+      "modifies": "lotus_smoke_binding_cross_prison",
+      "compare": [
+        {
+          "label": "Walk speed while casting",
+          "before": 50,
+          "after": 100,
+          "unit": "pct",
+          "better": "up"
+        }
+      ]
+    },
+    {
+      "id": "grey_furrow",
+      "name": "Choking Crowd",
+      "branch": "smoke_gardener",
+      "type": "notable",
+      "level": 5,
+      "milestone": "oath",
+      "requires": [
+        "heavy_ash"
+      ],
+      "pages": [
+        "lotus_smoke_garden"
+      ],
+      "exclusive": null,
+      "summary": "After the Garden contacts two distinct hostiles, add 0.9 damage to the first third pulse thereafter per cast. Resolve simultaneous contacts by contact order then entity ID.",
+      "effects": [
+        {
+          "hook": "lotus_grey_furrow",
+          "params": {
+            "bonus_hp": 0.9
+          },
+          "rule": "After the Garden contacts two distinct hostiles, add 0.9 damage to the first third pulse thereafter per cast. Resolve simultaneous contacts by contact order then entity ID.",
+          "paramDisplay": {
+            "bonus_hp": {
+              "label": "Third pulse bonus",
+              "visible": true,
+              "unit": "hp"
+            }
+          }
+        }
+      ],
+      "playerSummary": "After Smoke Garden hits 2 enemies, the next enemy it hits for a third time takes 0.9 more damage. Once per cast.",
+      "modifies": "lotus_smoke_garden",
+      "compare": [
+        {
+          "label": "Third hit after hitting 2 foes",
+          "before": 5,
+          "after": 5.9,
+          "unit": "hp",
+          "better": "up"
+        }
+      ]
+    },
+    {
+      "id": "smoke_at_my_back",
+      "name": "Smoke Shroud",
+      "branch": "cross_prison",
+      "type": "notable",
+      "level": 5,
+      "milestone": "oath",
+      "requires": [],
+      "pages": [
+        "lotus_smoke_binding_cross_prison"
+      ],
+      "exclusive": null,
+      "summary": "If Cross successfully binds, reduce the next direct hostile hit on Lotus by 1.5 within 80 ticks. Consume after mitigation. A resisted bind gives no ward.",
+      "effects": [
+        {
+          "hook": "lotus_smoke_at_my_back",
+          "params": {
+            "window_ticks": 80,
+            "reduce_hp": 1.5
+          },
+          "rule": "If Cross successfully binds, reduce the next direct hostile hit on Lotus by 1.5 within 80 ticks. Consume after mitigation. A resisted bind gives no ward.",
+          "paramDisplay": {
+            "window_ticks": {
+              "label": "Time protected",
+              "visible": true,
+              "unit": "ticks"
+            },
+            "reduce_hp": {
+              "label": "Damage blocked",
+              "visible": true,
+              "unit": "hp"
+            }
+          }
+        }
+      ],
+      "playerSummary": "After Cross Prison traps an enemy, the next direct hit you take within 4 seconds deals 1.5 less damage."
+    },
+    {
+      "id": "twisted_stem",
+      "name": "Sprawling Garden",
+      "branch": "smoke_gardener",
+      "type": "modifier",
+      "level": 6,
+      "milestone": "oath",
+      "requires": [
+        "long_reach"
+      ],
+      "pages": [
+        "lotus_smoke_garden"
+      ],
+      "exclusive": null,
+      "summary": "Add 0.5 blocks to Garden's floor radius, including its visible tell and outer ash stalks. Height and pulse timing use the kit values.",
+      "effects": [
+        {
+          "hook": "lotus_twisted_stem",
+          "params": {
+            "radius_add_blocks": 0.5
+          },
+          "rule": "Add 0.5 blocks to Garden's floor radius, including its visible tell and outer ash stalks. Height and pulse timing use the kit values.",
+          "paramDisplay": {
+            "radius_add_blocks": {
+              "label": "Extra radius",
+              "visible": true,
+              "unit": "blocks"
+            }
+          }
+        }
+      ],
+      "playerSummary": "Smoke Garden reaches 0.5 blocks farther in every direction along the ground.",
+      "modifies": "lotus_smoke_garden",
+      "compare": [
+        {
+          "label": "Garden radius",
+          "before": 2.3,
+          "after": 2.8,
+          "unit": "blocks",
+          "better": "up"
+        }
+      ]
+    },
+    {
+      "id": "spare_a_breath",
+      "name": "Regathered Smoke",
+      "branch": "cross_prison",
+      "type": "minor",
+      "level": 6,
+      "milestone": "oath",
+      "requires": [
+        "sleeve_catch"
+      ],
+      "pages": [
+        "lotus_smoke_binding_cross_prison"
+      ],
+      "exclusive": null,
+      "summary": "If a Cross cast finds no eligible body throughout its full capture window, regain 3 mana once per 300 ticks. A blocked or resisted contact counts as a body.",
+      "effects": [
+        {
+          "hook": "lotus_spare_a_breath",
+          "params": {
+            "refund_mana": 3,
+            "icd_ticks": 300
+          },
+          "rule": "If a Cross cast finds no eligible body throughout its full capture window, regain 3 mana once per 300 ticks. A blocked or resisted contact counts as a body.",
+          "paramDisplay": {
+            "refund_mana": {
+              "label": "Mana returned",
+              "visible": true,
+              "unit": "mana"
+            },
+            "icd_ticks": {
+              "label": "Refund cooldown",
+              "visible": true,
+              "unit": "ticks"
+            }
+          }
+        }
+      ],
+      "playerSummary": "Recover 3 mana if Cross Prison misses every enemy. A blocked or resisted hit still counts as a hit. Once every 15 seconds.",
+      "modifies": "lotus_smoke_binding_cross_prison",
+      "compare": [
+        {
+          "label": "Cost after a miss",
+          "before": 14,
+          "after": 11,
+          "unit": "mana",
+          "better": "down"
+        }
+      ]
+    },
+    {
+      "id": "evening_dew",
+      "name": "Clinging Ash",
+      "branch": "quiet_escort",
+      "type": "modifier",
+      "level": 7,
+      "milestone": "oath",
+      "requires": [
+        "choking_return"
+      ],
+      "pages": [
+        "lotus_smoke_garden"
+      ],
+      "exclusive": null,
+      "summary": "If the last hostile field a victim exits is solely this owner's Garden, delay only the first clean-air stack loss by 30 ticks. Subsequent stack losses follow the shared 40-tick clock. Re-entry cancels the delay.",
+      "effects": [
+        {
+          "hook": "lotus_evening_dew",
+          "params": {
+            "decay_add_ticks": 30
+          },
+          "rule": "If the last hostile field a victim exits is solely this owner's Garden, delay only the first clean-air stack loss by 30 ticks. Subsequent stack losses follow the shared 40-tick clock. Re-entry cancels the delay.",
+          "paramDisplay": {
+            "decay_add_ticks": {
+              "label": "First decay delay",
+              "visible": true,
+              "unit": "ticks"
+            }
+          }
+        }
+      ],
+      "playerSummary": "Enemies leaving your Smoke Garden stay weak for 1.5 seconds longer before Smoke Exposure starts to fade.",
+      "modifies": "lotus_smoke_garden",
+      "compare": [
+        {
+          "label": "Time before smoke starts to fade",
+          "before": 2,
+          "after": 3.5,
+          "unit": "s",
+          "better": "up"
+        }
+      ]
+    },
+    {
+      "id": "loose_sleeves",
+      "name": "Quiet Departure",
+      "branch": "cross_prison",
+      "type": "modifier",
+      "level": 7,
+      "milestone": "oath",
+      "requires": [
+        "sleeve_catch"
+      ],
+      "pages": [
+        "lotus_smoke_binding_cross_prison"
+      ],
+      "exclusive": null,
+      "summary": "Walk at 100% through Cross recovery after its capture window. Its plant, bind, release and next-action clock stay fixed.",
+      "effects": [
+        {
+          "hook": "lotus_loose_sleeves",
+          "params": {
+            "recovery_walk_pct": 100
+          },
+          "rule": "Walk at 100% through Cross recovery after its capture window. Its plant, bind, release and next-action clock stay fixed.",
+          "paramDisplay": {
+            "recovery_walk_pct": {
+              "label": "Walk speed after casting",
+              "visible": true,
+              "unit": "pct"
+            }
+          }
+        }
+      ],
+      "playerSummary": "Walk at 100% speed while recovering from Cross Prison, up from 60%.",
+      "modifies": "lotus_smoke_binding_cross_prison",
+      "compare": [
+        {
+          "label": "Walk speed after casting",
+          "before": 60,
+          "after": 100,
+          "unit": "pct",
+          "better": "up"
+        }
+      ]
+    },
+    {
+      "id": "soot_ribbon",
+      "name": "Carried by Smoke",
+      "branch": "smoke_gardener",
+      "type": "notable",
+      "level": 8,
+      "milestone": "july",
+      "requires": [
+        "heavy_ash"
+      ],
+      "pages": [
+        "lotus_smoke_garden"
+      ],
+      "exclusive": null,
+      "summary": "Gain 20% ordinary walk speed for 30 ticks when the third pulse credits you. At most once per Garden, without extending other movement bonuses.",
+      "effects": [
+        {
+          "hook": "lotus_soot_ribbon",
+          "params": {
+            "recovery_ticks": 30,
+            "boost_pct": 20
+          },
+          "rule": "Gain 20% ordinary walk speed for 30 ticks when the third pulse credits you. At most once per Garden, without extending other movement bonuses.",
+          "paramDisplay": {
+            "recovery_ticks": {
+              "label": "Boost duration",
+              "visible": true,
+              "unit": "ticks"
+            },
+            "boost_pct": {
+              "label": "Walk speed bonus",
+              "visible": true,
+              "unit": "pct"
+            }
+          }
+        }
+      ],
+      "playerSummary": "Walk 20% faster for 1.5 seconds when Smoke Garden hits an enemy for the third time. Once per cast."
+    },
+    {
+      "id": "seeping_cross",
+      "name": "Smoke Seeps In",
+      "branch": "cross_prison",
+      "type": "modifier",
+      "level": 8,
+      "milestone": "july",
+      "requires": [],
+      "pages": [
+        "lotus_smoke_binding_cross_prison"
+      ],
+      "exclusive": null,
+      "summary": "A hostile captured by your Cross gains 1 Smoke Exposure stack at capture, then 1 more every 10 held ticks, capped at 3, on the shared counter. Cross itself deals no pulse damage. After release the stacks decay on the normal clean-air clock.",
+      "effects": [
+        {
+          "hook": "lotus_seeping_cross",
+          "params": {
+            "stack_every_ticks": 10,
+            "max_stacks": 3
+          },
+          "rule": "A hostile captured by your Cross gains 1 Smoke Exposure stack at capture, then 1 more every 10 held ticks, capped at 3, on the shared counter. Cross itself deals no pulse damage. After release the stacks decay on the normal clean-air clock.",
+          "paramDisplay": {
+            "stack_every_ticks": {
+              "label": "Stack every",
+              "visible": true,
+              "unit": "ticks"
+            },
+            "max_stacks": {
+              "label": "Max stacks",
+              "visible": false,
+              "unit": "count"
+            }
+          }
+        }
+      ],
+      "playerSummary": "Cross Prison adds 1 level of Smoke Exposure on capture and 1 every 0.5 seconds after that, up to 3. Each level lowers the damage the enemy deals.",
+      "modifies": "lotus_smoke_binding_cross_prison",
+      "compare": [
+        {
+          "label": "Exposure at capture",
+          "before": 0,
+          "after": 1,
+          "unit": "count",
+          "better": "up"
+        },
+        {
+          "label": "Exposure after a full hold",
+          "before": 0,
+          "after": 3,
+          "unit": "count",
+          "better": "up"
+        }
+      ]
+    },
+    {
+      "id": "cold_ash",
+      "name": "Stolen Breath",
+      "branch": "smoke_gardener",
+      "type": "modifier",
+      "level": 9,
+      "milestone": "july",
+      "requires": [
+        "heavy_ash"
+      ],
+      "pages": [
+        "lotus_smoke_garden"
+      ],
+      "exclusive": null,
+      "summary": "If your Garden expires after a hostile took all three pulses, return 2 mana once per cast.",
+      "effects": [
+        {
+          "hook": "lotus_cold_ash",
+          "params": {
+            "refund_mana": 2
+          },
+          "rule": "If your Garden expires after a hostile took all three pulses, return 2 mana once per cast.",
+          "paramDisplay": {
+            "refund_mana": {
+              "label": "Mana returned",
+              "visible": true,
+              "unit": "mana"
+            }
+          }
+        }
+      ],
+      "playerSummary": "Recover 2 mana when Smoke Garden ends if it hit the same enemy 3 times. Once per cast.",
+      "modifies": "lotus_smoke_garden",
+      "compare": [
+        {
+          "label": "Garden cost after 3 hits",
+          "before": 9,
+          "after": 7,
+          "unit": "mana",
+          "better": "down"
+        }
+      ]
+    },
+    {
+      "id": "smoke_collapse",
+      "name": "Smoke Collapse",
+      "branch": "cross_prison",
+      "type": "modifier",
+      "level": 9,
+      "milestone": "july",
+      "requires": [],
+      "pages": [
+        "lotus_smoke_binding_cross_prison"
+      ],
+      "exclusive": null,
+      "summary": "When your Cross bind ends by expiry or struggle, the captive takes 1 direct damage per Smoke Exposure stack it carries (up to 3), then loses 1 stack. An anti-magic break or the owner leaving deals nothing.",
+      "effects": [
+        {
+          "hook": "lotus_smoke_collapse",
+          "params": {
+            "damage_per_stack_hp": 1,
+            "max_stacks": 3,
+            "stacks_spent": 1
+          },
+          "rule": "When your Cross bind ends by expiry or struggle, the captive takes 1 direct damage per Smoke Exposure stack it carries (up to 3), then loses 1 stack. An anti-magic break or the owner leaving deals nothing.",
+          "paramDisplay": {
+            "damage_per_stack_hp": {
+              "label": "Damage per stack",
+              "visible": true,
+              "unit": "hp"
+            },
+            "max_stacks": {
+              "label": "Max stacks counted",
+              "visible": false,
+              "unit": "count"
+            },
+            "stacks_spent": {
+              "label": "Stacks spent",
+              "visible": true,
+              "unit": "count"
+            }
+          }
+        }
+      ],
+      "playerSummary": "A foe who struggles free or outlasts Cross Prison takes 1 damage per level of Smoke Exposure, up to 3. They lose 1 level.",
+      "modifies": "lotus_smoke_binding_cross_prison",
+      "compare": [
+        {
+          "label": "Release damage at 3 Exposure",
+          "before": 0,
+          "after": 3,
+          "unit": "hp",
+          "better": "up"
+        }
+      ]
+    },
+    {
+      "id": "bitter_crop",
+      "name": "Final Breath",
+      "branch": "smoke_gardener",
+      "type": "keystone",
+      "level": 10,
+      "milestone": "july",
+      "requires": [
+        "heavy_ash"
+      ],
+      "pages": [
+        "lotus_smoke_garden"
+      ],
+      "exclusive": "final_leaf",
+      "summary": "Lower Garden's first pulse by 0.75 damage and add 1.65 to the third. A runner takes the weaker contact, while a stayer pays the full price.",
+      "effects": [
+        {
+          "hook": "lotus_bitter_crop",
+          "params": {
+            "first_cost_hp": 0.75,
+            "third_bonus_hp": 1.65
+          },
+          "rule": "Lower Garden's first pulse by 0.75 damage and add 1.65 to the third. A runner takes the weaker contact, while a stayer pays the full price.",
+          "paramDisplay": {
+            "first_cost_hp": {
+              "label": "First pulse loss",
+              "visible": true,
+              "unit": "hp"
+            },
+            "third_bonus_hp": {
+              "label": "Third pulse bonus",
+              "visible": true,
+              "unit": "hp"
+            }
+          }
+        }
+      ],
+      "playerSummary": "Smoke Garden deals 0.75 less damage on its first hit and 1.65 more on its third hit against each enemy.",
+      "modifies": "lotus_smoke_garden",
+      "compare": [
+        {
+          "label": "First pulse",
+          "before": 3,
+          "after": 2.25,
+          "unit": "hp",
+          "better": "up"
+        },
+        {
+          "label": "Third pulse",
+          "before": 5,
+          "after": 6.65,
+          "unit": "hp",
+          "better": "up"
+        }
+      ]
+    },
+    {
+      "id": "open_palm",
+      "name": "Sheltering Shroud",
+      "branch": "cross_prison",
+      "type": "keystone",
+      "level": 10,
+      "milestone": "july",
+      "requires": [
+        "smoke_at_my_back"
+      ],
+      "pages": [
+        "lotus_smoke_binding_cross_prison"
+      ],
+      "exclusive": "final_leaf",
+      "summary": "Shorten every successful Cross bind by 10 ticks. On capture give the lowest-health visible teammate within 3 blocks of the caught enemy a 2.5 HP direct-hit ward lasting 40 ticks. Exclude Lotus, break ties by entity ID and refresh the ward instead of stacking.",
+      "effects": [
+        {
+          "hook": "lotus_open_palm",
+          "params": {
+            "bind_cost_ticks": 10,
+            "shield_hp": 2.5,
+            "shield_ticks": 40,
+            "range_blocks": 3
+          },
+          "rule": "Shorten every successful Cross bind by 10 ticks. On capture give the lowest-health visible teammate within 3 blocks of the caught enemy a 2.5 HP direct-hit ward lasting 40 ticks. Exclude Lotus, break ties by entity ID and refresh the ward instead of stacking.",
+          "paramDisplay": {
+            "bind_cost_ticks": {
+              "label": "Bind time lost",
+              "visible": true,
+              "unit": "ticks"
+            },
+            "shield_hp": {
+              "label": "Shield strength",
+              "visible": true,
+              "unit": "hp"
+            },
+            "shield_ticks": {
+              "label": "Shield duration",
+              "visible": true,
+              "unit": "ticks"
+            },
+            "range_blocks": {
+              "label": "Ally range",
+              "visible": true,
+              "unit": "blocks"
+            }
+          }
+        }
+      ],
+      "playerSummary": "Cross Prison shields the most injured visible ally within 3 blocks of the enemy for 2.5 HP. The shield lasts 2 seconds, but the trap ends 0.5 seconds sooner.",
+      "modifies": "lotus_smoke_binding_cross_prison",
+      "compare": [
+        {
+          "label": "Bind time",
+          "before": 2,
+          "after": 1.5,
+          "unit": "s",
+          "better": "up"
+        },
+        {
+          "label": "Damage taken from an 8 HP hit",
+          "before": 8,
+          "after": 5.5,
+          "unit": "hp",
+          "better": "down"
+        }
+      ]
+    }
+  ],
+  "builds": [
+    {
+      "name": "Patient Strangler",
+      "order": [
+        "heavy_ash",
+        "choking_return",
+        "long_reach",
+        "stitch_the_root",
+        "grey_furrow",
+        "twisted_stem",
+        "evening_dew",
+        "soot_ribbon",
+        "cold_ash",
+        "bitter_crop"
+      ]
+    },
+    {
+      "name": "Wily Protector",
+      "order": [
+        "coughing_fit",
+        "crosswind",
+        "shallow_breath",
+        "sleeve_catch",
+        "smoke_at_my_back",
+        "spare_a_breath",
+        "loose_sleeves",
+        "seeping_cross",
+        "smoke_collapse",
+        "open_palm"
+      ]
+    }
+  ],
+  "retired": [
+    {
+      "id": "ash_prints",
+      "name": "Ashen Footprints",
+      "replacedBy": "choking_return"
+    },
+    {
+      "id": "unseen_hand",
+      "name": "Seeking Tendrils",
+      "replacedBy": "seeping_cross"
+    },
+    {
+      "id": "parting_wisp",
+      "name": "Telltale Wisp",
+      "replacedBy": "smoke_collapse"
+    }
+  ]
+}

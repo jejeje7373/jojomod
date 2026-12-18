@@ -1,0 +1,180 @@
+{
+  "parent": "minecraft:block/block",
+  "textures": {
+    "banner": "blockclover:block/squad_banner_dawn",
+    "candle": "blockclover:block/squad_warm_candle",
+    "foliage": "blockclover:block/squad_blue_rose_bloom",
+    "gold": "blockclover:block/dawn_sandgold_band",
+    "graphite": "blockclover:block/dawn_graphite_shaft",
+    "limestone": "blockclover:block/dawn_dressed_limestone",
+    "particle": "blockclover:block/dawn_dressed_limestone",
+    "tile": "blockclover:block/dawn_glazed_pantile"
+  },
+  "elements": [
+    {
+      "from": [
+        -4,
+        1,
+        12.5
+      ],
+      "to": [
+        20,
+        4.5,
+        16
+      ],
+      "faces": {
+        "north": {
+          "texture": "#limestone"
+        },
+        "south": {
+          "texture": "#limestone"
+        },
+        "east": {
+          "texture": "#limestone"
+        },
+        "west": {
+          "texture": "#limestone"
+        },
+        "up": {
+          "texture": "#limestone"
+        },
+        "down": {
+          "texture": "#limestone"
+        }
+      }
+    },
+    {
+      "from": [
+        -1.5,
+        4.5,
+        13.2
+      ],
+      "to": [
+        17.5,
+        15.5,
+        16
+      ],
+      "faces": {
+        "north": {
+          "texture": "#gold"
+        },
+        "south": {
+          "texture": "#gold"
+        },
+        "east": {
+          "texture": "#gold"
+        },
+        "west": {
+          "texture": "#gold"
+        },
+        "up": {
+          "texture": "#gold"
+        },
+        "down": {
+          "texture": "#gold"
+        }
+      }
+    },
+    {
+      "from": [
+        1.5,
+        6,
+        12.2
+      ],
+      "to": [
+        14.5,
+        16.5,
+        13.5
+      ],
+      "faces": {
+        "north": {
+          "texture": "#banner",
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ]
+        },
+        "south": {
+          "texture": "#banner",
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ]
+        },
+        "east": {
+          "texture": "#banner",
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ]
+        },
+        "west": {
+          "texture": "#banner",
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ]
+        },
+        "up": {
+          "texture": "#banner",
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ]
+        },
+        "down": {
+          "texture": "#banner",
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ]
+        }
+      }
+    },
+    {
+      "from": [
+        4.5,
+        16.5,
+        12.8
+      ],
+      "to": [
+        11.5,
+        21,
+        15.2
+      ],
+      "faces": {
+        "north": {
+          "texture": "#candle"
+        },
+        "south": {
+          "texture": "#candle"
+        },
+        "east": {
+          "texture": "#candle"
+        },
+        "west": {
+          "texture": "#candle"
+        },
+        "up": {
+          "texture": "#candle"
+        },
+        "down": {
+          "texture": "#candle"
+        }
+      },
+      "light_emission": 15
+    }
+  ]
+}

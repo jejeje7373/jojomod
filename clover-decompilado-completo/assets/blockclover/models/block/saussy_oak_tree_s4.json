@@ -1,0 +1,87 @@
+{
+  "parent": "minecraft:block/block",
+  "textures": {
+    "bark": "blockclover:block/saussy_oak_bark",
+    "particle": "blockclover:block/saussy_oak_bark",
+    "rings": "blockclover:block/saussy_oak_endgrain"
+  },
+  "elements": [
+    {
+      "from": [
+        5.6,
+        3.5,
+        -1.5
+      ],
+      "to": [
+        10.4,
+        8.5,
+        16.5
+      ],
+      "faces": {
+        "north": {
+          "texture": "#bark",
+          "uv": [
+            5.6,
+            7.5,
+            10.4,
+            12.5
+          ]
+        },
+        "south": {
+          "texture": "#bark",
+          "uv": [
+            5.6,
+            7.5,
+            10.4,
+            12.5
+          ]
+        },
+        "east": {
+          "texture": "#bark",
+          "uv": [
+            0,
+            7.5,
+            16,
+            12.5
+          ]
+        },
+        "west": {
+          "texture": "#bark",
+          "uv": [
+            0,
+            7.5,
+            16,
+            12.5
+          ]
+        },
+        "up": {
+          "texture": "#bark",
+          "uv": [
+            5.6,
+            0,
+            10.4,
+            16
+          ]
+        },
+        "down": {
+          "texture": "#bark",
+          "uv": [
+            5.6,
+            0,
+            10.4,
+            16
+          ]
+        }
+      },
+      "rotation": {
+        "origin": [
+          8,
+          6,
+          8
+        ],
+        "axis": "x",
+        "angle": -22.5
+      }
+    }
+  ]
+}

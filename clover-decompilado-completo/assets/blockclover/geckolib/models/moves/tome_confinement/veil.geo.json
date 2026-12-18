@@ -1,0 +1,114 @@
+{
+ "format_version": "1.12.0",
+ "minecraft:geometry": [
+  {
+   "description": {
+    "identifier": "geometry.blockclover.tome_confinement.veil",
+    "texture_width": 68,
+    "texture_height": 56,
+    "visible_bounds_width": 2,
+    "visible_bounds_height": 2,
+    "visible_bounds_offset": [
+     0,
+     0.5,
+     0
+    ]
+   },
+   "bones": [
+    {
+     "name": "veil",
+     "pivot": [
+      0,
+      0,
+      0
+     ]
+    },
+    {
+     "name": "v0",
+     "parent": "veil",
+     "pivot": [
+      0,
+      37,
+      0
+     ],
+     "cubes": [
+      {
+       "origin": [
+        -16,
+        10,
+        -1
+       ],
+       "size": [
+        32,
+        54,
+        2
+       ],
+       "uv": {
+        "west": {
+         "uv": [
+          0,
+          0
+         ],
+         "uv_size": [
+          2,
+          54
+         ]
+        },
+        "east": {
+         "uv": [
+          2,
+          0
+         ],
+         "uv_size": [
+          2,
+          54
+         ]
+        },
+        "north": {
+         "uv": [
+          4,
+          0
+         ],
+         "uv_size": [
+          32,
+          54
+         ]
+        },
+        "south": {
+         "uv": [
+          36,
+          0
+         ],
+         "uv_size": [
+          32,
+          54
+         ]
+        },
+        "up": {
+         "uv": [
+          0,
+          54
+         ],
+         "uv_size": [
+          32,
+          2
+         ]
+        },
+        "down": {
+         "uv": [
+          32,
+          54
+         ],
+         "uv_size": [
+          32,
+          2
+         ]
+        }
+       }
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

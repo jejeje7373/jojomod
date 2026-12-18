@@ -1,0 +1,379 @@
+{
+  "parent": "minecraft:block/block",
+  "textures": {
+    "blue_cloth": "blockclover:block/route_banner_blue",
+    "burlap": "blockclover:block/hage_burlap_cloth",
+    "fence": "blockclover:block/hage_fence_timber",
+    "firewood": "blockclover:block/hage_split_firewood",
+    "firewood_bark": "blockclover:block/hage_firewood_bark",
+    "gold_cloth": "blockclover:block/route_banner_gold",
+    "iron": "blockclover:block/hage_iron",
+    "lichen": "blockclover:block/pass_lichen_ashlar",
+    "particle": "blockclover:block/hage_burlap_cloth",
+    "plank": "blockclover:block/route_aged_planks",
+    "straw_hat": "blockclover:block/hage_straw_hat",
+    "thatch": "blockclover:block/hage_hay_thatch",
+    "wood": "blockclover:block/route_mine_timber"
+  },
+  "elements": [
+    {
+      "from": [
+        0.5,
+        0,
+        1
+      ],
+      "to": [
+        15.5,
+        2,
+        15
+      ],
+      "faces": {
+        "north": {
+          "texture": "#plank",
+          "uv": [
+            0.5,
+            14,
+            15.5,
+            16
+          ]
+        },
+        "south": {
+          "texture": "#plank",
+          "uv": [
+            0.5,
+            14,
+            15.5,
+            16
+          ]
+        },
+        "east": {
+          "texture": "#plank",
+          "uv": [
+            1,
+            14,
+            15,
+            16
+          ]
+        },
+        "west": {
+          "texture": "#plank",
+          "uv": [
+            1,
+            14,
+            15,
+            16
+          ]
+        },
+        "up": {
+          "texture": "#plank",
+          "uv": [
+            0.5,
+            1,
+            15.5,
+            15
+          ]
+        },
+        "down": {
+          "texture": "#plank",
+          "uv": [
+            0.5,
+            1,
+            15.5,
+            15
+          ]
+        }
+      }
+    },
+    {
+      "from": [
+        1.5,
+        2,
+        2
+      ],
+      "to": [
+        9,
+        11.2,
+        9.8
+      ],
+      "faces": {
+        "north": {
+          "texture": "#burlap",
+          "uv": [
+            7,
+            4.8,
+            14.5,
+            14
+          ]
+        },
+        "south": {
+          "texture": "#burlap",
+          "uv": [
+            1.5,
+            4.8,
+            9,
+            14
+          ]
+        },
+        "east": {
+          "texture": "#burlap",
+          "uv": [
+            6.2,
+            4.8,
+            14,
+            14
+          ]
+        },
+        "west": {
+          "texture": "#burlap",
+          "uv": [
+            2,
+            4.8,
+            9.8,
+            14
+          ]
+        },
+        "up": {
+          "texture": "#burlap",
+          "uv": [
+            1.5,
+            2,
+            9,
+            9.8
+          ]
+        },
+        "down": {
+          "texture": "#burlap",
+          "uv": [
+            1.5,
+            6.2,
+            9,
+            14
+          ]
+        }
+      },
+      "rotation": {
+        "origin": [
+          5.2,
+          6.6,
+          5.9
+        ],
+        "axis": "y",
+        "angle": 10
+      }
+    },
+    {
+      "from": [
+        3.2,
+        11,
+        3.8
+      ],
+      "to": [
+        7.2,
+        13.6,
+        7.8
+      ],
+      "faces": {
+        "north": {
+          "texture": "#burlap",
+          "uv": [
+            8.8,
+            2.4,
+            12.8,
+            5
+          ]
+        },
+        "south": {
+          "texture": "#burlap",
+          "uv": [
+            3.2,
+            2.4,
+            7.2,
+            5
+          ]
+        },
+        "east": {
+          "texture": "#burlap",
+          "uv": [
+            8.2,
+            2.4,
+            12.2,
+            5
+          ]
+        },
+        "west": {
+          "texture": "#burlap",
+          "uv": [
+            3.8,
+            2.4,
+            7.8,
+            5
+          ]
+        },
+        "up": {
+          "texture": "#burlap",
+          "uv": [
+            3.2,
+            3.8,
+            7.2,
+            7.8
+          ]
+        },
+        "down": {
+          "texture": "#burlap",
+          "uv": [
+            3.2,
+            8.2,
+            7.2,
+            12.2
+          ]
+        }
+      }
+    },
+    {
+      "from": [
+        7.8,
+        2,
+        5.6
+      ],
+      "to": [
+        14.8,
+        10.2,
+        14
+      ],
+      "faces": {
+        "north": {
+          "texture": "#burlap",
+          "uv": [
+            1.2,
+            5.8,
+            8.2,
+            14
+          ]
+        },
+        "south": {
+          "texture": "#burlap",
+          "uv": [
+            7.8,
+            5.8,
+            14.8,
+            14
+          ]
+        },
+        "east": {
+          "texture": "#burlap",
+          "uv": [
+            2,
+            5.8,
+            10.4,
+            14
+          ]
+        },
+        "west": {
+          "texture": "#burlap",
+          "uv": [
+            5.6,
+            5.8,
+            14,
+            14
+          ]
+        },
+        "up": {
+          "texture": "#burlap",
+          "uv": [
+            7.8,
+            5.6,
+            14.8,
+            14
+          ]
+        },
+        "down": {
+          "texture": "#burlap",
+          "uv": [
+            7.8,
+            2,
+            14.8,
+            10.4
+          ]
+        }
+      },
+      "rotation": {
+        "origin": [
+          11.3,
+          6.1,
+          9.8
+        ],
+        "axis": "y",
+        "angle": -14
+      }
+    },
+    {
+      "from": [
+        9.4,
+        10,
+        7.6
+      ],
+      "to": [
+        13,
+        12.4,
+        11.4
+      ],
+      "faces": {
+        "north": {
+          "texture": "#burlap",
+          "uv": [
+            3,
+            3.6,
+            6.6,
+            6
+          ]
+        },
+        "south": {
+          "texture": "#burlap",
+          "uv": [
+            9.4,
+            3.6,
+            13,
+            6
+          ]
+        },
+        "east": {
+          "texture": "#burlap",
+          "uv": [
+            4.6,
+            3.6,
+            8.4,
+            6
+          ]
+        },
+        "west": {
+          "texture": "#burlap",
+          "uv": [
+            7.6,
+            3.6,
+            11.4,
+            6
+          ]
+        },
+        "up": {
+          "texture": "#burlap",
+          "uv": [
+            9.4,
+            7.6,
+            13,
+            11.4
+          ]
+        },
+        "down": {
+          "texture": "#burlap",
+          "uv": [
+            9.4,
+            4.6,
+            13,
+            8.4
+          ]
+        }
+      }
+    }
+  ],
+  "ambientocclusion": false
+}

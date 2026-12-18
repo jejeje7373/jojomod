@@ -1,0 +1,84 @@
+{
+  "parent": "minecraft:block/block",
+  "textures": {
+    "particle": "blockclover:block/kikka_arena_dressed_stone",
+    "return": "blockclover:block/kikka_arch_soffit_return",
+    "t0": "blockclover:block/kikka_arch_ground_0",
+    "t1": "blockclover:block/kikka_arch_ground_1",
+    "t10": "blockclover:block/kikka_arch_ground_10",
+    "t11": "blockclover:block/kikka_arch_ground_11",
+    "t12": "blockclover:block/kikka_arch_ground_12",
+    "t13": "blockclover:block/kikka_arch_ground_13",
+    "t14": "blockclover:block/kikka_arch_ground_14",
+    "t15": "blockclover:block/kikka_arch_ground_15",
+    "t16": "blockclover:block/kikka_arch_ground_16",
+    "t17": "blockclover:block/kikka_arch_ground_17",
+    "t18": "blockclover:block/kikka_arch_ground_18",
+    "t2": "blockclover:block/kikka_arch_ground_2",
+    "t3": "blockclover:block/kikka_arch_ground_3",
+    "t4": "blockclover:block/kikka_arch_ground_4",
+    "t5": "blockclover:block/kikka_arch_ground_5",
+    "t6": "blockclover:block/kikka_arch_ground_6",
+    "t7": "blockclover:block/kikka_arch_ground_7",
+    "t8": "blockclover:block/kikka_arch_ground_8",
+    "t9": "blockclover:block/kikka_arch_ground_9"
+  },
+  "elements": [
+    {
+      "from": [
+        0,
+        0,
+        0
+      ],
+      "to": [
+        16,
+        16,
+        16
+      ],
+      "faces": {
+        "up": {
+          "texture": "#particle"
+        },
+        "down": {
+          "texture": "#particle"
+        },
+        "north": {
+          "texture": "#t3",
+          "uv": [
+            16,
+            0,
+            0,
+            16
+          ]
+        },
+        "south": {
+          "texture": "#t3",
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ]
+        },
+        "west": {
+          "texture": "#t3",
+          "uv": [
+            0.5,
+            0,
+            0.5,
+            16
+          ]
+        },
+        "east": {
+          "texture": "#t3",
+          "uv": [
+            15.5,
+            0,
+            15.5,
+            16
+          ]
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,28 @@
+{
+  "id": "scroll_abyssal_whirlpool",
+  "name": "relic.blockclover.scroll_abyssal_whirlpool",
+  "element": "water",
+  "tier": 1,
+  "move": "scroll_abyssal_whirlpool",
+  "take": "mv_scroll_abyssal_whirlpool",
+  "cast": { "commit": 12, "release": 20, "end": 124 },
+  "art": { "item": "blockclover:scroll_abyssal_whirlpool" },
+  "sound": "scroll/abyssal_whirlpool",
+  "source": ["event:world_event"],
+  "npc": true,
+  "spell": {
+    "rangeBlocks": 16,
+    "stepBlocks": 0.25,
+    "maxDropBlocks": 24,
+    "radiusBlocks": 4,
+    "heightBelowBlocks": 1,
+    "heightAboveBlocks": 2,
+    "warnTicks": 10,
+    "lockTicks": 5,
+    "openTicks": 80,
+    "slow": 0.5,
+    "pullPerTick": 0.08,
+    "damageEveryTicks": 10,
+    "damageHp": 1
+  }
+}

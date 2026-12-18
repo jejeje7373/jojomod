@@ -1,0 +1,86 @@
+{
+  "version": 1,
+  "about": "The skill tree's colour world per grimoire. Read by the GUI lab (tools/gui-lab/js/skill-tree-data.js loadTrees, skill-tree-paint.js themed) and by the game. Colours are #rrggbb. cover: the sheet's outer leather. page: the tree page and the bodies of the card and the question. ground: the branch bands. panel: the left branch panels. accent: [dark, base, lit] for rules, the card's and the question's edge, the selected brackets and the lit path; in a book none of whose six cast tones has a hue (largest channel less smallest under 48) also the owned state: lit for its small line and the legend's OWNED swatch and word, base for the owned seal's halo. button: the buttons' body. primary: the YES button. motif: an id from motifs. motifTones: [dark, base, lit, spark] for the motif and the ribbon's leaves. The frame's gold, the fonts, the sizes and the state inks are the E menu's and are not themed.",
+  "motifsAbout": "9 x 9 texel shapes for the frame's four corners and the two ends of the SKILL TREE ribbon. Rows are drawn for the top left corner. k: the sheet's ink, d b l: the book's motif tones dark to lit, s: its spark, '.': nothing. flip: xy mirrors the shape into each corner, x mirrors it left to right only, none never mirrors.",
+  "motifs": {
+    "clover5": { "flip": "none", "rows": ["...lbb...", "...bbd...", "lbbbbdlb.", "bbd.s.bbd", "bddsssbdd", ".lbbslbb.", ".bbd.bbd.", ".bdd.bdd.", "........."] },
+    "feather": { "flip": "xy", "rows": ["kk.......", "klbk.....", "kdlbbk...", ".kdlbbk..", "..kklbbk.", "...kdlbbk", "....kdlk.", ".....kks.", "........s"] },
+    "drop": { "flip": "x", "rows": ["....k....", "...klk...", "...klk...", "..klbbk..", ".klsbbdk.", ".klbbbdk.", ".kbbbddk.", "..kdddk..", "...kkk..."] },
+    "snow": { "flip": "none", "rows": ["....l....", ".l..b..l.", "..b.b.b..", "...lsl...", "lbbsssbbl", "...lsl...", "..b.b.b..", ".l..b..l.", "....l...."] },
+    "crystal": { "flip": "none", "rows": ["....k....", "...klk...", "..klsbk..", ".kllsbdk.", "kllbsbddk", ".klbsddk.", "..kbsdk..", "...kdk...", "....k...."] },
+    "flame": { "flip": "x", "rows": ["....k....", "...klk...", "..kllk.k.", "..klbkklk", ".klbbkbbk", ".kbbsbbdk", ".kbssbbdk", "..kbssdk.", "...kkkk.."] },
+    "bolt": { "flip": "x", "rows": ["....kkkk.", "...kllbk.", "..kllbk..", ".kllbkkk.", ".kkklllbk", "...kllbk.", "..kllbk..", "..klbk...", "..kkk...."] },
+    "wisp": { "flip": "xy", "rows": ["..kkk....", ".klllkk..", "kllllllk.", "klllbbbbk", ".kbbbbbdk", "..kkkbddk", ".....kkk.", "......d..", "........d"] },
+    "link": { "flip": "xy", "rows": [".kkkk....", "klllbk...", "klkkbk...", "klkkbkkk.", "kbbbkllbk", ".kkkklkbk", "...klkkbk", "...kbbbdk", "....kkkk."] },
+    "flower": { "flip": "none", "rows": ["...kkk...", "..klllk..", ".kkbbbkk.", "kllkskllk", "klbsssbbk", "kbbkskbdk", ".kkbbbkk.", "..kbbdk..", "...kkk..."] },
+    "orb": { "flip": "none", "rows": ["..kkkkk..", ".klllbbk.", "klsslbbdk", "klslbbbdk", "klbbbbbdk", "kbbbbbddk", "kbbbbdddk", ".kbdddkk.", "..kkkkk.."] }
+  },
+  "books": {
+    "asta": {
+      "source": "cover: the black leather of ui/grimoire_covers/asta.png (#140f12, #1d1719); accent: the edition's aura glowRim #c80f27 and glowTint #e07a70 with the anti magic tones (#5a0f1e, #f47a82); motif: the cover's worn five-leaf clover in charcoal with the aura's red",
+      "cover": "#1b1316", "page": "#1c1618", "ground": "#120e10", "panel": "#2c0f17",
+      "accent": ["#5a0f1e", "#c8182c", "#f47a82"], "button": "#3a1a20", "primary": "#7a1424",
+      "motif": "clover5", "motifTones": ["#4a3f45", "#75686f", "#a89aa1", "#d82a3c"]
+    },
+    "heath": {
+      "source": "cover: the pale ice blue boards of ui/grimoire_covers/heath.png (#a7c5d8, #7e9cb1) taken down to a frosted steel; accent: the edition's aura glowRim #8fd0f0 and glowTint #e2f6ff; motif: an ice crystal in the ice tones (#5091d2, #8fc8ea, #d0ecf7)",
+      "cover": "#3a5566", "page": "#223038", "ground": "#1a262e", "panel": "#283e4e",
+      "accent": ["#4a7896", "#9fd4f0", "#e2f6ff"], "button": "#33485a", "primary": "#2a57a6",
+      "motif": "snow", "motifTones": ["#5091d2", "#8fc8ea", "#d0ecf7", "#ffffff"]
+    },
+    "lotus": {
+      "source": "cover: the silver grey boards of ui/grimoire_covers/lotus.png (#8e9398, #5b6065) taken down to smoke; accent: the edition's aura glowRim #a8b4c4 and glowTint #f0f4f8; motif: a curl of smoke in the smoke tones (#56555e, #a3a2a6, #d3d3d4)",
+      "cover": "#3b3e43", "page": "#2b2d31", "ground": "#222427", "panel": "#33363b",
+      "accent": ["#5b6065", "#a8b4c4", "#f0f4f8"], "button": "#41444a", "primary": "#445473",
+      "motif": "wisp", "motifTones": ["#56555e", "#a3a2a6", "#d3d3d4", "#f0f4f8"]
+    },
+    "luck": {
+      "source": "cover: the aqua boards of ui/grimoire_covers/luck.png (#7fb8c4, #74acb8) taken down to a storm teal; accent: the cover's yellow foil (#cdc692) brightened to the bolt's yellow; motif: a lightning bolt in that yellow",
+      "cover": "#245560", "page": "#143039", "ground": "#0f2a33", "panel": "#154049",
+      "accent": ["#8a7a2e", "#e6d25a", "#fff3a0"], "button": "#1f4a55", "primary": "#1e6a78",
+      "motif": "bolt", "motifTones": ["#b89a2a", "#f2dc4a", "#fff6b0", "#ffffff"]
+    },
+    "magna": {
+      "source": "cover: the crimson boards of ui/grimoire_covers/magna.png (#b63846, #501f25); accent: the fire tones (#a8241a, #ec6a1e, #f8b82a), the edition's aura glowRim #e98b4e; motif: a flame in the fire tones with the aura's glowTint yellow core",
+      "cover": "#4a1820", "page": "#2c1216", "ground": "#260d12", "panel": "#40141b",
+      "accent": ["#a8241a", "#ec6a1e", "#f8b82a"], "button": "#4c2420", "primary": "#a8241a",
+      "motif": "flame", "motifTones": ["#a8241a", "#ec6a1e", "#f8b82a", "#fdf07e"]
+    },
+    "mars": {
+      "source": "cover: the terracotta half of ui/grimoire_covers/mars.png (#b65d43, #ad5b43); accent: the cover's white crystal half (#e8f2f8) and the edition's aura glowRim #8fc4ec; motif: a cut crystal in the mineral tones (#9199a4, #b7bdc6)",
+      "cover": "#4d2a1f", "page": "#2e1c16", "ground": "#251611", "panel": "#43241a",
+      "accent": ["#6c7581", "#b7cfe0", "#eef4fa"], "button": "#4a3026", "primary": "#425f7a",
+      "motif": "crystal", "motifTones": ["#9199a4", "#b7cfe0", "#eef4fa", "#ffffff"]
+    },
+    "mimosa": {
+      "source": "cover: the coral boards of ui/grimoire_covers/mimosa.png (#d8967c) for the leather and the panels, its green plants (plant tones #0b3a24, #1c9439) for the ground; accent: the cover's coral and orange flowers (#e79746); motif: a flower in the foil's orange with a leaf green heart (#b5f08f)",
+      "cover": "#5a3226", "page": "#17301f", "ground": "#10261a", "panel": "#4a261f",
+      "accent": ["#9a4f3c", "#f0a07c", "#ffd9c4"], "button": "#4a2c22", "primary": "#1a6a2e",
+      "motif": "flower", "motifTones": ["#c9642a", "#f0a04a", "#ffd08a", "#b5f08f"]
+    },
+    "noelle": {
+      "source": "cover: the powder blue boards of ui/grimoire_covers/noelle.png (#99bad5) taken down to the water tones' royal navy (#0a1a4c, #184592); accent: the water tones (#2c79c8, #66b3e4, #c3e8f6); motif: a water drop in those tones",
+      "cover": "#2f4a68", "page": "#18243c", "ground": "#111b33", "panel": "#1b2f55",
+      "accent": ["#2c79c8", "#66b3e4", "#c3e8f6"], "button": "#263a5c", "primary": "#1f5aa8",
+      "motif": "drop", "motifTones": ["#184592", "#2c79c8", "#66b3e4", "#f0fbfd"]
+    },
+    "revchi": {
+      "source": "cover: the slate indigo boards of ui/grimoire_covers/revchi.png (#747a93, #52586f); accent: the cover's steel and the edition's aura glowRim #88bdf5, glowTint #dceeff; motif: two chain links in the iron tones (#545862, #82858b, #c4c2bc)",
+      "cover": "#33384a", "page": "#22242f", "ground": "#191b25", "panel": "#2a2e42",
+      "accent": ["#545862", "#9aa6c4", "#dceeff"], "button": "#363a4c", "primary": "#44507a",
+      "motif": "link", "motifTones": ["#545862", "#82858b", "#c4c2bc", "#88bdf5"]
+    },
+    "sekke": {
+      "source": "cover: the verdigris boards of ui/grimoire_covers/sekke.png (#81a496, #5e8178) for the leather and the panels, cast bronze for the ground; accent: the bronze magic's cast tones (#146a8c, #3cc8dd) and the edition's aura glowTint #d4faf4; motif: a bronze cannonball",
+      "cover": "#3a584c", "page": "#33260f", "ground": "#2b1f0d", "panel": "#2a4238",
+      "accent": ["#146a8c", "#3cc8dd", "#c4f6f2"], "button": "#3d3520", "primary": "#146a8c",
+      "motif": "orb", "motifTones": ["#6a4a1c", "#b08d4a", "#e6c88a", "#fff6d8"]
+    },
+    "yuno": {
+      "source": "cover: the olive boards of ui/grimoire_covers/yuno.png (#636743, #606541); accent: the wind tones (#3f8479, #a4d9c3, #f9fffa); motif: a wind feather in the wind tones with a quill in the cover's gold (#8f8b59, brightened)",
+      "cover": "#3a3d24", "page": "#1f2a1a", "ground": "#172113", "panel": "#2a3a1e",
+      "accent": ["#3f8479", "#a4d9c3", "#f9fffa"], "button": "#343a24", "primary": "#2f6a5c",
+      "motif": "feather", "motifTones": ["#6eb29d", "#d6f3e2", "#ffffff", "#d4b468"]
+    }
+  }
+}

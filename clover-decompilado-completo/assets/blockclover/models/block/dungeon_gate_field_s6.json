@@ -1,0 +1,78 @@
+{
+  "parent": "minecraft:block/block",
+  "textures": {
+    "glint": "blockclover:block/dungeon_gate_steel_lip",
+    "iron": "blockclover:block/dungeon_gate_tempered_steel",
+    "particle": "blockclover:block/dungeon_gate_tempered_steel",
+    "plate": "blockclover:block/dungeon_gate_raised_steel"
+  },
+  "elements": [
+    {
+      "from": [
+        0,
+        0,
+        10.4
+      ],
+      "to": [
+        16,
+        16,
+        16
+      ],
+      "faces": {
+        "up": {
+          "texture": "#iron"
+        },
+        "down": {
+          "texture": "#iron"
+        },
+        "north": {
+          "texture": "#iron"
+        },
+        "south": {
+          "texture": "#iron"
+        },
+        "west": {
+          "texture": "#iron"
+        },
+        "east": {
+          "texture": "#iron"
+        }
+      },
+      "light_emission": 15
+    },
+    {
+      "from": [
+        0,
+        0.85,
+        8.2
+      ],
+      "to": [
+        15.15,
+        16,
+        10.4
+      ],
+      "faces": {
+        "up": {
+          "texture": "#plate"
+        },
+        "down": {
+          "texture": "#plate"
+        },
+        "north": {
+          "texture": "#plate"
+        },
+        "south": {
+          "texture": "#plate"
+        },
+        "west": {
+          "texture": "#plate"
+        },
+        "east": {
+          "texture": "#plate"
+        }
+      },
+      "light_emission": 15
+    }
+  ],
+  "ambientocclusion": false
+}

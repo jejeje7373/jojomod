@@ -1,0 +1,144 @@
+{
+  "parent": "minecraft:block/block",
+  "textures": {
+    "banner": "blockclover:block/squad_banner_peacock",
+    "blooms": "blockclover:block/squad_coral_blooms",
+    "crystal": "blockclover:block/squad_dream_crystal",
+    "gold": "blockclover:block/peacock_gilt_frame",
+    "particle": "blockclover:block/peacock_lime_plaster",
+    "plaster": "blockclover:block/peacock_lime_plaster",
+    "tile": "blockclover:block/peacock_glazed_tile",
+    "velvet": "blockclover:block/squad_velvet_drape"
+  },
+  "elements": [
+    {
+      "from": [
+        3,
+        0,
+        3
+      ],
+      "to": [
+        13,
+        11.5,
+        13
+      ],
+      "faces": {
+        "north": {
+          "texture": "#plaster"
+        },
+        "south": {
+          "texture": "#plaster"
+        },
+        "east": {
+          "texture": "#plaster"
+        },
+        "west": {
+          "texture": "#plaster"
+        },
+        "up": {
+          "texture": "#plaster"
+        },
+        "down": {
+          "texture": "#plaster"
+        }
+      }
+    },
+    {
+      "from": [
+        1.5,
+        11.5,
+        1.5
+      ],
+      "to": [
+        14.5,
+        13.2,
+        14.5
+      ],
+      "faces": {
+        "north": {
+          "texture": "#gold"
+        },
+        "south": {
+          "texture": "#gold"
+        },
+        "east": {
+          "texture": "#gold"
+        },
+        "west": {
+          "texture": "#gold"
+        },
+        "up": {
+          "texture": "#gold"
+        },
+        "down": {
+          "texture": "#gold"
+        }
+      }
+    },
+    {
+      "from": [
+        4.5,
+        13.2,
+        4.5
+      ],
+      "to": [
+        9.5,
+        17.2,
+        9.5
+      ],
+      "faces": {
+        "north": {
+          "texture": "#crystal"
+        },
+        "south": {
+          "texture": "#crystal"
+        },
+        "east": {
+          "texture": "#crystal"
+        },
+        "west": {
+          "texture": "#crystal"
+        },
+        "up": {
+          "texture": "#crystal"
+        },
+        "down": {
+          "texture": "#crystal"
+        }
+      },
+      "light_emission": 6
+    },
+    {
+      "from": [
+        10,
+        13.2,
+        6.5
+      ],
+      "to": [
+        13.5,
+        16.2,
+        10
+      ],
+      "faces": {
+        "north": {
+          "texture": "#blooms"
+        },
+        "south": {
+          "texture": "#blooms"
+        },
+        "east": {
+          "texture": "#blooms"
+        },
+        "west": {
+          "texture": "#blooms"
+        },
+        "up": {
+          "texture": "#blooms"
+        },
+        "down": {
+          "texture": "#blooms"
+        }
+      }
+    }
+  ]
+}

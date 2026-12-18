@@ -1,0 +1,46 @@
+{
+  "rev": 4,
+  "about": "The player health bar under a name tag. Source of truth for the lab (tools/gui-lab/player-plates.html) and the port: lengths are font px of the name tag (one font px = SocialNameplates' `pixel` real px), times are seconds, health is a share 0..1 of the synced maximum.",
+  "size": {
+    "width": 28,
+    "height": 5,
+    "innerWidth": 26,
+    "innerHeight": 3,
+    "rowStep": 7,
+    "gapAbove": 1
+  },
+  "visibility": {
+    "range": 24,
+    "rangeOut": 26,
+    "fullAt": 0.995,
+    "lowAt": 0.25
+  },
+  "timing": {
+    "hideDelay": 3.0,
+    "rowIn": 0.1,
+    "rowHold": 0.6,
+    "rowOut": 0.2,
+    "fadeIn": 0.1,
+    "fadeOut": 0.3,
+    "cut": 0.15,
+    "trailHold": 0.5,
+    "trailDrain": 0.45,
+    "healSweep": 0.4,
+    "healMin": 0.04,
+    "healMinPoints": 2,
+    "deathHold": 0.6,
+    "stale": 0.25
+  },
+  "colours": {
+    "rim": { "top": "#8a7a66", "side": "#5a4e42", "bottom": "#3a322b" },
+    "partyRim": { "top": "#f0dea0", "side": "#d4b468", "bottom": "#a98a45" },
+    "track": ["#16120f", "#211c18", "#2b2520"],
+    "fill": ["#8fd07e", "#4f9f4c", "#35763a"],
+    "partyFill": ["#a6f092", "#48c04a", "#2a8e36"],
+    "low": ["#fab644", "#e68c20", "#b05c10"],
+    "front": "#e4ffd8",
+    "lowFront": "#ffe9a8",
+    "trail": ["#fff6e0", "#f1e4c4", "#d6c6a0"],
+    "heal": ["#f2ffec", "#c4f4b8", "#96dc8c"]
+  }
+}

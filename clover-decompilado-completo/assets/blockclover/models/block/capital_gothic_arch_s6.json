@@ -1,0 +1,110 @@
+{
+  "parent": "minecraft:block/block",
+  "textures": {
+    "cornice": "blockclover:block/capital_sunlit_cornice",
+    "gold": "blockclover:block/capital_gilded_gold",
+    "lancet": "blockclover:block/capital_lancet_glass",
+    "particle": "blockclover:block/capital_pearl_ashlar",
+    "pearl": "blockclover:block/capital_pearl_ashlar",
+    "rose_glass": "blockclover:block/capital_rose_glass",
+    "tracery": "blockclover:block/capital_tracery_stone"
+  },
+  "elements": [
+    {
+      "from": [
+        0,
+        10,
+        4.5
+      ],
+      "to": [
+        16,
+        16,
+        11.5
+      ],
+      "faces": {
+        "north": {
+          "texture": "#tracery"
+        },
+        "south": {
+          "texture": "#tracery"
+        },
+        "east": {
+          "texture": "#tracery"
+        },
+        "west": {
+          "texture": "#tracery"
+        },
+        "up": {
+          "texture": "#tracery"
+        },
+        "down": {
+          "texture": "#tracery"
+        }
+      }
+    },
+    {
+      "from": [
+        4.5,
+        10,
+        0
+      ],
+      "to": [
+        11.5,
+        16,
+        16
+      ],
+      "faces": {
+        "north": {
+          "texture": "#tracery"
+        },
+        "south": {
+          "texture": "#tracery"
+        },
+        "east": {
+          "texture": "#tracery"
+        },
+        "west": {
+          "texture": "#tracery"
+        },
+        "up": {
+          "texture": "#tracery"
+        },
+        "down": {
+          "texture": "#tracery"
+        }
+      }
+    },
+    {
+      "from": [
+        3.5,
+        6.5,
+        3.5
+      ],
+      "to": [
+        12.5,
+        10.2,
+        12.5
+      ],
+      "faces": {
+        "north": {
+          "texture": "#gold"
+        },
+        "south": {
+          "texture": "#gold"
+        },
+        "east": {
+          "texture": "#gold"
+        },
+        "west": {
+          "texture": "#gold"
+        },
+        "up": {
+          "texture": "#gold"
+        },
+        "down": {
+          "texture": "#gold"
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,1172 @@
+{
+  "version": 2,
+  "book": "revchi",
+  "role": "Chain magic restrains a second enemy, drains a read foe's mana and punishes a bleeding foe.",
+  "branches": [
+    {
+      "id": "links",
+      "name": "Shackling Chains",
+      "origin": {
+        "name": "Iron Chain Binding",
+        "pages": [
+          "revchi_iron_chain_binding"
+        ]
+      },
+      "purpose": "Bind and relay chains"
+    },
+    {
+      "id": "ledger",
+      "name": "Appraising Eye",
+      "origin": {
+        "name": "Iron Chain Binding",
+        "pages": [
+          "revchi_iron_chain_binding"
+        ]
+      },
+      "purpose": "Cash in Mana Read"
+    },
+    {
+      "id": "viper",
+      "name": "Bleeding Viper",
+      "origin": {
+        "name": "Pitless Viper",
+        "pages": [
+          "revchi_pitless_viper"
+        ]
+      },
+      "purpose": "Build and spend Rend"
+    }
+  ],
+  "nodes": [
+    {
+      "id": "long_shackle",
+      "name": "Long Shackle",
+      "branch": "links",
+      "type": "minor",
+      "level": 1,
+      "milestone": "grimoire",
+      "requires": [],
+      "pages": [
+        "revchi_iron_chain_binding"
+      ],
+      "exclusive": null,
+      "summary": "Iron Chain Binding reaches 2 blocks farther (16 to 18). The crosshair lock, the ground warning and the real catch follow the same range. Windup, ring size and timing stay.",
+      "effects": [
+        {
+          "hook": "revchi_long_shackle",
+          "params": {
+            "extra_range_blocks": 2
+          },
+          "rule": "Iron Chain Binding reaches 2 blocks farther (16 to 18). The crosshair lock, the ground warning and the real catch follow the same range. Windup, ring size and timing stay.",
+          "paramDisplay": {
+            "extra_range_blocks": {
+              "label": "Extra reach",
+              "visible": true,
+              "unit": "blocks"
+            }
+          }
+        }
+      ],
+      "playerSummary": "Iron Chain Binding reaches 18 blocks instead of 16.",
+      "modifies": "revchi_iron_chain_binding",
+      "compare": [
+        {
+          "label": "Binding reach",
+          "before": 16,
+          "after": 18,
+          "unit": "blocks",
+          "better": "up"
+        }
+      ]
+    },
+    {
+      "id": "appraisers_eye",
+      "name": "Keen Appraisal",
+      "branch": "ledger",
+      "type": "minor",
+      "level": 1,
+      "milestone": "grimoire",
+      "requires": [],
+      "pages": [
+        "revchi_iron_chain_binding"
+      ],
+      "exclusive": null,
+      "summary": "Mana Read lasts 40 ticks longer when the caster's primary Binding catches its target, so Marked for Bounty, Collecting Interest and Paid in Full have longer to cash it in. The seal and root expire on their original clocks.",
+      "effects": [
+        {
+          "hook": "revchi_appraisers_eye",
+          "params": {
+            "extra_read_ticks": 40
+          },
+          "rule": "Mana Read lasts 40 ticks longer when the caster's primary Binding catches its target, so Marked for Bounty, Collecting Interest and Paid in Full have longer to cash it in. The seal and root expire on their original clocks.",
+          "paramDisplay": {
+            "extra_read_ticks": {
+              "label": "Longer Mana Read",
+              "visible": true,
+              "unit": "ticks"
+            }
+          }
+        }
+      ],
+      "playerSummary": "Iron Chain Binding marks the first enemy you catch with Mana Read for 10 seconds instead of 8.",
+      "modifies": "revchi_iron_chain_binding",
+      "compare": [
+        {
+          "label": "Mana Read",
+          "before": 160,
+          "after": 200,
+          "unit": "ticks",
+          "better": "up"
+        }
+      ]
+    },
+    {
+      "id": "recoiling_chains",
+      "name": "Recoiling Chains",
+      "branch": "links",
+      "type": "minor",
+      "level": 2,
+      "milestone": "grimoire",
+      "requires": [
+        "long_shackle"
+      ],
+      "pages": [
+        "revchi_iron_chain_binding"
+      ],
+      "exclusive": null,
+      "summary": "When the caster's primary Binding roots nobody, cut Binding's remaining cooldown by 60 ticks (160 to 100 at base). A dodge, block or bind immunity counts as a miss. A boss Chain Drag counts as a hit.",
+      "effects": [
+        {
+          "hook": "revchi_recoiling_chains",
+          "params": {
+            "cooldown_cut_ticks": 60
+          },
+          "rule": "When the caster's primary Binding roots nobody, cut Binding's remaining cooldown by 60 ticks (160 to 100 at base). A dodge, block or bind immunity counts as a miss. A boss Chain Drag counts as a hit.",
+          "paramDisplay": {
+            "cooldown_cut_ticks": {
+              "label": "Cooldown back on a miss",
+              "visible": true,
+              "unit": "ticks"
+            }
+          }
+        }
+      ],
+      "playerSummary": "Iron Chain Binding recharges 3 seconds sooner if it catches no one. Dodged and blocked chains count as misses.",
+      "modifies": "revchi_iron_chain_binding",
+      "compare": [
+        {
+          "label": "Cooldown after a miss",
+          "before": 8,
+          "after": 5,
+          "unit": "s",
+          "better": "down"
+        }
+      ]
+    },
+    {
+      "id": "iron_knuckle",
+      "name": "Marked for Bounty",
+      "branch": "ledger",
+      "type": "minor",
+      "level": 2,
+      "milestone": "grimoire",
+      "requires": [
+        "appraisers_eye"
+      ],
+      "pages": [
+        "revchi_iron_chain_binding"
+      ],
+      "exclusive": null,
+      "summary": "Once per 180 ticks, the caster’s first clean basic melee hit on a target carrying their Mana Read deals 1 extra HP. Spend on confirmed contact only.",
+      "effects": [
+        {
+          "hook": "revchi_iron_knuckle",
+          "params": {
+            "bonus_hp": 1,
+            "lockout_ticks": 180
+          },
+          "rule": "Once per 180 ticks, the caster’s first clean basic melee hit on a target carrying their Mana Read deals 1 extra HP. Spend on confirmed contact only.",
+          "paramDisplay": {
+            "bonus_hp": {
+              "label": "Extra damage",
+              "visible": true,
+              "unit": "hp"
+            },
+            "lockout_ticks": {
+              "label": "Recharge",
+              "visible": true,
+              "unit": "ticks"
+            }
+          }
+        }
+      ],
+      "playerSummary": "Your first unblocked basic attack on an enemy marked by your Mana Read deals 1 more damage. Once every 9 seconds."
+    },
+    {
+      "id": "second_link",
+      "name": "Second Captive",
+      "branch": "links",
+      "type": "modifier",
+      "level": 3,
+      "milestone": "grimoire",
+      "requires": [],
+      "pages": [
+        "revchi_iron_chain_binding"
+      ],
+      "exclusive": null,
+      "summary": "On a successful primary root, throw one loose chain at a different visible hostile within 2.25 blocks. After a 14 tick ground warning, a target still inside the 0.55 block ring can be rooted for 16 ticks. Zero damage, seal, Read, tugs or execution eligibility. Normal anti bind protections apply. Select nearest by center distance, ties by stable entity ID. Follow ground to the fixed ring. Resolve only the warned target, within the 2 block height, with line of sight at both ends. Break at 1 HP, struggle per kit, and grant the ordinary 40 tick release immunity. Skip bosses and bind immune or armoured targets. No chaining from relays. Scheduling a relay starts a 200-tick lockout, even if the warned foe dodges.",
+      "effects": [
+        {
+          "hook": "revchi_second_link",
+          "params": {
+            "max_targets": 1,
+            "search_blocks": 2.25,
+            "hit_radius_blocks": 0.55,
+            "height_blocks": 2,
+            "delay_ticks": 14,
+            "root_ticks": 16,
+            "break_hp": 1,
+            "lockout_ticks": 200
+          },
+          "rule": "On a successful primary root, throw one loose chain at a different visible hostile within 2.25 blocks. After a 14 tick ground warning, a target still inside the 0.55 block ring can be rooted for 16 ticks. Zero damage, seal, Read, tugs or execution eligibility. Normal anti bind protections apply. Select nearest by center distance, ties by stable entity ID. Follow ground to the fixed ring. Resolve only the warned target, within the 2 block height, with line of sight at both ends. Break at 1 HP, struggle per kit, and grant the ordinary 40 tick release immunity. Skip bosses and bind immune or armoured targets. No chaining from relays. Scheduling a relay starts a 200-tick lockout, even if the warned foe dodges.",
+          "paramDisplay": {
+            "max_targets": {
+              "label": "Extra targets",
+              "visible": true,
+              "unit": "count"
+            },
+            "search_blocks": {
+              "label": "Relay range",
+              "visible": true,
+              "unit": "blocks"
+            },
+            "hit_radius_blocks": {
+              "label": "Relay radius",
+              "visible": false,
+              "unit": "blocks"
+            },
+            "height_blocks": {
+              "label": "Relay height",
+              "visible": false,
+              "unit": "blocks"
+            },
+            "delay_ticks": {
+              "label": "Relay warning",
+              "visible": true,
+              "unit": "ticks"
+            },
+            "root_ticks": {
+              "label": "Time second enemy is held",
+              "visible": true,
+              "unit": "ticks"
+            },
+            "break_hp": {
+              "label": "Chain durability",
+              "visible": true,
+              "unit": "hp"
+            },
+            "lockout_ticks": {
+              "label": "Recharge",
+              "visible": true,
+              "unit": "ticks"
+            }
+          }
+        }
+      ],
+      "playerSummary": "Binding can hold a second enemy within 2.25 blocks of the first for 0.8 seconds. They can dodge the chain or cast while held. Once every 10 seconds.",
+      "modifies": "revchi_iron_chain_binding",
+      "compare": [
+        {
+          "label": "Foes caught",
+          "before": 1,
+          "after": 2,
+          "unit": "count",
+          "better": "up"
+        },
+        {
+          "label": "Time second enemy is held",
+          "before": 0,
+          "after": 16,
+          "unit": "ticks",
+          "better": "up"
+        }
+      ]
+    },
+    {
+      "id": "close_accounts",
+      "name": "Bounty Collected",
+      "branch": "ledger",
+      "type": "notable",
+      "level": 3,
+      "milestone": "grimoire",
+      "requires": [
+        "iron_knuckle"
+      ],
+      "pages": [
+        "revchi_iron_chain_binding"
+      ],
+      "exclusive": null,
+      "summary": "A clean basic M1 finisher on a target carrying the caster’s Mana Read refunds 2 mana paid for their last successful Binding. Only one refund each 180 ticks.",
+      "effects": [
+        {
+          "hook": "revchi_close_accounts",
+          "params": {
+            "refund_mana": 2,
+            "lockout_ticks": 180
+          },
+          "rule": "A clean basic M1 finisher on a target carrying the caster’s Mana Read refunds 2 mana paid for their last successful Binding. Only one refund each 180 ticks.",
+          "paramDisplay": {
+            "refund_mana": {
+              "label": "Mana returned",
+              "visible": true,
+              "unit": "mana"
+            },
+            "lockout_ticks": {
+              "label": "Recharge",
+              "visible": true,
+              "unit": "ticks"
+            }
+          }
+        }
+      ],
+      "playerSummary": "Recover 2 mana when the last hit of your basic combo lands on an enemy marked by your Mana Read. Blocked hits do not count. Once every 9 seconds."
+    },
+    {
+      "id": "hollow_rattle",
+      "name": "Slithering Advance",
+      "branch": "viper",
+      "type": "minor",
+      "level": 4,
+      "milestone": "first_lesson",
+      "requires": [],
+      "pages": [
+        "revchi_pitless_viper"
+      ],
+      "exclusive": null,
+      "summary": "While drawing Viper, walk at full walking speed during ticks 0 to 21 instead of 70%. Sprint and jump stay off. Its rake, plant and convergence still land on their normal beats.",
+      "effects": [
+        {
+          "hook": "revchi_hollow_rattle",
+          "params": {
+            "walk_pct": 100,
+            "start_tick": 0,
+            "end_tick_exclusive": 22
+          },
+          "rule": "While drawing Viper, walk at full walking speed during ticks 0 to 21 instead of 70%. Sprint and jump stay off. Its rake, plant and convergence still land on their normal beats.",
+          "paramDisplay": {
+            "walk_pct": {
+              "label": "Walk speed while casting",
+              "visible": true,
+              "unit": "pct"
+            },
+            "start_tick": {
+              "label": "From tick",
+              "visible": false,
+              "unit": "ticks"
+            },
+            "end_tick_exclusive": {
+              "label": "Until tick",
+              "visible": false,
+              "unit": "ticks"
+            }
+          }
+        }
+      ],
+      "playerSummary": "Walk at full speed for the first 1.1 seconds of Pitless Viper instead of slowing to 70% speed.",
+      "modifies": "revchi_pitless_viper",
+      "compare": [
+        {
+          "label": "Walk speed while casting",
+          "before": 70,
+          "after": 100,
+          "unit": "pct",
+          "better": "up"
+        }
+      ]
+    },
+    {
+      "id": "barbed_ledger",
+      "name": "Blood Trail",
+      "branch": "viper",
+      "type": "modifier",
+      "level": 4,
+      "milestone": "first_lesson",
+      "requires": [],
+      "pages": [
+        "revchi_pitless_viper"
+      ],
+      "exclusive": null,
+      "summary": "Mana Read lasts 32 ticks longer when Viper's clean convergence hits an enemy with at least one existing Rend stack, so Marked for Bounty, Collecting Interest and Paid in Full have longer to cash it in. Damage over time and seal stay unchanged.",
+      "effects": [
+        {
+          "hook": "revchi_barbed_ledger",
+          "params": {
+            "read_bonus_ticks": 32
+          },
+          "rule": "Mana Read lasts 32 ticks longer when Viper's clean convergence hits an enemy with at least one existing Rend stack, so Marked for Bounty, Collecting Interest and Paid in Full have longer to cash it in. Damage over time and seal stay unchanged.",
+          "paramDisplay": {
+            "read_bonus_ticks": {
+              "label": "Longer Mana Read",
+              "visible": true,
+              "unit": "ticks"
+            }
+          }
+        }
+      ],
+      "playerSummary": "Pitless Viper's last cut extends Mana Read by 1.6 seconds if the enemy is already bleeding from Rend and fails to block.",
+      "modifies": "revchi_pitless_viper",
+      "compare": [
+        {
+          "label": "Mana Read on a bleeding enemy",
+          "before": 160,
+          "after": 192,
+          "unit": "ticks",
+          "better": "up"
+        }
+      ]
+    },
+    {
+      "id": "spare_loop",
+      "name": "Double Haul",
+      "branch": "links",
+      "type": "notable",
+      "level": 5,
+      "milestone": "oath",
+      "requires": [
+        "second_link"
+      ],
+      "pages": [
+        "revchi_iron_chain_binding"
+      ],
+      "exclusive": null,
+      "summary": "If both primary and secondary roots from one Binding land within its relay window, return 3 mana paid for Binding. One payment per 200 ticks.",
+      "effects": [
+        {
+          "hook": "revchi_spare_loop",
+          "params": {
+            "window_ticks": 20,
+            "refund_mana": 3,
+            "lockout_ticks": 200
+          },
+          "rule": "If both primary and secondary roots from one Binding land within its relay window, return 3 mana paid for Binding. One payment per 200 ticks.",
+          "paramDisplay": {
+            "window_ticks": {
+              "label": "Second catch window",
+              "visible": true,
+              "unit": "ticks"
+            },
+            "refund_mana": {
+              "label": "Mana returned",
+              "visible": true,
+              "unit": "mana"
+            },
+            "lockout_ticks": {
+              "label": "Recharge",
+              "visible": true,
+              "unit": "ticks"
+            }
+          }
+        }
+      ],
+      "playerSummary": "Recover 3 mana if the same Binding catches 2 enemies within 1 second. Once every 10 seconds."
+    },
+    {
+      "id": "vipers_due",
+      "name": "Deepening Wounds",
+      "branch": "viper",
+      "type": "modifier",
+      "level": 5,
+      "milestone": "oath",
+      "requires": [
+        "barbed_ledger"
+      ],
+      "pages": [
+        "revchi_pitless_viper"
+      ],
+      "exclusive": null,
+      "summary": "Viper’s unguarded convergence adds 1.5 direct HP if at least two Rend stacks were present immediately before that hit. Once per 180 ticks. Does not require a sealed victim.",
+      "effects": [
+        {
+          "hook": "revchi_vipers_due",
+          "params": {
+            "minimum_rend": 2,
+            "damage_hp": 1.5,
+            "lockout_ticks": 180
+          },
+          "rule": "Viper’s unguarded convergence adds 1.5 direct HP if at least two Rend stacks were present immediately before that hit. Once per 180 ticks. Does not require a sealed victim.",
+          "paramDisplay": {
+            "minimum_rend": {
+              "label": "Rend required",
+              "visible": true,
+              "unit": "count"
+            },
+            "damage_hp": {
+              "label": "Extra damage",
+              "visible": true,
+              "unit": "hp"
+            },
+            "lockout_ticks": {
+              "label": "Recharge",
+              "visible": true,
+              "unit": "ticks"
+            }
+          }
+        }
+      ],
+      "playerSummary": "Pitless Viper's last cut deals 1.5 more damage if the enemy has at least 2 layers of Rend and fails to block. Once every 9 seconds.",
+      "modifies": "revchi_pitless_viper",
+      "compare": [
+        {
+          "label": "Unsealed final cut",
+          "before": 6,
+          "after": 7.5,
+          "unit": "hp",
+          "better": "up"
+        }
+      ]
+    },
+    {
+      "id": "loose_end",
+      "name": "Ransom",
+      "branch": "links",
+      "type": "active",
+      "level": 6,
+      "milestone": "oath",
+      "requires": [],
+      "pages": [
+        "revchi_iron_chain_binding"
+      ],
+      "exclusive": null,
+      "summary": "Release a visible foe from your own primary Binding early to reclaim 4 of its paid mana. Remove that cast’s remaining seal, unpaid tugs and pending relay. The victim receives normal release immunity. Never release someone else’s root.",
+      "effects": [
+        {
+          "hook": "revchi_loose_end",
+          "params": {
+            "mana": 0,
+            "cooldown_ticks": 200,
+            "commit_tick": 6,
+            "recovery_tick": 18,
+            "range_blocks": 16,
+            "mana_refund": 4
+          },
+          "rule": "Release a visible foe from your own primary Binding early to reclaim 4 of its paid mana. Remove that cast’s remaining seal, unpaid tugs and pending relay. The victim receives normal release immunity. Never release someone else’s root.",
+          "paramDisplay": {
+            "mana": {
+              "label": "Mana cost",
+              "visible": true,
+              "unit": "mana"
+            },
+            "cooldown_ticks": {
+              "label": "Recharge",
+              "visible": true,
+              "unit": "ticks"
+            },
+            "commit_tick": {
+              "label": "Cast commits",
+              "visible": false,
+              "unit": "ticks"
+            },
+            "recovery_tick": {
+              "label": "Cast recovery",
+              "visible": false,
+              "unit": "ticks"
+            },
+            "range_blocks": {
+              "label": "Release range",
+              "visible": true,
+              "unit": "blocks"
+            },
+            "mana_refund": {
+              "label": "Mana returned",
+              "visible": true,
+              "unit": "mana"
+            }
+          }
+        }
+      ],
+      "brief": {
+        "purpose": "Trade Revchi’s remaining control for a small mana return when the party changes targets.",
+        "visual": "A pale glint travels from Revchi’s hand to the captive’s wrist as the iron goes slack. Two painted steel links spring apart at the wrist, fall and fade. Interrupting the gesture before commit cancels the glint.",
+        "audio": "At commit use a short Chain 1-8 tail from the Unreal chain sheet. Add one dry link drop at the victim; omit Binding’s heavy arrival and cinches.",
+        "animation": "Use articulated Caster Animation Pack A_PointCast (ue_point_cast), authored 1×. Blend only the pointing upper body over normal footwork. Key the release flash to the first point and keep the cast hand in frame in first person.",
+        "geometry": "Crosshair picks one visible hostile within 16 blocks with this player’s living, primary stakes. Requires an unobstructed line at accept and commit. Outside the cast’s original target there is no effect.",
+        "timing": "Zero mana. Commit at tick 6, full action recovery at 18 and 200 tick cooldown on success. Refuse if there are no stakes at accept. Before commit, a stun or disappearing stakes cancels with no refund or cooldown. Each source cast can pay once.",
+        "telegraph": "The visible iron goes slack as the captive is freed. No new hit volume or hostile tell. Existing release immunity starts at the release tick."
+      },
+      "playerSummary": "Unlock Ransom to release your first captive within 16 blocks and recover 4 mana. You must see them. This ends the seal and cancels any pending second chain."
+    },
+    {
+      "id": "festering_rend",
+      "name": "Festering Rend",
+      "branch": "viper",
+      "type": "minor",
+      "level": 6,
+      "milestone": "oath",
+      "requires": [
+        "vipers_due"
+      ],
+      "pages": [
+        "revchi_pitless_viper"
+      ],
+      "exclusive": null,
+      "summary": "When Viper's final cut lands unguarded, every Chain Rend stack this caster has on that foe runs 40 extra ticks on this application (120 to 160). A guarded final cut adds nothing. Later refreshes use the normal timer. Pulse clock unchanged.",
+      "effects": [
+        {
+          "hook": "revchi_festering_rend",
+          "params": {
+            "extra_ticks": 40
+          },
+          "rule": "When Viper's final cut lands unguarded, every Chain Rend stack this caster has on that foe runs 40 extra ticks on this application (120 to 160). A guarded final cut adds nothing. Later refreshes use the normal timer. Pulse clock unchanged.",
+          "paramDisplay": {
+            "extra_ticks": {
+              "label": "Extra Rend time",
+              "visible": true,
+              "unit": "ticks"
+            }
+          }
+        }
+      ],
+      "playerSummary": "Your Rend makes enemies bleed for 8 seconds instead of 6 if they fail to block Pitless Viper's last cut.",
+      "modifies": "revchi_pitless_viper",
+      "compare": [
+        {
+          "label": "Rend after the final cut",
+          "before": 6,
+          "after": 8,
+          "unit": "s",
+          "better": "up"
+        }
+      ]
+    },
+    {
+      "id": "pay_out",
+      "name": "Greedy Reach",
+      "branch": "links",
+      "type": "modifier",
+      "level": 7,
+      "milestone": "oath",
+      "requires": [
+        "second_link"
+      ],
+      "pages": [
+        "revchi_iron_chain_binding"
+      ],
+      "exclusive": null,
+      "summary": "Second Captive can select a secondary target up to 2.8 blocks from the original. Collision, warning radius and root time are unchanged.",
+      "effects": [
+        {
+          "hook": "revchi_pay_out",
+          "params": {
+            "search_blocks": 2.8
+          },
+          "rule": "Second Captive can select a secondary target up to 2.8 blocks from the original. Collision, warning radius and root time are unchanged.",
+          "paramDisplay": {
+            "search_blocks": {
+              "label": "Relay range",
+              "visible": true,
+              "unit": "blocks"
+            }
+          }
+        }
+      ],
+      "playerSummary": "Your second chain can catch an enemy up to 2.8 blocks from your first captive, up from 2.25 blocks.",
+      "modifies": "revchi_iron_chain_binding",
+      "compare": [
+        {
+          "label": "Second chain range",
+          "before": 2.25,
+          "after": 2.8,
+          "unit": "blocks",
+          "better": "up"
+        }
+      ]
+    },
+    {
+      "id": "collecting_interest",
+      "name": "Collecting Interest",
+      "branch": "ledger",
+      "type": "notable",
+      "level": 7,
+      "milestone": "oath",
+      "requires": [
+        "appraisers_eye"
+      ],
+      "pages": [
+        "revchi_iron_chain_binding"
+      ],
+      "exclusive": null,
+      "summary": "Each clean basic melee hit on a target carrying this caster's Mana Read drains 3 of its mana, up to 12 per Mana Read application. Revchi gains none. Targets without mana are unaffected. Reaching 0 uses the shared Exhausted rule.",
+      "effects": [
+        {
+          "hook": "revchi_collecting_interest",
+          "params": {
+            "drain_mana": 3,
+            "cap_per_read": 12
+          },
+          "rule": "Each clean basic melee hit on a target carrying this caster's Mana Read drains 3 of its mana, up to 12 per Mana Read application. Revchi gains none. Targets without mana are unaffected. Reaching 0 uses the shared Exhausted rule.",
+          "paramDisplay": {
+            "drain_mana": {
+              "label": "Mana drained per hit",
+              "visible": true,
+              "unit": "mana"
+            },
+            "cap_per_read": {
+              "label": "Most per Mana Read",
+              "visible": true,
+              "unit": "mana"
+            }
+          }
+        }
+      ],
+      "playerSummary": "Each unblocked basic hit drains 3 mana from an enemy marked by your Mana Read, up to 12 per mark. You gain no mana.",
+      "compare": [
+        {
+          "label": "Mana drained per mark",
+          "before": 0,
+          "after": 12,
+          "unit": "mana",
+          "better": "up"
+        }
+      ],
+      "modifies": "revchi_iron_chain_binding"
+    },
+    {
+      "id": "taut_wire",
+      "name": "Shackled Strength",
+      "branch": "links",
+      "type": "notable",
+      "level": 8,
+      "milestone": "july",
+      "requires": [
+        "second_link"
+      ],
+      "pages": [
+        "revchi_iron_chain_binding"
+      ],
+      "exclusive": null,
+      "summary": "If a second foe breaks or struggles out of Second Captive early, reduce its next direct hit on Revchi by 1.5 HP within 20 ticks. Once per 180 ticks.",
+      "effects": [
+        {
+          "hook": "revchi_taut_wire",
+          "params": {
+            "window_ticks": 20,
+            "damage_reduction_hp": 1.5,
+            "lockout_ticks": 180
+          },
+          "rule": "If a second foe breaks or struggles out of Second Captive early, reduce its next direct hit on Revchi by 1.5 HP within 20 ticks. Once per 180 ticks.",
+          "paramDisplay": {
+            "window_ticks": {
+              "label": "Protection window",
+              "visible": true,
+              "unit": "ticks"
+            },
+            "damage_reduction_hp": {
+              "label": "Damage prevented",
+              "visible": true,
+              "unit": "hp"
+            },
+            "lockout_ticks": {
+              "label": "Recharge",
+              "visible": true,
+              "unit": "ticks"
+            }
+          }
+        }
+      ],
+      "playerSummary": "If your second captive escapes early, their next direct hit on you within 1 second deals 1.5 less damage. Once every 9 seconds."
+    },
+    {
+      "id": "careful_measure",
+      "name": "Salvaged Profit",
+      "branch": "viper",
+      "type": "minor",
+      "level": 8,
+      "milestone": "july",
+      "requires": [
+        "barbed_ledger"
+      ],
+      "pages": [
+        "revchi_pitless_viper"
+      ],
+      "exclusive": null,
+      "summary": "A Viper convergence that hits the Mana Read victim after all four rakes missed refunds 3 of that cast’s paid mana, once per 240 ticks.",
+      "effects": [
+        {
+          "hook": "revchi_careful_measure",
+          "params": {
+            "refund_mana": 3,
+            "lockout_ticks": 240
+          },
+          "rule": "A Viper convergence that hits the Mana Read victim after all four rakes missed refunds 3 of that cast’s paid mana, once per 240 ticks.",
+          "paramDisplay": {
+            "refund_mana": {
+              "label": "Mana returned",
+              "visible": true,
+              "unit": "mana"
+            },
+            "lockout_ticks": {
+              "label": "Recharge",
+              "visible": true,
+              "unit": "ticks"
+            }
+          }
+        }
+      ],
+      "playerSummary": "Recover 3 mana if Pitless Viper's first 4 cuts miss and its last cut hits an enemy marked by your Mana Read. Once every 12 seconds."
+    },
+    {
+      "id": "parting_cut",
+      "name": "Parting Cut",
+      "branch": "links",
+      "type": "minor",
+      "level": 9,
+      "milestone": "july",
+      "requires": [
+        "loose_end"
+      ],
+      "pages": [
+        "revchi_iron_chain_binding"
+      ],
+      "exclusive": null,
+      "summary": "When Ransom releases its target, the slack chains deal 3 HP to that target and apply 1 Chain Rend (normal timer, cap 3). Normal guard rules. Ransom's mana refund and release immunity are unchanged.",
+      "effects": [
+        {
+          "hook": "revchi_parting_cut",
+          "params": {
+            "damage_hp": 3,
+            "rend_stacks": 1
+          },
+          "rule": "When Ransom releases its target, the slack chains deal 3 HP to that target and apply 1 Chain Rend (normal timer, cap 3). Normal guard rules. Ransom's mana refund and release immunity are unchanged.",
+          "paramDisplay": {
+            "damage_hp": {
+              "label": "Release cut",
+              "visible": true,
+              "unit": "hp"
+            },
+            "rend_stacks": {
+              "label": "Rend applied",
+              "visible": true,
+              "unit": "count"
+            }
+          }
+        }
+      ],
+      "playerSummary": "Ransom deals 3 damage to the enemy you release and makes them bleed with 1 layer of Rend.",
+      "compare": [
+        {
+          "label": "Ransom damage",
+          "before": 0,
+          "after": 3,
+          "unit": "hp",
+          "better": "up"
+        }
+      ],
+      "modifies": "revchi_loose_end"
+    },
+    {
+      "id": "measured_cuts",
+      "name": "Measured Cuts",
+      "branch": "ledger",
+      "type": "minor",
+      "level": 9,
+      "milestone": "july",
+      "requires": [
+        "appraisers_eye"
+      ],
+      "pages": [
+        "revchi_iron_chain_binding",
+        "revchi_pitless_viper"
+      ],
+      "exclusive": null,
+      "summary": "Each unguarded Viper rake that hits a target carrying this caster's Mana Read deals 1 extra HP, up to 4 across the four rakes.",
+      "effects": [
+        {
+          "hook": "revchi_measured_cuts",
+          "params": {
+            "bonus_hp_per_rake": 1
+          },
+          "rule": "Each unguarded Viper rake that hits a target carrying this caster's Mana Read deals 1 extra HP, up to 4 across the four rakes.",
+          "paramDisplay": {
+            "bonus_hp_per_rake": {
+              "label": "Bonus per rake",
+              "visible": true,
+              "unit": "hp"
+            }
+          }
+        }
+      ],
+      "playerSummary": "Each of Pitless Viper's first 4 cuts deals 1 more damage to an enemy marked by your Mana Read. Blocked cuts do not count.",
+      "modifies": "revchi_pitless_viper",
+      "compare": [
+        {
+          "label": "First 4 cuts combined",
+          "before": 8,
+          "after": 12,
+          "unit": "hp",
+          "better": "up"
+        }
+      ]
+    },
+    {
+      "id": "long_chain",
+      "name": "Captive Exchange",
+      "branch": "links",
+      "type": "keystone",
+      "level": 10,
+      "milestone": "july",
+      "requires": [
+        "pay_out"
+      ],
+      "pages": [
+        "revchi_iron_chain_binding"
+      ],
+      "exclusive": "chain_finish",
+      "summary": "When a Second Captive relay is actually scheduled, shorten the primary root by 14 ticks and let the relay root for 22 ticks instead of 16. Misses keep the cost. Never bypass primary or secondary control immunity.",
+      "effects": [
+        {
+          "hook": "revchi_long_chain",
+          "params": {
+            "root_ticks": 22,
+            "primary_root_cost_ticks": 14
+          },
+          "rule": "When a Second Captive relay is actually scheduled, shorten the primary root by 14 ticks and let the relay root for 22 ticks instead of 16. Misses keep the cost. Never bypass primary or secondary control immunity.",
+          "paramDisplay": {
+            "root_ticks": {
+              "label": "Time second enemy is held",
+              "visible": true,
+              "unit": "ticks"
+            },
+            "primary_root_cost_ticks": {
+              "label": "Primary bind cost",
+              "visible": true,
+              "unit": "ticks"
+            }
+          }
+        }
+      ],
+      "playerSummary": "Your second chain holds for 1.1 seconds instead of 0.8. Firing it frees the first captive 0.7 seconds sooner, even if the second chain misses.",
+      "modifies": "revchi_iron_chain_binding",
+      "compare": [
+        {
+          "label": "Time second enemy is held",
+          "before": 16,
+          "after": 22,
+          "unit": "ticks",
+          "better": "up"
+        },
+        {
+          "label": "Time first enemy is held",
+          "before": 50,
+          "after": 36,
+          "unit": "ticks",
+          "better": "up"
+        }
+      ]
+    },
+    {
+      "id": "last_account",
+      "name": "Price in Blood",
+      "branch": "viper",
+      "type": "keystone",
+      "level": 10,
+      "milestone": "july",
+      "requires": [
+        "vipers_due"
+      ],
+      "pages": [
+        "revchi_pitless_viper"
+      ],
+      "exclusive": "chain_finish",
+      "summary": "With at least two prior Rend, hold sneak at Viper’s commit to replace the usual 1.5 HP bonus with 3.9 HP. A confirmed Sealed Execution adds another 3 HP from this talent. Spend two Rend after convergence applies its normal stack. Once per 180 ticks on an unguarded hit. Normal casting keeps the usual bonus and the stacks.",
+      "effects": [
+        {
+          "hook": "revchi_last_account",
+          "params": {
+            "minimum_rend": 2,
+            "bonus_hp": 3.9,
+            "spend_rend": 2,
+            "lockout_ticks": 180,
+            "sealed_bonus_hp": 3
+          },
+          "rule": "With at least two prior Rend, hold sneak at Viper’s commit to replace the usual 1.5 HP bonus with 3.9 HP. A confirmed Sealed Execution adds another 3 HP from this talent. Spend two Rend after convergence applies its normal stack. Once per 180 ticks on an unguarded hit. Normal casting keeps the usual bonus and the stacks.",
+          "paramDisplay": {
+            "minimum_rend": {
+              "label": "Rend required",
+              "visible": true,
+              "unit": "count"
+            },
+            "bonus_hp": {
+              "label": "Extra damage",
+              "visible": true,
+              "unit": "hp"
+            },
+            "spend_rend": {
+              "label": "Rend spent",
+              "visible": true,
+              "unit": "count"
+            },
+            "lockout_ticks": {
+              "label": "Recharge",
+              "visible": true,
+              "unit": "ticks"
+            },
+            "sealed_bonus_hp": {
+              "label": "Extra on execution",
+              "visible": true,
+              "unit": "hp"
+            }
+          }
+        }
+      ],
+      "playerSummary": "Crouch as you cast Viper to spend 2 Rend for 3.9 extra damage instead of 1.5 on the last cut. Sealed foes take 3 more. Only if unblocked. Once every 9 seconds.",
+      "modifies": "revchi_pitless_viper",
+      "compare": [
+        {
+          "label": "Unsealed final cut",
+          "before": 7.5,
+          "after": 9.9,
+          "unit": "hp",
+          "better": "up"
+        },
+        {
+          "label": "Sealed final cut",
+          "before": 13.5,
+          "after": 18.9,
+          "unit": "hp",
+          "better": "up"
+        },
+        {
+          "label": "Rend left",
+          "before": 3,
+          "after": 1,
+          "unit": "count",
+          "better": "up"
+        }
+      ]
+    },
+    {
+      "id": "paid_in_full",
+      "name": "Paid in Full",
+      "branch": "ledger",
+      "type": "minor",
+      "level": 10,
+      "milestone": "july",
+      "requires": [
+        "collecting_interest"
+      ],
+      "pages": [
+        "revchi_iron_chain_binding"
+      ],
+      "exclusive": null,
+      "summary": "A clean basic M1 finisher on a target carrying this caster's Mana Read at 40% mana or less, or Exhausted, deals 3 extra HP. Once per 160 ticks.",
+      "effects": [
+        {
+          "hook": "revchi_paid_in_full",
+          "params": {
+            "bonus_hp": 3,
+            "mana_threshold_pct": 40,
+            "lockout_ticks": 160
+          },
+          "rule": "A clean basic M1 finisher on a target carrying this caster's Mana Read at 40% mana or less, or Exhausted, deals 3 extra HP. Once per 160 ticks.",
+          "paramDisplay": {
+            "bonus_hp": {
+              "label": "Finisher bonus",
+              "visible": true,
+              "unit": "hp"
+            },
+            "mana_threshold_pct": {
+              "label": "Foe mana at or below",
+              "visible": true,
+              "unit": "pct"
+            },
+            "lockout_ticks": {
+              "label": "Recharge",
+              "visible": true,
+              "unit": "ticks"
+            }
+          }
+        }
+      ],
+      "playerSummary": "Your unblocked combo finisher deals 3 more damage to an enemy marked by your Mana Read if they have 40% mana or less or are Exhausted. Once every 8 seconds.",
+      "compare": [
+        {
+          "label": "Final hit against low mana",
+          "before": 6,
+          "after": 9,
+          "unit": "hp",
+          "better": "up"
+        }
+      ],
+      "modifies": "revchi_iron_chain_binding"
+    }
+  ],
+  "builds": [
+    {
+      "name": "Greedy Jailer",
+      "order": [
+        "long_shackle",
+        "recoiling_chains",
+        "second_link",
+        "hollow_rattle",
+        "spare_loop",
+        "loose_end",
+        "pay_out",
+        "taut_wire",
+        "parting_cut",
+        "long_chain"
+      ]
+    },
+    {
+      "name": "Viper Executioner",
+      "order": [
+        "appraisers_eye",
+        "iron_knuckle",
+        "close_accounts",
+        "barbed_ledger",
+        "vipers_due",
+        "festering_rend",
+        "collecting_interest",
+        "careful_measure",
+        "measured_cuts",
+        "last_account"
+      ]
+    }
+  ],
+  "retired": [
+    {
+      "id": "thread_the_gap",
+      "name": "Circle the Prey",
+      "replacedBy": "recoiling_chains"
+    },
+    {
+      "id": "closing_step",
+      "name": "Pursue the Wounded",
+      "replacedBy": "festering_rend"
+    },
+    {
+      "id": "sound_appraisal",
+      "name": "Scent of Weakness",
+      "replacedBy": "collecting_interest"
+    },
+    {
+      "id": "slip_the_cuff",
+      "name": "Clean Getaway",
+      "replacedBy": "parting_cut"
+    },
+    {
+      "id": "light_tread",
+      "name": "Hunt Renewed",
+      "replacedBy": "measured_cuts"
+    },
+    {
+      "id": "side_guard",
+      "name": "Guard the Prize",
+      "replacedBy": "paid_in_full"
+    },
+    {
+      "id": "loose_coil",
+      "name": "Prowling Chains",
+      "replacedBy": "long_shackle"
+    }
+  ]
+}

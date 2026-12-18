@@ -1,0 +1,13 @@
+{
+  "_doc": "Fighter props (README.md here). mount: track = rides the take's weapon socket like the Demon-Slayer Sword (great-sword takes), else the hand fit; hand = fixed in the fist of biped<hand>Forearm at `at` (forearm pixels, the fist is [0,-4.7,0]) turned by `turn` (degrees, XYZ); body = fixed on bipedBody. option: shown only while a fighter_takes option names it; thrown: gone once that option releases.",
+  "demon_slayer_sword": { "name": "Demon-Slayer Sword", "mount": "track", "hand": "Right", "geo": "/assets/vfx_models/moves/asta_demon_slayer_sword/sword.geo.json", "png": "/assets/textures/moves/asta_demon_slayer_sword/sword.png" },
+  "greatblade": { "name": "Keeper's greatblade", "mount": "track", "hand": "Right", "at": [0, -4.7, 0], "turn": [0, 0, 0] },
+  "spear": { "name": "Sentry spear", "mount": "track", "hand": "Right", "at": [0, -4.7, 0], "turn": [0, 0, 0] },
+  "short_sword": { "name": "Short sword", "mount": "hand", "hand": "Right", "at": [0, -4.7, 0], "turn": [-35, 30, 0] },
+  "temple_short_sword": { "name": "Temple short sword", "mount": "hand", "hand": "Right", "at": [0, -4.7, 0], "turn": [-35, 30, 0] },
+  "round_shield": { "name": "Round shield", "mount": "hand", "hand": "Left", "at": [-2.8, -1.6, 3.4], "turn": [0, 90, 0] },
+  "hunting_knife": { "name": "Hunting knife", "mount": "hand", "hand": "Right", "at": [0, -4.7, 0], "turn": [-35, 30, 0] },
+  "throwing_knife": { "name": "Throwing knife", "mount": "hand", "hand": "Right", "at": [0, -4.7, 0], "turn": [-35, 30, 0], "option": true, "thrown": true },
+  "snare_cord": { "name": "Snare cord", "mount": "hand", "hand": "Left", "at": [0, -4.7, 0], "turn": [0, 0, 0], "option": true, "thrown": true },
+  "knife_belt": { "name": "Knife pouch", "mount": "body", "at": [-5, -6.5, 0.5], "turn": [0, 90, 0] }
+}

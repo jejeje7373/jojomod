@@ -1,0 +1,39 @@
+{
+  "id": "hideout_cinder_kiln",
+  "build": "prelude_hideout_scriptorium",
+  "bounds": [151, 80, 253, 191, 129, 334],
+  "entry": [168, 102, 255],
+  "door": [165, 88, 271, 171, 93, 271],
+  "rooms": [
+    {
+      "id": "firing_hall",
+      "box": [156, 87, 271, 180, 98, 287],
+      "trigger": { "line": [165, 88, 273, 171, 90, 273] },
+      "gates": [
+        { "kind": "back", "box": [165, 88, 271, 171, 93, 271] },
+        { "kind": "forward", "box": [166, 88, 286, 170, 93, 286] }
+      ]
+    },
+    {
+      "id": "bellows_hall",
+      "box": [157, 85, 290, 179, 98, 304],
+      "trigger": { "line": [166, 86, 291, 170, 88, 291] },
+      "gates": [
+        { "kind": "back", "box": [166, 86, 290, 170, 91, 290] },
+        { "kind": "forward", "box": [165, 86, 304, 171, 92, 304] }
+      ]
+    },
+    { "id": "kiln_heart", "box": [156, 82, 308, 180, 98, 332], "boss": true }
+  ],
+  "caches": [[168, 84, 329]],
+  "ovens": {
+    "room": "firing_hall",
+    "list": [
+      { "mouth": [157, 88, 276], "yaw": 270 },
+      { "mouth": [179, 88, 276], "yaw": 90 },
+      { "mouth": [157, 88, 282], "yaw": 270 },
+      { "mouth": [179, 88, 282], "yaw": 90 }
+    ]
+  },
+  "shortcut": [182, 102, 259, 182, 105, 261]
+}

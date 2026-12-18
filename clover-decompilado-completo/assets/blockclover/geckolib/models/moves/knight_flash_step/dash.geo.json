@@ -1,0 +1,114 @@
+{
+ "format_version": "1.12.0",
+ "minecraft:geometry": [
+  {
+   "description": {
+    "identifier": "geometry.blockclover.knight_flash_step.dash",
+    "texture_width": 24,
+    "texture_height": 28,
+    "visible_bounds_width": 2,
+    "visible_bounds_height": 2,
+    "visible_bounds_offset": [
+     0,
+     0.5,
+     0
+    ]
+   },
+   "bones": [
+    {
+     "name": "dash",
+     "pivot": [
+      0,
+      0,
+      0
+     ]
+    },
+    {
+     "name": "p0",
+     "parent": "dash",
+     "pivot": [
+      0,
+      0,
+      0
+     ],
+     "cubes": [
+      {
+       "origin": [
+        -4,
+        -0.5,
+        -12
+       ],
+       "size": [
+        8,
+        1,
+        24
+       ],
+       "uv": {
+        "up": {
+         "uv": [
+          0,
+          0
+         ],
+         "uv_size": [
+          8,
+          24
+         ]
+        },
+        "down": {
+         "uv": [
+          8,
+          0
+         ],
+         "uv_size": [
+          8,
+          24
+         ]
+        },
+        "west": {
+         "uv": [
+          0,
+          24
+         ],
+         "uv_size": [
+          24,
+          1
+         ]
+        },
+        "east": {
+         "uv": [
+          0,
+          25
+         ],
+         "uv_size": [
+          24,
+          1
+         ]
+        },
+        "north": {
+         "uv": [
+          0,
+          26
+         ],
+         "uv_size": [
+          8,
+          1
+         ]
+        },
+        "south": {
+         "uv": [
+          8,
+          26
+         ],
+         "uv_size": [
+          8,
+          1
+         ]
+        }
+       }
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

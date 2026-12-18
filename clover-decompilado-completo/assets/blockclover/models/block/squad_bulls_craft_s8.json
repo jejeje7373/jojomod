@@ -1,0 +1,163 @@
+{
+  "parent": "minecraft:block/block",
+  "textures": {
+    "atlas": "blockclover:block/squad_pigment_atlas",
+    "banner": "blockclover:block/squad_banner_bulls",
+    "candle": "blockclover:block/squad_warm_candle",
+    "gold": "blockclover:block/squad_gilded_bronze",
+    "iron": "blockclover:block/squad_forged_iron",
+    "ivy": "blockclover:block/bulls_ivy_ashlar",
+    "pale": "blockclover:block/bulls_pale_ashlar",
+    "particle": "blockclover:block/bulls_weathered_ashlar",
+    "stone": "blockclover:block/bulls_weathered_ashlar",
+    "wood": "blockclover:block/bulls_tarred_frame"
+  },
+  "elements": [
+    {
+      "from": [
+        2,
+        0,
+        2
+      ],
+      "to": [
+        14,
+        5.5,
+        14
+      ],
+      "faces": {
+        "north": {
+          "texture": "#stone"
+        },
+        "south": {
+          "texture": "#stone"
+        },
+        "east": {
+          "texture": "#stone"
+        },
+        "west": {
+          "texture": "#stone"
+        },
+        "up": {
+          "texture": "#stone"
+        },
+        "down": {
+          "texture": "#stone"
+        }
+      }
+    },
+    {
+      "from": [
+        1,
+        5.5,
+        1
+      ],
+      "to": [
+        15,
+        7.5,
+        15
+      ],
+      "faces": {
+        "north": {
+          "texture": "#pale"
+        },
+        "south": {
+          "texture": "#pale"
+        },
+        "east": {
+          "texture": "#pale"
+        },
+        "west": {
+          "texture": "#pale"
+        },
+        "up": {
+          "texture": "#pale"
+        },
+        "down": {
+          "texture": "#pale"
+        }
+      }
+    },
+    {
+      "from": [
+        3,
+        7.5,
+        3.5
+      ],
+      "to": [
+        7.5,
+        17.5,
+        8
+      ],
+      "faces": {
+        "north": {
+          "texture": "#stone"
+        },
+        "south": {
+          "texture": "#stone"
+        },
+        "east": {
+          "texture": "#stone"
+        },
+        "west": {
+          "texture": "#stone"
+        },
+        "up": {
+          "texture": "#stone"
+        },
+        "down": {
+          "texture": "#stone"
+        }
+      },
+      "rotation": {
+        "origin": [
+          5,
+          10,
+          6
+        ],
+        "axis": "z",
+        "angle": 22.5
+      }
+    },
+    {
+      "from": [
+        8.5,
+        7.5,
+        7.5
+      ],
+      "to": [
+        13.2,
+        16,
+        12.2
+      ],
+      "faces": {
+        "north": {
+          "texture": "#stone"
+        },
+        "south": {
+          "texture": "#stone"
+        },
+        "east": {
+          "texture": "#stone"
+        },
+        "west": {
+          "texture": "#stone"
+        },
+        "up": {
+          "texture": "#stone"
+        },
+        "down": {
+          "texture": "#stone"
+        }
+      },
+      "rotation": {
+        "origin": [
+          11,
+          10,
+          10
+        ],
+        "axis": "x",
+        "angle": -22.5
+      }
+    }
+  ]
+}

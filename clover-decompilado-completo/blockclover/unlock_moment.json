@@ -1,0 +1,71 @@
+{
+  "_about": "The grimoire unlock moment in the world (approved and in the game since 2026-12-01, D-166): the player's own book comes up in front of a custom first person, turns to a new page and writes the new move. Read by js/unlock-moment.js (pure rules, ported line for line to UnlockMomentMotion); this file ships unchanged as the game's data (src/main/resources/blockclover/unlock_moment.json, kept identical by a parity test). Seconds unless named otherwise.",
+  "camera": {
+    "_about": "CloverCameraPolicy: ZOOM_IN_SECONDS, ZOOM_OUT_SECONDS, HEAD_HIDE_EASE; CloverCameraMath: the right-shoulder boom. zoomDelay: the book leaves the hip in third person before the zoom starts.",
+    "zoomDelay": 0.4,
+    "zoomIn": 0.30,
+    "zoomOut": 0.32,
+    "hideBody": 0.72,
+    "fov": 70,
+    "shoulder": { "distance": 4.5, "shift": 1.5, "tilt": 23 }
+  },
+  "book": {
+    "_about": "read: the open book in the look frame at the eye (+x right, +y up, -z forward), rot in degrees (ZYX), open in degrees. arc: blocks the book swings out at the middle of its flight between the hip and the reading place (x to the player's right, the shoulder camera's side, y up, z forward is negative). lookOmega: rad/s, how fast the book swings after the look (the floating book's yaw spring).",
+    "read": { "at": [0, -0.07, -0.66], "rot": [18, 180, 0], "scale": 1, "open": 164 },
+    "arc": [0.7, 0.1, -0.1],
+    "bob": { "amp": 0.01, "periodTicks": 56 },
+    "lookOmega": 8
+  },
+  "beats": {
+    "_about": "rise / open: [from, to] from the moment's start. Per page: turn (the leaf), settle (before the pen starts), write, light (the ramp to full), hold (automatic reading time), minRead (earliest Continue after the page is lit), dim (the light fading before the next leaf or the close). close / back: [from, to] after the last dim.",
+    "rise": [0.0, 0.85],
+    "open": [0.75, 1.1],
+    "firstTurn": 1.3,
+    "turn": 0.6,
+    "settle": 0.12,
+    "write": 1.8,
+    "light": 0.5,
+    "hold": 4,
+    "minRead": 1.5,
+    "dim": 0.3,
+    "close": [0.0, 0.3],
+    "back": [0.12, 0.66],
+    "zoomOut": 0.2,
+    "tail": 0.35
+  },
+  "leaf": {
+    "_about": "A leaf turns from the page block onto the front board: it lands landGap degrees inside the board, each later leaf fan degrees more (so every landed leaf stays its own sheet). lift: the share of the turn spent rising to upright. showGap: degrees a leaf is up before the binding draws it as its own sheet (book-binding.js LEAF_GAP); the right page changes face then.",
+    "landGap": 4,
+    "fan": 3,
+    "lift": 0.46,
+    "showGap": 2
+  },
+  "ink": {
+    "_about": "threshold: how much darker than the paper round it a texel must be to count as ink (0..255 luma; build_grimoire_manuscripts.py INK). liftRadius: texels, the paper sampled round it. trail: share of the page the fresh ink stays lit behind the pen. pool: the pen light's radius in page heights. penFade: seconds the pen's light takes to come as it starts and to go once the last ink is down.",
+    "threshold": 60,
+    "liftRadius": 8,
+    "spread": 2,
+    "lineShare": 0.35,
+    "trail": 0.07,
+    "pool": 0.11,
+    "penFade": 0.15
+  },
+  "light": {
+    "_about": "aura: the book's own normal aura, on from the moment it opens until it closes, as a share of the lit beat's peak. The casting light at its peak, drawn by the casts' own book light (js/cast-light-renderer.js): layer = the foil and wash (setCastSurface), halo = the soft light round the book. elements: each book's cast aura element (its moves' bookAura layers, cast-aura.js EDITION_AURAS); a book without one gets the foil and the halo alone, as its casts do. ink: how far the written lines go to the book's colour on a page that carries no foil (Asta, Yuno).",
+    "aura": 0.6,
+    "layer": 1,
+    "halo": 0.7,
+    "ink": 0.8,
+    "elements": { "asta": "anti_magic", "yuno": "wind", "noelle": "water", "magna": "fire", "luck": "lightning", "sekke": "bronze", "mimosa": "plant", "heath": "ice", "lotus": "smoke", "mars": "mineral" }
+  },
+  "caption": {
+    "_about": "Seconds: the caption comes in this long after a page's leaf lands and takes fade to come or go.",
+    "after": 0.1,
+    "fade": 0.25
+  },
+  "newBook": {
+    "_about": "The moment's second style (js/unlock-moment.js styleData): a grimoire the player has just accepted in the Roll Ceremony comes up once the ceremony is left and writes every page they already have for it, one after another. beats: the per-page beats it replaces (the rest are the earned page's). skipAll: one Continue press goes straight to the close.",
+    "beats": { "turn": 0.5, "settle": 0.1, "write": 1.1, "light": 0.35, "hold": 1.0, "minRead": 0.2, "dim": 0.25 },
+    "skipAll": true
+  }
+}

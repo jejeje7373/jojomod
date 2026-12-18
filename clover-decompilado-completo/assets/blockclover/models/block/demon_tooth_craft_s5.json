@@ -1,0 +1,226 @@
+{
+  "parent": "minecraft:block/block",
+  "textures": {
+    "bone": "blockclover:block/demon_bone",
+    "enamel": "blockclover:block/demon_tooth_enamel",
+    "enamel_cap": "blockclover:block/demon_tooth_enamel_cap",
+    "horn": "blockclover:block/demon_horn",
+    "particle": "blockclover:block/demon_tooth_enamel",
+    "side": "blockclover:block/demon_tooth_side"
+  },
+  "elements": [
+    {
+      "from": [
+        0,
+        10,
+        0.5
+      ],
+      "to": [
+        16,
+        16,
+        15.5
+      ],
+      "faces": {
+        "north": {
+          "texture": "#enamel",
+          "uv": [
+            0,
+            0,
+            16,
+            6
+          ]
+        },
+        "south": {
+          "texture": "#enamel",
+          "uv": [
+            0,
+            0,
+            16,
+            6
+          ]
+        },
+        "east": {
+          "texture": "#enamel",
+          "uv": [
+            0.5,
+            0,
+            15.5,
+            6
+          ]
+        },
+        "west": {
+          "texture": "#enamel",
+          "uv": [
+            0.5,
+            0,
+            15.5,
+            6
+          ]
+        },
+        "up": {
+          "texture": "#enamel",
+          "uv": [
+            0,
+            0.5,
+            16,
+            15.5
+          ]
+        },
+        "down": {
+          "texture": "#enamel",
+          "uv": [
+            0,
+            0.5,
+            16,
+            15.5
+          ]
+        }
+      }
+    },
+    {
+      "from": [
+        0,
+        3,
+        1.5
+      ],
+      "to": [
+        7.5,
+        10.5,
+        13.5
+      ],
+      "faces": {
+        "north": {
+          "texture": "#enamel",
+          "uv": [
+            0,
+            5.5,
+            7.5,
+            13
+          ]
+        },
+        "south": {
+          "texture": "#enamel",
+          "uv": [
+            0,
+            5.5,
+            7.5,
+            13
+          ]
+        },
+        "east": {
+          "texture": "#enamel",
+          "uv": [
+            1.5,
+            5.5,
+            13.5,
+            13
+          ]
+        },
+        "west": {
+          "texture": "#enamel",
+          "uv": [
+            1.5,
+            5.5,
+            13.5,
+            13
+          ]
+        },
+        "up": {
+          "texture": "#enamel",
+          "uv": [
+            0,
+            1.5,
+            7.5,
+            13.5
+          ]
+        },
+        "down": {
+          "texture": "#enamel",
+          "uv": [
+            0,
+            1.5,
+            7.5,
+            13.5
+          ]
+        }
+      }
+    },
+    {
+      "from": [
+        7.2,
+        6.2,
+        2.5
+      ],
+      "to": [
+        16,
+        10.5,
+        12.5
+      ],
+      "faces": {
+        "north": {
+          "texture": "#side",
+          "uv": [
+            7.2,
+            5.5,
+            16,
+            9.8
+          ]
+        },
+        "south": {
+          "texture": "#side",
+          "uv": [
+            7.2,
+            5.5,
+            16,
+            9.8
+          ]
+        },
+        "east": {
+          "texture": "#side",
+          "uv": [
+            2.5,
+            5.5,
+            12.5,
+            9.8
+          ]
+        },
+        "west": {
+          "texture": "#side",
+          "uv": [
+            2.5,
+            5.5,
+            12.5,
+            9.8
+          ]
+        },
+        "up": {
+          "texture": "#side",
+          "uv": [
+            7.2,
+            2.5,
+            16,
+            12.5
+          ]
+        },
+        "down": {
+          "texture": "#side",
+          "uv": [
+            7.2,
+            2.5,
+            16,
+            12.5
+          ]
+        }
+      },
+      "rotation": {
+        "origin": [
+          11.5,
+          8.2,
+          7.5
+        ],
+        "axis": "z",
+        "angle": 22.5
+      }
+    }
+  ]
+}

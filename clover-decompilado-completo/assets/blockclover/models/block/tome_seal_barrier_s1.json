@@ -1,0 +1,76 @@
+{
+  "parent": "minecraft:block/block",
+  "textures": {
+    "bronze": "blockclover:block/tome_bronze_trim",
+    "particle": "blockclover:block/tome_seal_barrier_face",
+    "seal": "blockclover:block/tome_seal_barrier_face",
+    "ward": "blockclover:block/tome_ward_cyan"
+  },
+  "elements": [
+    {
+      "from": [
+        0,
+        0,
+        6.6
+      ],
+      "to": [
+        1.8,
+        16,
+        9.4
+      ],
+      "faces": {
+        "north": {
+          "texture": "#ward"
+        },
+        "south": {
+          "texture": "#ward"
+        },
+        "east": {
+          "texture": "#ward"
+        },
+        "west": {
+          "texture": "#ward"
+        },
+        "up": {
+          "texture": "#ward"
+        },
+        "down": {
+          "texture": "#ward"
+        }
+      }
+    },
+    {
+      "from": [
+        14.2,
+        0,
+        6.6
+      ],
+      "to": [
+        16,
+        16,
+        9.4
+      ],
+      "faces": {
+        "north": {
+          "texture": "#ward"
+        },
+        "south": {
+          "texture": "#ward"
+        },
+        "east": {
+          "texture": "#ward"
+        },
+        "west": {
+          "texture": "#ward"
+        },
+        "up": {
+          "texture": "#ward"
+        },
+        "down": {
+          "texture": "#ward"
+        }
+      }
+    }
+  ],
+  "ambientocclusion": false
+}

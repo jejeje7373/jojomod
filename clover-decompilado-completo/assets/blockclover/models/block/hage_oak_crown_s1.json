@@ -1,0 +1,180 @@
+{
+  "parent": "minecraft:block/block",
+  "textures": {
+    "bark": "blockclover:block/hage_oak_twig",
+    "core": "blockclover:block/hage_oak_core",
+    "fringe": "blockclover:block/hage_oak_fringe",
+    "mantle": "blockclover:block/hage_oak_mantle",
+    "particle": "blockclover:block/hage_oak_core",
+    "rings": "blockclover:block/hage_oak_endgrain",
+    "shoot": "blockclover:block/hage_oak_shoot",
+    "spray": "blockclover:block/hage_oak_spray"
+  },
+  "elements": [
+    {
+      "from": [
+        -2,
+        7,
+        9
+      ],
+      "to": [
+        16,
+        23,
+        9
+      ],
+      "faces": {
+        "south": {
+          "texture": "#mantle",
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ]
+        },
+        "north": {
+          "texture": "#mantle",
+          "uv": [
+            16,
+            0,
+            0,
+            16
+          ]
+        }
+      },
+      "rotation": {
+        "origin": [
+          7,
+          7,
+          9
+        ],
+        "x": -52,
+        "y": 8
+      }
+    },
+    {
+      "from": [
+        -2.5,
+        7,
+        8
+      ],
+      "to": [
+        14.5,
+        21,
+        8
+      ],
+      "faces": {
+        "south": {
+          "texture": "#mantle",
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ]
+        },
+        "north": {
+          "texture": "#mantle",
+          "uv": [
+            16,
+            0,
+            0,
+            16
+          ]
+        }
+      },
+      "rotation": {
+        "origin": [
+          6,
+          7,
+          8
+        ],
+        "x": 60,
+        "y": 34
+      }
+    },
+    {
+      "from": [
+        0.5,
+        7,
+        9
+      ],
+      "to": [
+        15.5,
+        23,
+        9
+      ],
+      "faces": {
+        "south": {
+          "texture": "#mantle",
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ]
+        },
+        "north": {
+          "texture": "#mantle",
+          "uv": [
+            16,
+            0,
+            0,
+            16
+          ]
+        }
+      },
+      "rotation": {
+        "origin": [
+          8,
+          7,
+          9
+        ],
+        "x": -80,
+        "y": 93
+      }
+    },
+    {
+      "from": [
+        0.5,
+        8,
+        9
+      ],
+      "to": [
+        15.5,
+        23,
+        9
+      ],
+      "faces": {
+        "south": {
+          "texture": "#mantle",
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ]
+        },
+        "north": {
+          "texture": "#mantle",
+          "uv": [
+            16,
+            0,
+            0,
+            16
+          ]
+        }
+      },
+      "rotation": {
+        "origin": [
+          8,
+          8,
+          9
+        ],
+        "x": 98,
+        "y": 67
+      }
+    }
+  ],
+  "ambientocclusion": false
+}

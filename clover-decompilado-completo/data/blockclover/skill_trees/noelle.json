@@ -1,0 +1,1072 @@
+{
+  "version": 2,
+  "book": "noelle",
+  "role": "Water mage. Place direct Waterball hits, protect allies with Waterball, or strengthen a friendly Water Shield.",
+  "branches": [
+    {
+      "id": "water_needle",
+      "name": "Unerring Waters",
+      "origin": {
+        "name": "Sea Dragon's Waterball",
+        "pages": [
+          "noelle_sea_dragons_waterball"
+        ]
+      },
+      "purpose": "Aim for direct hits"
+    },
+    {
+      "id": "royal_guard",
+      "name": "Noble Defense",
+      "origin": {
+        "name": "Sea Dragon's Waterball",
+        "pages": [
+          "noelle_sea_dragons_waterball"
+        ]
+      },
+      "purpose": "Shelter allies"
+    },
+    {
+      "id": "shield_training",
+      "name": "Silver Sanctuary",
+      "origin": {
+        "name": "Water Shield",
+        "pages": [
+          "noelle_water_shield"
+        ]
+      },
+      "purpose": "Shield and catch"
+    }
+  ],
+  "nodes": [
+    {
+      "id": "distant_bead",
+      "name": "Distant Swell",
+      "branch": "water_needle",
+      "type": "minor",
+      "level": 1,
+      "milestone": "grimoire",
+      "requires": [],
+      "pages": [
+        "noelle_sea_dragons_waterball"
+      ],
+      "exclusive": null,
+      "summary": "A direct Waterball after at least 6 blocks of flight adds 1 HP on its primary victim. Splash keeps its own damage.",
+      "effects": [
+        {
+          "hook": "waterball_direct",
+          "params": {
+            "travel_blocks": 6,
+            "bonus_hp": 1
+          },
+          "rule": "A direct Waterball after at least 6 blocks of flight adds 1 HP on its primary victim. Splash keeps its own damage.",
+          "paramDisplay": {
+            "travel_blocks": {
+              "label": "Distance flown",
+              "visible": true,
+              "unit": "blocks"
+            },
+            "bonus_hp": {
+              "label": "Direct hit bonus",
+              "visible": true,
+              "unit": "hp"
+            }
+          }
+        }
+      ],
+      "playerSummary": "Waterball deals 1 more damage on a direct hit after flying at least 6 blocks.",
+      "modifies": "noelle_sea_dragons_waterball",
+      "compare": [
+        {
+          "label": "Distant hit",
+          "before": 10,
+          "after": 11,
+          "unit": "hp",
+          "better": "up"
+        }
+      ]
+    },
+    {
+      "id": "stand_behind_me",
+      "name": "Humbling Waters",
+      "branch": "royal_guard",
+      "type": "minor",
+      "level": 1,
+      "milestone": "grimoire",
+      "requires": [],
+      "pages": [
+        "noelle_sea_dragons_waterball"
+      ],
+      "exclusive": null,
+      "summary": "A direct Waterball reduces the next melee hit from that foe by 10% for 100 ticks. Hitting a different foe replaces the stored attacker.",
+      "effects": [
+        {
+          "hook": "waterball_direct",
+          "params": {
+            "reduce_pct": 10,
+            "window_ticks": 100
+          },
+          "rule": "A direct Waterball reduces the next melee hit from that foe by 10% for 100 ticks. Hitting a different foe replaces the stored attacker.",
+          "paramDisplay": {
+            "reduce_pct": {
+              "label": "Damage reduction",
+              "visible": true,
+              "unit": "pct"
+            },
+            "window_ticks": {
+              "label": "Protection lasts",
+              "visible": true,
+              "unit": "ticks"
+            }
+          }
+        }
+      ],
+      "playerSummary": "The last enemy hit directly by Waterball deals 10% less damage on their next melee hit against you within 5 seconds.",
+      "modifies": "noelle_sea_dragons_waterball",
+      "compare": [
+        {
+          "label": "Next melee damage taken",
+          "before": 100,
+          "after": 90,
+          "unit": "pct",
+          "better": "down"
+        }
+      ]
+    },
+    {
+      "id": "swift_current",
+      "name": "Sea Dragon's Rush",
+      "branch": "water_needle",
+      "type": "modifier",
+      "level": 2,
+      "milestone": "grimoire",
+      "requires": [],
+      "pages": [
+        "noelle_sea_dragons_waterball"
+      ],
+      "exclusive": null,
+      "summary": "Waterball's flight speed is 50% higher. Range, size, splash, defender warning timing and Distant Swell's 6-block threshold are unchanged; the warning follows the true faster path.",
+      "effects": [
+        {
+          "hook": "noelle_swift_current",
+          "params": {
+            "speed_pct": 50
+          },
+          "rule": "Waterball's flight speed is 50% higher. Range, size, splash, defender warning timing and Distant Swell's 6-block threshold are unchanged; the warning follows the true faster path.",
+          "paramDisplay": {
+            "speed_pct": {
+              "label": "Flight speed",
+              "visible": true,
+              "unit": "pct"
+            }
+          }
+        }
+      ],
+      "playerSummary": "Waterball flies 50% faster and travels the same distance.",
+      "modifies": "noelle_sea_dragons_waterball",
+      "compare": [
+        {
+          "label": "Flight speed",
+          "before": 100,
+          "after": 150,
+          "unit": "pct",
+          "better": "up"
+        }
+      ]
+    },
+    {
+      "id": "wading_step",
+      "name": "Flowing Stride",
+      "branch": "royal_guard",
+      "type": "minor",
+      "level": 2,
+      "milestone": "grimoire",
+      "requires": [],
+      "pages": [
+        "noelle_sea_dragons_waterball"
+      ],
+      "exclusive": null,
+      "summary": "Walk at 85% of normal speed during Waterball's gather (ticks 13 to 28). No sprint or jump. The ball and its cast keep their usual timing.",
+      "effects": [
+        {
+          "hook": "noelle_wading_step",
+          "params": {
+            "walk_pct": 85
+          },
+          "rule": "Walk at 85% of normal speed during Waterball's gather (ticks 13 to 28). No sprint or jump. The ball and its cast keep their usual timing.",
+          "paramDisplay": {
+            "walk_pct": {
+              "label": "Walk while casting",
+              "visible": true,
+              "unit": "pct"
+            }
+          }
+        }
+      ],
+      "playerSummary": "Walk at 85% of normal speed while gathering Waterball, up from 60%.",
+      "modifies": "noelle_sea_dragons_waterball",
+      "compare": [
+        {
+          "label": "Walk while casting",
+          "before": 60,
+          "after": 85,
+          "unit": "pct",
+          "better": "up"
+        }
+      ]
+    },
+    {
+      "id": "a_second_drop",
+      "name": "Second Wave",
+      "branch": "water_needle",
+      "type": "modifier",
+      "level": 3,
+      "milestone": "grimoire",
+      "requires": [
+        "distant_bead"
+      ],
+      "pages": [
+        "noelle_sea_dragons_waterball"
+      ],
+      "exclusive": null,
+      "summary": "A second direct Waterball on the same foe within 140 ticks adds 1.25 HP. A miss, splash or target change breaks the sequence. Distant Swell also applies if the ball travelled 6 blocks.",
+      "effects": [
+        {
+          "hook": "waterball_direct",
+          "params": {
+            "window_ticks": 140,
+            "bonus_hp": 1.25
+          },
+          "rule": "A second direct Waterball on the same foe within 140 ticks adds 1.25 HP. A miss, splash or target change breaks the sequence. Distant Swell also applies if the ball travelled 6 blocks.",
+          "paramDisplay": {
+            "window_ticks": {
+              "label": "Time between hits",
+              "visible": true,
+              "unit": "ticks"
+            },
+            "bonus_hp": {
+              "label": "Second hit bonus",
+              "visible": true,
+              "unit": "hp"
+            }
+          }
+        }
+      ],
+      "playerSummary": "Waterball deals 1.25 more damage if you hit the same enemy directly twice within 7 seconds. A miss, splash or different target breaks the chain.",
+      "modifies": "noelle_sea_dragons_waterball",
+      "compare": [
+        {
+          "label": "Second hit from 6+ blocks",
+          "before": 11,
+          "after": 12.25,
+          "unit": "hp",
+          "better": "up"
+        }
+      ]
+    },
+    {
+      "id": "sheltering_spray",
+      "name": "Guardian Current",
+      "branch": "royal_guard",
+      "type": "modifier",
+      "level": 3,
+      "milestone": "grimoire",
+      "requires": [],
+      "pages": [
+        "noelle_sea_dragons_waterball"
+      ],
+      "exclusive": null,
+      "summary": "When Waterball hits a foe directly, the teammate (not Noelle) that foe damaged most recently, within the last 100 ticks, gains a 2 HP water barrier for 60 ticks. If the foe hurt no teammate in that time, no barrier forms. Once per cast, once per 160 ticks per ally. Never stacks with Water Shield: the larger pool counts.",
+      "effects": [
+        {
+          "hook": "noelle_sheltering_spray",
+          "params": {
+            "window_ticks": 100,
+            "barrier_hp": 2,
+            "duration_ticks": 60,
+            "ally_lockout_ticks": 160
+          },
+          "rule": "When Waterball hits a foe directly, the teammate (not Noelle) that foe damaged most recently, within the last 100 ticks, gains a 2 HP water barrier for 60 ticks. If the foe hurt no teammate in that time, no barrier forms. Once per cast, once per 160 ticks per ally. Never stacks with Water Shield: the larger pool counts.",
+          "paramDisplay": {
+            "window_ticks": {
+              "label": "Ally hurt within",
+              "visible": true,
+              "unit": "ticks"
+            },
+            "barrier_hp": {
+              "label": "Barrier",
+              "visible": true,
+              "unit": "hp"
+            },
+            "duration_ticks": {
+              "label": "Barrier lasts",
+              "visible": true,
+              "unit": "ticks"
+            },
+            "ally_lockout_ticks": {
+              "label": "Same ally again after",
+              "visible": false,
+              "unit": "ticks"
+            }
+          }
+        }
+      ],
+      "playerSummary": "A direct Waterball hit gives a 2 HP shield for 3 seconds to the last ally that enemy hurt in the past 5 seconds. Each ally can get one every 8 seconds.",
+      "modifies": "noelle_sea_dragons_waterball",
+      "compare": [
+        {
+          "label": "Ally barrier",
+          "before": 0,
+          "after": 2,
+          "unit": "hp",
+          "better": "up"
+        }
+      ]
+    },
+    {
+      "id": "drenching_crown",
+      "name": "Drenching Crown",
+      "branch": "water_needle",
+      "type": "modifier",
+      "level": 4,
+      "milestone": "first_lesson",
+      "requires": [
+        "swift_current"
+      ],
+      "pages": [
+        "noelle_sea_dragons_waterball"
+      ],
+      "exclusive": null,
+      "summary": "Waterball's splash reaches 4.5 blocks of the burst instead of 3. A hostile in the outer ring (past the 3-block splash, within 4.5 blocks) takes a flat 2 HP splash and is Soaked for 120 ticks (the same as a direct Soak); a longer Soak already on a foe is kept. With Undivided Torrent that 2 HP loses its 2 HP splash loss too, so the ring is only Soaked. The splash crown is drawn at the true 4.5-block size for targets and onlookers, not the caster.",
+      "effects": [
+        {
+          "hook": "noelle_drenching_crown",
+          "params": {
+            "soak_radius_blocks": 4.5,
+            "outer_damage_hp": 2,
+            "soak_ticks": 120
+          },
+          "rule": "Waterball's splash reaches 4.5 blocks of the burst instead of 3. A hostile in the outer ring (past the 3-block splash, within 4.5 blocks) takes a flat 2 HP splash and is Soaked for 120 ticks (the same as a direct Soak); a longer Soak already on a foe is kept. With Undivided Torrent that 2 HP loses its 2 HP splash loss too, so the ring is only Soaked. The splash crown is drawn at the true 4.5-block size for targets and onlookers, not the caster.",
+          "paramDisplay": {
+            "soak_radius_blocks": {
+              "label": "Splash reach",
+              "visible": true,
+              "unit": "blocks"
+            },
+            "outer_damage_hp": {
+              "label": "Outer ring damage",
+              "visible": true,
+              "unit": "hp"
+            },
+            "soak_ticks": {
+              "label": "Soaked for",
+              "visible": true,
+              "unit": "ticks"
+            }
+          }
+        }
+      ],
+      "playerSummary": "Waterball's splash reaches 4.5 blocks. Beyond 3 blocks it deals 2 damage and soaks enemies for 6 seconds. Undivided Torrent removes only that outer damage.",
+      "modifies": "noelle_sea_dragons_waterball",
+      "compare": [
+        {
+          "label": "Splash reach",
+          "before": 3,
+          "after": 4.5,
+          "unit": "blocks",
+          "better": "up"
+        },
+        {
+          "label": "Outer ring damage",
+          "before": 0,
+          "after": 2,
+          "unit": "hp",
+          "better": "up"
+        }
+      ]
+    },
+    {
+      "id": "noble_rebuke",
+      "name": "Noble Rebuke",
+      "branch": "royal_guard",
+      "type": "notable",
+      "level": 4,
+      "milestone": "first_lesson",
+      "requires": [
+        "stand_behind_me"
+      ],
+      "pages": [
+        "noelle_sea_dragons_waterball"
+      ],
+      "exclusive": null,
+      "summary": "Humbling Waters takes a flat 2 HP off the stored foe's next melee hit instead of 10%, and that hit may land on Noelle or any teammate. Same 100-tick window and one stored foe.",
+      "effects": [
+        {
+          "hook": "noelle_noble_rebuke",
+          "params": {
+            "reduce_hp": 2
+          },
+          "rule": "Humbling Waters takes a flat 2 HP off the stored foe's next melee hit instead of 10%, and that hit may land on Noelle or any teammate. Same 100-tick window and one stored foe.",
+          "paramDisplay": {
+            "reduce_hp": {
+              "label": "Damage blocked",
+              "visible": true,
+              "unit": "hp"
+            }
+          }
+        }
+      ],
+      "playerSummary": "For 5 seconds after a direct Waterball hit, that enemy's next melee hit on you or an ally deals 2 less damage. This replaces the 10% reduction.",
+      "modifies": "noelle_sea_dragons_waterball",
+      "compare": [
+        {
+          "label": "Blocked from next melee hit",
+          "before": 0,
+          "after": 2,
+          "unit": "hp",
+          "better": "up"
+        }
+      ]
+    },
+    {
+      "id": "thread_the_spray",
+      "name": "Advancing Tide",
+      "branch": "water_needle",
+      "type": "modifier",
+      "level": 5,
+      "milestone": "oath",
+      "requires": [],
+      "pages": [
+        "noelle_sea_dragons_waterball"
+      ],
+      "exclusive": null,
+      "summary": "After a direct Waterball hit, your next Waterball cast within 120 ticks starts 5 ticks into its timeline, so it releases 5 ticks sooner. The ball, its flight and its warning keep their shape and travel, and the warning shows the true release. Once per hit.",
+      "effects": [
+        {
+          "hook": "noelle_thread_the_spray",
+          "params": {
+            "window_ticks": 120,
+            "lead_ticks": 5
+          },
+          "rule": "After a direct Waterball hit, your next Waterball cast within 120 ticks starts 5 ticks into its timeline, so it releases 5 ticks sooner. The ball, its flight and its warning keep their shape and travel, and the warning shows the true release. Once per hit.",
+          "paramDisplay": {
+            "window_ticks": {
+              "label": "Cast within",
+              "visible": true,
+              "unit": "ticks"
+            },
+            "lead_ticks": {
+              "label": "Release sooner by",
+              "visible": true,
+              "unit": "ticks"
+            }
+          }
+        }
+      ],
+      "playerSummary": "After a direct Waterball hit, your next Waterball releases 0.25 seconds sooner if you cast it within 6 seconds.",
+      "modifies": "noelle_sea_dragons_waterball",
+      "compare": [
+        {
+          "label": "Waterball release",
+          "before": 28,
+          "after": 23,
+          "unit": "ticks",
+          "better": "down"
+        }
+      ]
+    },
+    {
+      "id": "purifying_spray",
+      "name": "Purifying Spray",
+      "branch": "royal_guard",
+      "type": "notable",
+      "level": 5,
+      "milestone": "oath",
+      "requires": [
+        "sheltering_spray"
+      ],
+      "pages": [
+        "noelle_sea_dragons_waterball"
+      ],
+      "exclusive": null,
+      "summary": "When Guardian Current grants its barrier, also remove ordinary fire, Burn and any slow from that teammate, and block new fire and Burn on them for 60 ticks. Binds, drowning and stuns are untouched. The ally is not Soaked.",
+      "effects": [
+        {
+          "hook": "noelle_purifying_spray",
+          "params": {
+            "burn_block_ticks": 60
+          },
+          "rule": "When Guardian Current grants its barrier, also remove ordinary fire, Burn and any slow from that teammate, and block new fire and Burn on them for 60 ticks. Binds, drowning and stuns are untouched. The ally is not Soaked.",
+          "paramDisplay": {
+            "burn_block_ticks": {
+              "label": "Fireproof for",
+              "visible": true,
+              "unit": "ticks"
+            }
+          }
+        }
+      ],
+      "playerSummary": "Guardian Current protects the shielded ally from fire and Burn for 3 seconds. It also puts out flames, removes Burn and clears slows.",
+      "modifies": "noelle_sea_dragons_waterball",
+      "compare": [
+        {
+          "label": "Fireproof time",
+          "before": 0,
+          "after": 60,
+          "unit": "ticks",
+          "better": "up"
+        }
+      ]
+    },
+    {
+      "id": "catch_the_crown",
+      "name": "Soaked Through",
+      "branch": "water_needle",
+      "type": "notable",
+      "level": 6,
+      "milestone": "oath",
+      "requires": [],
+      "pages": [
+        "noelle_sea_dragons_waterball"
+      ],
+      "exclusive": null,
+      "summary": "Add 24 ticks of Soaked to Waterball's direct victim. A new direct hit refreshes the clock and lightning can consume it early.",
+      "effects": [
+        {
+          "hook": "waterball_impact",
+          "params": {
+            "extra_ticks": 24
+          },
+          "rule": "Add 24 ticks of Soaked to Waterball's direct victim. A new direct hit refreshes the clock and lightning can consume it early.",
+          "paramDisplay": {
+            "extra_ticks": {
+              "label": "Extra time Soaked",
+              "visible": true,
+              "unit": "ticks"
+            }
+          }
+        }
+      ],
+      "playerSummary": "A direct Waterball hit keeps the enemy Soaked for 7.2 seconds, up from 6. Lightning can end Soaked early.",
+      "modifies": "noelle_sea_dragons_waterball",
+      "compare": [
+        {
+          "label": "Soaked time",
+          "before": 120,
+          "after": 144,
+          "unit": "ticks",
+          "better": "up"
+        }
+      ]
+    },
+    {
+      "id": "noble_retribution",
+      "name": "Noble Retribution",
+      "branch": "royal_guard",
+      "type": "modifier",
+      "level": 6,
+      "milestone": "oath",
+      "requires": [],
+      "pages": [
+        "noelle_sea_dragons_waterball"
+      ],
+      "exclusive": null,
+      "summary": "A direct Waterball adds 1.5 HP to a victim that damaged a teammate other than Noelle within the last 60 ticks. Splash keeps its own damage.",
+      "effects": [
+        {
+          "hook": "noelle_noble_retribution",
+          "params": {
+            "window_ticks": 60,
+            "bonus_hp": 1.5
+          },
+          "rule": "A direct Waterball adds 1.5 HP to a victim that damaged a teammate other than Noelle within the last 60 ticks. Splash keeps its own damage.",
+          "paramDisplay": {
+            "window_ticks": {
+              "label": "Ally hurt within",
+              "visible": true,
+              "unit": "ticks"
+            },
+            "bonus_hp": {
+              "label": "Extra direct damage",
+              "visible": true,
+              "unit": "hp"
+            }
+          }
+        }
+      ],
+      "playerSummary": "Waterball deals 1.5 more damage on a direct hit if that enemy hurt an ally in the last 3 seconds.",
+      "modifies": "noelle_sea_dragons_waterball",
+      "compare": [
+        {
+          "label": "Direct hit on an ally's attacker",
+          "before": 10,
+          "after": 11.5,
+          "unit": "hp",
+          "better": "up"
+        }
+      ]
+    },
+    {
+      "id": "royal_reservoir",
+      "name": "Royal Reservoir",
+      "branch": "water_needle",
+      "type": "minor",
+      "level": 7,
+      "milestone": "oath",
+      "requires": [
+        "catch_the_crown"
+      ],
+      "pages": [
+        "noelle_sea_dragons_waterball"
+      ],
+      "exclusive": null,
+      "summary": "If Waterball's direct victim was already Soaked before contact, restore 3 mana once per cast.",
+      "effects": [
+        {
+          "hook": "noelle_royal_reservoir",
+          "params": {
+            "refund_mana": 3
+          },
+          "rule": "If Waterball's direct victim was already Soaked before contact, restore 3 mana once per cast.",
+          "paramDisplay": {
+            "refund_mana": {
+              "label": "Mana returned",
+              "visible": true,
+              "unit": "mana"
+            }
+          }
+        }
+      ],
+      "playerSummary": "A direct Waterball hit on an enemy who is already Soaked restores 3 mana to you once per cast.",
+      "modifies": "noelle_sea_dragons_waterball",
+      "compare": [
+        {
+          "label": "Cost against a Soaked enemy",
+          "before": 8,
+          "after": 5,
+          "unit": "mana",
+          "better": "down"
+        }
+      ]
+    },
+    {
+      "id": "merciful_tide",
+      "name": "Merciful Tide",
+      "branch": "royal_guard",
+      "type": "minor",
+      "level": 7,
+      "milestone": "oath",
+      "requires": [
+        "sheltering_spray"
+      ],
+      "pages": [
+        "noelle_sea_dragons_waterball"
+      ],
+      "exclusive": null,
+      "summary": "If the Guardian Current recipient is below half health when the barrier forms, it holds 4 HP instead of 2.",
+      "effects": [
+        {
+          "hook": "noelle_merciful_tide",
+          "params": {
+            "barrier_hp": 4,
+            "health_below_pct": 50
+          },
+          "rule": "If the Guardian Current recipient is below half health when the barrier forms, it holds 4 HP instead of 2.",
+          "paramDisplay": {
+            "barrier_hp": {
+              "label": "Barrier",
+              "visible": true,
+              "unit": "hp"
+            },
+            "health_below_pct": {
+              "label": "Ally health below",
+              "visible": true,
+              "unit": "pct"
+            }
+          }
+        }
+      ],
+      "playerSummary": "Guardian Current shields an ally below 50% health for 4 HP instead of 2 HP.",
+      "modifies": "noelle_sea_dragons_waterball",
+      "compare": [
+        {
+          "label": "Shield below half health",
+          "before": 2,
+          "after": 4,
+          "unit": "hp",
+          "better": "up"
+        }
+      ]
+    },
+    {
+      "id": "still_waters",
+      "name": "Still Waters",
+      "branch": "shield_training",
+      "type": "modifier",
+      "level": 8,
+      "milestone": "july",
+      "requires": [],
+      "pages": [
+        "noelle_water_shield"
+      ],
+      "exclusive": null,
+      "summary": "When a friendly Water Shield ends by expiry or dismissal with pool left, its wearer heals for 50% of the remaining pool, at most 4 HP. A hostile break grants nothing. Once per shield.",
+      "effects": [
+        {
+          "hook": "noelle_still_waters",
+          "params": {
+            "heal_pct_of_pool": 50,
+            "heal_cap_hp": 4
+          },
+          "rule": "When a friendly Water Shield ends by expiry or dismissal with pool left, its wearer heals for 50% of the remaining pool, at most 4 HP. A hostile break grants nothing. Once per shield.",
+          "paramDisplay": {
+            "heal_pct_of_pool": {
+              "label": "Heal from water left",
+              "visible": true,
+              "unit": "pct"
+            },
+            "heal_cap_hp": {
+              "label": "Most healing",
+              "visible": true,
+              "unit": "hp"
+            }
+          }
+        }
+      ],
+      "playerSummary": "When Water Shield expires or you dismiss it, the wearer heals for 50% of the shield left, up to 4 HP. A broken shield gives no healing.",
+      "modifies": "noelle_water_shield",
+      "compare": [
+        {
+          "label": "Heal at the end",
+          "before": 0,
+          "after": 4,
+          "unit": "hp",
+          "better": "up"
+        }
+      ]
+    },
+    {
+      "id": "chosen_ward",
+      "name": "Far Reaching Grace",
+      "branch": "shield_training",
+      "type": "modifier",
+      "level": 8,
+      "milestone": "july",
+      "requires": [],
+      "pages": [
+        "noelle_water_shield"
+      ],
+      "exclusive": null,
+      "summary": "Reach an injured same-team ally 2.5 blocks farther with Shield. The usual sight checks and hostile targeting still apply.",
+      "effects": [
+        {
+          "hook": "shield_cast",
+          "params": {
+            "range_blocks": 2.5
+          },
+          "rule": "Reach an injured same-team ally 2.5 blocks farther with Shield. The usual sight checks and hostile targeting still apply.",
+          "paramDisplay": {
+            "range_blocks": {
+              "label": "Extra reach",
+              "visible": true,
+              "unit": "blocks"
+            }
+          }
+        }
+      ],
+      "playerSummary": "Water Shield reaches injured allies up to 14.5 blocks away, up from 12. You need a clear view of them.",
+      "modifies": "noelle_water_shield",
+      "compare": [
+        {
+          "label": "Ally shield range",
+          "before": 12,
+          "after": 14.5,
+          "unit": "blocks",
+          "better": "up"
+        }
+      ]
+    },
+    {
+      "id": "grace_renewed",
+      "name": "Grace Renewed",
+      "branch": "shield_training",
+      "type": "minor",
+      "level": 9,
+      "milestone": "july",
+      "requires": [],
+      "pages": [
+        "noelle_water_shield"
+      ],
+      "exclusive": null,
+      "summary": "When a hostile hit breaks a friendly Water Shield, subtract 60 ticks from Water Shield's remaining cooldown. Dismissal and expiry grant nothing.",
+      "effects": [
+        {
+          "hook": "noelle_grace_renewed",
+          "params": {
+            "cooldown_cut_ticks": 60
+          },
+          "rule": "When a hostile hit breaks a friendly Water Shield, subtract 60 ticks from Water Shield's remaining cooldown. Dismissal and expiry grant nothing.",
+          "paramDisplay": {
+            "cooldown_cut_ticks": {
+              "label": "Cooldown cut",
+              "visible": true,
+              "unit": "ticks"
+            }
+          }
+        }
+      ],
+      "playerSummary": "Water Shield's cooldown drops by 3 seconds when an enemy breaks the shield on you or an ally.",
+      "modifies": "noelle_water_shield",
+      "compare": [
+        {
+          "label": "Cooldown after a break",
+          "before": 240,
+          "after": 180,
+          "unit": "ticks",
+          "better": "down"
+        }
+      ]
+    },
+    {
+      "id": "silver_veil",
+      "name": "Silver Veil",
+      "branch": "shield_training",
+      "type": "notable",
+      "level": 9,
+      "milestone": "july",
+      "requires": [],
+      "pages": [
+        "noelle_water_shield"
+      ],
+      "exclusive": null,
+      "summary": "A friendly Water Shield lasts 220 ticks instead of 160. Pool, refresh and no-stack rules stay the same. The hostile drowning bubble is unchanged.",
+      "effects": [
+        {
+          "hook": "noelle_silver_veil",
+          "params": {
+            "duration_ticks": 220
+          },
+          "rule": "A friendly Water Shield lasts 220 ticks instead of 160. Pool, refresh and no-stack rules stay the same. The hostile drowning bubble is unchanged.",
+          "paramDisplay": {
+            "duration_ticks": {
+              "label": "Shield lasts",
+              "visible": true,
+              "unit": "ticks"
+            }
+          }
+        }
+      ],
+      "playerSummary": "Water Shield lasts 11 seconds on you or an ally, up from 8 seconds.",
+      "modifies": "noelle_water_shield",
+      "compare": [
+        {
+          "label": "Shield duration",
+          "before": 160,
+          "after": 220,
+          "unit": "ticks",
+          "better": "up"
+        }
+      ]
+    },
+    {
+      "id": "sharp_centre",
+      "name": "Undivided Torrent",
+      "branch": "water_needle",
+      "type": "keystone",
+      "level": 10,
+      "milestone": "july",
+      "requires": [
+        "a_second_drop"
+      ],
+      "pages": [
+        "noelle_sea_dragons_waterball"
+      ],
+      "exclusive": "final_leaf",
+      "summary": "Add 2 HP to direct contact. Each separate splash victim, Drenching Crown's outer ring included, loses 2 HP after distance falloff, down to zero; a victim brought to zero is still Soaked. One victim never takes both components.",
+      "effects": [
+        {
+          "hook": "waterball_damage",
+          "params": {
+            "bonus_hp": 2,
+            "splash_loss_hp": 2
+          },
+          "rule": "Add 2 HP to direct contact. Each separate splash victim, Drenching Crown's outer ring included, loses 2 HP after distance falloff, down to zero; a victim brought to zero is still Soaked. One victim never takes both components.",
+          "paramDisplay": {
+            "bonus_hp": {
+              "label": "Direct damage gained",
+              "visible": true,
+              "unit": "hp"
+            },
+            "splash_loss_hp": {
+              "label": "Splash damage lost",
+              "visible": true,
+              "unit": "hp"
+            }
+          }
+        }
+      ],
+      "playerSummary": "Waterball deals 2 more damage on a direct hit but 2 less damage to each enemy caught in the splash. The outer ring still soaks enemies.",
+      "modifies": "noelle_sea_dragons_waterball",
+      "compare": [
+        {
+          "label": "Second hit from 6+ blocks",
+          "before": 12.25,
+          "after": 14.25,
+          "unit": "hp",
+          "better": "up"
+        },
+        {
+          "label": "Inner splash",
+          "before": 6,
+          "after": 4,
+          "unit": "hp",
+          "better": "up"
+        }
+      ]
+    },
+    {
+      "id": "royal_promise",
+      "name": "Royal Bulwark",
+      "branch": "shield_training",
+      "type": "keystone",
+      "level": 10,
+      "milestone": "july",
+      "requires": [
+        "silver_veil"
+      ],
+      "pages": [
+        "noelle_water_shield"
+      ],
+      "exclusive": "final_leaf",
+      "summary": "Friendly Shield absorbs 26% of its recipient's maximum HP, up from 20%. The hostile catch and its ground warning shrink from 2.5 to 1.75 blocks; escape and boss rules still apply.",
+      "effects": [
+        {
+          "hook": "shield_cast",
+          "params": {
+            "hostile_radius_blocks": 1.75,
+            "pool_bonus_pct": 30
+          },
+          "rule": "Friendly Shield absorbs 26% of its recipient's maximum HP, up from 20%. The hostile catch and its ground warning shrink from 2.5 to 1.75 blocks; escape and boss rules still apply.",
+          "paramDisplay": {
+            "hostile_radius_blocks": {
+              "label": "Hostile catch radius",
+              "visible": true,
+              "unit": "blocks"
+            },
+            "pool_bonus_pct": {
+              "label": "Shield strength gained",
+              "visible": true,
+              "unit": "pct"
+            }
+          }
+        }
+      ],
+      "playerSummary": "Water Shield absorbs 26% of the wearer's maximum HP, up from 20%. Its radius for trapping enemies shrinks from 2.5 to 1.75 blocks.",
+      "modifies": "noelle_water_shield",
+      "compare": [
+        {
+          "label": "Shield as a share of max HP",
+          "before": 20,
+          "after": 26,
+          "unit": "pct",
+          "better": "up"
+        },
+        {
+          "label": "Enemy trap radius",
+          "before": 2.5,
+          "after": 1.75,
+          "unit": "blocks",
+          "better": "up"
+        }
+      ]
+    }
+  ],
+  "builds": [
+    {
+      "name": "Flawless Torrent",
+      "order": [
+        "distant_bead",
+        "swift_current",
+        "a_second_drop",
+        "drenching_crown",
+        "thread_the_spray",
+        "catch_the_crown",
+        "royal_reservoir",
+        "still_waters",
+        "grace_renewed",
+        "sharp_centre"
+      ]
+    },
+    {
+      "name": "Noble Protector",
+      "order": [
+        "stand_behind_me",
+        "wading_step",
+        "sheltering_spray",
+        "noble_rebuke",
+        "purifying_spray",
+        "noble_retribution",
+        "merciful_tide",
+        "chosen_ward",
+        "silver_veil",
+        "royal_promise"
+      ]
+    }
+  ],
+  "retired": [
+    {
+      "id": "water_on_stone",
+      "name": "Guiding Spray",
+      "replacedBy": "swift_current"
+    },
+    {
+      "id": "blue_sightline",
+      "name": "Lingering Spray",
+      "replacedBy": "drenching_crown"
+    },
+    {
+      "id": "pearl_on_the_surface",
+      "name": "Warning Ripple",
+      "replacedBy": "still_waters"
+    },
+    {
+      "id": "make_room",
+      "name": "Royal Dismissal",
+      "replacedBy": "sheltering_spray"
+    },
+    {
+      "id": "set_your_heels",
+      "name": "Unbowed Stance",
+      "replacedBy": "noble_rebuke"
+    },
+    {
+      "id": "blue_shoulder",
+      "name": "Silver Anchor",
+      "replacedBy": "silver_veil"
+    },
+    {
+      "id": "after_the_wave",
+      "name": "Safe Passage",
+      "replacedBy": "purifying_spray"
+    },
+    {
+      "id": "room_to_breathe",
+      "name": "Merciful Passage",
+      "replacedBy": "merciful_tide"
+    },
+    {
+      "id": "silver_pitch",
+      "name": "Graceful Recovery",
+      "replacedBy": "royal_reservoir"
+    },
+    {
+      "id": "warm_rain",
+      "name": "Quenching Rain",
+      "replacedBy": "noble_retribution"
+    },
+    {
+      "id": "dry_cuff",
+      "name": "Swept to Safety",
+      "replacedBy": "grace_renewed"
+    }
+  ]
+}

@@ -1,0 +1,249 @@
+{
+  "parent": "minecraft:block/block",
+  "textures": {
+    "bronze": "blockclover:block/route_copper_bronze",
+    "canvas": "blockclover:block/route_canvas_tarp",
+    "gold_cloth": "blockclover:block/route_banner_gold",
+    "iron": "blockclover:block/hage_iron",
+    "lichen": "blockclover:block/pass_lichen_ashlar",
+    "particle": "blockclover:block/pass_ashlar",
+    "plank": "blockclover:block/route_aged_planks",
+    "quoin": "blockclover:block/pass_dressed_quoin",
+    "stone": "blockclover:block/pass_ashlar",
+    "wood": "blockclover:block/route_mine_timber"
+  },
+  "elements": [
+    {
+      "from": [
+        1,
+        0,
+        2
+      ],
+      "to": [
+        15,
+        7.5,
+        14
+      ],
+      "faces": {
+        "north": {
+          "texture": "#lichen",
+          "uv": [
+            1,
+            8.5,
+            15,
+            16
+          ]
+        },
+        "south": {
+          "texture": "#lichen",
+          "uv": [
+            1,
+            8.5,
+            15,
+            16
+          ]
+        },
+        "east": {
+          "texture": "#lichen",
+          "uv": [
+            2,
+            8.5,
+            14,
+            16
+          ]
+        },
+        "west": {
+          "texture": "#lichen",
+          "uv": [
+            2,
+            8.5,
+            14,
+            16
+          ]
+        },
+        "up": {
+          "texture": "#lichen",
+          "uv": [
+            1,
+            2,
+            15,
+            14
+          ]
+        },
+        "down": {
+          "texture": "#lichen",
+          "uv": [
+            1,
+            2,
+            15,
+            14
+          ]
+        }
+      },
+      "rotation": {
+        "origin": [
+          8,
+          3.7,
+          8
+        ],
+        "axis": "y",
+        "angle": 18
+      }
+    },
+    {
+      "from": [
+        2.2,
+        1.5,
+        0.8
+      ],
+      "to": [
+        13.8,
+        8.8,
+        15.2
+      ],
+      "faces": {
+        "north": {
+          "texture": "#quoin",
+          "uv": [
+            2.2,
+            7.2,
+            13.8,
+            14.5
+          ]
+        },
+        "south": {
+          "texture": "#quoin",
+          "uv": [
+            2.2,
+            7.2,
+            13.8,
+            14.5
+          ]
+        },
+        "east": {
+          "texture": "#quoin",
+          "uv": [
+            0.8,
+            7.2,
+            15.2,
+            14.5
+          ]
+        },
+        "west": {
+          "texture": "#quoin",
+          "uv": [
+            0.8,
+            7.2,
+            15.2,
+            14.5
+          ]
+        },
+        "up": {
+          "texture": "#quoin",
+          "uv": [
+            2.2,
+            0.8,
+            13.8,
+            15.2
+          ]
+        },
+        "down": {
+          "texture": "#quoin",
+          "uv": [
+            2.2,
+            0.8,
+            13.8,
+            15.2
+          ]
+        }
+      },
+      "rotation": {
+        "origin": [
+          8,
+          5.1,
+          8
+        ],
+        "axis": "y",
+        "angle": 18
+      }
+    },
+    {
+      "from": [
+        4,
+        6.8,
+        2.5
+      ],
+      "to": [
+        12,
+        9.6,
+        13.5
+      ],
+      "faces": {
+        "north": {
+          "texture": "#stone",
+          "uv": [
+            4,
+            6.4,
+            12,
+            9.2
+          ]
+        },
+        "south": {
+          "texture": "#stone",
+          "uv": [
+            4,
+            6.4,
+            12,
+            9.2
+          ]
+        },
+        "east": {
+          "texture": "#stone",
+          "uv": [
+            2.5,
+            6.4,
+            13.5,
+            9.2
+          ]
+        },
+        "west": {
+          "texture": "#stone",
+          "uv": [
+            2.5,
+            6.4,
+            13.5,
+            9.2
+          ]
+        },
+        "up": {
+          "texture": "#stone",
+          "uv": [
+            4,
+            2.5,
+            12,
+            13.5
+          ]
+        },
+        "down": {
+          "texture": "#stone",
+          "uv": [
+            4,
+            2.5,
+            12,
+            13.5
+          ]
+        }
+      },
+      "rotation": {
+        "origin": [
+          8,
+          8.2,
+          8
+        ],
+        "axis": "y",
+        "angle": 18
+      }
+    }
+  ],
+  "ambientocclusion": false
+}

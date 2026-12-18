@@ -1,0 +1,363 @@
+{
+  "parent": "minecraft:block/block",
+  "textures": {
+    "bark": "blockclover:block/squad_dusk_oak_twig",
+    "core": "blockclover:block/squad_dusk_oak_core",
+    "fringe": "blockclover:block/squad_dusk_oak_fringe",
+    "mantle": "blockclover:block/squad_dusk_oak_mantle",
+    "particle": "blockclover:block/squad_dusk_oak_core",
+    "rings": "blockclover:block/squad_dusk_oak_endgrain",
+    "shoot": "blockclover:block/squad_dusk_oak_shoot",
+    "spray": "blockclover:block/squad_dusk_oak_spray"
+  },
+  "elements": [
+    {
+      "from": [
+        7.27,
+        6.49,
+        6.11
+      ],
+      "to": [
+        9.17,
+        8.39,
+        8.01
+      ],
+      "faces": {
+        "north": {
+          "texture": "#bark",
+          "uv": [
+            3,
+            4,
+            9,
+            10
+          ]
+        },
+        "east": {
+          "texture": "#bark",
+          "uv": [
+            3,
+            4,
+            9,
+            10
+          ]
+        },
+        "south": {
+          "texture": "#bark",
+          "uv": [
+            3,
+            4,
+            9,
+            10
+          ]
+        },
+        "west": {
+          "texture": "#bark",
+          "uv": [
+            3,
+            4,
+            9,
+            10
+          ]
+        },
+        "up": {
+          "texture": "#bark",
+          "uv": [
+            3,
+            4,
+            9,
+            10
+          ]
+        },
+        "down": {
+          "texture": "#bark",
+          "uv": [
+            3,
+            4,
+            9,
+            10
+          ]
+        }
+      }
+    },
+    {
+      "from": [
+        6.97,
+        5.562,
+        4.857
+      ],
+      "to": [
+        7.8,
+        9.89,
+        5.687
+      ],
+      "faces": {
+        "north": {
+          "texture": "#bark",
+          "uv": [
+            2,
+            0,
+            7,
+            5
+          ]
+        },
+        "east": {
+          "texture": "#bark",
+          "uv": [
+            5,
+            0,
+            10,
+            5
+          ]
+        },
+        "south": {
+          "texture": "#bark",
+          "uv": [
+            8,
+            0,
+            13,
+            5
+          ]
+        },
+        "west": {
+          "texture": "#bark",
+          "uv": [
+            2,
+            0,
+            7,
+            5
+          ]
+        },
+        "up": {
+          "texture": "#rings",
+          "uv": [
+            1,
+            1,
+            15,
+            15
+          ]
+        },
+        "down": {
+          "texture": "#rings",
+          "uv": [
+            1,
+            1,
+            15,
+            15
+          ]
+        }
+      },
+      "rotation": {
+        "origin": [
+          7.385,
+          7.726,
+          5.272
+        ],
+        "x": -64.0751,
+        "y": 4.4082,
+        "z": 62.1059
+      }
+    },
+    {
+      "from": [
+        6.902,
+        4.984,
+        1.369
+      ],
+      "to": [
+        7.649,
+        9.428,
+        2.116
+      ],
+      "faces": {
+        "north": {
+          "texture": "#bark",
+          "uv": [
+            1,
+            0,
+            6,
+            5
+          ]
+        },
+        "east": {
+          "texture": "#bark",
+          "uv": [
+            4,
+            0,
+            9,
+            5
+          ]
+        },
+        "south": {
+          "texture": "#bark",
+          "uv": [
+            7,
+            0,
+            12,
+            5
+          ]
+        },
+        "west": {
+          "texture": "#bark",
+          "uv": [
+            1,
+            0,
+            6,
+            5
+          ]
+        },
+        "up": {
+          "texture": "#rings",
+          "uv": [
+            1,
+            1,
+            15,
+            15
+          ]
+        },
+        "down": {
+          "texture": "#rings",
+          "uv": [
+            1,
+            1,
+            15,
+            15
+          ]
+        }
+      },
+      "rotation": {
+        "origin": [
+          7.275,
+          7.206,
+          1.742
+        ],
+        "x": -58.8777,
+        "y": 7.3432,
+        "z": -149.985
+      }
+    },
+    {
+      "from": [
+        -0.78,
+        7.44,
+        6.85
+      ],
+      "to": [
+        17.22,
+        24.44,
+        7.27
+      ],
+      "faces": {
+        "north": {
+          "texture": "#spray",
+          "uv": [
+            16,
+            0,
+            0,
+            16
+          ]
+        },
+        "south": {
+          "texture": "#spray",
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ]
+        }
+      },
+      "rotation": {
+        "origin": [
+          8.22,
+          7.44,
+          7.06
+        ],
+        "x": -121.15,
+        "y": 201.65
+      }
+    },
+    {
+      "from": [
+        -0.215,
+        7.32,
+        6.85
+      ],
+      "to": [
+        16.785,
+        23.32,
+        7.27
+      ],
+      "faces": {
+        "north": {
+          "texture": "#fringe",
+          "uv": [
+            16,
+            0,
+            0,
+            16
+          ]
+        },
+        "south": {
+          "texture": "#fringe",
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ]
+        }
+      },
+      "rotation": {
+        "origin": [
+          8.285,
+          7.32,
+          7.06
+        ],
+        "x": 40.85,
+        "y": 257.65
+      }
+    },
+    {
+      "from": [
+        1.35,
+        7.2,
+        6.85
+      ],
+      "to": [
+        15.35,
+        22.2,
+        7.27
+      ],
+      "faces": {
+        "north": {
+          "texture": "#spray",
+          "uv": [
+            16,
+            0,
+            0,
+            16
+          ]
+        },
+        "south": {
+          "texture": "#spray",
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ]
+        }
+      },
+      "rotation": {
+        "origin": [
+          8.35,
+          7.2,
+          7.06
+        ],
+        "x": -37.15,
+        "y": 130.65
+      }
+    }
+  ],
+  "ambientocclusion": false
+}

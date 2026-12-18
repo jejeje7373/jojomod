@@ -1,0 +1,114 @@
+{
+ "format_version": "1.12.0",
+ "minecraft:geometry": [
+  {
+   "description": {
+    "identifier": "geometry.blockclover.bandit_icicle_rise.rime",
+    "texture_width": 84,
+    "texture_height": 84,
+    "visible_bounds_width": 2,
+    "visible_bounds_height": 2,
+    "visible_bounds_offset": [
+     0,
+     0.5,
+     0
+    ]
+   },
+   "bones": [
+    {
+     "name": "rime",
+     "pivot": [
+      0,
+      0,
+      0
+     ]
+    },
+    {
+     "name": "p0",
+     "parent": "rime",
+     "pivot": [
+      0,
+      0,
+      -48
+     ],
+     "cubes": [
+      {
+       "origin": [
+        -16,
+        -0.5,
+        -88
+       ],
+       "size": [
+        32,
+        1,
+        80
+       ],
+       "uv": {
+        "up": {
+         "uv": [
+          0,
+          0
+         ],
+         "uv_size": [
+          32,
+          80
+         ]
+        },
+        "down": {
+         "uv": [
+          32,
+          0
+         ],
+         "uv_size": [
+          32,
+          80
+         ]
+        },
+        "west": {
+         "uv": [
+          0,
+          80
+         ],
+         "uv_size": [
+          80,
+          1
+         ]
+        },
+        "east": {
+         "uv": [
+          0,
+          81
+         ],
+         "uv_size": [
+          80,
+          1
+         ]
+        },
+        "north": {
+         "uv": [
+          0,
+          82
+         ],
+         "uv_size": [
+          32,
+          1
+         ]
+        },
+        "south": {
+         "uv": [
+          32,
+          82
+         ],
+         "uv_size": [
+          32,
+          1
+         ]
+        }
+       }
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

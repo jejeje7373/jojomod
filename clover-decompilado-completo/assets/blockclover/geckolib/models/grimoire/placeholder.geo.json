@@ -1,0 +1,272 @@
+{
+  "format_version": "1.12.0",
+  "minecraft:geometry": [
+    {
+      "description": {
+        "identifier": "geometry.placeholder_grimoire",
+        "texture_width": 32,
+        "texture_height": 32,
+        "visible_bounds_width": 2,
+        "visible_bounds_height": 2,
+        "visible_bounds_offset": [
+          0,
+          0.5,
+          0
+        ]
+      },
+      "bones": [
+        {
+          "name": "grimoire",
+          "pivot": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "name": "cover_back",
+          "parent": "grimoire",
+          "pivot": [
+            0,
+            0,
+            0
+          ],
+          "cubes": [
+            {
+              "origin": [
+                0,
+                -3.5,
+                0.5
+              ],
+              "size": [
+                5.5,
+                7,
+                0.25
+              ],
+              "uv": [
+                0,
+                8
+              ]
+            }
+          ]
+        },
+        {
+          "name": "spine",
+          "parent": "grimoire",
+          "pivot": [
+            0,
+            0,
+            0
+          ],
+          "cubes": [
+            {
+              "origin": [
+                -0.3125,
+                -3.5,
+                -0.75
+              ],
+              "size": [
+                0.25,
+                7,
+                1.5
+              ],
+              "uv": [
+                24,
+                0
+              ]
+            }
+          ]
+        },
+        {
+          "name": "pages",
+          "parent": "grimoire",
+          "pivot": [
+            0,
+            0,
+            0
+          ],
+          "cubes": [
+            {
+              "origin": [
+                0,
+                -3.25,
+                0
+              ],
+              "size": [
+                5.25,
+                6.5,
+                0.5
+              ],
+              "uv": [
+                12,
+                0
+              ]
+            }
+          ]
+        },
+        {
+          "name": "cover_front",
+          "parent": "grimoire",
+          "pivot": [
+            0,
+            0,
+            0
+          ],
+          "cubes": [
+            {
+              "origin": [
+                0,
+                -3.5,
+                -0.75
+              ],
+              "size": [
+                5.5,
+                7,
+                0.25
+              ],
+              "uv": [
+                0,
+                0
+              ]
+            }
+          ]
+        },
+        {
+          "name": "pages_front",
+          "parent": "cover_front",
+          "pivot": [
+            0,
+            0,
+            0
+          ],
+          "cubes": [
+            {
+              "origin": [
+                0,
+                -3.25,
+                -0.5
+              ],
+              "size": [
+                5.25,
+                6.5,
+                0.5
+              ],
+              "uv": [
+                12,
+                8
+              ]
+            }
+          ]
+        },
+        {
+          "name": "emblem",
+          "parent": "cover_front",
+          "pivot": [
+            0,
+            0,
+            0
+          ],
+          "cubes": [
+            {
+              "origin": [
+                2,
+                0.25,
+                -0.875
+              ],
+              "size": [
+                1.5,
+                1.5,
+                0.125
+              ],
+              "uv": [
+                24,
+                9
+              ]
+            }
+          ]
+        },
+        {
+          "name": "page_flip_1",
+          "parent": "grimoire",
+          "pivot": [
+            0,
+            0,
+            -0.18
+          ],
+          "cubes": [
+            {
+              "origin": [
+                0,
+                -3.25,
+                -0.18
+              ],
+              "size": [
+                5.25,
+                6.5,
+                0
+              ],
+              "uv": [
+                0,
+                16
+              ]
+            }
+          ]
+        },
+        {
+          "name": "page_flip_2",
+          "parent": "grimoire",
+          "pivot": [
+            0,
+            0,
+            -0.12
+          ],
+          "cubes": [
+            {
+              "origin": [
+                0,
+                -3.25,
+                -0.12
+              ],
+              "size": [
+                5.25,
+                6.5,
+                0
+              ],
+              "uv": [
+                0,
+                16
+              ]
+            }
+          ]
+        },
+        {
+          "name": "page_flip_3",
+          "parent": "grimoire",
+          "pivot": [
+            0,
+            0,
+            -0.06
+          ],
+          "cubes": [
+            {
+              "origin": [
+                0,
+                -3.25,
+                -0.06
+              ],
+              "size": [
+                5.25,
+                6.5,
+                0
+              ],
+              "uv": [
+                0,
+                16
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

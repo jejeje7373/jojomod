@@ -1,0 +1,42 @@
+{
+  "parent": "minecraft:block/block",
+  "textures": {
+    "particle": "minecraft:block/yellow_stained_glass",
+    "sheet_glass": "blockclover:block/dawn_stair_window"
+  },
+  "elements": [
+    {
+      "from": [
+        -16,
+        -16,
+        1
+      ],
+      "to": [
+        32,
+        16,
+        1.8
+      ],
+      "light_emission": 14,
+      "faces": {
+        "north": {
+          "texture": "#sheet_glass",
+          "uv": [
+            6.4,
+            0,
+            9.600000000000001,
+            2.2857142857142856
+          ]
+        },
+        "south": {
+          "texture": "#sheet_glass",
+          "uv": [
+            9.600000000000001,
+            0,
+            6.4,
+            2.2857142857142856
+          ]
+        }
+      }
+    }
+  ]
+}

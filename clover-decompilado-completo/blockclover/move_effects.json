@@ -1,0 +1,188 @@
+{
+  "_about": "The status effects each grimoire move applies, for the E menu's GRIMOIRE pages (docs/design/GRIMOIRE_UNLOCK_SCREENS.md, 'Status effects'). marks: the enemy-bar mark, as its atlas row (textures/gui/<atlas>_status.png, written by tools/gui-lab/export_<atlas>_status.mjs) and the lab's paintMark state. moves: per move, the mark, its line (lang blockclover.screen.stats.effect.line.<line>, name blockclover.screen.stats.effect.name.<mark>) and the line's numbers read from data/blockclover/combat/<file>.json at <path>, formatted s (ticks as seconds), pct (fraction as a percent) or n (as is).",
+  "marks": {
+    "fracture": {"atlas": "asta", "row": 0, "lab": {"id": "asta_fracture", "stacks": 1}},
+    "strain": {"atlas": "asta", "row": 3, "lab": {"id": "asta_strain"}},
+    "frost": {"atlas": "heath", "row": 0, "lab": {"id": "heath_rime", "stacks": 1}},
+    "frozen": {"atlas": "heath", "row": 3, "lab": {"id": "heath_frozen"}},
+    "thaw": {"atlas": "heath", "row": 4, "lab": {"id": "heath_thaw"}},
+    "funeral": {"atlas": "heath", "row": 6, "lab": {"id": "heath_funeral", "charge": 0.25}},
+    "stunned": {"atlas": "heath", "row": 8, "lab": {"id": "stunned"}},
+    "exposure": {"atlas": "lotus", "row": 1, "lab": {"id": "smoke_exposure", "stacks": 1}},
+    "wall_slow": {"atlas": "lotus", "row": 4, "lab": {"id": "smoke_rim_slow"}},
+    "cross_bound": {"atlas": "lotus", "row": 5, "lab": {"id": "smoke_cross_bound"}},
+    "cross_immune": {"atlas": "lotus", "row": 6, "lab": {"id": "smoke_cross_immune"}},
+    "concealed": {"atlas": "lotus", "row": 7, "lab": {"id": "smoke_concealed"}},
+    "smoke_revealed": {"atlas": "lotus", "row": 8, "lab": {"id": "smoke_revealed"}},
+    "healing": {"atlas": "mimosa", "row": 0, "lab": {"id": "healing"}},
+    "regen": {"atlas": "mimosa", "row": 1, "lab": {"id": "regen"}},
+    "shielded": {"atlas": "mimosa", "row": 2, "lab": {"id": "shielded"}},
+    "robe": {"atlas": "mimosa", "row": 3, "lab": {"id": "robe"}},
+    "bound": {"atlas": "mimosa", "row": 5, "lab": {"id": "bound"}},
+    "weakened": {"atlas": "mimosa", "row": 6, "lab": {"id": "weakened"}},
+    "marked": {"atlas": "mimosa", "row": 7, "lab": {"id": "marked"}},
+    "revealed": {"atlas": "mimosa", "row": 8, "lab": {"id": "revealed"}},
+    "plant_slow": {"atlas": "mimosa", "row": 10, "lab": {"id": "slow", "stacks": 1}},
+    "water_shield": {"atlas": "noelle", "row": 0, "lab": {"id": "water_shield"}},
+    "soaked": {"atlas": "noelle", "row": 1, "lab": {"id": "soaked"}},
+    "drowning": {"atlas": "noelle", "row": 2, "lab": {"id": "drowning"}},
+    "drown_immune": {"atlas": "noelle", "row": 3, "lab": {"id": "drown_immune"}},
+    "water_slow": {"atlas": "noelle", "row": 4, "lab": {"id": "slow", "stacks": 2}},
+    "venom": {"atlas": "sekke", "row": 0, "lab": {"id": "sekke_venom", "stacks": 1}},
+    "ward": {"atlas": "sekke", "row": 2, "lab": {"id": "sekke_ward"}},
+    "facets": {"atlas": "mars", "row": 0, "lab": {"id": "mars_facets", "stacks": 1}},
+    "guard": {"atlas": "mars", "row": 3, "lab": {"id": "nemean_guard"}},
+    "boots": {"atlas": "luck", "row": 0, "lab": {"id": "luck_boots"}},
+    "gloves": {"atlas": "luck", "row": 1, "lab": {"id": "luck_gloves"}},
+    "static": {"atlas": "luck", "row": 2, "lab": {"id": "luck_static", "stacks": 1}},
+    "flicker": {"atlas": "luck", "row": 5, "lab": {"id": "luck_flicker"}},
+    "shocked": {"atlas": "luck", "row": 6, "lab": {"id": "luck_shocked"}},
+    "chain_bound": {"atlas": "revchi", "row": 0, "lab": {"id": "revchi_bound"}},
+    "chain_immune": {"atlas": "revchi", "row": 1, "lab": {"id": "revchi_bound_immune"}},
+    "seal": {"atlas": "revchi", "row": 2, "lab": {"id": "revchi_mana_seal"}},
+    "rend": {"atlas": "revchi", "row": 3, "lab": {"id": "revchi_rend", "stacks": 1}},
+    "read": {"atlas": "revchi", "row": 6, "lab": {"id": "revchi_mana_read"}},
+    "burn": {"atlas": "magna", "row": 0, "lab": {"id": "burn", "stacks": 1}},
+    "scorched": {"atlas": "magna", "row": 1, "lab": {"id": "scorched"}},
+    "magna_slow": {"atlas": "magna", "row": 2, "lab": {"id": "slow", "stacks": 1}},
+    "caged": {"atlas": "magna", "row": 3, "lab": {"id": "caged"}}
+  },
+  "moves": {
+    "asta_demon_slayer_sword": [
+      {"mark": "fracture", "line": "fracture_sword", "args": [["asta_demon_slayer_kit", "fracture.cap", "n"], ["asta_demon_slayer_kit", "fracture.durationTicks", "s"]]},
+      {"mark": "strain", "line": "strain", "args": [["asta_demon_slayer_kit", "passive.enterHealth", "pct"], ["asta_demon_slayer_kit", "passive.damageBonus", "pct"]]}
+    ],
+    "asta_demon_slayer_flank_lunge": [
+      {"mark": "fracture", "line": "fracture_flank", "args": [["asta_demon_slayer_kit", "fracture.flankWindowTicks", "s"]]}
+    ],
+    "asta_demon_slayer_leap_slam": [
+      {"mark": "fracture", "line": "fracture_slam", "args": [["asta_demon_slayer_kit", "fracture.slamBonusPerMark", "pct"]]}
+    ],
+    "heath_heavenly_ice_fang": [
+      {"mark": "frost", "line": "frost", "args": [["heath_kit", "moves.fang.stacks", "n"], ["heath_kit", "rime.slow", "pct"], ["heath_kit", "rime.max", "n"], ["heath_kit", "rime.ticks", "s"]]}
+    ],
+    "heath_ground_freeze": [
+      {"mark": "frost", "line": "frost", "args": [["heath_kit", "moves.freeze.stacks", "n"], ["heath_kit", "rime.slow", "pct"], ["heath_kit", "rime.max", "n"], ["heath_kit", "rime.ticks", "s"]]},
+      {"mark": "frozen", "line": "frozen", "args": [["heath_kit", "freeze.ticks", "s"]]},
+      {"mark": "thaw", "line": "thaw", "args": [["heath_kit", "freeze.immune", "s"]]}
+    ],
+    "heath_cage_of_infinite_hail": [
+      {"mark": "frost", "line": "frost_hail", "args": [["heath_kit", "rime.slow", "pct"], ["heath_kit", "rime.max", "n"], ["heath_kit", "rime.ticks", "s"]]}
+    ],
+    "heath_ice_funeral": [
+      {"mark": "funeral", "line": "funeral", "args": [["heath_contacts", "counter.max", "n"]]},
+      {"mark": "stunned", "line": "funeral_stun", "args": [["heath_contacts", "counter.threshold", "n"], ["heath_contacts", "counter.stunTicks", "s"]]}
+    ],
+    "heath_ice_block": [
+      {"mark": "frozen", "line": "shatter", "args": [["heath_kit", "moves.block.shatter", "n"]]}
+    ],
+    "lotus_smoke_garden": [
+      {"mark": "exposure", "line": "exposure", "args": [["lotus_kit", "exposure.every", "s"], ["lotus_kit", "exposure.max", "n"], ["lotus_kit", "exposure.weaken", "pct"]]}
+    ],
+    "lotus_smoke_binding_cross_prison": [
+      {"mark": "cross_bound", "line": "cross_bound", "args": [["lotus_kit", "moves.cross.bindTicks", "s"]]},
+      {"mark": "cross_immune", "line": "bind_immune", "args": [["lotus_kit", "moves.cross.immunity", "s"]]}
+    ],
+    "lotus_degenerate_kings_smoke_prison": [
+      {"mark": "exposure", "line": "exposure", "args": [["lotus_kit", "exposure.every", "s"], ["lotus_kit", "exposure.max", "n"], ["lotus_kit", "exposure.weaken", "pct"]]},
+      {"mark": "wall_slow", "line": "wall_slow", "args": [["lotus_kit", "moves.dome.slow", "pct"], ["lotus_kit", "moves.dome.slowTicks", "s"]]}
+    ],
+    "lotus_hermits_thick_smoke": [
+      {"mark": "concealed", "line": "concealed", "args": [["lotus_kit", "moves.hermit.allies", "n"]]},
+      {"mark": "smoke_revealed", "line": "smoke_revealed", "args": [["lotus_kit", "moves.hermit.revealedTicks", "s"]]}
+    ],
+    "mimosa_flower_of_truth": [
+      {"mark": "bound", "line": "bound", "args": [["mimosa_kit", "moves.truth.bindTicks", "s"]]},
+      {"mark": "weakened", "line": "weakened", "args": [["mimosa_kit", "moves.truth.weaken", "pct"], ["mimosa_kit", "moves.truth.weakenTicks", "s"]]},
+      {"mark": "plant_slow", "line": "truth_slow", "args": [["mimosa_kit", "moves.truth.slow", "pct"], ["mimosa_kit", "moves.truth.slowTicks", "s"]]}
+    ],
+    "mimosa_healing_flower_touch": [
+      {"mark": "healing", "line": "healing", "args": [["mimosa_kit", "moves.touch.rate", "pct"], ["mimosa_kit", "moves.touch.ticks", "s"]]}
+    ],
+    "mimosa_magic_flower_guidepost": [
+      {"mark": "marked", "line": "marked", "args": [["mimosa_kit", "moves.guidepost.markRange", "n"], ["mimosa_kit", "moves.guidepost.mark", "pct"], ["mimosa_kit", "moves.guidepost.markTicks", "s"]]},
+      {"mark": "revealed", "line": "revealed", "args": [["mimosa_kit", "moves.guidepost.outlineRange", "n"], ["mimosa_kit", "moves.guidepost.outlineTicks", "s"]]},
+      {"mark": "regen", "line": "regen", "args": [["mimosa_kit", "moves.guidepost.regenRange", "n"], ["mimosa_kit", "moves.guidepost.regen", "pct"]]}
+    ],
+    "mimosa_dream_healing_flower_basket": [
+      {"mark": "shielded", "line": "shielded", "args": [["mimosa_kit", "moves.basket.pool", "pct"]]}
+    ],
+    "mimosa_princess_healing_flower_robe": [
+      {"mark": "robe", "line": "robe", "args": [["mimosa_kit", "moves.robe.healBonus", "pct"], ["mimosa_kit", "moves.robe.rangeBonus", "pct"], ["mimosa_kit", "moves.robe.drain", "n"]]}
+    ],
+    "noelle_sea_dragons_waterball": [
+      {"mark": "soaked", "line": "soaked", "args": [["noelle_kit", "soak.ticks", "s"], ["noelle_kit", "soak.lightning", "pct"]]}
+    ],
+    "noelle_water_shield": [
+      {"mark": "water_shield", "line": "water_shield", "args": [["noelle_kit", "moves.shield.ally.pool", "pct"], ["noelle_kit", "moves.shield.ally.ticks", "s"]]},
+      {"mark": "drowning", "line": "drowning", "args": [["noelle_kit", "moves.shield.drown.damage", "n"], ["noelle_kit", "moves.shield.drown.every", "s"], ["noelle_kit", "moves.shield.drown.ticks", "s"]]},
+      {"mark": "drown_immune", "line": "drown_immune", "args": [["noelle_kit", "bind.immune", "s"]]}
+    ],
+    "noelle_sea_dragons_nest": [
+      {"mark": "soaked", "line": "nest_soaked", "args": [["noelle_kit", "soak.lightning", "pct"]]},
+      {"mark": "water_slow", "line": "wade", "args": [["noelle_kit", "moves.nest.wade", "pct"]]}
+    ],
+    "sekke_poison_lizard": [
+      {"mark": "venom", "line": "venom", "args": [["sekke_kit", "moves.lizard.venom.perSecondPerStack", "n"], ["sekke_kit", "moves.lizard.venom.maxStacks", "n"], ["sekke_kit", "moves.lizard.venom.ticks", "s"]]}
+    ],
+    "sekke_magnum_cannonball": [
+      {"mark": "ward", "line": "ward", "args": [["sekke_kit", "moves.cannon.ward.hitPoints", "n"]]}
+    ],
+    "mars_harpe": [
+      {"mark": "facets", "line": "facets", "args": [["mars_kit", "facets.cap", "n"], ["mars_kit", "facets.expire", "s"]]}
+    ],
+    "mars_nemean_armor": [
+      {"mark": "guard", "line": "guard", "args": [["mars_kit", "moves.armor.absorb", "pct"], ["mars_kit", "moves.armor.hp", "n"], ["mars_kit", "moves.armor.duration", "s"]]}
+    ],
+    "mars_laevateinn": [
+      {"mark": "facets", "line": "facet_chop", "args": [["mars_kit", "moves.sword.bonus", "n"]]}
+    ],
+    "mars_heavy_armored_titan": [
+      {"mark": "guard", "line": "titan", "args": [["mars_kit", "moves.titan.facets", "n"], ["mars_kit", "moves.titan.hp", "n"], ["mars_kit", "moves.titan.duration", "s"]]}
+    ],
+    "luck_thunder_god_boots": [
+      {"mark": "boots", "line": "boots", "args": [["luck_kit", "equipment.boots.speedBonus", "pct"], ["luck_kit", "equipment.boots.jumpBonus", "pct"], ["luck_kit", "equipment.boots.upkeepPerSec", "n"]]}
+    ],
+    "luck_thunder_god_gloves": [
+      {"mark": "gloves", "line": "gloves", "args": [["luck_kit", "equipment.gloves.meleeDamageBonus", "pct"], ["luck_kit", "equipment.gloves.upkeepPerSec", "n"]]}
+    ],
+    "luck_lightning_blitz": [
+      {"mark": "static", "line": "static", "args": [["luck_kit", "static.cap", "n"], ["luck_kit", "static.durationTicks", "s"]]},
+      {"mark": "shocked", "line": "shocked", "args": [["luck_kit", "shocked.regenPenalty", "pct"], ["luck_kit", "shocked.manaSap", "n"], ["luck_kit", "shocked.durationTicks", "s"]]}
+    ],
+    "luck_mana_sense_flicker": [
+      {"mark": "flicker", "line": "flicker", "args": [["luck_kit", "moves.flicker.windowTicks", "s"], ["luck_kit", "static.flickerGain", "n"]]}
+    ],
+    "luck_thunderclap_crumbling_orb": [
+      {"mark": "shocked", "line": "shocked", "args": [["luck_kit", "shocked.regenPenalty", "pct"], ["luck_kit", "shocked.manaSap", "n"], ["luck_kit", "shocked.durationTicks", "s"]]}
+    ],
+    "revchi_iron_chain_binding": [
+      {"mark": "chain_bound", "line": "chain_bound", "args": [["revchi_kit", "bind.ticks", "s"], ["revchi_kit", "bind.breakHp", "n"]]},
+      {"mark": "seal", "line": "seal", "args": [["revchi_kit", "seal.ticks", "s"]]},
+      {"mark": "chain_immune", "line": "chain_immune", "args": [["revchi_kit", "bind.immune", "s"]]},
+      {"mark": "read", "line": "read", "args": [["revchi_kit", "manaRead.ticks", "s"], ["revchi_kit", "manaRead.predationBonus", "n"]]}
+    ],
+    "revchi_pitless_viper": [
+      {"mark": "rend", "line": "rend", "args": [["revchi_kit", "rend.perSecondPerStack", "n"], ["revchi_kit", "rend.maxStacks", "n"], ["revchi_kit", "rend.ticks", "s"]]}
+    ],
+    "magna_exploding_fireball": [
+      {"mark": "burn", "line": "burn", "args": [["magna_kit", "burn.perSecond", "n"], ["magna_kit", "burn.maxStacks", "n"], ["magna_kit", "burn.ticks", "s"]]},
+      {"mark": "scorched", "line": "scorched", "args": [["magna_kit", "scorch.ticks", "s"]]}
+    ],
+    "magna_exploding_buckshot": [
+      {"mark": "burn", "line": "burn", "args": [["magna_kit", "burn.perSecond", "n"], ["magna_kit", "burn.maxStacks", "n"], ["magna_kit", "burn.ticks", "s"]]},
+      {"mark": "scorched", "line": "scorched", "args": [["magna_kit", "scorch.ticks", "s"]]}
+    ],
+    "magna_flame_rope_binding": [
+      {"mark": "burn", "line": "burn", "args": [["magna_kit", "burn.perSecond", "n"], ["magna_kit", "burn.maxStacks", "n"], ["magna_kit", "burn.ticks", "s"]]},
+      {"mark": "magna_slow", "line": "rope_slow", "args": [["magna_kit", "slow.amount", "pct"], ["magna_kit", "moves.rope.slowTicks", "s"]]}
+    ],
+    "magna_prison_kill_buckshot": [
+      {"mark": "caged", "line": "caged", "args": [["magna_kit", "moves.cage.ticks", "s"]]},
+      {"mark": "burn", "line": "burn", "args": [["magna_kit", "burn.perSecond", "n"], ["magna_kit", "burn.maxStacks", "n"], ["magna_kit", "burn.ticks", "s"]]}
+    ],
+    "magna_grand_slam": [
+      {"mark": "burn", "line": "burn_spend", "args": [["magna_kit", "moves.slam.hit.flare", "n"]]}
+    ]
+  }
+}

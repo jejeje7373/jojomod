@@ -1,0 +1,304 @@
+{
+ "format_version": "1.12.0",
+ "minecraft:geometry": [
+  {
+   "description": {
+    "identifier": "geometry.blockclover.tome_reversal.pulse",
+    "texture_width": 52,
+    "texture_height": 48,
+    "visible_bounds_width": 2,
+    "visible_bounds_height": 2,
+    "visible_bounds_offset": [
+     0,
+     0.5,
+     0
+    ]
+   },
+   "bones": [
+    {
+     "name": "pulse",
+     "pivot": [
+      0,
+      0,
+      0
+     ]
+    },
+    {
+     "name": "u0",
+     "parent": "pulse",
+     "pivot": [
+      0,
+      1,
+      -2
+     ],
+     "cubes": [
+      {
+       "origin": [
+        -15,
+        -6,
+        -3
+       ],
+       "size": [
+        30,
+        14,
+        2
+       ],
+       "uv": {
+        "west": {
+         "uv": [
+          0,
+          0
+         ],
+         "uv_size": [
+          2,
+          14
+         ]
+        },
+        "east": {
+         "uv": [
+          2,
+          0
+         ],
+         "uv_size": [
+          2,
+          14
+         ]
+        },
+        "north": {
+         "uv": [
+          4,
+          0
+         ],
+         "uv_size": [
+          30,
+          14
+         ]
+        },
+        "south": {
+         "uv": [
+          0,
+          14
+         ],
+         "uv_size": [
+          30,
+          14
+         ]
+        },
+        "up": {
+         "uv": [
+          0,
+          40
+         ],
+         "uv_size": [
+          30,
+          2
+         ]
+        },
+        "down": {
+         "uv": [
+          0,
+          42
+         ],
+         "uv_size": [
+          30,
+          2
+         ]
+        }
+       }
+      }
+     ]
+    },
+    {
+     "name": "u1",
+     "parent": "pulse",
+     "pivot": [
+      18,
+      1,
+      1.5
+     ],
+     "cubes": [
+      {
+       "origin": [
+        10,
+        -5,
+        0.5
+       ],
+       "size": [
+        16,
+        12,
+        2
+       ],
+       "uv": {
+        "west": {
+         "uv": [
+          30,
+          14
+         ],
+         "uv_size": [
+          2,
+          12
+         ]
+        },
+        "east": {
+         "uv": [
+          32,
+          14
+         ],
+         "uv_size": [
+          2,
+          12
+         ]
+        },
+        "north": {
+         "uv": [
+          34,
+          14
+         ],
+         "uv_size": [
+          16,
+          12
+         ]
+        },
+        "south": {
+         "uv": [
+          0,
+          28
+         ],
+         "uv_size": [
+          16,
+          12
+         ]
+        },
+        "up": {
+         "uv": [
+          30,
+          42
+         ],
+         "uv_size": [
+          16,
+          2
+         ]
+        },
+        "down": {
+         "uv": [
+          0,
+          44
+         ],
+         "uv_size": [
+          16,
+          2
+         ]
+        }
+       },
+       "pivot": [
+        18,
+        1,
+        1.5
+       ],
+       "rotation": [
+        0,
+        -28,
+        0
+       ]
+      }
+     ]
+    },
+    {
+     "name": "u2",
+     "parent": "pulse",
+     "pivot": [
+      -18,
+      1,
+      1.5
+     ],
+     "cubes": [
+      {
+       "origin": [
+        -26,
+        -5,
+        0.5
+       ],
+       "size": [
+        16,
+        12,
+        2
+       ],
+       "uv": {
+        "west": {
+         "uv": [
+          16,
+          28
+         ],
+         "uv_size": [
+          2,
+          12
+         ]
+        },
+        "east": {
+         "uv": [
+          18,
+          28
+         ],
+         "uv_size": [
+          2,
+          12
+         ]
+        },
+        "north": {
+         "uv": [
+          20,
+          28
+         ],
+         "uv_size": [
+          16,
+          12
+         ]
+        },
+        "south": {
+         "uv": [
+          36,
+          28
+         ],
+         "uv_size": [
+          16,
+          12
+         ]
+        },
+        "up": {
+         "uv": [
+          16,
+          44
+         ],
+         "uv_size": [
+          16,
+          2
+         ]
+        },
+        "down": {
+         "uv": [
+          32,
+          44
+         ],
+         "uv_size": [
+          16,
+          2
+         ]
+        }
+       },
+       "pivot": [
+        -18,
+        1,
+        1.5
+       ],
+       "rotation": [
+        0,
+        28,
+        0
+       ]
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

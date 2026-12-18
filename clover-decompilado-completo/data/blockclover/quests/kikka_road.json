@@ -1,0 +1,6736 @@
+{
+ "quests": [
+  {
+   "id": "journey/forest_kin",
+   "kind": "main",
+   "month": "september",
+   "title": "blockclover.road.q.forest_kin.title",
+   "summary": "blockclover.road.q.forest_kin.summary",
+   "prereq": [
+    "prelude/sep_sendoff"
+   ],
+   "suggestedLevel": 9,
+   "minLevel": 8,
+   "roadFlag": "journey.forest_kin.done",
+   "steps": [
+    {
+     "id": "entry",
+     "type": "reach",
+     "minutes": 0,
+     "place": "road_forest_ambush",
+     "text": "blockclover.road.q.forest_kin.entry",
+     "waypoint": {
+      "place": "road_forest_ambush"
+     },
+     "guidePath": [
+      [
+       766,
+       77,
+       86
+      ],
+      [
+       783,
+       77,
+       85.4
+      ],
+      [
+       789.9,
+       77,
+       85.7
+      ],
+      [
+       797.5,
+       77,
+       87
+      ],
+      [
+       820,
+       78,
+       94
+      ],
+      [
+       837.7,
+       80,
+       102.5
+      ],
+      [
+       847,
+       81,
+       105
+      ]
+     ]
+    },
+    {
+     "id": "ambush",
+     "type": "road_fight",
+     "minutes": 0,
+     "place": "road_forest_ambush",
+     "text": "blockclover.road.q.forest_kin.ambush",
+     "waypoint": {
+      "place": "road_forest_ambush"
+     },
+     "count": 2,
+     "roster": [
+      {
+       "kit": "road_wolf",
+       "role": "",
+       "offset": 0,
+       "min": 9,
+       "max": 10,
+       "x": 851.4,
+       "z": 107.4,
+       "y": 81.5
+      },
+      {
+       "kit": "road_wolf",
+       "role": "",
+       "offset": 0,
+       "min": 9,
+       "max": 10,
+       "x": 842.2,
+       "z": 107.6,
+       "y": 81
+      }
+     ]
+    },
+    {
+     "id": "deeper",
+     "type": "reach",
+     "minutes": 0,
+     "place": "road_forest_meeting",
+     "text": "blockclover.road.q.forest_kin.deeper",
+     "waypoint": {
+      "place": "road_forest_meeting"
+     },
+     "guidePath": [
+      [
+       847,
+       81,
+       105
+      ],
+      [
+       856.4,
+       82,
+       105.1
+      ],
+      [
+       868.2,
+       83,
+       103
+      ],
+      [
+       876.1,
+       84,
+       100
+      ],
+      [
+       887,
+       85,
+       93.3
+      ],
+      [
+       899,
+       86,
+       82.9
+      ],
+      [
+       910.2,
+       86,
+       70.6
+      ],
+      [
+       915.7,
+       86,
+       62.5
+      ],
+      [
+       930.4,
+       84,
+       37.4
+      ],
+      [
+       938.9,
+       83,
+       26.9
+      ],
+      [
+       946.4,
+       82,
+       20.6
+      ],
+      [
+       965.4,
+       82,
+       8.2
+      ],
+      [
+       1001,
+       83,
+       -18
+      ]
+     ]
+    },
+    {
+     "id": "meeting",
+     "type": "road_scene",
+     "minutes": 0,
+     "place": "road_forest_meeting",
+     "text": "blockclover.road.q.forest_kin.meeting",
+     "waypoint": {
+      "place": "road_forest_meeting"
+     },
+     "ticks": 260,
+     "thoughtAt": 54,
+     "turnAt": 204,
+     "line": "blockclover.road.scene.meeting",
+     "lineSpeaker": "blockclover.road.scene.meeting.speaker"
+    },
+    {
+     "id": "escort",
+     "type": "road_escort",
+     "minutes": 0,
+     "place": "road_forest_boar",
+     "text": "blockclover.road.q.forest_kin.escort",
+     "waypoint": {
+      "place": "road_forest_boar"
+     },
+     "route": [
+      [
+       1001,
+       83,
+       -18
+      ],
+      [
+       1023,
+       89,
+       -10
+      ],
+      [
+       1047,
+       94,
+       -7
+      ],
+      [
+       1058,
+       93,
+       -6
+      ],
+      [
+       1064,
+       93,
+       -3
+      ],
+      [
+       1072,
+       93,
+       2
+      ]
+     ],
+     "pauses": [
+      {
+       "node": 1,
+       "seconds": 1.1,
+       "line": "blockclover.road.guide.pause.1"
+      },
+      {
+       "node": 3,
+       "seconds": 1.1,
+       "line": "blockclover.road.guide.pause.3"
+      }
+     ]
+    },
+    {
+     "id": "boar",
+     "type": "road_fight",
+     "minutes": 0,
+     "place": "road_forest_boar",
+     "text": "blockclover.road.q.forest_kin.boar",
+     "waypoint": {
+      "place": "road_forest_boar"
+     },
+     "count": 3,
+     "roster": [
+      {
+       "kit": "road_boar",
+       "role": "",
+       "offset": 1,
+       "min": 10,
+       "max": 11,
+       "x": 1072.8,
+       "z": 10,
+       "y": 93
+      },
+      {
+       "kit": "road_boar",
+       "role": "",
+       "offset": 1,
+       "min": 10,
+       "max": 11,
+       "x": 1065.9,
+       "z": 6.2,
+       "y": 93
+      },
+      {
+       "kit": "road_boar",
+       "role": "",
+       "offset": 1,
+       "min": 10,
+       "max": 11,
+       "x": 1077.9,
+       "z": 6.9,
+       "y": 93
+      }
+     ]
+    },
+    {
+     "id": "search",
+     "type": "road_action",
+     "minutes": 0,
+     "place": "road_forest_pup",
+     "text": "blockclover.road.q.forest_kin.search",
+     "waypoint": {
+      "place": "road_forest_pup"
+     },
+     "count": 1
+    },
+    {
+     "id": "reunion",
+     "type": "road_action",
+     "minutes": 0,
+     "place": "road_forest_parent",
+     "text": "blockclover.road.q.forest_kin.reunion",
+     "waypoint": {
+      "place": "road_forest_parent"
+     },
+     "count": 1
+    },
+    {
+     "id": "return",
+     "type": "reach",
+     "minutes": 0,
+     "place": "road_forest_rejoin",
+     "text": "blockclover.road.q.forest_kin.return",
+     "waypoint": {
+      "place": "road_forest_rejoin"
+     },
+     "guidePath": [
+      [
+       1081,
+       92,
+       0
+      ],
+      [
+       1086,
+       92,
+       -1
+      ],
+      [
+       1096,
+       92,
+       -11
+      ],
+      [
+       1124,
+       89,
+       -23
+      ]
+     ]
+    },
+    {
+     "id": "exit",
+     "type": "reach",
+     "minutes": 0,
+     "place": "road_forest_exit",
+     "text": "blockclover.road.q.forest_kin.exit",
+     "waypoint": {
+      "place": "road_forest_exit"
+     },
+     "respawnPlace": "road_forest_exit",
+     "guidePath": [
+      [
+       1124,
+       89,
+       -23
+      ],
+      [
+       1150,
+       89,
+       -12
+      ]
+     ],
+     "pay": true
+    }
+   ],
+   "reward": {
+    "enemies": 7.5
+   },
+   "roadDay": 0,
+   "roadKillXp": true
+  },
+  {
+   "id": "journey/washout_cart",
+   "kind": "main",
+   "month": "september",
+   "title": "blockclover.road.q.washout_cart.title",
+   "summary": "blockclover.road.q.washout_cart.summary",
+   "prereq": [
+    "journey/forest_kin"
+   ],
+   "suggestedLevel": 9,
+   "minLevel": 8,
+   "roadFlag": "journey.washout_cart.done",
+   "steps": [
+    {
+     "id": "approach",
+     "type": "reach",
+     "minutes": 0,
+     "place": "road_washout_lip",
+     "text": "blockclover.road.q.washout_cart.approach",
+     "waypoint": {
+      "place": "road_washout_lip"
+     },
+     "guidePath": [
+      [
+       1150,
+       89,
+       -12
+      ],
+      [
+       1154.4,
+       89,
+       -10.8
+      ],
+      [
+       1158.6,
+       89,
+       -9.7
+      ],
+      [
+       1162.9,
+       89,
+       -8.5
+      ],
+      [
+       1166.8,
+       89,
+       -7.5
+      ],
+      [
+       1172.6,
+       89,
+       -6
+      ],
+      [
+       1176.5,
+       88,
+       -5
+      ],
+      [
+       1182,
+       88,
+       -4
+      ],
+      [
+       1186.6,
+       88,
+       -3.7
+      ],
+      [
+       1191.1,
+       87,
+       -3.8
+      ],
+      [
+       1195,
+       87,
+       -4
+      ]
+     ],
+     "line": "blockclover.road.q.washout_cart.line.approach",
+     "lineSpeaker": "blockclover.road.q.washout_cart.speaker.approach"
+    },
+    {
+     "id": "elder",
+     "type": "talk",
+     "minutes": 0,
+     "place": "road_washout_talk",
+     "text": "blockclover.road.q.washout_cart.elder",
+     "waypoint": {
+      "npc": "road_carter"
+     },
+     "guidePath": [
+      [
+       1195,
+       87,
+       -4
+      ],
+      [
+       1188.9,
+       88,
+       -3.7
+      ],
+      [
+       1187,
+       88,
+       -6
+      ]
+     ],
+     "npc": "road_carter",
+     "dialogue": "road_washout_elder"
+    },
+    {
+     "id": "detour",
+     "type": "reach",
+     "minutes": 0,
+     "place": "road_washout_clearing",
+     "text": "blockclover.road.q.washout_cart.detour",
+     "waypoint": {
+      "place": "road_washout_clearing"
+     },
+     "guidePath": [
+      [
+       1187,
+       88,
+       -6
+      ],
+      [
+       1182,
+       88,
+       -4
+      ],
+      [
+       1176.5,
+       88,
+       -5
+      ],
+      [
+       1172.6,
+       89,
+       -6
+      ],
+      [
+       1168.7,
+       89,
+       -7
+      ],
+      [
+       1162.9,
+       89,
+       -8.5
+      ],
+      [
+       1158.6,
+       89,
+       -9.7
+      ],
+      [
+       1154.4,
+       89,
+       -10.8
+      ],
+      [
+       1150,
+       89,
+       -12
+      ],
+      [
+       1153.6,
+       89,
+       -14.2
+      ],
+      [
+       1158.4,
+       88,
+       -17.8
+      ],
+      [
+       1161,
+       88,
+       -21
+      ],
+      [
+       1162.6,
+       88,
+       -25.8
+      ],
+      [
+       1163.5,
+       88,
+       -31.7
+      ],
+      [
+       1164.2,
+       88,
+       -35.7
+      ],
+      [
+       1166,
+       88,
+       -41
+      ],
+      [
+       1169.3,
+       88,
+       -46
+      ],
+      [
+       1172.1,
+       89,
+       -49.1
+      ],
+      [
+       1176.3,
+       89,
+       -53
+      ],
+      [
+       1180.8,
+       89,
+       -56
+      ],
+      [
+       1186.3,
+       89,
+       -57.5
+      ],
+      [
+       1191,
+       89,
+       -58
+      ],
+      [
+       1195.3,
+       89,
+       -58.2
+      ],
+      [
+       1202,
+       89,
+       -59
+      ],
+      [
+       1207,
+       89,
+       -60
+      ],
+      [
+       1210,
+       89,
+       -58
+      ]
+     ]
+    },
+    {
+     "id": "clearing",
+     "type": "road_fight",
+     "minutes": 0,
+     "place": "road_washout_clearing",
+     "text": "blockclover.road.q.washout_cart.clearing",
+     "waypoint": {
+      "place": "road_washout_clearing"
+     },
+     "count": 4,
+     "roster": [
+      {
+       "kit": "road_bandit",
+       "role": "front",
+       "offset": 0,
+       "min": 9,
+       "max": 10,
+       "x": 1207,
+       "z": -62,
+       "y": 89
+      },
+      {
+       "kit": "road_bandit",
+       "role": "flank",
+       "offset": 0,
+       "min": 9,
+       "max": 10,
+       "x": 1214,
+       "z": -61,
+       "y": 89
+      },
+      {
+       "kit": "road_bandit",
+       "role": "caster",
+       "offset": 0,
+       "min": 9,
+       "max": 10,
+       "x": 1206,
+       "z": -55,
+       "y": 89
+      },
+      {
+       "kit": "road_bandit",
+       "role": "skirmisher",
+       "offset": 0,
+       "min": 9,
+       "max": 10,
+       "x": 1214,
+       "z": -54,
+       "y": 89
+      }
+     ],
+     "roadCargo": true
+    },
+    {
+     "id": "return",
+     "type": "reach",
+     "minutes": 0,
+     "place": "road_washout_talk",
+     "text": "blockclover.road.q.washout_cart.return",
+     "waypoint": {
+      "place": "road_washout_talk"
+     },
+     "guidePath": [
+      [
+       1210,
+       89,
+       -58
+      ],
+      [
+       1202,
+       89,
+       -59
+      ],
+      [
+       1198,
+       89,
+       -58
+      ],
+      [
+       1193.3,
+       89,
+       -58.2
+      ],
+      [
+       1188,
+       89,
+       -57.7
+      ],
+      [
+       1182.6,
+       89,
+       -56.7
+      ],
+      [
+       1177.7,
+       89,
+       -54.1
+      ],
+      [
+       1173.5,
+       89,
+       -50.5
+      ],
+      [
+       1170.7,
+       88,
+       -47.6
+      ],
+      [
+       1168.1,
+       88,
+       -44.4
+      ],
+      [
+       1165.3,
+       88,
+       -39.4
+      ],
+      [
+       1163.8,
+       88,
+       -33.7
+      ],
+      [
+       1163.2,
+       88,
+       -29.7
+      ],
+      [
+       1162.2,
+       88,
+       -24
+      ],
+      [
+       1159.8,
+       88,
+       -19.3
+      ],
+      [
+       1156.8,
+       88,
+       -16.4
+      ],
+      [
+       1152.1,
+       89,
+       -13.4
+      ],
+      [
+       1156.4,
+       89,
+       -10.2
+      ],
+      [
+       1160.8,
+       89,
+       -9.1
+      ],
+      [
+       1165,
+       89,
+       -8
+      ],
+      [
+       1170.6,
+       89,
+       -6.5
+      ],
+      [
+       1174.5,
+       89,
+       -5.5
+      ],
+      [
+       1178.4,
+       88,
+       -4.6
+      ],
+      [
+       1184.3,
+       88,
+       -3.8
+      ],
+      [
+       1187,
+       88,
+       -6
+      ]
+     ]
+    },
+    {
+     "id": "handover",
+     "type": "talk",
+     "minutes": 0,
+     "place": "road_washout_talk",
+     "text": "blockclover.road.q.washout_cart.handover",
+     "waypoint": {
+      "npc": "road_carter"
+     },
+     "npc": "road_carter",
+     "dialogue": "road_washout_handover",
+     "pay": true
+    }
+   ],
+   "reward": {
+    "enemies": 9
+   },
+   "roadPay": "washout",
+   "roadDay": 0,
+   "roadKillXp": true
+  },
+  {
+   "id": "journey/copperwood_watermill",
+   "kind": "main",
+   "month": "september",
+   "title": "blockclover.road.q.copperwood_watermill.title",
+   "summary": "blockclover.road.q.copperwood_watermill.summary",
+   "prereq": [
+    "journey/washout_cart"
+   ],
+   "suggestedLevel": 10,
+   "minLevel": 8,
+   "roadFlag": "journey.copperwood_forest.done",
+   "steps": [
+    {
+     "id": "bridge",
+     "type": "reach",
+     "minutes": 0,
+     "place": "road_mill_bridge",
+     "text": "blockclover.road.q.copperwood_watermill.bridge",
+     "waypoint": {
+      "place": "road_mill_bridge"
+     },
+     "guidePath": [
+      [
+       1187,
+       88,
+       -6
+      ],
+      [
+       1182,
+       88,
+       -4
+      ],
+      [
+       1176.5,
+       88,
+       -5
+      ],
+      [
+       1172.6,
+       89,
+       -6
+      ],
+      [
+       1168.7,
+       89,
+       -7
+      ],
+      [
+       1162.9,
+       89,
+       -8.5
+      ],
+      [
+       1158.6,
+       89,
+       -9.7
+      ],
+      [
+       1154.4,
+       89,
+       -10.8
+      ],
+      [
+       1150,
+       89,
+       -12
+      ],
+      [
+       1153.6,
+       89,
+       -14.2
+      ],
+      [
+       1158.4,
+       88,
+       -17.8
+      ],
+      [
+       1161,
+       88,
+       -21
+      ],
+      [
+       1162.6,
+       88,
+       -25.8
+      ],
+      [
+       1163.5,
+       88,
+       -31.7
+      ],
+      [
+       1164.2,
+       88,
+       -35.7
+      ],
+      [
+       1166,
+       88,
+       -41
+      ],
+      [
+       1169.3,
+       88,
+       -46
+      ],
+      [
+       1172.1,
+       89,
+       -49.1
+      ],
+      [
+       1176.3,
+       89,
+       -53
+      ],
+      [
+       1180.8,
+       89,
+       -56
+      ],
+      [
+       1186.3,
+       89,
+       -57.5
+      ],
+      [
+       1191,
+       89,
+       -58
+      ],
+      [
+       1195.3,
+       89,
+       -58.2
+      ],
+      [
+       1202,
+       89,
+       -59
+      ],
+      [
+       1207,
+       89,
+       -60
+      ],
+      [
+       1214,
+       89,
+       -60
+      ],
+      [
+       1218,
+       89,
+       -59
+      ],
+      [
+       1222,
+       89,
+       -58
+      ],
+      [
+       1226.8,
+       89,
+       -58.8
+      ],
+      [
+       1231,
+       89,
+       -58.8
+      ],
+      [
+       1235.5,
+       89,
+       -56.2
+      ],
+      [
+       1239.4,
+       88,
+       -52.2
+      ],
+      [
+       1241.8,
+       88,
+       -48.8
+      ],
+      [
+       1244,
+       88,
+       -45
+      ],
+      [
+       1245.7,
+       88,
+       -40.3
+      ],
+      [
+       1246.9,
+       89,
+       -34.9
+      ],
+      [
+       1248.2,
+       89,
+       -29.3
+      ],
+      [
+       1250.1,
+       90,
+       -23.7
+      ],
+      [
+       1253.1,
+       90,
+       -18.7
+      ],
+      [
+       1255.6,
+       91,
+       -15.2
+      ],
+      [
+       1258.5,
+       91,
+       -11.8
+      ],
+      [
+       1261.4,
+       91,
+       -8.4
+      ],
+      [
+       1264.1,
+       92,
+       -5.4
+      ],
+      [
+       1267.3,
+       92,
+       -1.8
+      ],
+      [
+       1271.6,
+       92,
+       0.1
+      ],
+      [
+       1276.7,
+       92,
+       1.6
+      ],
+      [
+       1280.6,
+       92,
+       2.7
+      ],
+      [
+       1284.8,
+       91,
+       4
+      ],
+      [
+       1289.1,
+       91,
+       5.4
+      ],
+      [
+       1293.4,
+       91,
+       7
+      ],
+      [
+       1297.5,
+       91,
+       8.9
+      ],
+      [
+       1301.3,
+       91,
+       10.9
+      ],
+      [
+       1305.9,
+       91,
+       14.2
+      ],
+      [
+       1310,
+       91,
+       18.2
+      ],
+      [
+       1313.8,
+       91.5,
+       22.6
+      ],
+      [
+       1317.6,
+       92,
+       27.3
+      ],
+      [
+       1320.1,
+       92,
+       30.5
+      ],
+      [
+       1323.9,
+       92,
+       35.1
+      ],
+      [
+       1328.1,
+       93,
+       39.4
+      ],
+      [
+       1332.6,
+       93,
+       43.2
+      ],
+      [
+       1335.8,
+       93,
+       45.7
+      ],
+      [
+       1339.2,
+       93,
+       48.2
+      ],
+      [
+       1342.7,
+       94,
+       50.7
+      ],
+      [
+       1346.3,
+       94,
+       53.1
+      ],
+      [
+       1349.9,
+       94,
+       55.4
+      ],
+      [
+       1353.5,
+       94,
+       57.4
+      ],
+      [
+       1357.1,
+       94,
+       59.3
+      ],
+      [
+       1362.2,
+       95,
+       61.5
+      ],
+      [
+       1367,
+       95,
+       63
+      ],
+      [
+       1371.3,
+       95,
+       63.4
+      ],
+      [
+       1375.8,
+       96,
+       63
+      ],
+      [
+       1380.1,
+       96,
+       61.9
+      ],
+      [
+       1384.3,
+       96,
+       60.4
+      ],
+      [
+       1389.7,
+       97,
+       58.1
+      ],
+      [
+       1394,
+       97,
+       56.3
+      ],
+      [
+       1400,
+       97,
+       56.5
+      ],
+      [
+       1404.3,
+       97,
+       57
+      ],
+      [
+       1409.8,
+       97,
+       59.2
+      ],
+      [
+       1412.6,
+       98,
+       62.3
+      ],
+      [
+       1416.9,
+       98,
+       66.1
+      ],
+      [
+       1423,
+       98,
+       67
+      ]
+     ],
+     "line": "blockclover.road.q.copperwood_watermill.line.bridge",
+     "lineSpeaker": "blockclover.road.q.copperwood_watermill.speaker.bridge"
+    },
+    {
+     "id": "village",
+     "type": "reach",
+     "minutes": 0,
+     "place": "road_mill_village",
+     "text": "blockclover.road.q.copperwood_watermill.village",
+     "waypoint": {
+      "place": "road_mill_village"
+     },
+     "respawnPlace": "road_mill_village",
+     "guidePath": [
+      [
+       1423,
+       98,
+       67
+      ],
+      [
+       1418.5,
+       98,
+       66.7
+      ],
+      [
+       1413.8,
+       98,
+       63.8
+      ],
+      [
+       1409.8,
+       97,
+       59.2
+      ],
+      [
+       1404.3,
+       97,
+       57
+      ],
+      [
+       1400,
+       97,
+       56.5
+      ],
+      [
+       1395,
+       97,
+       56
+      ],
+      [
+       1393.1,
+       97,
+       60.9
+      ],
+      [
+       1392,
+       96,
+       65
+      ],
+      [
+       1392.4,
+       96,
+       70.1
+      ],
+      [
+       1393,
+       95,
+       75
+      ],
+      [
+       1392,
+       94,
+       80.5
+      ],
+      [
+       1393.4,
+       94,
+       85.7
+      ],
+      [
+       1395,
+       94,
+       87
+      ]
+     ]
+    },
+    {
+     "id": "request",
+     "type": "talk",
+     "minutes": 0,
+     "place": "road_mill_village",
+     "text": "blockclover.road.q.copperwood_watermill.request",
+     "waypoint": {
+      "npc": "road_millwright"
+     },
+     "npc": "road_millwright",
+     "dialogue": "road_mill_request"
+    },
+    {
+     "id": "hill",
+     "type": "reach",
+     "minutes": 0,
+     "place": "road_mill_mine",
+     "text": "blockclover.road.q.copperwood_watermill.hill",
+     "waypoint": {
+      "place": "road_mill_mine"
+     },
+     "guidePath": [
+      [
+       1395,
+       94,
+       87
+      ],
+      [
+       1392,
+       94,
+       82
+      ],
+      [
+       1392.8,
+       95,
+       77
+      ],
+      [
+       1392.7,
+       95.5,
+       71.9
+      ],
+      [
+       1392,
+       96,
+       66.6
+      ],
+      [
+       1393.1,
+       97,
+       60.9
+      ],
+      [
+       1395,
+       97,
+       56
+      ],
+      [
+       1389.7,
+       97,
+       58.1
+      ],
+      [
+       1384.3,
+       96,
+       60.4
+      ],
+      [
+       1380.1,
+       96,
+       61.9
+      ],
+      [
+       1375.8,
+       96,
+       63
+      ],
+      [
+       1371.3,
+       95,
+       63.4
+      ],
+      [
+       1367,
+       95,
+       63
+      ],
+      [
+       1362.2,
+       95,
+       61.5
+      ],
+      [
+       1357.1,
+       94,
+       59.3
+      ],
+      [
+       1353.5,
+       94,
+       57.4
+      ],
+      [
+       1349.9,
+       94,
+       55.4
+      ],
+      [
+       1346.3,
+       94,
+       53.1
+      ],
+      [
+       1342.7,
+       94,
+       50.7
+      ],
+      [
+       1339.2,
+       93,
+       48.2
+      ],
+      [
+       1335.8,
+       93,
+       45.7
+      ],
+      [
+       1332.6,
+       93,
+       43.2
+      ],
+      [
+       1335,
+       94,
+       38.9
+      ],
+      [
+       1338,
+       95,
+       36
+      ],
+      [
+       1341.1,
+       97,
+       31.7
+      ],
+      [
+       1343,
+       98,
+       27
+      ],
+      [
+       1342.6,
+       100,
+       21.5
+      ],
+      [
+       1340,
+       101.5,
+       16.8
+      ],
+      [
+       1335.8,
+       102,
+       13.3
+      ],
+      [
+       1332,
+       103,
+       10
+      ],
+      [
+       1329.8,
+       104,
+       6.4
+      ],
+      [
+       1329.1,
+       106,
+       1.2
+      ],
+      [
+       1332,
+       107,
+       -4
+      ],
+      [
+       1336.7,
+       107.5,
+       -5.8
+      ],
+      [
+       1342.4,
+       108,
+       -7.3
+      ],
+      [
+       1347.4,
+       108,
+       -10.1
+      ],
+      [
+       1350.6,
+       109,
+       -12.6
+      ],
+      [
+       1354.3,
+       109,
+       -16.6
+      ],
+      [
+       1356,
+       110,
+       -21
+      ],
+      [
+       1354,
+       112,
+       -26
+      ],
+      [
+       1351,
+       113,
+       -29
+      ],
+      [
+       1349,
+       113,
+       -38
+      ],
+      [
+       1348,
+       113,
+       -43
+      ],
+      [
+       1345,
+       112,
+       -48
+      ],
+      [
+       1344,
+       111,
+       -52
+      ],
+      [
+       1342,
+       111,
+       -57
+      ],
+      [
+       1339,
+       110,
+       -63
+      ],
+      [
+       1336,
+       110,
+       -67
+      ],
+      [
+       1333,
+       110,
+       -72
+      ],
+      [
+       1332,
+       110,
+       -77
+      ],
+      [
+       1334,
+       110,
+       -82
+      ],
+      [
+       1338,
+       110,
+       -86
+      ],
+      [
+       1343,
+       110,
+       -88
+      ],
+      [
+       1339,
+       110,
+       -89
+      ],
+      [
+       1337.5,
+       110,
+       -90.5
+      ]
+     ]
+    },
+    {
+     "id": "gather",
+     "type": "road_action",
+     "minutes": 0,
+     "place": "road_mill_mine",
+     "text": "blockclover.road.q.copperwood_watermill.gather",
+     "waypoint": {
+      "place": "road_mill_mine"
+     },
+     "count": 10
+    },
+    {
+     "id": "return",
+     "type": "reach",
+     "minutes": 0,
+     "place": "road_mill_village",
+     "text": "blockclover.road.q.copperwood_watermill.return",
+     "waypoint": {
+      "place": "road_mill_village"
+     },
+     "guidePath": [
+      [
+       1337.5,
+       110,
+       -90.5
+      ],
+      [
+       1342,
+       110,
+       -88
+      ],
+      [
+       1338,
+       110,
+       -86
+      ],
+      [
+       1334,
+       110,
+       -82
+      ],
+      [
+       1332,
+       110,
+       -77
+      ],
+      [
+       1333,
+       110,
+       -72
+      ],
+      [
+       1336,
+       110,
+       -67
+      ],
+      [
+       1339,
+       110,
+       -63
+      ],
+      [
+       1342,
+       110,
+       -59
+      ],
+      [
+       1342,
+       111,
+       -54
+      ],
+      [
+       1344,
+       112,
+       -50
+      ],
+      [
+       1348,
+       112,
+       -45
+      ],
+      [
+       1349,
+       113,
+       -38
+      ],
+      [
+       1349,
+       113,
+       -31
+      ],
+      [
+       1352,
+       113,
+       -28.1
+      ],
+      [
+       1354.9,
+       112,
+       -24.5
+      ],
+      [
+       1355.7,
+       110,
+       -19.6
+      ],
+      [
+       1353,
+       109,
+       -15
+      ],
+      [
+       1349.1,
+       109,
+       -11.4
+      ],
+      [
+       1345.7,
+       108,
+       -9
+      ],
+      [
+       1340.5,
+       108,
+       -6.7
+      ],
+      [
+       1334.9,
+       107,
+       -5.3
+      ],
+      [
+       1330.5,
+       107,
+       -2.5
+      ],
+      [
+       1329,
+       105,
+       3
+      ],
+      [
+       1330.7,
+       104,
+       8.2
+      ],
+      [
+       1334.3,
+       103,
+       12.2
+      ],
+      [
+       1338.8,
+       102,
+       15.6
+      ],
+      [
+       1342,
+       101,
+       19.7
+      ],
+      [
+       1343.2,
+       99,
+       25.2
+      ],
+      [
+       1341.9,
+       97,
+       30.1
+      ],
+      [
+       1339,
+       96,
+       34.7
+      ],
+      [
+       1335,
+       94,
+       38.9
+      ],
+      [
+       1331,
+       93,
+       42
+      ],
+      [
+       1335.8,
+       93,
+       45.7
+      ],
+      [
+       1339.2,
+       93,
+       48.2
+      ],
+      [
+       1342.7,
+       94,
+       50.7
+      ],
+      [
+       1346.3,
+       94,
+       53.1
+      ],
+      [
+       1349.9,
+       94,
+       55.4
+      ],
+      [
+       1353.5,
+       94,
+       57.4
+      ],
+      [
+       1357.1,
+       94,
+       59.3
+      ],
+      [
+       1362.2,
+       95,
+       61.5
+      ],
+      [
+       1367,
+       95,
+       63
+      ],
+      [
+       1371.3,
+       95,
+       63.4
+      ],
+      [
+       1375.8,
+       96,
+       63
+      ],
+      [
+       1380.1,
+       96,
+       61.9
+      ],
+      [
+       1384.3,
+       96,
+       60.4
+      ],
+      [
+       1389.7,
+       97,
+       58.1
+      ],
+      [
+       1394,
+       97,
+       56.3
+      ],
+      [
+       1393.1,
+       97,
+       60.9
+      ],
+      [
+       1392,
+       96,
+       65
+      ],
+      [
+       1392.4,
+       96,
+       70.1
+      ],
+      [
+       1393,
+       95,
+       75
+      ],
+      [
+       1392,
+       94,
+       80.5
+      ],
+      [
+       1393.4,
+       94,
+       85.7
+      ],
+      [
+       1395,
+       94,
+       87
+      ]
+     ]
+    },
+    {
+     "id": "handover",
+     "type": "talk",
+     "minutes": 0,
+     "place": "road_mill_village",
+     "text": "blockclover.road.q.copperwood_watermill.handover",
+     "waypoint": {
+      "npc": "road_millwright"
+     },
+     "npc": "road_millwright",
+     "dialogue": "road_mill_handover",
+     "flag": "journey.copperwood_passage.open"
+    },
+    {
+     "id": "passage",
+     "type": "reach",
+     "minutes": 0,
+     "place": "road_mill_hunt",
+     "text": "blockclover.road.q.copperwood_watermill.passage",
+     "waypoint": {
+      "place": "road_mill_hunt"
+     },
+     "guidePath": [
+      [
+       1395,
+       94,
+       87
+      ],
+      [
+       1400.5,
+       94,
+       87.2
+      ],
+      [
+       1405,
+       94,
+       89.3
+      ],
+      [
+       1406.2,
+       94,
+       93.2
+      ],
+      [
+       1407.3,
+       94,
+       98.9
+      ],
+      [
+       1408,
+       94,
+       103
+      ],
+      [
+       1414,
+       94,
+       103
+      ],
+      [
+       1418,
+       93,
+       103
+      ],
+      [
+       1425,
+       91,
+       103
+      ],
+      [
+       1429,
+       91,
+       104
+      ],
+      [
+       1433,
+       91,
+       105
+      ],
+      [
+       1437,
+       91,
+       103
+      ],
+      [
+       1441,
+       94.5,
+       103
+      ],
+      [
+       1447,
+       96,
+       103
+      ],
+      [
+       1451.6,
+       96.5,
+       102.3
+      ],
+      [
+       1453.8,
+       98.5,
+       98.1
+      ],
+      [
+       1454,
+       99,
+       97
+      ],
+      [
+       1458.1,
+       99,
+       100.4
+      ],
+      [
+       1462.4,
+       100,
+       104.1
+      ],
+      [
+       1465.6,
+       100,
+       106.8
+      ],
+      [
+       1469,
+       100,
+       109.7
+      ],
+      [
+       1472.5,
+       100,
+       112.4
+      ],
+      [
+       1476.2,
+       100,
+       115
+      ],
+      [
+       1479.8,
+       101,
+       117.4
+      ],
+      [
+       1485,
+       101,
+       120
+      ],
+      [
+       1490.5,
+       101,
+       121.5
+      ],
+      [
+       1496.4,
+       102,
+       122.1
+      ],
+      [
+       1500.4,
+       102,
+       122.1
+      ],
+      [
+       1504.4,
+       102,
+       122
+      ],
+      [
+       1508.5,
+       102,
+       127.5
+      ],
+      [
+       1508.5,
+       101,
+       132.5
+      ],
+      [
+       1511.5,
+       101,
+       138.5
+      ]
+     ]
+    },
+    {
+     "id": "hunt",
+     "type": "road_action",
+     "minutes": 0,
+     "place": "road_mill_hunt",
+     "text": "blockclover.road.q.copperwood_watermill.hunt",
+     "waypoint": {
+      "place": "road_mill_hunt"
+     },
+     "count": 3,
+     "meatGoal": 6
+    },
+    {
+     "id": "hunter",
+     "type": "road_fight",
+     "minutes": 0,
+     "place": "road_mill_hunt",
+     "text": "blockclover.road.q.copperwood_watermill.hunter",
+     "waypoint": {
+      "place": "road_mill_hunt"
+     },
+     "count": 1,
+     "roster": [
+      {
+       "kit": "road_hunter",
+       "role": "",
+       "offset": 1,
+       "min": 11,
+       "max": 12,
+       "x": 1515.5,
+       "z": 133.5,
+       "y": 101
+      }
+     ],
+     "meatGoal": 6
+    },
+    {
+     "id": "resumeHunt",
+     "type": "road_action",
+     "minutes": 0,
+     "place": "road_mill_hunt",
+     "text": "blockclover.road.q.copperwood_watermill.resumeHunt",
+     "waypoint": {
+      "place": "road_mill_hunt"
+     },
+     "count": 1,
+     "meatGoal": 6
+    },
+    {
+     "id": "foodReturn",
+     "type": "reach",
+     "minutes": 0,
+     "place": "road_mill_village",
+     "text": "blockclover.road.q.copperwood_watermill.foodReturn",
+     "waypoint": {
+      "place": "road_mill_village"
+     },
+     "guidePath": [
+      [
+       1511.5,
+       101,
+       138.5
+      ],
+      [
+       1508.5,
+       101,
+       132.5
+      ],
+      [
+       1508.5,
+       102,
+       127.5
+      ],
+      [
+       1508.3,
+       102,
+       122
+      ],
+      [
+       1502.4,
+       102,
+       122.1
+      ],
+      [
+       1498.4,
+       102,
+       122.1
+      ],
+      [
+       1494.4,
+       102,
+       122
+      ],
+      [
+       1488.6,
+       101,
+       121.1
+      ],
+      [
+       1483.3,
+       101,
+       119.3
+      ],
+      [
+       1478,
+       101,
+       116.2
+      ],
+      [
+       1474.4,
+       100,
+       113.8
+      ],
+      [
+       1470.8,
+       100,
+       111.1
+      ],
+      [
+       1467.3,
+       100,
+       108.3
+      ],
+      [
+       1463.9,
+       100,
+       105.5
+      ],
+      [
+       1460.9,
+       99,
+       102.8
+      ],
+      [
+       1456.9,
+       99,
+       99.4
+      ],
+      [
+       1454,
+       99,
+       97
+      ],
+      [
+       1453,
+       97,
+       101
+      ],
+      [
+       1448.3,
+       96,
+       103.1
+      ],
+      [
+       1443,
+       96,
+       103
+      ],
+      [
+       1439,
+       92.5,
+       103
+      ],
+      [
+       1433,
+       91,
+       105
+      ],
+      [
+       1429,
+       91,
+       104
+      ],
+      [
+       1425,
+       91,
+       103
+      ],
+      [
+       1420,
+       91,
+       103
+      ],
+      [
+       1416,
+       94,
+       103
+      ],
+      [
+       1411,
+       94,
+       103
+      ],
+      [
+       1407.5,
+       94,
+       100.6
+      ],
+      [
+       1406.6,
+       94,
+       95.3
+      ],
+      [
+       1405.7,
+       94,
+       91.2
+      ],
+      [
+       1402.5,
+       94,
+       87.4
+      ],
+      [
+       1398.5,
+       94,
+       87.3
+      ],
+      [
+       1395,
+       94,
+       87
+      ]
+     ]
+    },
+    {
+     "id": "foodHandover",
+     "type": "talk",
+     "minutes": 0,
+     "place": "road_mill_village",
+     "text": "blockclover.road.q.copperwood_watermill.foodHandover",
+     "waypoint": {
+      "npc": "road_millwright"
+     },
+     "npc": "road_millwright",
+     "dialogue": "road_mill_food_handover",
+     "flag": "journey.copperwood_food.delivered",
+     "pay": true
+    },
+    {
+     "id": "departure",
+     "type": "reach",
+     "minutes": 0,
+     "place": "road_mill_forest_end",
+     "text": "blockclover.road.q.copperwood_watermill.departure",
+     "waypoint": {
+      "place": "road_mill_forest_end"
+     },
+     "guidePath": [
+      [
+       1395,
+       94,
+       87
+      ],
+      [
+       1400.5,
+       94,
+       87.2
+      ],
+      [
+       1405,
+       94,
+       89.3
+      ],
+      [
+       1406.2,
+       94,
+       93.2
+      ],
+      [
+       1407.3,
+       94,
+       98.9
+      ],
+      [
+       1408,
+       94,
+       103
+      ],
+      [
+       1414,
+       94,
+       103
+      ],
+      [
+       1418,
+       93,
+       103
+      ],
+      [
+       1425,
+       91,
+       103
+      ],
+      [
+       1429,
+       91,
+       104
+      ],
+      [
+       1433,
+       91,
+       105
+      ],
+      [
+       1437,
+       91,
+       103
+      ],
+      [
+       1441,
+       94.5,
+       103
+      ],
+      [
+       1447,
+       96,
+       103
+      ],
+      [
+       1451.6,
+       96.5,
+       102.3
+      ],
+      [
+       1453.8,
+       98.5,
+       98.1
+      ],
+      [
+       1454,
+       99,
+       97
+      ],
+      [
+       1458.1,
+       99,
+       100.4
+      ],
+      [
+       1462.4,
+       100,
+       104.1
+      ],
+      [
+       1465.6,
+       100,
+       106.8
+      ],
+      [
+       1469,
+       100,
+       109.7
+      ],
+      [
+       1472.5,
+       100,
+       112.4
+      ],
+      [
+       1476.2,
+       100,
+       115
+      ],
+      [
+       1479.8,
+       101,
+       117.4
+      ],
+      [
+       1485,
+       101,
+       120
+      ],
+      [
+       1490.5,
+       101,
+       121.5
+      ],
+      [
+       1496.4,
+       102,
+       122.1
+      ],
+      [
+       1500.4,
+       102,
+       122.1
+      ],
+      [
+       1504.4,
+       102,
+       122
+      ],
+      [
+       1508.5,
+       102,
+       127.5
+      ],
+      [
+       1508.5,
+       101,
+       132.5
+      ],
+      [
+       1511.5,
+       101,
+       138.5
+      ],
+      [
+       1508.5,
+       101,
+       132.5
+      ],
+      [
+       1508.5,
+       102,
+       127.5
+      ],
+      [
+       1508.3,
+       102,
+       122
+      ],
+      [
+       1514.1,
+       103,
+       122.3
+      ],
+      [
+       1519.4,
+       103,
+       123.4
+      ],
+      [
+       1524.4,
+       103,
+       125.8
+      ],
+      [
+       1528.9,
+       103,
+       129.4
+      ],
+      [
+       1533,
+       104,
+       133.6
+      ],
+      [
+       1537,
+       104,
+       138
+      ],
+      [
+       1541.2,
+       104,
+       142.3
+      ],
+      [
+       1544.3,
+       104,
+       144.9
+      ],
+      [
+       1549.2,
+       104,
+       148
+      ],
+      [
+       1554.4,
+       104,
+       151.2
+      ],
+      [
+       1558,
+       104,
+       153.3
+      ],
+      [
+       1561.7,
+       104,
+       155.3
+      ],
+      [
+       1565.4,
+       104.5,
+       157.1
+      ],
+      [
+       1569.2,
+       105,
+       158.6
+      ],
+      [
+       1574.7,
+       105,
+       160.3
+      ],
+      [
+       1580,
+       105,
+       161
+      ],
+      [
+       1585.4,
+       105,
+       160.5
+      ],
+      [
+       1590.6,
+       106,
+       159
+      ],
+      [
+       1595.8,
+       106,
+       156.7
+      ],
+      [
+       1600.9,
+       106,
+       153.8
+      ],
+      [
+       1605.9,
+       107,
+       150.5
+      ],
+      [
+       1609.3,
+       107,
+       148.2
+      ],
+      [
+       1613.9,
+       107,
+       144.8
+      ],
+      [
+       1618,
+       107.5,
+       140.8
+      ],
+      [
+       1620.8,
+       108,
+       137.9
+      ],
+      [
+       1623.5,
+       108,
+       134.9
+      ],
+      [
+       1626.3,
+       108,
+       131.8
+      ],
+      [
+       1629,
+       108,
+       128.8
+      ],
+      [
+       1631.9,
+       108,
+       125.9
+      ],
+      [
+       1636.3,
+       109,
+       122
+      ],
+      [
+       1641,
+       109,
+       119
+      ],
+      [
+       1646.3,
+       109,
+       116.9
+      ],
+      [
+       1652,
+       110,
+       115.5
+      ],
+      [
+       1657.8,
+       110,
+       114.6
+      ],
+      [
+       1661.8,
+       111,
+       114.3
+      ],
+      [
+       1665.8,
+       111,
+       113.9
+      ],
+      [
+       1671.6,
+       111,
+       113.3
+      ],
+      [
+       1677.2,
+       112,
+       112.4
+      ],
+      [
+       1683.1,
+       112,
+       110.9
+      ],
+      [
+       1687.3,
+       113,
+       109.6
+      ],
+      [
+       1691.6,
+       113,
+       108.2
+      ],
+      [
+       1695.8,
+       113.5,
+       106.8
+      ],
+      [
+       1699.9,
+       114,
+       105.4
+      ],
+      [
+       1705.4,
+       114,
+       103.4
+      ],
+      [
+       1709.8,
+       115,
+       101.8
+      ],
+      [
+       1712,
+       115,
+       101
+      ]
+     ]
+    }
+   ],
+   "reward": {
+    "enemies": 11
+   },
+   "roadDay": 0,
+   "roadKillXp": false
+  },
+  {
+   "id": "journey/west_portal",
+   "kind": "main",
+   "month": "september",
+   "title": "blockclover.road.q.west_portal.title",
+   "summary": "blockclover.road.q.west_portal.summary",
+   "prereq": [
+    "journey/copperwood_watermill"
+   ],
+   "suggestedLevel": 10,
+   "minLevel": 8,
+   "roadFlag": "journey.west_portal.done",
+   "steps": [
+    {
+     "id": "approach",
+     "type": "reach",
+     "minutes": 0,
+     "place": "road_portal_rubble",
+     "text": "blockclover.road.q.west_portal.approach",
+     "waypoint": {
+      "place": "road_portal_rubble"
+     },
+     "guidePath": [
+      [
+       1712,
+       115,
+       101
+      ],
+      [
+       1715.9,
+       115.5,
+       99.7
+      ],
+      [
+       1721.4,
+       116,
+       97.8
+      ],
+      [
+       1725.6,
+       117,
+       96.4
+      ],
+      [
+       1730,
+       117,
+       95
+      ],
+      [
+       1734.2,
+       118,
+       93.8
+      ],
+      [
+       1739.9,
+       118,
+       92.7
+      ],
+      [
+       1745.8,
+       119,
+       92.1
+      ],
+      [
+       1751.6,
+       119,
+       92
+      ],
+      [
+       1757,
+       120,
+       92
+      ],
+      [
+       1762,
+       120,
+       92
+      ],
+      [
+       1766.9,
+       120,
+       91.9
+      ],
+      [
+       1768.5,
+       120,
+       92.5
+      ]
+     ]
+    },
+    {
+     "id": "rubble",
+     "type": "road_action",
+     "minutes": 0,
+     "place": "road_portal_rubble",
+     "text": "blockclover.road.q.west_portal.rubble",
+     "waypoint": {
+      "place": "road_portal_rubble"
+     },
+     "count": 1,
+     "line": "blockclover.road.q.west_portal.line.rubble",
+     "lineSpeaker": "blockclover.road.q.west_portal.speaker.rubble"
+    },
+    {
+     "id": "detour",
+     "type": "reach",
+     "minutes": 0,
+     "place": "road_portal_west_portal",
+     "text": "blockclover.road.q.west_portal.detour",
+     "waypoint": {
+      "place": "road_portal_west_portal"
+     },
+     "respawnPlace": "road_portal_west_portal",
+     "guidePath": [
+      [
+       1768.5,
+       120,
+       92.5
+      ],
+      [
+       1764.5,
+       120,
+       92
+      ],
+      [
+       1760.4,
+       120,
+       92
+      ],
+      [
+       1755.3,
+       120,
+       92
+      ],
+      [
+       1749.7,
+       119,
+       92
+      ],
+      [
+       1743.8,
+       118.5,
+       92.3
+      ],
+      [
+       1738,
+       118,
+       93
+      ],
+      [
+       1732.1,
+       117,
+       94.4
+      ],
+      [
+       1727.8,
+       117,
+       95.7
+      ],
+      [
+       1723.5,
+       116,
+       97.1
+      ],
+      [
+       1719.4,
+       116,
+       98.4
+      ],
+      [
+       1714.4,
+       115,
+       100.2
+      ],
+      [
+       1713,
+       115,
+       105
+      ],
+      [
+       1714.5,
+       115,
+       110.7
+      ],
+      [
+       1715.7,
+       114,
+       114.9
+      ],
+      [
+       1717,
+       114,
+       119
+      ],
+      [
+       1718.8,
+       113.5,
+       124.1
+      ],
+      [
+       1720.9,
+       113,
+       129.4
+      ],
+      [
+       1723.2,
+       112,
+       134.8
+      ],
+      [
+       1726,
+       111,
+       140
+      ],
+      [
+       1729.1,
+       111,
+       144.7
+      ],
+      [
+       1731.5,
+       111,
+       148
+      ],
+      [
+       1735.2,
+       111,
+       152.6
+      ],
+      [
+       1738.9,
+       111,
+       156.7
+      ],
+      [
+       1742.8,
+       111,
+       160.8
+      ],
+      [
+       1746.2,
+       111,
+       163.6
+      ],
+      [
+       1750.6,
+       111,
+       166.4
+      ],
+      [
+       1756.7,
+       111,
+       167.5
+      ],
+      [
+       1760,
+       111,
+       167
+      ]
+     ]
+    },
+    {
+     "id": "threshold",
+     "type": "reach",
+     "minutes": 0,
+     "place": "road_portal_arena",
+     "text": "blockclover.road.q.west_portal.threshold",
+     "waypoint": {
+      "place": "road_portal_arena"
+     },
+     "guidePath": [
+      [
+       1760,
+       111,
+       167
+      ],
+      [
+       1767,
+       111,
+       170
+      ],
+      [
+       1773,
+       111,
+       169
+      ],
+      [
+       1774.5,
+       111,
+       167.5
+      ]
+     ]
+    },
+    {
+     "id": "guards",
+     "type": "road_fight",
+     "minutes": 0,
+     "place": "road_portal_arena",
+     "text": "blockclover.road.q.west_portal.guards",
+     "waypoint": {
+      "place": "road_portal_arena"
+     },
+     "count": 2,
+     "roster": [
+      {
+       "kit": "portal_warden",
+       "role": "",
+       "offset": 1,
+       "min": 11,
+       "max": 12,
+       "x": 1778.5,
+       "z": 165.5,
+       "y": 111
+      },
+      {
+       "kit": "portal_sentry",
+       "role": "",
+       "offset": 1,
+       "min": 11,
+       "max": 12,
+       "x": 1780.5,
+       "z": 169.5,
+       "y": 111
+      }
+     ],
+     "flag": "journey.west_portal.clear"
+    },
+    {
+     "id": "crossing",
+     "type": "reach",
+     "minutes": 0,
+     "place": "road_portal_exit",
+     "text": "blockclover.road.q.west_portal.crossing",
+     "waypoint": {
+      "place": "road_portal_exit"
+     },
+     "respawnPlace": "road_portal_exit",
+     "guidePath": [
+      [
+       1774.5,
+       111,
+       167.5
+      ],
+      [
+       1779,
+       111,
+       166
+      ],
+      [
+       1785,
+       111,
+       165
+      ],
+      [
+       1792,
+       111,
+       167
+      ],
+      [
+       1796,
+       111,
+       167
+      ],
+      [
+       1801.2,
+       111,
+       167.8
+      ],
+      [
+       1806,
+       111,
+       167
+      ]
+     ],
+     "pay": true
+    }
+   ],
+   "reward": {
+    "enemies": 14.5
+   },
+   "roadPay": "west_portal",
+   "roadDay": 2,
+   "roadGateStep": "approach",
+   "roadKillXp": false
+  },
+  {
+   "id": "journey/muster_temple",
+   "kind": "main",
+   "month": "september",
+   "title": "blockclover.road.q.muster_temple.title",
+   "summary": "blockclover.road.q.muster_temple.summary",
+   "prereq": [
+    "journey/west_portal"
+   ],
+   "suggestedLevel": 11,
+   "minLevel": 8,
+   "roadFlag": "journey.muster_temple.done",
+   "steps": [
+    {
+     "id": "approach",
+     "type": "reach",
+     "minutes": 0,
+     "place": "road_temple_talk",
+     "text": "blockclover.road.q.muster_temple.approach",
+     "waypoint": {
+      "place": "road_temple_talk"
+     },
+     "guidePath": [
+      [
+       1806,
+       111,
+       167
+      ],
+      [
+       1810.1,
+       111,
+       164.9
+      ],
+      [
+       1814.6,
+       111.5,
+       161.8
+      ],
+      [
+       1817.8,
+       112,
+       159.1
+      ],
+      [
+       1821,
+       112,
+       156
+      ],
+      [
+       1824.5,
+       112,
+       152.2
+      ],
+      [
+       1828.3,
+       113,
+       147.8
+      ],
+      [
+       1830.8,
+       113,
+       144.6
+      ],
+      [
+       1833.2,
+       113,
+       141.3
+      ],
+      [
+       1835.4,
+       114,
+       137.9
+      ],
+      [
+       1838,
+       114,
+       133
+      ],
+      [
+       1839.6,
+       115,
+       127.2
+      ],
+      [
+       1840,
+       115.5,
+       123.1
+      ],
+      [
+       1840.2,
+       116,
+       119
+      ],
+      [
+       1840.5,
+       117,
+       115
+      ],
+      [
+       1841.4,
+       118,
+       109.6
+      ],
+      [
+       1844.1,
+       119,
+       104.5
+      ],
+      [
+       1846.9,
+       119,
+       101.2
+      ],
+      [
+       1850,
+       120,
+       98.2
+      ],
+      [
+       1854.2,
+       121,
+       94.7
+      ],
+      [
+       1858.1,
+       121,
+       93.7
+      ],
+      [
+       1862.5,
+       121.5,
+       95
+      ],
+      [
+       1867.9,
+       122,
+       96.6
+      ],
+      [
+       1871.8,
+       122,
+       97.8
+      ],
+      [
+       1875.9,
+       123,
+       99.2
+      ],
+      [
+       1880.1,
+       123,
+       100.7
+      ],
+      [
+       1884.3,
+       123,
+       102.3
+      ],
+      [
+       1888.3,
+       124,
+       104.1
+      ],
+      [
+       1892,
+       124,
+       106
+      ],
+      [
+       1896.9,
+       124.5,
+       109
+      ],
+      [
+       1900.3,
+       125,
+       111.4
+      ],
+      [
+       1903.9,
+       125,
+       114.1
+      ],
+      [
+       1907.4,
+       126,
+       116.8
+      ],
+      [
+       1910.9,
+       126,
+       119.6
+      ],
+      [
+       1914.3,
+       126.5,
+       122.4
+      ],
+      [
+       1917.5,
+       127,
+       125.1
+      ],
+      [
+       1921.7,
+       127,
+       128.7
+      ],
+      [
+       1925.2,
+       128,
+       131.6
+      ],
+      [
+       1930.5,
+       128,
+       130
+      ],
+      [
+       1933.8,
+       128,
+       125.4
+      ],
+      [
+       1935.9,
+       127,
+       119.8
+      ],
+      [
+       1937.4,
+       127,
+       114.2
+      ],
+      [
+       1938.2,
+       127,
+       109
+      ],
+      [
+       1940.1,
+       127,
+       104.1
+      ],
+      [
+       1942.8,
+       127,
+       101.1
+      ],
+      [
+       1947,
+       127,
+       99.1
+      ],
+      [
+       1953,
+       127,
+       99
+      ],
+      [
+       1959,
+       127,
+       102
+      ],
+      [
+       1963,
+       127,
+       100
+      ],
+      [
+       1963.35,
+       127,
+       93.3
+      ],
+      [
+       1963.25,
+       127,
+       90.25
+      ]
+     ]
+    },
+    {
+     "id": "book",
+     "type": "talk",
+     "minutes": 0,
+     "place": "road_temple_talk",
+     "text": "blockclover.road.q.muster_temple.book",
+     "waypoint": {
+      "npc": "road_scribe"
+     },
+     "npc": "road_scribe",
+     "dialogue": "road_temple_book"
+    },
+    {
+     "id": "descent",
+     "type": "reach",
+     "minutes": 0,
+     "place": "road_temple_mouth",
+     "text": "blockclover.road.q.muster_temple.descent",
+     "waypoint": {
+      "place": "road_temple_mouth"
+     },
+     "guidePath": [
+      [
+       1963.25,
+       127,
+       90.25
+      ],
+      [
+       1969,
+       129,
+       91
+      ],
+      [
+       1973,
+       131,
+       91
+      ],
+      [
+       1977,
+       133,
+       91
+      ],
+      [
+       1982,
+       133,
+       92
+      ],
+      [
+       1987,
+       133,
+       92
+      ],
+      [
+       1992,
+       133,
+       91
+      ],
+      [
+       1997.4,
+       133,
+       90.7
+      ],
+      [
+       2000.8,
+       134,
+       86.6
+      ],
+      [
+       2000.1,
+       134,
+       82
+      ],
+      [
+       1995,
+       134,
+       80
+      ],
+      [
+       1989.4,
+       135,
+       78.5
+      ],
+      [
+       1984.8,
+       135,
+       75.8
+      ],
+      [
+       1982.3,
+       135,
+       71.3
+      ],
+      [
+       1984,
+       135,
+       66
+      ],
+      [
+       1984.2,
+       136,
+       61.4
+      ],
+      [
+       1985.8,
+       136,
+       56.6
+      ],
+      [
+       1989.4,
+       136,
+       52.4
+      ],
+      [
+       1993.5,
+       136,
+       48.7
+      ],
+      [
+       1998,
+       137,
+       45.6
+      ],
+      [
+       2001.8,
+       137,
+       42.4
+      ],
+      [
+       2005.5,
+       138,
+       38.6
+      ],
+      [
+       2008.4,
+       138,
+       35.7
+      ],
+      [
+       2011.6,
+       138,
+       32.8
+      ],
+      [
+       2015,
+       138,
+       29.9
+      ],
+      [
+       2018.5,
+       139,
+       27.4
+      ],
+      [
+       2022.2,
+       139,
+       25.4
+      ],
+      [
+       2026,
+       139,
+       24
+      ],
+      [
+       2031.2,
+       139,
+       23.5
+      ],
+      [
+       2036.9,
+       140,
+       24.1
+      ],
+      [
+       2040.9,
+       140,
+       24.9
+      ],
+      [
+       2045,
+       140,
+       25.9
+      ],
+      [
+       2049.2,
+       140,
+       26.9
+      ],
+      [
+       2053.3,
+       140,
+       27.7
+      ],
+      [
+       2057.4,
+       141,
+       28.4
+      ],
+      [
+       2061.4,
+       141,
+       28.6
+      ],
+      [
+       2067,
+       141,
+       28
+      ],
+      [
+       2066.1,
+       140,
+       32.8
+      ],
+      [
+       2064.9,
+       139,
+       37
+      ],
+      [
+       2062.1,
+       139,
+       41.9
+      ],
+      [
+       2058.5,
+       138,
+       46.2
+      ],
+      [
+       2054,
+       138,
+       50
+      ],
+      [
+       2048.9,
+       138,
+       52.4
+      ],
+      [
+       2045,
+       138,
+       53.7
+      ],
+      [
+       2039.5,
+       137,
+       55.4
+      ],
+      [
+       2035.7,
+       137,
+       56.9
+      ],
+      [
+       2031.8,
+       136,
+       58.5
+      ],
+      [
+       2027.3,
+       134,
+       61.4
+      ],
+      [
+       2028.4,
+       130.5,
+       65.6
+      ],
+      [
+       2032.4,
+       129,
+       66
+      ],
+      [
+       2038.1,
+       126.5,
+       65.5
+      ],
+      [
+       2042.1,
+       125,
+       65.1
+      ],
+      [
+       2046.1,
+       123.5,
+       65
+      ],
+      [
+       2050.2,
+       122,
+       65
+      ],
+      [
+       2056,
+       119,
+       65
+      ],
+      [
+       2061.2,
+       117,
+       64.6
+      ],
+      [
+       2066,
+       114.5,
+       64
+      ],
+      [
+       2071.4,
+       111.5,
+       62.8
+      ],
+      [
+       2076.6,
+       108.5,
+       61.6
+      ],
+      [
+       2081.6,
+       106,
+       60.5
+      ],
+      [
+       2087,
+       103,
+       59.8
+      ],
+      [
+       2091.2,
+       101.5,
+       59.5
+      ],
+      [
+       2096.7,
+       99,
+       60.6
+      ],
+      [
+       2100.9,
+       96.5,
+       63.8
+      ],
+      [
+       2104.3,
+       94,
+       68.4
+      ],
+      [
+       2104.7,
+       92,
+       73.5
+      ],
+      [
+       2101.8,
+       90,
+       77.9
+      ],
+      [
+       2097.1,
+       90,
+       79.7
+      ],
+      [
+       2091.5,
+       90,
+       80.2
+      ],
+      [
+       2085.7,
+       90,
+       80.7
+      ],
+      [
+       2079.8,
+       90,
+       81.9
+      ],
+      [
+       2075.9,
+       90,
+       83
+      ],
+      [
+       2071,
+       91,
+       85
+      ],
+      [
+       2067.2,
+       93.5,
+       89.1
+      ],
+      [
+       2065.7,
+       96,
+       93.9
+      ],
+      [
+       2067,
+       99,
+       99
+      ],
+      [
+       2071.4,
+       101.5,
+       100.2
+      ],
+      [
+       2076.1,
+       104,
+       98
+      ],
+      [
+       2080.6,
+       107,
+       95.9
+      ],
+      [
+       2083.9,
+       110.5,
+       99.6
+      ],
+      [
+       2084,
+       112,
+       105
+      ]
+     ]
+    },
+    {
+     "id": "entrance",
+     "type": "road_fight",
+     "minutes": 0,
+     "place": "road_temple_entrance",
+     "text": "blockclover.road.q.muster_temple.entrance",
+     "waypoint": {
+      "place": "road_temple_entrance"
+     },
+     "guidePath": [
+      [
+       2084,
+       112,
+       105
+      ],
+      [
+       2084,
+       112,
+       110
+      ],
+      [
+       2084,
+       112,
+       117
+      ],
+      [
+       2084.5,
+       112,
+       117.5
+      ]
+     ],
+     "count": 1,
+     "roster": [
+      {
+       "kit": "temple_watchman",
+       "role": "",
+       "offset": 0,
+       "min": 11,
+       "max": 13,
+       "x": 2087.5,
+       "z": 119.5,
+       "y": 112
+      }
+     ],
+     "flag": "journey.muster_temple.entrance_clear"
+    },
+    {
+     "id": "hall",
+     "type": "road_fight",
+     "minutes": 0,
+     "place": "road_temple_hall",
+     "text": "blockclover.road.q.muster_temple.hall",
+     "waypoint": {
+      "place": "road_temple_hall"
+     },
+     "guidePath": [
+      [
+       2084.5,
+       112,
+       117.5
+      ],
+      [
+       2084,
+       112,
+       122
+      ],
+      [
+       2086,
+       112,
+       126
+      ],
+      [
+       2088,
+       110,
+       130
+      ],
+      [
+       2086.5,
+       110,
+       136.5
+      ]
+     ],
+     "count": 3,
+     "roster": [
+      {
+       "kit": "temple_warden_shield",
+       "role": "",
+       "offset": 1,
+       "min": 11,
+       "max": 13,
+       "x": 2086.5,
+       "z": 139.5,
+       "y": 110
+      },
+      {
+       "kit": "temple_warden_spear",
+       "role": "",
+       "offset": 1,
+       "min": 11,
+       "max": 13,
+       "x": 2091.5,
+       "z": 137.5,
+       "y": 110
+      },
+      {
+       "kit": "temple_warden_blade",
+       "role": "",
+       "offset": 1,
+       "min": 11,
+       "max": 13,
+       "x": 2083.5,
+       "z": 138.5,
+       "y": 110
+      }
+     ],
+     "flag": "journey.muster_temple.hall_clear"
+    },
+    {
+     "id": "keeper",
+     "type": "road_fight",
+     "minutes": 0,
+     "place": "road_temple_keeper",
+     "text": "blockclover.road.q.muster_temple.keeper",
+     "waypoint": {
+      "place": "road_temple_keeper"
+     },
+     "guidePath": [
+      [
+       2086.5,
+       110,
+       136.5
+      ],
+      [
+       2082,
+       110,
+       141
+      ],
+      [
+       2082,
+       110,
+       146
+      ],
+      [
+       2095,
+       110,
+       149
+      ],
+      [
+       2096,
+       110,
+       153
+      ],
+      [
+       2096,
+       110,
+       159
+      ],
+      [
+       2091,
+       110,
+       164
+      ],
+      [
+       2089,
+       110,
+       168
+      ],
+      [
+       2089,
+       111,
+       174
+      ],
+      [
+       2089.5,
+       111,
+       176.5
+      ]
+     ],
+     "count": 1,
+     "roster": [
+      {
+       "kit": "temple_keeper",
+       "role": "",
+       "offset": 2,
+       "min": 13,
+       "max": 13,
+       "x": 2090.5,
+       "z": 180.5,
+       "y": 111
+      }
+     ],
+     "flag": "journey.muster_temple.keeper_clear"
+    },
+    {
+     "id": "blessing",
+     "type": "talk",
+     "minutes": 0,
+     "place": "road_temple_painting_approach",
+     "text": "blockclover.road.q.muster_temple.blessing",
+     "waypoint": {
+      "npc": "road_voice"
+     },
+     "guidePath": [
+      [
+       2089.5,
+       111,
+       176.5
+      ],
+      [
+       2089.5,
+       111,
+       181.5
+      ]
+     ],
+     "npc": "road_voice",
+     "dialogue": "road_temple_blessing",
+     "flag": "journey.muster_temple.blessed",
+     "pay": true
+    },
+    {
+     "id": "ascent",
+     "type": "reach",
+     "minutes": 0,
+     "place": "road_temple_return",
+     "text": "blockclover.road.q.muster_temple.ascent",
+     "waypoint": {
+      "place": "road_temple_return"
+     },
+     "respawnPlace": "road_temple_return",
+     "guidePath": [
+      [
+       2089.5,
+       111,
+       181.5
+      ],
+      [
+       2089.5,
+       111,
+       176.5
+      ],
+      [
+       2089,
+       111,
+       170
+      ],
+      [
+       2089,
+       110,
+       166
+      ],
+      [
+       2094,
+       110,
+       162
+      ],
+      [
+       2096,
+       110,
+       153
+      ],
+      [
+       2095,
+       110,
+       149
+      ],
+      [
+       2083,
+       110,
+       149
+      ],
+      [
+       2082,
+       110,
+       141
+      ],
+      [
+       2086.5,
+       110,
+       136.5
+      ],
+      [
+       2089,
+       110,
+       133
+      ],
+      [
+       2087,
+       111.5,
+       128
+      ],
+      [
+       2085,
+       112,
+       124
+      ],
+      [
+       2084.5,
+       112,
+       117.5
+      ],
+      [
+       2084,
+       112,
+       110
+      ],
+      [
+       2084,
+       112,
+       105
+      ],
+      [
+       2084,
+       111,
+       101
+      ],
+      [
+       2083,
+       109.5,
+       97
+      ],
+      [
+       2079,
+       106.5,
+       96
+      ],
+      [
+       2074.5,
+       103,
+       99.2
+      ],
+      [
+       2069.7,
+       100.5,
+       100.2
+      ],
+      [
+       2066.3,
+       98,
+       97.7
+      ],
+      [
+       2066,
+       95.5,
+       92
+      ],
+      [
+       2068.1,
+       92.5,
+       87.6
+      ],
+      [
+       2072.4,
+       91,
+       84.3
+      ],
+      [
+       2077.8,
+       90,
+       82.4
+      ],
+      [
+       2081.9,
+       90,
+       81.4
+      ],
+      [
+       2087.6,
+       90,
+       80.5
+      ],
+      [
+       2093.5,
+       90,
+       80.1
+      ],
+      [
+       2098.7,
+       90,
+       79.4
+      ],
+      [
+       2103.2,
+       91,
+       76.6
+      ],
+      [
+       2105,
+       92,
+       72
+      ],
+      [
+       2103.2,
+       94.5,
+       66.6
+      ],
+      [
+       2099.6,
+       97,
+       62.6
+      ],
+      [
+       2095,
+       99,
+       60
+      ],
+      [
+       2089.1,
+       102,
+       59.6
+      ],
+      [
+       2085,
+       104,
+       60
+      ],
+      [
+       2079.9,
+       107,
+       60.9
+      ],
+      [
+       2075,
+       109.5,
+       62
+      ],
+      [
+       2069.6,
+       112.5,
+       63.3
+      ],
+      [
+       2064.4,
+       115.5,
+       64.2
+      ],
+      [
+       2059.5,
+       118,
+       64.8
+      ],
+      [
+       2054.1,
+       120,
+       65
+      ],
+      [
+       2048.1,
+       122.5,
+       65
+      ],
+      [
+       2044,
+       124,
+       65
+      ],
+      [
+       2038.1,
+       126.5,
+       65.5
+      ],
+      [
+       2032.4,
+       129,
+       66
+      ],
+      [
+       2028.4,
+       130.5,
+       65.6
+      ],
+      [
+       2027.3,
+       134,
+       61.4
+      ],
+      [
+       2031.8,
+       136,
+       58.5
+      ],
+      [
+       2035.7,
+       137,
+       56.9
+      ],
+      [
+       2039.5,
+       137,
+       55.4
+      ],
+      [
+       2045,
+       138,
+       53.7
+      ],
+      [
+       2048.9,
+       138,
+       52.4
+      ],
+      [
+       2054,
+       138,
+       50
+      ],
+      [
+       2058.5,
+       138,
+       46.2
+      ],
+      [
+       2062.1,
+       139,
+       41.9
+      ],
+      [
+       2064.9,
+       139,
+       37
+      ],
+      [
+       2066.1,
+       140,
+       32.8
+      ],
+      [
+       2067,
+       141,
+       28
+      ]
+     ]
+    }
+   ],
+   "reward": {
+    "enemies": 17
+   },
+   "roadPay": "temple",
+   "roadDay": 0,
+   "roadKillXp": false
+  },
+  {
+   "id": "journey/overlook_escort",
+   "kind": "main",
+   "month": "september",
+   "title": "blockclover.road.q.overlook_escort.title",
+   "summary": "blockclover.road.q.overlook_escort.summary",
+   "prereq": [
+    "journey/muster_temple"
+   ],
+   "suggestedLevel": 12,
+   "minLevel": 8,
+   "roadFlag": "journey.overlook_escort.done",
+   "steps": [
+    {
+     "id": "approach",
+     "type": "reach",
+     "minutes": 0,
+     "place": "road_escort_overlook",
+     "text": "blockclover.road.q.overlook_escort.approach",
+     "waypoint": {
+      "place": "road_escort_overlook"
+     },
+     "guidePath": [
+      [
+       2067,
+       141,
+       28
+      ],
+      [
+       2072.3,
+       141,
+       26.3
+      ],
+      [
+       2077.5,
+       142,
+       24.1
+      ],
+      [
+       2082.5,
+       142,
+       21.2
+      ],
+      [
+       2087.4,
+       142,
+       17.9
+      ],
+      [
+       2090.6,
+       142,
+       15.4
+      ],
+      [
+       2093.7,
+       143,
+       12.6
+      ],
+      [
+       2096.7,
+       143,
+       9.7
+      ],
+      [
+       2099.6,
+       143,
+       6.6
+      ],
+      [
+       2103.1,
+       143,
+       2.3
+      ],
+      [
+       2106.1,
+       143,
+       -2.3
+      ],
+      [
+       2108.9,
+       144,
+       -7.4
+      ],
+      [
+       2111.5,
+       144,
+       -12.8
+      ],
+      [
+       2113.2,
+       144,
+       -16.6
+      ],
+      [
+       2114.9,
+       144,
+       -20.3
+      ],
+      [
+       2116.6,
+       144,
+       -24.1
+      ],
+      [
+       2118.4,
+       144,
+       -27.8
+      ],
+      [
+       2121.1,
+       145,
+       -33.1
+      ],
+      [
+       2123.9,
+       145,
+       -38
+      ],
+      [
+       2127.3,
+       145,
+       -42.7
+      ],
+      [
+       2129.8,
+       145,
+       -46
+      ],
+      [
+       2132.5,
+       146,
+       -49.2
+      ],
+      [
+       2135.2,
+       146,
+       -52.4
+      ],
+      [
+       2137.9,
+       146,
+       -55.5
+      ],
+      [
+       2140.7,
+       146,
+       -58.4
+      ],
+      [
+       2143.6,
+       146,
+       -61.2
+      ],
+      [
+       2147.9,
+       147,
+       -65
+      ],
+      [
+       2152.2,
+       147,
+       -68.4
+      ],
+      [
+       2156.6,
+       147,
+       -71.2
+      ],
+      [
+       2161.7,
+       147,
+       -73.7
+      ],
+      [
+       2167.4,
+       147,
+       -75.4
+      ],
+      [
+       2173.1,
+       147,
+       -76.2
+      ],
+      [
+       2180,
+       147,
+       -70
+      ],
+      [
+       2182.4,
+       147,
+       -61.4
+      ],
+      [
+       2187.5,
+       146,
+       -57.5
+      ],
+      [
+       2192,
+       146,
+       -52
+      ]
+     ]
+    },
+    {
+     "id": "offer",
+     "type": "talk",
+     "minutes": 0,
+     "place": "road_escort_overlook",
+     "text": "blockclover.road.q.overlook_escort.offer",
+     "waypoint": {
+      "npc": "road_seller"
+     },
+     "npc": "road_seller",
+     "dialogue": "road_escort_offer",
+     "flag": "journey.overlook_escort.accepted"
+    },
+    {
+     "id": "wolfTrail",
+     "type": "road_escort",
+     "minutes": 0,
+     "place": "road_escort_wolves",
+     "text": "blockclover.road.q.overlook_escort.wolfTrail",
+     "waypoint": {
+      "place": "road_escort_wolves"
+     },
+     "route": [
+      [
+       2192,
+       146,
+       -52
+      ],
+      [
+       2198.4,
+       145,
+       -65.5
+      ],
+      [
+       2213,
+       143,
+       -70.3
+      ],
+      [
+       2218.6,
+       142,
+       -69.1
+      ],
+      [
+       2224,
+       141,
+       -69
+      ],
+      [
+       2229.2,
+       140,
+       -70.1
+      ],
+      [
+       2234.2,
+       140,
+       -72
+      ]
+     ]
+    },
+    {
+     "id": "wolves",
+     "type": "road_fight",
+     "minutes": 0,
+     "place": "road_escort_wolves",
+     "text": "blockclover.road.q.overlook_escort.wolves",
+     "waypoint": {
+      "place": "road_escort_wolves"
+     },
+     "count": 4,
+     "roster": [
+      {
+       "kit": "escort_wolf",
+       "role": "engager",
+       "offset": 0,
+       "min": 9,
+       "max": 13,
+       "x": 2228.2,
+       "z": -78,
+       "y": 140
+      },
+      {
+       "kit": "escort_wolf",
+       "role": "engager",
+       "offset": 0,
+       "min": 9,
+       "max": 13,
+       "x": 2236.2,
+       "z": -79,
+       "y": 139
+      },
+      {
+       "kit": "escort_wolf",
+       "role": "harrier",
+       "offset": 0,
+       "min": 9,
+       "max": 13,
+       "x": 2241.2,
+       "z": -67,
+       "y": 139
+      },
+      {
+       "kit": "escort_wolf",
+       "role": "harrier",
+       "offset": 0,
+       "min": 9,
+       "max": 13,
+       "x": 2230.2,
+       "z": -66,
+       "y": 140
+      }
+     ],
+     "flag": "journey.overlook_escort.wolves_clear"
+    },
+    {
+     "id": "boarTrail",
+     "type": "road_escort",
+     "minutes": 0,
+     "place": "road_escort_boars",
+     "text": "blockclover.road.q.overlook_escort.boarTrail",
+     "waypoint": {
+      "place": "road_escort_boars"
+     },
+     "route": [
+      [
+       2234.2,
+       140,
+       -72
+      ],
+      [
+       2239.1,
+       139,
+       -74.6
+      ],
+      [
+       2244.1,
+       138,
+       -77.7
+      ],
+      [
+       2249.3,
+       138,
+       -81.4
+      ],
+      [
+       2254.4,
+       137,
+       -85
+      ],
+      [
+       2258.7,
+       136,
+       -88.4
+      ],
+      [
+       2263.4,
+       135,
+       -92.4
+      ],
+      [
+       2268.2,
+       134.5,
+       -96.6
+      ],
+      [
+       2273,
+       134,
+       -101
+      ],
+      [
+       2277.6,
+       133,
+       -105.3
+      ],
+      [
+       2281.9,
+       132,
+       -109.3
+      ],
+      [
+       2285.8,
+       131.5,
+       -112.9
+      ],
+      [
+       2290.2,
+       131,
+       -117
+      ],
+      [
+       2295.6,
+       130,
+       -122.3
+      ],
+      [
+       2299.5,
+       129,
+       -126.3
+      ],
+      [
+       2302.3,
+       129,
+       -129.3
+      ],
+      [
+       2304.5,
+       129,
+       -131.9
+      ],
+      [
+       2307.5,
+       128,
+       -135.9
+      ],
+      [
+       2311.2,
+       127,
+       -140.8
+      ],
+      [
+       2315.3,
+       126,
+       -146.1
+      ],
+      [
+       2319.7,
+       125,
+       -151.5
+      ],
+      [
+       2324.1,
+       124.5,
+       -156.3
+      ],
+      [
+       2328.6,
+       124,
+       -160.3
+      ],
+      [
+       2333.4,
+       123,
+       -164.1
+      ],
+      [
+       2338.3,
+       122,
+       -167.5
+      ],
+      [
+       2343.5,
+       122,
+       -170.5
+      ],
+      [
+       2348.7,
+       121,
+       -173.1
+      ],
+      [
+       2354.2,
+       120,
+       -175.3
+      ],
+      [
+       2359.5,
+       120,
+       -177
+      ],
+      [
+       2365,
+       119,
+       -177.8
+      ],
+      [
+       2370.5,
+       119,
+       -178.2
+      ],
+      [
+       2376.3,
+       118,
+       -178.5
+      ],
+      [
+       2382.1,
+       118,
+       -179.1
+      ],
+      [
+       2388,
+       117,
+       -180.4
+      ],
+      [
+       2390,
+       117,
+       -181
+      ]
+     ]
+    },
+    {
+     "id": "boars",
+     "type": "road_fight",
+     "minutes": 0,
+     "place": "road_escort_boars",
+     "text": "blockclover.road.q.overlook_escort.boars",
+     "waypoint": {
+      "place": "road_escort_boars"
+     },
+     "count": 3,
+     "roster": [
+      {
+       "kit": "escort_boar",
+       "role": "lead",
+       "offset": 1,
+       "min": 10,
+       "max": 13,
+       "x": 2385,
+       "z": -188,
+       "y": 117
+      },
+      {
+       "kit": "escort_boar",
+       "role": "screen",
+       "offset": 1,
+       "min": 10,
+       "max": 13,
+       "x": 2397,
+       "z": -185,
+       "y": 116
+      },
+      {
+       "kit": "escort_boar",
+       "role": "screen",
+       "offset": 1,
+       "min": 10,
+       "max": 13,
+       "x": 2395,
+       "z": -175,
+       "y": 117
+      }
+     ],
+     "flag": "journey.overlook_escort.boars_clear"
+    },
+    {
+     "id": "catTrail",
+     "type": "road_escort",
+     "minutes": 0,
+     "place": "road_escort_bobcats",
+     "text": "blockclover.road.q.overlook_escort.catTrail",
+     "waypoint": {
+      "place": "road_escort_bobcats"
+     },
+     "route": [
+      [
+       2390,
+       117,
+       -181
+      ],
+      [
+       2395.1,
+       116.5,
+       -182.9
+      ],
+      [
+       2400.4,
+       116,
+       -185
+      ],
+      [
+       2405.9,
+       115.5,
+       -187.5
+      ],
+      [
+       2411.3,
+       115,
+       -190.3
+      ],
+      [
+       2416.7,
+       114,
+       -193.2
+      ],
+      [
+       2421.8,
+       114,
+       -196.4
+      ],
+      [
+       2426.5,
+       113,
+       -199.8
+      ],
+      [
+       2430.9,
+       113,
+       -203.6
+      ],
+      [
+       2434.8,
+       112,
+       -208
+      ],
+      [
+       2438.3,
+       112,
+       -212.7
+      ],
+      [
+       2441.7,
+       111,
+       -217.6
+      ],
+      [
+       2445,
+       111,
+       -222.5
+      ],
+      [
+       2448.6,
+       110,
+       -227.2
+      ],
+      [
+       2452.6,
+       110,
+       -231.6
+      ],
+      [
+       2456.9,
+       110,
+       -235.6
+      ],
+      [
+       2461.5,
+       110,
+       -239.6
+      ],
+      [
+       2466.4,
+       109,
+       -243.5
+      ],
+      [
+       2471.4,
+       109,
+       -247.2
+      ],
+      [
+       2476.5,
+       109,
+       -250.7
+      ],
+      [
+       2481.6,
+       109,
+       -253.6
+      ],
+      [
+       2486.7,
+       109,
+       -255.9
+      ],
+      [
+       2491.9,
+       109,
+       -257.4
+      ],
+      [
+       2497.6,
+       109,
+       -257.7
+      ],
+      [
+       2503.4,
+       109,
+       -256.9
+      ]
+     ]
+    },
+    {
+     "id": "bobcats",
+     "type": "road_fight",
+     "minutes": 0,
+     "place": "road_escort_bobcats",
+     "text": "blockclover.road.q.overlook_escort.bobcats",
+     "waypoint": {
+      "place": "road_escort_bobcats"
+     },
+     "count": 2,
+     "roster": [
+      {
+       "kit": "bobcat",
+       "role": "front",
+       "offset": 1,
+       "min": 9,
+       "max": 13,
+       "x": 2499.4,
+       "z": -262.9,
+       "y": 109
+      },
+      {
+       "kit": "bobcat",
+       "role": "rear",
+       "offset": 1,
+       "min": 9,
+       "max": 13,
+       "x": 2509.4,
+       "z": -252.89999999999998,
+       "y": 109
+      }
+     ],
+     "flag": "journey.overlook_escort.bobcats_clear"
+    },
+    {
+     "id": "tunnel",
+     "type": "road_escort",
+     "minutes": 0,
+     "place": "road_escort_tunnel",
+     "text": "blockclover.road.q.overlook_escort.tunnel",
+     "waypoint": {
+      "place": "road_escort_tunnel"
+     },
+     "respawnPlace": "road_escort_tunnel",
+     "route": [
+      [
+       2503.4,
+       109,
+       -256.9
+      ],
+      [
+       2509.2,
+       109,
+       -255.4
+      ],
+      [
+       2514.9,
+       109,
+       -254
+      ],
+      [
+       2520.5,
+       109,
+       -253
+      ],
+      [
+       2526,
+       109,
+       -253
+      ],
+      [
+       2531.6,
+       109,
+       -254
+      ],
+      [
+       2537.2,
+       110,
+       -255.5
+      ],
+      [
+       2542.7,
+       110,
+       -257.5
+      ],
+      [
+       2548,
+       111,
+       -259.9
+      ],
+      [
+       2553.1,
+       111.5,
+       -262.8
+      ],
+      [
+       2558,
+       112,
+       -266
+      ],
+      [
+       2562.4,
+       112.5,
+       -269.5
+      ],
+      [
+       2566.7,
+       113,
+       -273.5
+      ],
+      [
+       2570.8,
+       113.5,
+       -277.9
+      ],
+      [
+       2574.8,
+       114,
+       -282.5
+      ],
+      [
+       2578.4,
+       114.5,
+       -287.4
+      ],
+      [
+       2581.9,
+       115,
+       -292.3
+      ],
+      [
+       2585,
+       115,
+       -297.3
+      ],
+      [
+       2587.6,
+       116,
+       -302.7
+      ],
+      [
+       2589.9,
+       116,
+       -308.4
+      ],
+      [
+       2592.1,
+       116,
+       -314.2
+      ],
+      [
+       2594.3,
+       116,
+       -319.7
+      ],
+      [
+       2596.5,
+       117,
+       -324.7
+      ],
+      [
+       2599,
+       117,
+       -329
+      ],
+      [
+       2603.3,
+       117.5,
+       -334.1
+      ],
+      [
+       2607.9,
+       118,
+       -337.9
+      ],
+      [
+       2612.4,
+       118,
+       -341.1
+      ],
+      [
+       2616.7,
+       119,
+       -344
+      ],
+      [
+       2621.5,
+       119.5,
+       -348
+      ],
+      [
+       2626.3,
+       120,
+       -352.1
+      ],
+      [
+       2630.6,
+       121,
+       -355.2
+      ],
+      [
+       2636,
+       121,
+       -357.1
+      ],
+      [
+       2639.7,
+       121,
+       -356.7
+      ]
+     ]
+    },
+    {
+     "id": "thanks",
+     "type": "talk",
+     "minutes": 0,
+     "place": "road_escort_tunnel",
+     "text": "blockclover.road.q.overlook_escort.thanks",
+     "waypoint": {
+      "npc": "road_seller"
+     },
+     "npc": "road_seller",
+     "dialogue": "road_escort_thanks",
+     "flag": "journey.overlook_escort.thanked",
+     "pay": true
+    },
+    {
+     "id": "farewell",
+     "type": "road_scene",
+     "minutes": 0,
+     "place": "road_escort_farewell",
+     "text": "blockclover.road.q.overlook_escort.farewell",
+     "waypoint": {
+      "place": "road_escort_farewell"
+     },
+     "ticks": 142,
+     "route": [
+      [
+       2638.15,
+       121,
+       -358
+      ],
+      [
+       2644,
+       121,
+       -357
+      ],
+      [
+       2647,
+       121,
+       -357
+      ],
+      [
+       2650,
+       121,
+       -356
+      ],
+      [
+       2653,
+       121,
+       -355
+      ],
+      [
+       2656,
+       121,
+       -353
+      ],
+      [
+       2659,
+       121,
+       -352
+      ]
+     ]
+    }
+   ],
+   "reward": {
+    "enemies": 17
+   },
+   "roadDay": 3,
+   "roadGateStep": "offer",
+   "roadKillXp": false
+  },
+  {
+   "id": "journey/stone_tunnel",
+   "kind": "main",
+   "month": "september",
+   "title": "blockclover.road.q.stone_tunnel.title",
+   "summary": "blockclover.road.q.stone_tunnel.summary",
+   "prereq": [
+    "journey/overlook_escort"
+   ],
+   "suggestedLevel": 13,
+   "minLevel": 8,
+   "roadFlag": "journey.stone_tunnel.done",
+   "steps": [
+    {
+     "id": "entrance",
+     "type": "reach",
+     "minutes": 0,
+     "place": "road_tunnel_arena",
+     "text": "blockclover.road.q.stone_tunnel.entrance",
+     "waypoint": {
+      "place": "road_tunnel_arena"
+     },
+     "guidePath": [
+      [
+       2639.7,
+       121,
+       -356.7
+      ],
+      [
+       2644,
+       121,
+       -357
+      ],
+      [
+       2648,
+       121,
+       -357
+      ],
+      [
+       2652,
+       121,
+       -355
+      ],
+      [
+       2656,
+       121,
+       -353
+      ],
+      [
+       2660,
+       121,
+       -351
+      ],
+      [
+       2664,
+       121,
+       -350
+      ],
+      [
+       2668,
+       121,
+       -349
+      ],
+      [
+       2672,
+       121,
+       -349
+      ],
+      [
+       2676,
+       121,
+       -349
+      ],
+      [
+       2680,
+       121,
+       -350
+      ],
+      [
+       2684,
+       121,
+       -351
+      ],
+      [
+       2688,
+       121,
+       -352
+      ],
+      [
+       2692,
+       121,
+       -353
+      ],
+      [
+       2696,
+       121,
+       -355
+      ],
+      [
+       2700,
+       121,
+       -356
+      ],
+      [
+       2701.5,
+       121,
+       -355.5
+      ]
+     ],
+     "line": "blockclover.road.q.stone_tunnel.line.entrance",
+     "lineSpeaker": "blockclover.road.q.stone_tunnel.speaker.entrance"
+    },
+    {
+     "id": "mages",
+     "type": "road_fight",
+     "minutes": 0,
+     "place": "road_tunnel_arena",
+     "text": "blockclover.road.q.stone_tunnel.mages",
+     "waypoint": {
+      "place": "road_tunnel_arena"
+     },
+     "count": 3,
+     "roster": [
+      {
+       "kit": "road_mage_fire",
+       "role": "",
+       "offset": 1,
+       "min": 13,
+       "max": 13,
+       "x": 2706.5,
+       "z": -357.5,
+       "flag": "journey.stone_tunnel.ember_defeated",
+       "y": 121
+      },
+      {
+       "kit": "road_mage_gale",
+       "role": "",
+       "offset": 1,
+       "min": 13,
+       "max": 13,
+       "x": 2707.5,
+       "z": -353.5,
+       "flag": "journey.stone_tunnel.gale_defeated",
+       "y": 121
+      },
+      {
+       "kit": "road_mage_water",
+       "role": "",
+       "offset": 1,
+       "min": 13,
+       "max": 13,
+       "x": 2708,
+       "z": -355.5,
+       "flag": "journey.stone_tunnel.tide_defeated",
+       "y": 121
+      }
+     ],
+     "ticks": 80,
+     "flag": "journey.stone_tunnel.clear"
+    },
+    {
+     "id": "exit",
+     "type": "reach",
+     "minutes": 0,
+     "place": "road_tunnel_end",
+     "text": "blockclover.road.q.stone_tunnel.exit",
+     "waypoint": {
+      "place": "road_tunnel_end"
+     },
+     "respawnPlace": "road_tunnel_end",
+     "guidePath": [
+      [
+       2701.5,
+       121,
+       -355.5
+      ],
+      [
+       2706,
+       121,
+       -356
+      ],
+      [
+       2710,
+       121,
+       -356
+      ],
+      [
+       2714,
+       121,
+       -355
+      ],
+      [
+       2718,
+       121,
+       -353
+      ],
+      [
+       2722,
+       121,
+       -352
+      ],
+      [
+       2726,
+       121,
+       -349
+      ],
+      [
+       2730,
+       121,
+       -347
+      ],
+      [
+       2734,
+       121,
+       -346
+      ],
+      [
+       2738,
+       121,
+       -344
+      ],
+      [
+       2742,
+       121,
+       -343
+      ],
+      [
+       2746,
+       121,
+       -343
+      ],
+      [
+       2751.7,
+       121,
+       -343
+      ],
+      [
+       2753.6,
+       121,
+       -343
+      ]
+     ],
+     "pay": true
+    }
+   ],
+   "reward": {
+    "enemies": 21
+   },
+   "roadDay": 0,
+   "roadKillXp": false
+  },
+  {
+   "id": "journey/kikka_gate",
+   "kind": "main",
+   "month": "september",
+   "title": "blockclover.road.q.kikka_gate.title",
+   "summary": "blockclover.road.q.kikka_gate.summary",
+   "prereq": [
+    "journey/stone_tunnel"
+   ],
+   "suggestedLevel": 13,
+   "minLevel": 8,
+   "roadFlag": "journey.kikka_gate.done",
+   "steps": [
+    {
+     "id": "approach",
+     "type": "reach",
+     "minutes": 0,
+     "place": "road_gate_gate",
+     "text": "blockclover.road.q.kikka_gate.approach",
+     "waypoint": {
+      "place": "road_gate_gate"
+     },
+     "respawnPlace": "road_gate_gate",
+     "guidePath": [
+      [
+       2753.6,
+       121,
+       -343
+      ],
+      [
+       2759.2,
+       121,
+       -343
+      ],
+      [
+       2764.2,
+       121,
+       -341.4000000000001
+      ],
+      [
+       2767.9,
+       121,
+       -336.8000000000002
+      ],
+      [
+       2771.6,
+       121,
+       -332.0999999999999
+      ],
+      [
+       2774.2,
+       121,
+       -327.1999999999998
+      ],
+      [
+       2774.7,
+       121,
+       -321.6999999999998
+      ],
+      [
+       2775.2,
+       121,
+       -316.1999999999998
+      ],
+      [
+       2775.7,
+       121,
+       -310.6999999999998
+      ],
+      [
+       2775.3,
+       121,
+       -305.1999999999998
+      ],
+      [
+       2773.2,
+       121,
+       -299.6999999999998
+      ],
+      [
+       2771.2,
+       121,
+       -294.3000000000002
+      ],
+      [
+       2769.1,
+       121,
+       -288.9000000000001
+      ],
+      [
+       2767.1,
+       121,
+       -283.4000000000001
+      ],
+      [
+       2765,
+       121,
+       -278
+      ],
+      [
+       2762.5,
+       121,
+       -272.6999999999998
+      ],
+      [
+       2760,
+       121,
+       -267.3000000000002
+      ],
+      [
+       2757.5,
+       121,
+       -262
+      ],
+      [
+       2755,
+       121,
+       -256.6999999999998
+      ],
+      [
+       2752.5,
+       121,
+       -251.30000000000018
+      ],
+      [
+       2750,
+       121,
+       -246
+      ],
+      [
+       2749.3,
+       121,
+       -240.19999999999982
+      ],
+      [
+       2748.6,
+       121,
+       -234.4000000000001
+      ],
+      [
+       2747.9,
+       121,
+       -228.5
+      ],
+      [
+       2747.2,
+       121,
+       -222.69999999999982
+      ],
+      [
+       2746.5,
+       121,
+       -216.9000000000001
+      ],
+      [
+       2746.3,
+       121,
+       -211.0999999999999
+      ],
+      [
+       2747.2,
+       121,
+       -205.19999999999982
+      ],
+      [
+       2748.2,
+       121,
+       -199.4000000000001
+      ],
+      [
+       2749.1,
+       121,
+       -193.5999999999999
+      ],
+      [
+       2750.1,
+       121,
+       -187.80000000000018
+      ],
+      [
+       2751,
+       121,
+       -182
+      ],
+      [
+       2753.8,
+       121,
+       -176.9000000000001
+      ],
+      [
+       2756.5,
+       121,
+       -171.80000000000018
+      ],
+      [
+       2759.3,
+       121,
+       -166.80000000000018
+      ],
+      [
+       2762.1,
+       121,
+       -161.69999999999982
+      ],
+      [
+       2766.3,
+       121,
+       -157.80000000000018
+      ],
+      [
+       2771.2,
+       121,
+       -154.5
+      ],
+      [
+       2776.1,
+       121,
+       -151.30000000000018
+      ],
+      [
+       2781,
+       121,
+       -148
+      ],
+      [
+       2786.7,
+       121,
+       -147.69999999999982
+      ],
+      [
+       2792.5,
+       121,
+       -147.5
+      ]
+     ]
+    }
+   ],
+   "reward": {
+    "enemies": 0
+   },
+   "roadDay": 0,
+   "roadKillXp": false,
+   "examLevel": 12
+  }
+ ],
+ "places": [
+  {
+   "id": "road_forest_ambush",
+   "x": 847,
+   "z": 105,
+   "name": "blockclover.road.place.road_forest_ambush"
+  },
+  {
+   "id": "road_forest_meeting",
+   "x": 1001,
+   "z": -18,
+   "name": "blockclover.road.place.road_forest_meeting"
+  },
+  {
+   "id": "road_forest_boar",
+   "x": 1072,
+   "z": 2,
+   "name": "blockclover.road.place.road_forest_boar"
+  },
+  {
+   "id": "road_forest_pup",
+   "x": 1088,
+   "z": 8,
+   "name": "blockclover.road.place.road_forest_pup"
+  },
+  {
+   "id": "road_forest_parent",
+   "x": 1081,
+   "z": 0,
+   "name": "blockclover.road.place.road_forest_parent"
+  },
+  {
+   "id": "road_forest_rejoin",
+   "x": 1124,
+   "z": -23,
+   "name": "blockclover.road.place.road_forest_rejoin"
+  },
+  {
+   "id": "road_forest_exit",
+   "x": 1150,
+   "z": -12,
+   "name": "blockclover.road.place.road_forest_exit"
+  },
+  {
+   "id": "road_washout_lip",
+   "x": 1195,
+   "z": -4,
+   "name": "blockclover.road.place.road_washout_lip"
+  },
+  {
+   "id": "road_washout_talk",
+   "x": 1187,
+   "z": -6,
+   "name": "blockclover.road.place.road_washout_talk"
+  },
+  {
+   "id": "road_washout_clearing",
+   "x": 1210,
+   "z": -58,
+   "name": "blockclover.road.place.road_washout_clearing"
+  },
+  {
+   "id": "road_mill_bridge",
+   "x": 1423,
+   "z": 67,
+   "name": "blockclover.road.place.road_mill_bridge"
+  },
+  {
+   "id": "road_mill_village",
+   "x": 1395,
+   "z": 87,
+   "name": "blockclover.road.place.road_mill_village"
+  },
+  {
+   "id": "road_mill_mine",
+   "x": 1337.5,
+   "z": -90.5,
+   "name": "blockclover.road.place.road_mill_mine"
+  },
+  {
+   "id": "road_mill_hunt",
+   "x": 1511.5,
+   "z": 138.5,
+   "name": "blockclover.road.place.road_mill_hunt"
+  },
+  {
+   "id": "road_mill_forest_end",
+   "x": 1712,
+   "z": 101,
+   "name": "blockclover.road.place.road_mill_forest_end"
+  },
+  {
+   "id": "road_portal_rubble",
+   "x": 1768.5,
+   "z": 92.5,
+   "name": "blockclover.road.place.road_portal_rubble"
+  },
+  {
+   "id": "road_portal_west_portal",
+   "x": 1760,
+   "z": 167,
+   "name": "blockclover.road.place.road_portal_west_portal"
+  },
+  {
+   "id": "road_portal_arena",
+   "x": 1774.5,
+   "z": 167.5,
+   "name": "blockclover.road.place.road_portal_arena"
+  },
+  {
+   "id": "road_portal_exit",
+   "x": 1806,
+   "z": 167,
+   "name": "blockclover.road.place.road_portal_exit"
+  },
+  {
+   "id": "road_temple_talk",
+   "x": 1963.25,
+   "z": 90.25,
+   "name": "blockclover.road.place.road_temple_talk"
+  },
+  {
+   "id": "road_temple_mouth",
+   "x": 2084,
+   "z": 105,
+   "name": "blockclover.road.place.road_temple_mouth"
+  },
+  {
+   "id": "road_temple_entrance",
+   "x": 2084.5,
+   "z": 117.5,
+   "name": "blockclover.road.place.road_temple_entrance"
+  },
+  {
+   "id": "road_temple_hall",
+   "x": 2086.5,
+   "z": 136.5,
+   "name": "blockclover.road.place.road_temple_hall"
+  },
+  {
+   "id": "road_temple_keeper",
+   "x": 2089.5,
+   "z": 176.5,
+   "name": "blockclover.road.place.road_temple_keeper"
+  },
+  {
+   "id": "road_temple_painting_approach",
+   "x": 2089.5,
+   "z": 181.5,
+   "name": "blockclover.road.place.road_temple_painting_approach"
+  },
+  {
+   "id": "road_temple_return",
+   "x": 2067,
+   "z": 28,
+   "name": "blockclover.road.place.road_temple_return"
+  },
+  {
+   "id": "road_escort_overlook",
+   "x": 2192,
+   "z": -52,
+   "name": "blockclover.road.place.road_escort_overlook"
+  },
+  {
+   "id": "road_escort_wolves",
+   "x": 2234.2,
+   "z": -72,
+   "name": "blockclover.road.place.road_escort_wolves"
+  },
+  {
+   "id": "road_escort_boars",
+   "x": 2390,
+   "z": -181,
+   "name": "blockclover.road.place.road_escort_boars"
+  },
+  {
+   "id": "road_escort_bobcats",
+   "x": 2503.4,
+   "z": -256.9,
+   "name": "blockclover.road.place.road_escort_bobcats"
+  },
+  {
+   "id": "road_escort_tunnel",
+   "x": 2639.7,
+   "z": -356.7,
+   "name": "blockclover.road.place.road_escort_tunnel"
+  },
+  {
+   "id": "road_escort_farewell",
+   "x": 2638.15,
+   "z": -358,
+   "name": "blockclover.road.place.road_escort_farewell"
+  },
+  {
+   "id": "road_tunnel_arena",
+   "x": 2701.5,
+   "z": -355.5,
+   "name": "blockclover.road.place.road_tunnel_arena"
+  },
+  {
+   "id": "road_tunnel_end",
+   "x": 2753.6,
+   "z": -343,
+   "name": "blockclover.road.place.road_tunnel_end"
+  },
+  {
+   "id": "road_gate_gate",
+   "x": 2792.5,
+   "z": -147.5,
+   "name": "blockclover.road.place.road_gate_gate"
+  }
+ ],
+ "npcs": [
+  {
+   "id": "road_carter",
+   "name": "blockclover.road.npc.road_carter",
+   "preset": "commoner",
+   "home": "road_washout_talk",
+   "hint": "blockclover.road.q.washout_cart.elder"
+  },
+  {
+   "id": "road_traveler",
+   "name": "blockclover.road.npc.road_traveler",
+   "preset": "commoner",
+   "home": "road_mill_village",
+   "hint": "blockclover.road.q.copperwood_watermill.request"
+  },
+  {
+   "id": "road_millwright",
+   "name": "blockclover.road.npc.road_millwright",
+   "preset": "commoner",
+   "home": "road_mill_village",
+   "hint": "blockclover.road.q.copperwood_watermill.request"
+  },
+  {
+   "id": "road_scribe",
+   "name": "blockclover.road.npc.road_scribe",
+   "preset": "commoner",
+   "home": "road_temple_talk",
+   "hint": "blockclover.road.q.muster_temple.book"
+  },
+  {
+   "id": "road_voice",
+   "name": "blockclover.road.npc.road_voice",
+   "preset": "commoner",
+   "home": "road_temple_painting_approach",
+   "hint": "blockclover.road.q.muster_temple.blessing"
+  },
+  {
+   "id": "road_seller",
+   "name": "blockclover.road.npc.road_seller",
+   "preset": "commoner",
+   "home": "road_escort_overlook",
+   "hint": "blockclover.road.q.overlook_escort.offer"
+  }
+ ],
+ "dialogues": {
+  "road_washout_elder": {
+   "start": "account",
+   "nodes": {
+    "account": {
+     "speaker": "road_carter",
+     "text": "blockclover.road.q.washout_cart.dlg.account",
+     "next": "request"
+    },
+    "request": {
+     "speaker": "road_carter",
+     "text": "blockclover.road.q.washout_cart.dlg.request"
+    }
+   }
+  },
+  "road_washout_handover": {
+   "start": "thanks",
+   "nodes": {
+    "thanks": {
+     "speaker": "road_carter",
+     "text": "blockclover.road.q.washout_cart.dlg.thanks"
+    }
+   }
+  },
+  "road_mill_request": {
+   "start": "question",
+   "nodes": {
+    "question": {
+     "speaker": "road_traveler",
+     "text": "blockclover.road.q.copperwood_watermill.dlg.question",
+     "next": "offer"
+    },
+    "offer": {
+     "speaker": "road_millwright",
+     "text": "blockclover.road.q.copperwood_watermill.dlg.offer",
+     "next": "request"
+    },
+    "request": {
+     "speaker": "road_millwright",
+     "text": "blockclover.road.q.copperwood_watermill.dlg.request"
+    }
+   }
+  },
+  "road_mill_handover": {
+   "start": "thanks",
+   "nodes": {
+    "thanks": {
+     "speaker": "road_millwright",
+     "text": "blockclover.road.q.copperwood_watermill.dlg.thanks",
+     "next": "shortage"
+    },
+    "shortage": {
+     "speaker": "road_millwright",
+     "text": "blockclover.road.q.copperwood_watermill.dlg.shortage",
+     "next": "foodRequest"
+    },
+    "foodRequest": {
+     "speaker": "road_millwright",
+     "text": "blockclover.road.q.copperwood_watermill.dlg.foodRequest"
+    }
+   }
+  },
+  "road_mill_food_handover": {
+   "start": "foodThanks",
+   "nodes": {
+    "foodThanks": {
+     "speaker": "road_millwright",
+     "text": "blockclover.road.q.copperwood_watermill.dlg.foodThanks"
+    }
+   }
+  },
+  "road_temple_book": {
+   "start": "invitation",
+   "nodes": {
+    "invitation": {
+     "speaker": "road_scribe",
+     "text": "blockclover.road.q.muster_temple.dlg.invitation",
+     "next": "reply"
+    },
+    "reply": {
+     "speaker": "road_traveler",
+     "text": "blockclover.road.q.muster_temple.dlg.reply",
+     "next": "legend"
+    },
+    "legend": {
+     "speaker": "road_scribe",
+     "text": "blockclover.road.q.muster_temple.dlg.legend",
+     "next": "direction"
+    },
+    "direction": {
+     "speaker": "road_scribe",
+     "text": "blockclover.road.q.muster_temple.dlg.direction"
+    }
+   }
+  },
+  "road_temple_blessing": {
+   "start": "blessing",
+   "nodes": {
+    "blessing": {
+     "speaker": "road_voice",
+     "text": "blockclover.road.q.muster_temple.dlg.blessing"
+    }
+   }
+  },
+  "road_escort_offer": {
+   "start": "concern",
+   "nodes": {
+    "concern": {
+     "speaker": "road_traveler",
+     "text": "blockclover.road.q.overlook_escort.dlg.concern",
+     "next": "trouble"
+    },
+    "trouble": {
+     "speaker": "road_seller",
+     "text": "blockclover.road.q.overlook_escort.dlg.trouble",
+     "next": "offer"
+    },
+    "offer": {
+     "speaker": "road_traveler",
+     "text": "blockclover.road.q.overlook_escort.dlg.offer",
+     "next": "accept"
+    },
+    "accept": {
+     "speaker": "road_seller",
+     "text": "blockclover.road.q.overlook_escort.dlg.accept"
+    }
+   }
+  },
+  "road_escort_thanks": {
+   "start": "thanks",
+   "nodes": {
+    "thanks": {
+     "speaker": "road_seller",
+     "text": "blockclover.road.q.overlook_escort.dlg.thanks"
+    }
+   }
+  }
+ },
+ "sites": {
+  "road_forest_ambush": {
+   "x": 847,
+   "y": 81,
+   "z": 105,
+   "radius": 5,
+   "anchors": {}
+  },
+  "road_forest_meeting": {
+   "x": 1001,
+   "y": 83,
+   "z": -18,
+   "radius": 5,
+   "anchors": {}
+  },
+  "road_forest_boar": {
+   "x": 1072,
+   "y": 93,
+   "z": 2,
+   "radius": 5,
+   "anchors": {}
+  },
+  "road_forest_pup": {
+   "x": 1088,
+   "y": 93,
+   "z": 8,
+   "radius": 3,
+   "anchors": {}
+  },
+  "road_forest_parent": {
+   "x": 1081,
+   "y": 92,
+   "z": 0,
+   "radius": 3,
+   "anchors": {}
+  },
+  "road_forest_rejoin": {
+   "x": 1124,
+   "y": 89,
+   "z": -23,
+   "radius": 5,
+   "anchors": {}
+  },
+  "road_forest_exit": {
+   "x": 1150,
+   "y": 89,
+   "z": -12,
+   "radius": 5,
+   "anchors": {}
+  },
+  "road_washout_lip": {
+   "x": 1195,
+   "y": 87,
+   "z": -4,
+   "radius": 5,
+   "anchors": {}
+  },
+  "road_washout_talk": {
+   "x": 1187,
+   "y": 88,
+   "z": -6,
+   "radius": 5,
+   "anchors": {
+    "road_carter": [
+     1186.5,
+     88,
+     -8.5
+    ]
+   }
+  },
+  "road_washout_clearing": {
+   "x": 1210,
+   "y": 89,
+   "z": -58,
+   "radius": 5,
+   "anchors": {}
+  },
+  "road_mill_bridge": {
+   "x": 1423,
+   "y": 98,
+   "z": 67,
+   "radius": 5,
+   "anchors": {}
+  },
+  "road_mill_village": {
+   "x": 1395,
+   "y": 94,
+   "z": 87,
+   "radius": 5,
+   "anchors": {
+    "road_millwright": [
+     1393.5,
+     94,
+     86.5
+    ]
+   }
+  },
+  "road_mill_mine": {
+   "x": 1337.5,
+   "y": 110,
+   "z": -90.5,
+   "radius": 3,
+   "anchors": {}
+  },
+  "road_mill_hunt": {
+   "x": 1511.5,
+   "y": 101,
+   "z": 138.5,
+   "radius": 5,
+   "anchors": {}
+  },
+  "road_mill_forest_end": {
+   "x": 1712,
+   "y": 115,
+   "z": 101,
+   "radius": 5,
+   "anchors": {}
+  },
+  "road_portal_rubble": {
+   "x": 1768.5,
+   "y": 120,
+   "z": 92.5,
+   "radius": 5,
+   "anchors": {}
+  },
+  "road_portal_west_portal": {
+   "x": 1760,
+   "y": 111,
+   "z": 167,
+   "radius": 5,
+   "anchors": {}
+  },
+  "road_portal_arena": {
+   "x": 1774.5,
+   "y": 111,
+   "z": 167.5,
+   "radius": 5,
+   "anchors": {}
+  },
+  "road_portal_exit": {
+   "x": 1806,
+   "y": 111,
+   "z": 167,
+   "radius": 5,
+   "anchors": {}
+  },
+  "road_temple_talk": {
+   "x": 1963.25,
+   "y": 127,
+   "z": 90.25,
+   "radius": 5,
+   "anchors": {
+    "road_scribe": [
+     1960.75,
+     127,
+     87.5
+    ]
+   }
+  },
+  "road_temple_mouth": {
+   "x": 2084,
+   "y": 112,
+   "z": 105,
+   "radius": 5,
+   "anchors": {}
+  },
+  "road_temple_entrance": {
+   "x": 2084.5,
+   "y": 112,
+   "z": 117.5,
+   "radius": 5,
+   "anchors": {}
+  },
+  "road_temple_hall": {
+   "x": 2086.5,
+   "y": 110,
+   "z": 136.5,
+   "radius": 5,
+   "anchors": {}
+  },
+  "road_temple_keeper": {
+   "x": 2089.5,
+   "y": 111,
+   "z": 176.5,
+   "radius": 5,
+   "anchors": {}
+  },
+  "road_temple_painting_approach": {
+   "x": 2089.5,
+   "y": 111,
+   "z": 181.5,
+   "radius": 3,
+   "anchors": {
+    "road_voice": [
+     2089,
+     111,
+     181
+    ],
+    "mural": [
+     2089.5,
+     112.15,
+     184.97
+    ]
+   }
+  },
+  "road_temple_return": {
+   "x": 2067,
+   "y": 141,
+   "z": 28,
+   "radius": 5,
+   "anchors": {}
+  },
+  "road_escort_overlook": {
+   "x": 2192,
+   "y": 146,
+   "z": -52,
+   "radius": 5,
+   "anchors": {
+    "road_seller": [
+     2193.25,
+     146,
+     -51.5
+    ]
+   }
+  },
+  "road_escort_wolves": {
+   "x": 2234.2,
+   "y": 140,
+   "z": -72,
+   "radius": 5,
+   "anchors": {}
+  },
+  "road_escort_boars": {
+   "x": 2390,
+   "y": 117,
+   "z": -181,
+   "radius": 5,
+   "anchors": {}
+  },
+  "road_escort_bobcats": {
+   "x": 2503.4,
+   "y": 109,
+   "z": -256.9,
+   "radius": 5,
+   "anchors": {}
+  },
+  "road_escort_tunnel": {
+   "x": 2639.7,
+   "y": 121,
+   "z": -356.7,
+   "radius": 5,
+   "anchors": {
+    "road_seller": [
+     2637.65,
+     121,
+     -358.5
+    ]
+   }
+  },
+  "road_escort_farewell": {
+   "x": 2638.15,
+   "y": 121,
+   "z": -358,
+   "radius": 5,
+   "anchors": {}
+  },
+  "road_tunnel_arena": {
+   "x": 2701.5,
+   "y": 121,
+   "z": -355.5,
+   "radius": 5,
+   "anchors": {}
+  },
+  "road_tunnel_end": {
+   "x": 2753.6,
+   "y": 121,
+   "z": -343,
+   "radius": 5,
+   "anchors": {}
+  },
+  "road_gate_gate": {
+   "x": 2792.5,
+   "y": 121,
+   "z": -147.5,
+   "radius": 5,
+   "anchors": {}
+  }
+ },
+ "lang": {
+  "blockclover.road.q.forest_kin.title": "",
+  "blockclover.road.q.forest_kin.summary": "",
+  "blockclover.road.place.road_forest_ambush": "",
+  "blockclover.road.q.forest_kin.entry": "",
+  "blockclover.road.q.forest_kin.ambush": "",
+  "blockclover.road.place.road_forest_meeting": "",
+  "blockclover.road.q.forest_kin.deeper": "",
+  "blockclover.road.q.forest_kin.meeting": "",
+  "blockclover.road.scene.meeting": "",
+  "blockclover.road.scene.meeting.speaker": "",
+  "blockclover.road.place.road_forest_boar": "",
+  "blockclover.road.q.forest_kin.escort": "",
+  "blockclover.road.guide.pause.1": "",
+  "blockclover.road.guide.pause.3": "",
+  "blockclover.road.q.forest_kin.boar": "",
+  "blockclover.road.place.road_forest_pup": "",
+  "blockclover.road.q.forest_kin.search": "",
+  "blockclover.road.place.road_forest_parent": "",
+  "blockclover.road.q.forest_kin.reunion": "",
+  "blockclover.road.place.road_forest_rejoin": "",
+  "blockclover.road.q.forest_kin.return": "",
+  "blockclover.road.place.road_forest_exit": "",
+  "blockclover.road.q.forest_kin.exit": "",
+  "blockclover.road.q.washout_cart.title": "",
+  "blockclover.road.q.washout_cart.summary": "",
+  "blockclover.road.place.road_washout_lip": "",
+  "blockclover.road.q.washout_cart.approach": "",
+  "blockclover.road.q.washout_cart.line.approach": "",
+  "blockclover.road.q.washout_cart.speaker.approach": "",
+  "blockclover.road.place.road_washout_talk": "",
+  "blockclover.road.q.washout_cart.elder": "",
+  "blockclover.road.npc.road_carter": "",
+  "blockclover.road.q.washout_cart.dlg.account": "",
+  "blockclover.road.q.washout_cart.dlg.request": "",
+  "blockclover.road.place.road_washout_clearing": "",
+  "blockclover.road.q.washout_cart.detour": "",
+  "blockclover.road.q.washout_cart.clearing": "",
+  "blockclover.road.q.washout_cart.return": "",
+  "blockclover.road.q.washout_cart.handover": "",
+  "blockclover.road.q.washout_cart.dlg.thanks": "",
+  "blockclover.road.q.copperwood_watermill.title": "",
+  "blockclover.road.q.copperwood_watermill.summary": "",
+  "blockclover.road.place.road_mill_bridge": "",
+  "blockclover.road.q.copperwood_watermill.bridge": "",
+  "blockclover.road.q.copperwood_watermill.line.bridge": "",
+  "blockclover.road.q.copperwood_watermill.speaker.bridge": "",
+  "blockclover.road.place.road_mill_village": "",
+  "blockclover.road.q.copperwood_watermill.village": "",
+  "blockclover.road.q.copperwood_watermill.request": "",
+  "blockclover.road.npc.road_traveler": "",
+  "blockclover.road.q.copperwood_watermill.dlg.question": "",
+  "blockclover.road.npc.road_millwright": "",
+  "blockclover.road.q.copperwood_watermill.dlg.offer": "",
+  "blockclover.road.q.copperwood_watermill.dlg.request": "",
+  "blockclover.road.place.road_mill_mine": "",
+  "blockclover.road.q.copperwood_watermill.hill": "",
+  "blockclover.road.q.copperwood_watermill.gather": "",
+  "blockclover.road.q.copperwood_watermill.return": "",
+  "blockclover.road.q.copperwood_watermill.handover": "",
+  "blockclover.road.q.copperwood_watermill.dlg.thanks": "",
+  "blockclover.road.q.copperwood_watermill.dlg.shortage": "",
+  "blockclover.road.q.copperwood_watermill.dlg.foodRequest": "",
+  "blockclover.road.place.road_mill_hunt": "",
+  "blockclover.road.q.copperwood_watermill.passage": "",
+  "blockclover.road.q.copperwood_watermill.hunt": "",
+  "blockclover.road.q.copperwood_watermill.hunter": "",
+  "blockclover.road.q.copperwood_watermill.resumeHunt": "",
+  "blockclover.road.q.copperwood_watermill.foodReturn": "",
+  "blockclover.road.q.copperwood_watermill.foodHandover": "",
+  "blockclover.road.q.copperwood_watermill.dlg.foodThanks": "",
+  "blockclover.road.place.road_mill_forest_end": "",
+  "blockclover.road.q.copperwood_watermill.departure": "",
+  "blockclover.road.q.west_portal.title": "",
+  "blockclover.road.q.west_portal.summary": "",
+  "blockclover.road.place.road_portal_rubble": "",
+  "blockclover.road.q.west_portal.approach": "",
+  "blockclover.road.q.west_portal.rubble": "",
+  "blockclover.road.q.west_portal.line.rubble": "",
+  "blockclover.road.q.west_portal.speaker.rubble": "",
+  "blockclover.road.place.road_portal_west_portal": "",
+  "blockclover.road.q.west_portal.detour": "",
+  "blockclover.road.place.road_portal_arena": "",
+  "blockclover.road.q.west_portal.threshold": "",
+  "blockclover.road.q.west_portal.guards": "",
+  "blockclover.road.place.road_portal_exit": "",
+  "blockclover.road.q.west_portal.crossing": "",
+  "blockclover.road.q.muster_temple.title": "",
+  "blockclover.road.q.muster_temple.summary": "",
+  "blockclover.road.place.road_temple_talk": "",
+  "blockclover.road.q.muster_temple.approach": "",
+  "blockclover.road.q.muster_temple.book": "",
+  "blockclover.road.npc.road_scribe": "",
+  "blockclover.road.q.muster_temple.dlg.invitation": "",
+  "blockclover.road.q.muster_temple.dlg.reply": "",
+  "blockclover.road.q.muster_temple.dlg.legend": "",
+  "blockclover.road.q.muster_temple.dlg.direction": "",
+  "blockclover.road.place.road_temple_mouth": "",
+  "blockclover.road.q.muster_temple.descent": "",
+  "blockclover.road.place.road_temple_entrance": "",
+  "blockclover.road.q.muster_temple.entrance": "",
+  "blockclover.road.place.road_temple_hall": "",
+  "blockclover.road.q.muster_temple.hall": "",
+  "blockclover.road.place.road_temple_keeper": "",
+  "blockclover.road.q.muster_temple.keeper": "",
+  "blockclover.road.place.road_temple_painting_approach": "",
+  "blockclover.road.q.muster_temple.blessing": "",
+  "blockclover.road.npc.road_voice": "",
+  "blockclover.road.q.muster_temple.dlg.blessing": "",
+  "blockclover.road.place.road_temple_return": "",
+  "blockclover.road.q.muster_temple.ascent": "",
+  "blockclover.road.q.overlook_escort.title": "",
+  "blockclover.road.q.overlook_escort.summary": "",
+  "blockclover.road.place.road_escort_overlook": "",
+  "blockclover.road.q.overlook_escort.approach": "",
+  "blockclover.road.q.overlook_escort.offer": "",
+  "blockclover.road.q.overlook_escort.dlg.concern": "",
+  "blockclover.road.npc.road_seller": "",
+  "blockclover.road.q.overlook_escort.dlg.trouble": "",
+  "blockclover.road.q.overlook_escort.dlg.offer": "",
+  "blockclover.road.q.overlook_escort.dlg.accept": "",
+  "blockclover.road.place.road_escort_wolves": "",
+  "blockclover.road.q.overlook_escort.wolfTrail": "",
+  "blockclover.road.q.overlook_escort.wolves": "",
+  "blockclover.road.place.road_escort_boars": "",
+  "blockclover.road.q.overlook_escort.boarTrail": "",
+  "blockclover.road.q.overlook_escort.boars": "",
+  "blockclover.road.place.road_escort_bobcats": "",
+  "blockclover.road.q.overlook_escort.catTrail": "",
+  "blockclover.road.q.overlook_escort.bobcats": "",
+  "blockclover.road.place.road_escort_tunnel": "",
+  "blockclover.road.q.overlook_escort.tunnel": "",
+  "blockclover.road.q.overlook_escort.thanks": "",
+  "blockclover.road.q.overlook_escort.dlg.thanks": "",
+  "blockclover.road.place.road_escort_farewell": "",
+  "blockclover.road.q.overlook_escort.farewell": "",
+  "blockclover.road.q.stone_tunnel.title": "",
+  "blockclover.road.q.stone_tunnel.summary": "",
+  "blockclover.road.place.road_tunnel_arena": "",
+  "blockclover.road.q.stone_tunnel.entrance": "",
+  "blockclover.road.q.stone_tunnel.line.entrance": "",
+  "blockclover.road.q.stone_tunnel.speaker.entrance": "",
+  "blockclover.road.q.stone_tunnel.mages": "",
+  "blockclover.road.place.road_tunnel_end": "",
+  "blockclover.road.q.stone_tunnel.exit": "",
+  "blockclover.road.q.kikka_gate.title": "",
+  "blockclover.road.q.kikka_gate.summary": "",
+  "blockclover.road.place.road_gate_gate": "",
+  "blockclover.road.q.kikka_gate.approach": "",
+  "blockclover.road.chapter": "",
+  "blockclover.road.arrived": "",
+  "blockclover.road.wait.day": "",
+  "blockclover.road.wait.exam": "",
+  "blockclover.road.ready.exam": "",
+  "blockclover.road.level.exam": "",
+  "blockclover.road.retry": "",
+  "blockclover.road.guide": "",
+  "blockclover.road.cargo": "",
+  "blockclover.road.meat": ""
+ }
+}

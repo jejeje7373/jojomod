@@ -1,0 +1,45 @@
+{
+  "parent": "minecraft:block/block",
+  "textures": {
+    "chain": "blockclover:block/tome_relief_lit_chain",
+    "crag": "blockclover:block/tome_crag_ashlar",
+    "frame": "blockclover:block/tome_relief_lit_frame",
+    "particle": "blockclover:block/tome_relief_lit_frame",
+    "shield": "blockclover:block/tome_relief_lit_shield",
+    "wall": "blockclover:block/tome_relief_lit_wall"
+  },
+  "elements": [
+    {
+      "from": [
+        0,
+        0,
+        0
+      ],
+      "to": [
+        16,
+        16,
+        16
+      ],
+      "faces": {
+        "north": {
+          "texture": "#shield"
+        },
+        "south": {
+          "texture": "#shield"
+        },
+        "east": {
+          "texture": "#crag"
+        },
+        "west": {
+          "texture": "#crag"
+        },
+        "up": {
+          "texture": "#crag"
+        },
+        "down": {
+          "texture": "#crag"
+        }
+      }
+    }
+  ]
+}

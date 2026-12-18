@@ -1,0 +1,47 @@
+{
+  "parent": "minecraft:block/block",
+  "textures": {
+    "hemp": "blockclover:block/yard_hemp",
+    "indigo": "blockclover:block/yard_indigo_linen",
+    "linen": "blockclover:block/yard_unbleached_linen",
+    "particle": "blockclover:block/yard_post",
+    "peg": "blockclover:block/yard_peg",
+    "post": "blockclover:block/yard_post",
+    "towel": "blockclover:block/yard_striped_towel"
+  },
+  "elements": [
+    {
+      "from": [
+        5.7,
+        0,
+        5.7
+      ],
+      "to": [
+        10.3,
+        16,
+        10.3
+      ],
+      "faces": {
+        "north": {
+          "texture": "#post"
+        },
+        "south": {
+          "texture": "#post"
+        },
+        "east": {
+          "texture": "#post"
+        },
+        "west": {
+          "texture": "#post"
+        },
+        "up": {
+          "texture": "#post"
+        },
+        "down": {
+          "texture": "#post"
+        }
+      }
+    }
+  ],
+  "ambientocclusion": false
+}

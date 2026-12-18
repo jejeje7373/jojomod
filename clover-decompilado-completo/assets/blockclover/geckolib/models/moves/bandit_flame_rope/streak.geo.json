@@ -1,0 +1,114 @@
+{
+ "format_version": "1.12.0",
+ "minecraft:geometry": [
+  {
+   "description": {
+    "identifier": "geometry.blockclover.bandit_flame_rope.streak",
+    "texture_width": 56,
+    "texture_height": 60,
+    "visible_bounds_width": 2,
+    "visible_bounds_height": 2,
+    "visible_bounds_offset": [
+     0,
+     0.5,
+     0
+    ]
+   },
+   "bones": [
+    {
+     "name": "streak",
+     "pivot": [
+      0,
+      0,
+      0
+     ]
+    },
+    {
+     "name": "p0",
+     "parent": "streak",
+     "pivot": [
+      0,
+      0,
+      0
+     ],
+     "cubes": [
+      {
+       "origin": [
+        -8,
+        -0.5,
+        -28
+       ],
+       "size": [
+        16,
+        1,
+        56
+       ],
+       "uv": {
+        "up": {
+         "uv": [
+          0,
+          0
+         ],
+         "uv_size": [
+          16,
+          56
+         ]
+        },
+        "down": {
+         "uv": [
+          16,
+          0
+         ],
+         "uv_size": [
+          16,
+          56
+         ]
+        },
+        "west": {
+         "uv": [
+          0,
+          56
+         ],
+         "uv_size": [
+          56,
+          1
+         ]
+        },
+        "east": {
+         "uv": [
+          0,
+          57
+         ],
+         "uv_size": [
+          56,
+          1
+         ]
+        },
+        "north": {
+         "uv": [
+          0,
+          58
+         ],
+         "uv_size": [
+          16,
+          1
+         ]
+        },
+        "south": {
+         "uv": [
+          16,
+          58
+         ],
+         "uv_size": [
+          16,
+          1
+         ]
+        }
+       }
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

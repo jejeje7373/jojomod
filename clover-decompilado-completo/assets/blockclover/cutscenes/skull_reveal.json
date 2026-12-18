@@ -1,0 +1,1934 @@
+{
+  "schema": 3,
+  "id": "hage_skull_reveal",
+  "duration": 41,
+  "glideEdge": 0.09,
+  "cutDissolve": 0.28,
+  "entrySeconds": 0.85,
+  "returnSeconds": 0.6,
+  "maxRadiusBlocks": 75,
+  "origin": [
+    70.5,
+    109,
+    -86.5
+  ],
+  "viewCentre": [
+    -433,
+    138,
+    -17
+  ],
+  "maxViewRadiusBlocks": 157,
+  "maxFramedRadiusBlocks": 180,
+  "veils": [
+    {
+      "id": "to_skull",
+      "at": 4.1,
+      "hold": 0,
+      "fade": 0.55,
+      "viewCentre": "skull"
+    },
+    {
+      "id": "to_ribs",
+      "at": 33.2,
+      "hold": 0,
+      "fade": 0.55,
+      "viewCentre": "ribs"
+    },
+    {
+      "id": "to_player",
+      "at": 37.4,
+      "hold": 0,
+      "fade": 0.55,
+      "viewCentre": "player"
+    }
+  ],
+  "beats": {
+    "overlookRise": [
+      0,
+      4.1
+    ],
+    "skullApproach": [
+      4.1,
+      8.9
+    ],
+    "hornPass": [
+      8.9,
+      12.6
+    ],
+    "wizardKing": [
+      12.6,
+      16.2
+    ],
+    "skullHall": [
+      16.2,
+      20.1
+    ],
+    "trainingCircle": [
+      20.1,
+      23.3
+    ],
+    "lanternCamp": [
+      23.3,
+      26.2
+    ],
+    "forestArch": [
+      26.2,
+      29.6
+    ],
+    "ribCrane": [
+      29.6,
+      33.2
+    ],
+    "ribSummit": [
+      33.2,
+      37.4
+    ],
+    "returnToPlayer": [
+      37.4,
+      41
+    ]
+  },
+  "shots": [
+    {
+      "id": "overlook_rise",
+      "start": 0,
+      "region": "overlook",
+      "stageAnchor": [
+        70.5,
+        109,
+        -86.5
+      ],
+      "cutTransition": false,
+      "eye": [
+        [
+          0,
+          [
+            70.5,
+            112,
+            -86.5
+          ]
+        ],
+        [
+          4.1,
+          [
+            52,
+            125,
+            -70
+          ]
+        ]
+      ],
+      "at": [
+        [
+          0,
+          [
+            -60,
+            92,
+            6
+          ]
+        ],
+        [
+          4.1,
+          [
+            -365,
+            140,
+            18
+          ]
+        ]
+      ],
+      "fov": [
+        [
+          0,
+          [
+            66
+          ]
+        ],
+        [
+          4.1,
+          [
+            44
+          ]
+        ]
+      ]
+    },
+    {
+      "id": "skull_approach",
+      "start": 4.1,
+      "region": "skull",
+      "stageAnchor": [
+        -433,
+        138,
+        -17
+      ],
+      "cutTransition": true,
+      "eye": [
+        [
+          0,
+          [
+            -277,
+            130,
+            -18
+          ]
+        ],
+        [
+          4.800000000000001,
+          [
+            -300,
+            98,
+            -34
+          ]
+        ]
+      ],
+      "at": [
+        [
+          0,
+          [
+            -386,
+            146,
+            11
+          ]
+        ],
+        [
+          4.800000000000001,
+          [
+            -377,
+            127,
+            12
+          ]
+        ]
+      ],
+      "fov": [
+        [
+          0,
+          [
+            76
+          ]
+        ],
+        [
+          4.800000000000001,
+          [
+            73
+          ]
+        ]
+      ],
+      "exposure": 1
+    },
+    {
+      "id": "horn_pass",
+      "start": 8.9,
+      "region": "skull",
+      "stageAnchor": [
+        -433,
+        138,
+        -17
+      ],
+      "cutTransition": true,
+      "eye": [
+        [
+          0,
+          [
+            -320,
+            169,
+            -119
+          ]
+        ],
+        [
+          3.6999999999999993,
+          [
+            -342,
+            157,
+            -126
+          ]
+        ]
+      ],
+      "at": [
+        [
+          0,
+          [
+            -398,
+            172,
+            23
+          ]
+        ],
+        [
+          3.6999999999999993,
+          [
+            -405,
+            169,
+            20
+          ]
+        ]
+      ],
+      "fov": [
+        [
+          0,
+          [
+            50
+          ]
+        ],
+        [
+          3.6999999999999993,
+          [
+            48
+          ]
+        ]
+      ],
+      "exposure": 1
+    },
+    {
+      "id": "wizard_king",
+      "start": 12.6,
+      "region": "skull",
+      "stageAnchor": [
+        -433,
+        138,
+        -17
+      ],
+      "cutTransition": true,
+      "eye": [
+        [
+          0,
+          [
+            -416,
+            221,
+            30
+          ]
+        ],
+        [
+          3.5999999999999996,
+          [
+            -411,
+            219,
+            21
+          ]
+        ]
+      ],
+      "at": [
+        [
+          0,
+          [
+            -395,
+            212,
+            25
+          ]
+        ],
+        [
+          3.5999999999999996,
+          [
+            -397,
+            212,
+            25
+          ]
+        ]
+      ],
+      "fov": [
+        [
+          0,
+          [
+            51
+          ]
+        ],
+        [
+          3.5999999999999996,
+          [
+            49
+          ]
+        ]
+      ],
+      "exposure": 1
+    },
+    {
+      "id": "skull_hall",
+      "start": 16.2,
+      "region": "skull",
+      "stageAnchor": [
+        -433,
+        138,
+        -17
+      ],
+      "cutTransition": true,
+      "eye": [
+        [
+          0,
+          [
+            -378,
+            75,
+            12
+          ]
+        ],
+        [
+          3.900000000000002,
+          [
+            -407,
+            65,
+            14
+          ]
+        ]
+      ],
+      "at": [
+        [
+          0,
+          [
+            -452,
+            81,
+            19
+          ]
+        ],
+        [
+          3.900000000000002,
+          [
+            -460,
+            69,
+            16
+          ]
+        ]
+      ],
+      "fov": [
+        [
+          0,
+          [
+            66
+          ]
+        ],
+        [
+          3.900000000000002,
+          [
+            62
+          ]
+        ]
+      ],
+      "exposure": 1
+    },
+    {
+      "id": "training_circle",
+      "start": 20.1,
+      "region": "skull",
+      "stageAnchor": [
+        -433,
+        138,
+        -17
+      ],
+      "cutTransition": true,
+      "eye": [
+        [
+          0,
+          [
+            -450,
+            67,
+            12
+          ]
+        ],
+        [
+          3.1999999999999993,
+          [
+            -444,
+            65,
+            10
+          ]
+        ]
+      ],
+      "at": [
+        [
+          0,
+          [
+            -438,
+            56,
+            23
+          ]
+        ],
+        [
+          3.1999999999999993,
+          [
+            -438,
+            56.5,
+            23
+          ]
+        ]
+      ],
+      "fov": [
+        [
+          0,
+          [
+            48
+          ]
+        ],
+        [
+          3.1999999999999993,
+          [
+            48
+          ]
+        ]
+      ],
+      "exposure": 1.42
+    },
+    {
+      "id": "lantern_camp",
+      "start": 23.3,
+      "region": "skull",
+      "stageAnchor": [
+        -433,
+        138,
+        -17
+      ],
+      "cutTransition": true,
+      "eye": [
+        [
+          0,
+          [
+            -430,
+            59,
+            -12
+          ]
+        ],
+        [
+          2.8999999999999986,
+          [
+            -436,
+            60,
+            -14
+          ]
+        ]
+      ],
+      "at": [
+        [
+          0,
+          [
+            -436,
+            56.5,
+            -24
+          ]
+        ],
+        [
+          2.8999999999999986,
+          [
+            -435,
+            56.4,
+            -23.5
+          ]
+        ]
+      ],
+      "fov": [
+        [
+          0,
+          [
+            51
+          ]
+        ],
+        [
+          2.8999999999999986,
+          [
+            48
+          ]
+        ]
+      ],
+      "exposure": 1
+    },
+    {
+      "id": "forest_arch",
+      "start": 26.2,
+      "region": "skull",
+      "stageAnchor": [
+        -433,
+        138,
+        -17
+      ],
+      "cutTransition": true,
+      "eye": [
+        [
+          0,
+          [
+            -488,
+            63,
+            14
+          ]
+        ],
+        [
+          3.400000000000002,
+          [
+            -508,
+            61,
+            8
+          ]
+        ]
+      ],
+      "at": [
+        [
+          0,
+          [
+            -540,
+            68,
+            10
+          ]
+        ],
+        [
+          3.400000000000002,
+          [
+            -540,
+            64,
+            10
+          ]
+        ]
+      ],
+      "fov": [
+        [
+          0,
+          [
+            66
+          ]
+        ],
+        [
+          3.400000000000002,
+          [
+            63
+          ]
+        ]
+      ],
+      "exposure": 1
+    },
+    {
+      "id": "rib_crane",
+      "start": 29.6,
+      "region": "skull",
+      "stageAnchor": [
+        -433,
+        138,
+        -17
+      ],
+      "cutTransition": true,
+      "eye": [
+        [
+          0,
+          [
+            -559,
+            78,
+            -31
+          ]
+        ],
+        [
+          3.6000000000000014,
+          [
+            -570,
+            86,
+            -33
+          ]
+        ]
+      ],
+      "at": [
+        [
+          0,
+          [
+            -582,
+            101,
+            -55
+          ]
+        ],
+        [
+          3.6000000000000014,
+          [
+            -584,
+            111,
+            -53
+          ]
+        ]
+      ],
+      "fov": [
+        [
+          0,
+          [
+            52
+          ]
+        ],
+        [
+          3.6000000000000014,
+          [
+            54
+          ]
+        ]
+      ],
+      "exposure": 1
+    },
+    {
+      "id": "rib_summit",
+      "start": 33.2,
+      "region": "skull",
+      "stageAnchor": [
+        -706,
+        141,
+        -63
+      ],
+      "cutTransition": true,
+      "eye": [
+        [
+          0,
+          [
+            -772,
+            143,
+            -81
+          ]
+        ],
+        [
+          4.199999999999996,
+          [
+            -754,
+            151,
+            -74
+          ]
+        ]
+      ],
+      "at": [
+        [
+          0,
+          [
+            -706,
+            130,
+            -47
+          ]
+        ],
+        [
+          4.199999999999996,
+          [
+            -698,
+            128,
+            -46
+          ]
+        ]
+      ],
+      "fov": [
+        [
+          0,
+          [
+            52
+          ]
+        ],
+        [
+          4.199999999999996,
+          [
+            50
+          ]
+        ]
+      ],
+      "exposure": 1
+    },
+    {
+      "id": "return_to_player",
+      "start": 37.4,
+      "region": "overlook",
+      "stageAnchor": [
+        70.5,
+        109,
+        -86.5
+      ],
+      "cutTransition": true,
+      "eye": [
+        [
+          0,
+          [
+            81,
+            118,
+            -91
+          ]
+        ],
+        [
+          3.6,
+          [
+            72.4,
+            112.6,
+            -87.3
+          ]
+        ]
+      ],
+      "at": [
+        [
+          0,
+          [
+            -365,
+            -36,
+            18
+          ]
+        ],
+        [
+          3.6,
+          [
+            -120,
+            105,
+            -6
+          ]
+        ]
+      ],
+      "fov": [
+        [
+          0,
+          [
+            71
+          ]
+        ],
+        [
+          3.6,
+          [
+            68
+          ]
+        ]
+      ],
+      "player": true
+    }
+  ],
+  "overlayFadeOutSeconds": 0.3,
+  "titles": [
+    {
+      "id": "hage_village",
+      "start": 0.7,
+      "end": 3.6,
+      "subKey": "cutscene.blockclover.overlook.title.hage_sub",
+      "mainKey": "cutscene.blockclover.overlook.title.hage_main"
+    },
+    {
+      "id": "demon_skull",
+      "start": 4.35,
+      "end": 8.72,
+      "subKey": "cutscene.blockclover.overlook.title.skull_sub",
+      "mainKey": "cutscene.blockclover.overlook.title.skull_main"
+    }
+  ],
+  "captions": [
+    {
+      "id": "mouth_1",
+      "start": 9.16,
+      "end": 12.53,
+      "key": "cutscene.blockclover.overlook.mouth_1"
+    },
+    {
+      "id": "king_1",
+      "start": 12.86,
+      "end": 16.15,
+      "key": "cutscene.blockclover.overlook.king_1"
+    }
+  ],
+  "samples": [
+    {
+      "t": 0,
+      "shot": "overlook_rise",
+      "region": "overlook",
+      "camera": {
+        "eye": [
+          70.5,
+          110.62,
+          -86.5
+        ],
+        "at": [
+          -120,
+          105,
+          -6
+        ],
+        "fov": 70,
+        "perspective": "first"
+      },
+      "veil": 0,
+      "dissolve": 0,
+      "exposure": 1,
+      "viewRestored": false,
+      "player": false,
+      "title": null,
+      "caption": null
+    },
+    {
+      "t": 0.25,
+      "shot": "overlook_rise",
+      "region": "overlook",
+      "camera": {
+        "eye": [
+          70.1237493722111,
+          110.91245859608672,
+          -86.16442511575585
+        ],
+        "at": [
+          -124.81400700044004,
+          105.43860794853832,
+          -4.684359433053615
+        ],
+        "fov": 69.47121533391831
+      },
+      "veil": 0,
+      "dissolve": 0,
+      "exposure": 1,
+      "viewRestored": false,
+      "player": false,
+      "title": null,
+      "caption": null
+    },
+    {
+      "t": 2.05,
+      "shot": "overlook_rise",
+      "region": "overlook",
+      "camera": {
+        "eye": [
+          61.25,
+          117.81,
+          -78.25
+        ],
+        "at": [
+          -240.90342690214243,
+          119.08467013125951,
+          16.512406667187747
+        ],
+        "fov": 57
+      },
+      "veil": 0,
+      "dissolve": 0,
+      "exposure": 1,
+      "viewRestored": false,
+      "player": false,
+      "title": "hage_village",
+      "caption": null
+    },
+    {
+      "t": 4.05,
+      "shot": "overlook_rise",
+      "region": "overlook",
+      "camera": {
+        "eye": [
+          52.00424361363801,
+          124.9967014505884,
+          -70.00378484459607
+        ],
+        "at": [
+          -364.94284143349694,
+          139.98886128393923,
+          18.004230024696
+        ],
+        "fov": 44.005963997545315
+      },
+      "veil": 0,
+      "dissolve": 0,
+      "exposure": 1,
+      "viewRestored": false,
+      "player": false,
+      "title": null,
+      "caption": null
+    },
+    {
+      "t": 4.1,
+      "shot": "skull_approach",
+      "region": "skull",
+      "camera": {
+        "eye": [
+          -277,
+          130,
+          -18
+        ],
+        "at": [
+          -386,
+          146,
+          11
+        ],
+        "fov": 76
+      },
+      "veil": 0,
+      "dissolve": 1,
+      "exposure": 1,
+      "viewRestored": false,
+      "player": false,
+      "title": null,
+      "caption": null
+    },
+    {
+      "t": 4.35,
+      "shot": "skull_approach",
+      "region": "skull",
+      "camera": {
+        "eye": [
+          -277.3132942090069,
+          129.56411240485994,
+          -18.217943797570033
+        ],
+        "at": [
+          -385.9125214838235,
+          145.8009703305319,
+          11.101714447712226
+        ],
+        "fov": 75.95913553795562
+      },
+      "veil": 0,
+      "dissolve": 0.5679939894815929,
+      "exposure": 1,
+      "viewRestored": false,
+      "player": false,
+      "title": "demon_skull",
+      "caption": null
+    },
+    {
+      "t": 6.5,
+      "shot": "skull_approach",
+      "region": "skull",
+      "camera": {
+        "eye": [
+          -288.5,
+          114,
+          -26
+        ],
+        "at": [
+          -382.0125639771144,
+          137.62481024760024,
+          13.149516078887132
+        ],
+        "fov": 74.5
+      },
+      "veil": 0,
+      "dissolve": 0,
+      "exposure": 1,
+      "viewRestored": false,
+      "player": false,
+      "title": "demon_skull",
+      "caption": null
+    },
+    {
+      "t": 8.85,
+      "shot": "skull_approach",
+      "region": "skull",
+      "camera": {
+        "eye": [
+          -299.9966772444804,
+          98.00462296420122,
+          -33.99768851789939
+        ],
+        "at": [
+          -377.0015131891666,
+          127.00339745975668,
+          12.000807929136272
+        ],
+        "fov": 73.00043340289386
+      },
+      "veil": 0,
+      "dissolve": 0,
+      "exposure": 1,
+      "viewRestored": false,
+      "player": false,
+      "title": null,
+      "caption": null
+    },
+    {
+      "t": 8.9,
+      "shot": "horn_pass",
+      "region": "skull",
+      "camera": {
+        "eye": [
+          -320,
+          169,
+          -119
+        ],
+        "at": [
+          -398,
+          172,
+          23
+        ],
+        "fov": 50
+      },
+      "veil": 0,
+      "dissolve": 1,
+      "exposure": 1,
+      "viewRestored": false,
+      "player": false,
+      "title": null,
+      "caption": null
+    },
+    {
+      "t": 9.15,
+      "shot": "horn_pass",
+      "region": "skull",
+      "camera": {
+        "eye": [
+          -320.5750825964758,
+          168.68631858374047,
+          -119.1829808261514
+        ],
+        "at": [
+          -398.1887160920278,
+          171.92625576887048,
+          22.946586257458122
+        ],
+        "fov": 49.94771976395675
+      },
+      "veil": 0,
+      "dissolve": 0.03197886297376096,
+      "exposure": 1,
+      "viewRestored": false,
+      "player": false,
+      "title": null,
+      "caption": null
+    },
+    {
+      "t": 10.75,
+      "shot": "horn_pass",
+      "region": "skull",
+      "camera": {
+        "eye": [
+          -331,
+          163,
+          -122.5
+        ],
+        "at": [
+          -401.55215837545734,
+          170.54805456511244,
+          21.745490965640613
+        ],
+        "fov": 49
+      },
+      "veil": 0,
+      "dissolve": 0,
+      "exposure": 1,
+      "viewRestored": false,
+      "player": false,
+      "title": null,
+      "caption": "mouth_1"
+    },
+    {
+      "t": 12.549999999999999,
+      "shot": "horn_pass",
+      "region": "skull",
+      "camera": {
+        "eye": [
+          -341.9931874830879,
+          157.0037159183157,
+          -125.99783238098252
+        ],
+        "at": [
+          -404.99789152997425,
+          169.00099121595306,
+          20.001232679510878
+        ],
+        "fov": 48.000619319719284
+      },
+      "veil": 0,
+      "dissolve": 0,
+      "exposure": 1,
+      "viewRestored": false,
+      "player": false,
+      "title": null,
+      "caption": null
+    },
+    {
+      "t": 12.6,
+      "shot": "wizard_king",
+      "region": "skull",
+      "camera": {
+        "eye": [
+          -416,
+          221,
+          30
+        ],
+        "at": [
+          -395,
+          212,
+          25
+        ],
+        "fov": 51
+      },
+      "veil": 0,
+      "dissolve": 1,
+      "exposure": 1,
+      "viewRestored": false,
+      "player": false,
+      "title": null,
+      "caption": null
+    },
+    {
+      "t": 12.85,
+      "shot": "wizard_king",
+      "region": "skull",
+      "camera": {
+        "eye": [
+          -415.8604710959378,
+          220.9441884383751,
+          29.748847972688026
+        ],
+        "at": [
+          -394.9993373617685,
+          211.96214506473655,
+          25.086666278131645
+        ],
+        "fov": 50.944188438375114
+      },
+      "veil": 0,
+      "dissolve": 0.03197886297376096,
+      "exposure": 1,
+      "viewRestored": false,
+      "player": false,
+      "title": null,
+      "caption": null
+    },
+    {
+      "t": 14.399999999999999,
+      "shot": "wizard_king",
+      "region": "skull",
+      "camera": {
+        "eye": [
+          -413.5,
+          220,
+          25.5
+        ],
+        "at": [
+          -395.5652030414382,
+          211.68449846139583,
+          25.843650137483632
+        ],
+        "fov": 50
+      },
+      "veil": 0,
+      "dissolve": 0,
+      "exposure": 1,
+      "viewRestored": false,
+      "player": false,
+      "title": null,
+      "caption": "king_1"
+    },
+    {
+      "t": 16.15,
+      "shot": "wizard_king",
+      "region": "skull",
+      "camera": {
+        "eye": [
+          -411.0016771514498,
+          219.00067086057993,
+          21.0030188726097
+        ],
+        "at": [
+          -396.9988720266321,
+          211.99962899597782,
+          25.001175219593843
+        ],
+        "fov": 49.00067086057993
+      },
+      "veil": 0,
+      "dissolve": 0,
+      "exposure": 1,
+      "viewRestored": false,
+      "player": false,
+      "title": null,
+      "caption": "king_1"
+    },
+    {
+      "t": 16.2,
+      "shot": "skull_hall",
+      "region": "skull",
+      "camera": {
+        "eye": [
+          -378,
+          75,
+          12
+        ],
+        "at": [
+          -452,
+          81,
+          19
+        ],
+        "fov": 66
+      },
+      "veil": 0,
+      "dissolve": 1,
+      "exposure": 1,
+      "viewRestored": false,
+      "player": false,
+      "title": null,
+      "caption": null
+    },
+    {
+      "t": 16.45,
+      "shot": "skull_hall",
+      "region": "skull",
+      "camera": {
+        "eye": [
+          -378.6672661813416,
+          74.76990821333048,
+          12.046018357333903
+        ],
+        "at": [
+          -452.18871715118416,
+          80.7215743825422,
+          18.90412473082178
+        ],
+        "fov": 65.90796328533219
+      },
+      "veil": 0,
+      "dissolve": 0.03197886297376096,
+      "exposure": 1,
+      "viewRestored": false,
+      "player": false,
+      "title": null,
+      "caption": null
+    },
+    {
+      "t": 18.15,
+      "shot": "skull_hall",
+      "region": "skull",
+      "camera": {
+        "eye": [
+          -392.5,
+          70,
+          12.999999999999998
+        ],
+        "at": [
+          -456.047591733814,
+          74.97390584923792,
+          17.20088802904689
+        ],
+        "fov": 64
+      },
+      "veil": 0,
+      "dissolve": 0,
+      "exposure": 1,
+      "viewRestored": false,
+      "player": false,
+      "title": null,
+      "caption": null
+    },
+    {
+      "t": 20.05,
+      "shot": "skull_hall",
+      "region": "skull",
+      "camera": {
+        "eye": [
+          -406.99229986636755,
+          65.00265521849396,
+          13.99946895630121
+        ],
+        "at": [
+          -459.99792184154506,
+          69.00315818068029,
+          16.000478454697213
+        ],
+        "fov": 62.001062087397585
+      },
+      "veil": 0,
+      "dissolve": 0,
+      "exposure": 1,
+      "viewRestored": false,
+      "player": false,
+      "title": null,
+      "caption": null
+    },
+    {
+      "t": 20.1,
+      "shot": "training_circle",
+      "region": "skull",
+      "camera": {
+        "eye": [
+          -450,
+          67,
+          12
+        ],
+        "at": [
+          -438,
+          56,
+          23
+        ],
+        "fov": 48
+      },
+      "veil": 0,
+      "dissolve": 1,
+      "exposure": 1.42,
+      "viewRestored": false,
+      "player": false,
+      "title": null,
+      "caption": null
+    },
+    {
+      "t": 20.35,
+      "shot": "training_circle",
+      "region": "skull",
+      "camera": {
+        "eye": [
+          -449.7803202392622,
+          66.9267734130874,
+          11.92677341308741
+        ],
+        "at": [
+          -438.00548987154747,
+          56.00179747103815,
+          23.048821512602785
+        ],
+        "fov": 48
+      },
+      "veil": 0,
+      "dissolve": 0.03197886297376096,
+      "exposure": 1.42,
+      "viewRestored": false,
+      "player": false,
+      "title": null,
+      "caption": null
+    },
+    {
+      "t": 21.700000000000003,
+      "shot": "training_circle",
+      "region": "skull",
+      "camera": {
+        "eye": [
+          -447,
+          66,
+          10.999999999999998
+        ],
+        "at": [
+          -438.0593278497184,
+          56.145637880816786,
+          23.34248109132078
+        ],
+        "fov": 48
+      },
+      "veil": 0,
+      "dissolve": 0,
+      "exposure": 1.42,
+      "viewRestored": false,
+      "player": false,
+      "title": null,
+      "caption": null
+    },
+    {
+      "t": 23.25,
+      "shot": "training_circle",
+      "region": "skull",
+      "camera": {
+        "eye": [
+          -444.0028356209607,
+          65.0009452069869,
+          10.000945206986897
+        ],
+        "at": [
+          -438.00015152172534,
+          56.499592845952705,
+          23.000635473123786
+        ],
+        "fov": 48
+      },
+      "veil": 0,
+      "dissolve": 0,
+      "exposure": 1.42,
+      "viewRestored": false,
+      "player": false,
+      "title": null,
+      "caption": null
+    },
+    {
+      "t": 23.3,
+      "shot": "lantern_camp",
+      "region": "skull",
+      "camera": {
+        "eye": [
+          -430,
+          59,
+          -12
+        ],
+        "at": [
+          -436,
+          56.5,
+          -24
+        ],
+        "fov": 51
+      },
+      "veil": 0,
+      "dissolve": 1,
+      "exposure": 1,
+      "viewRestored": false,
+      "player": false,
+      "title": null,
+      "caption": null
+    },
+    {
+      "t": 23.55,
+      "shot": "lantern_camp",
+      "region": "skull",
+      "camera": {
+        "eye": [
+          -430.2717373104029,
+          59.045289551733816,
+          -12.090579103467636
+        ],
+        "at": [
+          -435.8995414118912,
+          56.446258096292176,
+          -24.07373097896229
+        ],
+        "fov": 50.864131344798544
+      },
+      "veil": 0,
+      "dissolve": 0.03197886297376096,
+      "exposure": 1,
+      "viewRestored": false,
+      "player": false,
+      "title": null,
+      "caption": null
+    },
+    {
+      "t": 24.75,
+      "shot": "lantern_camp",
+      "region": "skull",
+      "camera": {
+        "eye": [
+          -433,
+          59.5,
+          -13
+        ],
+        "at": [
+          -435.1246525431565,
+          56.16808371003703,
+          -24.254220579744363
+        ],
+        "fov": 49.5
+      },
+      "veil": 0,
+      "dissolve": 0,
+      "exposure": 1,
+      "viewRestored": false,
+      "player": false,
+      "title": null,
+      "caption": null
+    },
+    {
+      "t": 26.15,
+      "shot": "lantern_camp",
+      "region": "skull",
+      "camera": {
+        "eye": [
+          -435.9962276467497,
+          59.999371274458284,
+          -13.998742548916567
+        ],
+        "at": [
+          -434.9995575892821,
+          56.39937566230862,
+          -23.501417429438646
+        ],
+        "fov": 48.00188617662515
+      },
+      "veil": 0,
+      "dissolve": 0,
+      "exposure": 1,
+      "viewRestored": false,
+      "player": false,
+      "title": null,
+      "caption": null
+    },
+    {
+      "t": 26.2,
+      "shot": "forest_arch",
+      "region": "skull",
+      "camera": {
+        "eye": [
+          -488,
+          63,
+          14
+        ],
+        "at": [
+          -540,
+          68,
+          10
+        ],
+        "fov": 66
+      },
+      "veil": 0,
+      "dissolve": 1,
+      "exposure": 1,
+      "viewRestored": false,
+      "player": false,
+      "title": null,
+      "caption": null
+    },
+    {
+      "t": 26.45,
+      "shot": "forest_arch",
+      "region": "skull",
+      "camera": {
+        "eye": [
+          -488.6380342724008,
+          62.93619657275992,
+          13.808589718279762
+        ],
+        "at": [
+          -540.0160181348814,
+          67.87243120421411,
+          10.085892337579658
+        ],
+        "fov": 65.90429485913988
+      },
+      "veil": 0,
+      "dissolve": 0.03197886297376096,
+      "exposure": 1,
+      "viewRestored": false,
+      "player": false,
+      "title": null,
+      "caption": null
+    },
+    {
+      "t": 27.9,
+      "shot": "forest_arch",
+      "region": "skull",
+      "camera": {
+        "eye": [
+          -498,
+          62,
+          11.000000000000004
+        ],
+        "at": [
+          -540.1071513433924,
+          65.99812420558173,
+          10.698128464917781
+        ],
+        "fov": 64.5
+      },
+      "veil": 0,
+      "dissolve": 0,
+      "exposure": 1,
+      "viewRestored": false,
+      "player": false,
+      "title": null,
+      "caption": null
+    },
+    {
+      "t": 29.55,
+      "shot": "forest_arch",
+      "region": "skull",
+      "camera": {
+        "eye": [
+          -507.9920756848378,
+          61.00079243151622,
+          8.002377294548658
+        ],
+        "at": [
+          -540.0001315505874,
+          64.00157821525417,
+          10.001109099369732
+        ],
+        "fov": 63.00118864727433
+      },
+      "veil": 0,
+      "dissolve": 0,
+      "exposure": 1,
+      "viewRestored": false,
+      "player": false,
+      "title": null,
+      "caption": null
+    },
+    {
+      "t": 29.6,
+      "shot": "rib_crane",
+      "region": "skull",
+      "camera": {
+        "eye": [
+          -559,
+          78,
+          -31
+        ],
+        "at": [
+          -582,
+          101,
+          -55
+        ],
+        "fov": 52
+      },
+      "veil": 0,
+      "dissolve": 1,
+      "exposure": 1,
+      "viewRestored": false,
+      "player": false,
+      "title": null,
+      "caption": null
+    },
+    {
+      "t": 29.85,
+      "shot": "rib_crane",
+      "region": "skull",
+      "camera": {
+        "eye": [
+          -559.3069635889368,
+          78.22324624649953,
+          -31.055811561624882
+        ],
+        "at": [
+          -582.0449383121341,
+          101.31797136637974,
+          -54.95724387827619
+        ],
+        "fov": 52.055811561624886
+      },
+      "veil": 0,
+      "dissolve": 0.03197886297376096,
+      "exposure": 1,
+      "viewRestored": false,
+      "player": false,
+      "title": null,
+      "caption": null
+    },
+    {
+      "t": 31.400000000000002,
+      "shot": "rib_crane",
+      "region": "skull",
+      "camera": {
+        "eye": [
+          -564.5,
+          82,
+          -32
+        ],
+        "at": [
+          -582.8852227691082,
+          106.35410203526078,
+          -54.11003889346827
+        ],
+        "fov": 53
+      },
+      "veil": 0,
+      "dissolve": 0,
+      "exposure": 1,
+      "viewRestored": false,
+      "player": false,
+      "title": null,
+      "caption": null
+    },
+    {
+      "t": 33.150000000000006,
+      "shot": "rib_crane",
+      "region": "skull",
+      "camera": {
+        "eye": [
+          -569.9963102668104,
+          85.99731655768026,
+          -32.99932913942007
+        ],
+        "at": [
+          -583.9991554564202,
+          110.99711270659735,
+          -53.00080364144019
+        ],
+        "fov": 53.99932913942007
+      },
+      "veil": 0,
+      "dissolve": 0,
+      "exposure": 1,
+      "viewRestored": false,
+      "player": false,
+      "title": null,
+      "caption": null
+    },
+    {
+      "t": 33.2,
+      "shot": "rib_summit",
+      "region": "skull",
+      "camera": {
+        "eye": [
+          -772,
+          143,
+          -81
+        ],
+        "at": [
+          -706,
+          130,
+          -47
+        ],
+        "fov": 52
+      },
+      "veil": 0,
+      "dissolve": 1,
+      "exposure": 1,
+      "viewRestored": false,
+      "player": false,
+      "title": null,
+      "caption": null
+    },
+    {
+      "t": 33.45,
+      "shot": "rib_summit",
+      "region": "skull",
+      "camera": {
+        "eye": [
+          -771.655295486465,
+          143.1532020060156,
+          -80.86594824473636
+        ],
+        "at": [
+          -705.8330640467185,
+          129.92837827417628,
+          -46.9759449373553
+        ],
+        "fov": 51.9616994984961
+      },
+      "veil": 0,
+      "dissolve": 0.5679939894815929,
+      "exposure": 1,
+      "viewRestored": false,
+      "player": false,
+      "title": null,
+      "caption": null
+    },
+    {
+      "t": 35.3,
+      "shot": "rib_summit",
+      "region": "skull",
+      "camera": {
+        "eye": [
+          -763,
+          147,
+          -77.5
+        ],
+        "at": [
+          -701.8331755981392,
+          128.5524663038992,
+          -46.44345479367573
+        ],
+        "fov": 51
+      },
+      "veil": 0,
+      "dissolve": 0,
+      "exposure": 1,
+      "viewRestored": false,
+      "player": false,
+      "title": null,
+      "caption": null
+    },
+    {
+      "t": 37.35,
+      "shot": "rib_summit",
+      "region": "skull",
+      "camera": {
+        "eye": [
+          -754.0038476108547,
+          150.99828995073128,
+          -74.00149629311014
+        ],
+        "at": [
+          -698.0015817270448,
+          128.0000422690486,
+          -46.00017316746675
+        ],
+        "fov": 50.00042751231718
+      },
+      "veil": 0,
+      "dissolve": 0,
+      "exposure": 1,
+      "viewRestored": false,
+      "player": false,
+      "title": null,
+      "caption": null
+    },
+    {
+      "t": 37.4,
+      "shot": "return_to_player",
+      "region": "overlook",
+      "camera": {
+        "eye": [
+          81,
+          118,
+          -91
+        ],
+        "at": [
+          -365,
+          -36,
+          18
+        ],
+        "fov": 71
+      },
+      "veil": 0,
+      "dissolve": 1,
+      "exposure": 1,
+      "viewRestored": false,
+      "player": true,
+      "title": null,
+      "caption": null
+    },
+    {
+      "t": 37.65,
+      "shot": "return_to_player",
+      "region": "overlook",
+      "camera": {
+        "eye": [
+          80.70698930146936,
+          117.79405533760418,
+          -90.87442398634401
+        ],
+        "at": [
+          -358.83807454078953,
+          -30.03697124178744,
+          18.771159893328388
+        ],
+        "fov": 70.97209421918755
+      },
+      "veil": 0,
+      "dissolve": 0.5679939894815929,
+      "exposure": 1,
+      "viewRestored": false,
+      "player": true,
+      "title": null,
+      "caption": null
+    },
+    {
+      "t": 39.2,
+      "shot": "return_to_player",
+      "region": "overlook",
+      "camera": {
+        "eye": [
+          75.74999999999999,
+          114.30999999999999,
+          -88.75
+        ],
+        "at": [
+          -247.01695139921372,
+          53.81942179251973,
+          18.884477624477185
+        ],
+        "fov": 70.5
+      },
+      "veil": 0,
+      "dissolve": 0,
+      "exposure": 1,
+      "viewRestored": false,
+      "player": true,
+      "title": null,
+      "caption": null
+    },
+    {
+      "t": 40.95,
+      "shot": "return_to_player",
+      "region": "overlook",
+      "camera": {
+        "eye": [
+          70.50352201804465,
+          110.62247547553996,
+          -86.50150943630484
+        ],
+        "at": [
+          -120.08579340167925,
+          104.97926474355845,
+          -5.975376666693535
+        ],
+        "fov": 70.00033543028997
+      },
+      "veil": 0,
+      "dissolve": 0,
+      "exposure": 1,
+      "viewRestored": false,
+      "player": true,
+      "title": null,
+      "caption": null
+    },
+    {
+      "t": 41,
+      "shot": "return_to_player",
+      "region": "overlook",
+      "camera": {
+        "eye": [
+          70.5,
+          110.62,
+          -86.5
+        ],
+        "at": [
+          -120,
+          105,
+          -6
+        ],
+        "fov": 70,
+        "perspective": "first"
+      },
+      "veil": 0,
+      "dissolve": 0,
+      "exposure": 1,
+      "viewRestored": true,
+      "player": true,
+      "title": null,
+      "caption": null
+    }
+  ]
+}

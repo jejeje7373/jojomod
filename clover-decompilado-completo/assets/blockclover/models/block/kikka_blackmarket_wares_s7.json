@@ -1,0 +1,140 @@
+{
+  "parent": "minecraft:block/block",
+  "textures": {
+    "atlas": "blockclover:block/kikka_bazaar_relics",
+    "crimson": "blockclover:block/kikka_canvas_crimson",
+    "particle": "blockclover:block/kikka_bazaar_relics",
+    "rug": "blockclover:block/kikka_bazaar_rug",
+    "wood": "blockclover:block/hage_timber"
+  },
+  "elements": [
+    {
+      "from": [
+        0,
+        0,
+        1.5
+      ],
+      "to": [
+        16,
+        14,
+        14.5
+      ],
+      "faces": {
+        "north": {
+          "texture": "#wood"
+        },
+        "south": {
+          "texture": "#wood"
+        },
+        "east": {
+          "texture": "#wood"
+        },
+        "west": {
+          "texture": "#wood"
+        },
+        "up": {
+          "texture": "#wood"
+        },
+        "down": {
+          "texture": "#wood"
+        }
+      }
+    },
+    {
+      "from": [
+        0,
+        14,
+        0.5
+      ],
+      "to": [
+        16,
+        16,
+        15.5
+      ],
+      "faces": {
+        "north": {
+          "texture": "#wood"
+        },
+        "south": {
+          "texture": "#wood"
+        },
+        "east": {
+          "texture": "#wood"
+        },
+        "west": {
+          "texture": "#wood"
+        },
+        "up": {
+          "texture": "#wood"
+        },
+        "down": {
+          "texture": "#wood"
+        }
+      }
+    },
+    {
+      "from": [
+        1,
+        1.5,
+        0.6
+      ],
+      "to": [
+        15,
+        14,
+        1.6
+      ],
+      "faces": {
+        "north": {
+          "texture": "#crimson"
+        },
+        "south": {
+          "texture": "#crimson"
+        },
+        "east": {
+          "texture": "#crimson"
+        },
+        "west": {
+          "texture": "#crimson"
+        },
+        "up": {
+          "texture": "#crimson"
+        },
+        "down": {
+          "texture": "#crimson"
+        }
+      }
+    },
+    {
+      "from": [
+        1,
+        14,
+        0.6
+      ],
+      "to": [
+        15,
+        16.2,
+        15.2
+      ],
+      "faces": {
+        "north": {
+          "texture": "#rug"
+        },
+        "south": {
+          "texture": "#rug"
+        },
+        "east": {
+          "texture": "#rug"
+        },
+        "west": {
+          "texture": "#rug"
+        },
+        "up": {
+          "texture": "#rug"
+        },
+        "down": {
+          "texture": "#rug"
+        }
+      }
+    }
+  ]
+}

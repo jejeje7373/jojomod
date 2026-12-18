@@ -1,0 +1,54 @@
+{
+  "parent": "minecraft:block/block",
+  "textures": {
+    "bark": "blockclover:block/bandit_timber_bark",
+    "burlap": "blockclover:block/parcel_burlap_cloth",
+    "crimson": "blockclover:block/bandit_canvas_crimson",
+    "iron": "blockclover:block/bandit_iron_band",
+    "oak": "blockclover:block/cart_oak_plank",
+    "particle": "blockclover:block/cart_oak_plank"
+  },
+  "elements": [
+    {
+      "from": [
+        2,
+        1,
+        6
+      ],
+      "to": [
+        16,
+        3.2,
+        8.4
+      ],
+      "faces": {
+        "north": {
+          "texture": "#oak"
+        },
+        "south": {
+          "texture": "#oak"
+        },
+        "east": {
+          "texture": "#oak"
+        },
+        "west": {
+          "texture": "#oak"
+        },
+        "up": {
+          "texture": "#oak"
+        },
+        "down": {
+          "texture": "#oak"
+        }
+      },
+      "rotation": {
+        "origin": [
+          16,
+          4.2,
+          7.2
+        ],
+        "z": 12
+      }
+    }
+  ],
+  "ambientocclusion": false
+}

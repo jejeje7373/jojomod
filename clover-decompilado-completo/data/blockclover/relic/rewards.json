@@ -1,0 +1,22 @@
+{
+  "_note": "Spell scroll rewards: docs/design/tomes-scrolls/rewards.md. Pools follow DESIGN.md part 1 'Source summary'; at the port a load check compares them with each scroll file's source list (core.md 1.2). Ids: vault_three_vows (tome dungeon), hideout_cinder_kiln, hideout_hollow_belfry (manager, 2026-12-11). Loaded by relic.reward.ScrollRewards (behind the relics switch); only scrolls whose spell is in the game drop.",
+  "crate": {
+    "base": 0.08, "major": 0.16, "step": 0.08, "guaranteeAfter": 8,
+    "pool": ["scroll_judgment_pillars", "scroll_veil_of_night", "scroll_crimson_bloodthorn", "scroll_desert_coffin",
+             "scroll_mirror_masquerade", "scroll_lullaby_of_dreams"]
+  },
+  "event": {
+    "ownShare": 0.40,
+    "pool": ["scroll_glacier_breath", "scroll_sky_spear_thunderfall", "scroll_skyward_gale", "scroll_abyssal_whirlpool",
+             "scroll_steel_bulwark"],
+    "own": { "herd_break": "scroll_great_tree_sanctuary", "road_relief": "scroll_earthshaker_spires" }
+  },
+  "firstClear": { "event_cornered_farmhand": "scroll_great_tree_sanctuary", "event_cart_looters": "scroll_earthshaker_spires" },
+  "hideout": {
+    "hideout_cinder_kiln": ["scroll_crimson_meteor", "scroll_ember_ash_storm"],
+    "hideout_hollow_belfry": ["scroll_requiem_of_echoes", "scroll_falling_bell", "scroll_murmuration"]
+  },
+  "secret": {
+    "vault_three_vows": { "pool": "major", "major": true }
+  }
+}

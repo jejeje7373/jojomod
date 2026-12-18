@@ -1,0 +1,42 @@
+{
+  "_doc": "The one source for where a common NPC book is and what it does, carried or casting (both labs and the game; a move's own `book` is not read for these). How an ordinary NPC caster carries its grimoire. Read by the Grimoire lab (js/npc-book.js) and exported unchanged to assets/blockclover/grimoire/ for the game's NPC book renderer. Frame 'body': origin at the NPC's feet, +x its right, +y up, -z its facing (position and body yaw only, no bones). Lengths in blocks, angles in degrees (Euler ZYX, as the cast table's placements), times in ticks.",
+  "tps": 20,
+  "cullBlocks": 48,
+  "books": ["common_three_leaf_a", "common_three_leaf_b", "common_three_leaf_c", "common_three_leaf_d"],
+  "sigil": {
+    "texture": "common_sigils",
+    "cell": 28,
+    "at": [111, 175],
+    "elements": ["fire", "wind", "water", "lightning", "earth", "ice"]
+  },
+  "elements": {
+    "fire": { "aura": "fire", "tint": "#ffd9a0", "rim": "#ed651c" },
+    "wind": { "aura": "wind", "tint": "#e2f8d2", "rim": "#7fd98a" },
+    "water": { "aura": "water", "tint": "#d4f4fb", "rim": "#25a8dc" },
+    "lightning": { "aura": "amber_lightning", "tint": "#ffe9a8", "rim": "#e4a22c" },
+    "earth": { "aura": "earth", "tint": "#c7a774", "rim": "#92683c" },
+    "ice": { "aura": "ice", "tint": "#e2f6ff", "rim": "#69b4e2" }
+  },
+  "states": {
+    "calm": { "mesh": "closed", "at": [0.242, 0.768, 0.159], "rot": [0, -110, 0], "scale": 0.74, "open": 0, "bob": null, "blendTicks": 12 },
+    "alert": { "mesh": "closed", "at": [0.98, 1.42, -0.06], "rot": [0, -30, 5], "scale": 0.9, "open": 0, "bob": { "amp": 0.035, "periodTicks": 56 }, "blendTicks": 9 },
+    "cast": { "mesh": "animated", "at": [1.12, 1.6, -0.1], "rot": [22, 178, 0], "scale": 1, "open": 125, "bob": { "amp": 0.03, "periodTicks": 40 }, "blendTicks": 6 },
+    "knight_measured": { "mesh": "animated", "at": [-0.82, 1.40, -0.18], "rot": [22, 178, 0], "scale": 1, "open": 125, "aura": 0.34, "bob": { "amp": 0.035, "periodTicks": 56 }, "blendTicks": 9 },
+    "knight_serious": { "mesh": "animated", "at": [-0.86, 1.56, -0.20], "rot": [22, 178, 0], "scale": 1, "open": 125, "aura": 0.55, "bob": { "amp": 0.035, "periodTicks": 56 }, "blendTicks": 9 },
+    "knight_cast": { "mesh": "animated", "at": [-0.92, 1.62, -0.24], "rot": [22, 178, 0], "scale": 1, "open": 125, "aura": 0.82, "turnPages": true, "bob": { "amp": 0.03, "periodTicks": 40 }, "blendTicks": 6 },
+    "knight_enraged": { "mesh": "animated", "at": [-0.92, 1.62, -0.24], "rot": [22, 178, 0], "scale": 1, "open": 125, "aura": 1, "turnPages": true, "bob": { "amp": 0.03, "periodTicks": 40 }, "blendTicks": 6 }
+  },
+  "hipArc": [0.3, 0, 0],
+  "cast": { "openTicks": 6, "flipAtTick": 8, "flipEveryTicks": 22, "flipTicks": 12, "closeTicks": 6, "auraInTicks": 10, "auraPeak": 0.82, "auraOutTicks": 8 },
+  "defeat": {
+    "closeTicks": 4,
+    "auraOutTicks": 4,
+    "gravity": 0.04,
+    "ground": "the first solid surface under the book (the lab's floor is y 0)",
+    "lie": { "rot": [90, 30, 0], "lift": 0.045 },
+    "fadeDelayTicks": 8,
+    "fadeTicks": 20
+  },
+  "demo": [["calm", 0], ["alert", 50], ["cast", 100], ["alert", 164], ["defeat", 204], ["end", 264]],
+  "knightDemo": [["calm", 0], ["knight_measured", 24], ["knight_cast", 53], ["knight_measured", 82], ["knight_serious", 105], ["knight_cast", 133], ["knight_enraged", 161], ["knight_enraged", 187], ["calm", 220], ["end", 250]]
+}

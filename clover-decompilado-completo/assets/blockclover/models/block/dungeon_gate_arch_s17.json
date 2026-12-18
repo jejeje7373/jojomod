@@ -1,0 +1,122 @@
+{
+  "parent": "minecraft:block/block",
+  "textures": {
+    "bronze": "blockclover:block/dungeon_gate_cast_edge",
+    "iron": "blockclover:block/dungeon_gate_tempered_steel",
+    "particle": "blockclover:block/dungeon_gate_tempered_steel",
+    "sheet_gate": "blockclover:block/dungeon_gate_arch_sheet",
+    "stone": "blockclover:block/dungeon_gate_dressed_return"
+  },
+  "elements": [
+    {
+      "from": [
+        -16,
+        30,
+        5
+      ],
+      "to": [
+        -8,
+        32,
+        16
+      ],
+      "faces": {
+        "north": {
+          "texture": "#sheet_gate",
+          "uv": [
+            6.666666666666667,
+            3.1999999999999993,
+            6.4,
+            3.333333333333334
+          ]
+        }
+      },
+      "light_emission": 15
+    },
+    {
+      "from": [
+        -16,
+        30,
+        5
+      ],
+      "to": [
+        -14,
+        32,
+        16
+      ],
+      "faces": {
+        "down": {
+          "texture": "#iron"
+        }
+      }
+    },
+    {
+      "from": [
+        -14,
+        30,
+        5
+      ],
+      "to": [
+        -12,
+        32,
+        16
+      ],
+      "faces": {
+        "down": {
+          "texture": "#iron"
+        }
+      }
+    },
+    {
+      "from": [
+        -12,
+        30,
+        5
+      ],
+      "to": [
+        -10,
+        32,
+        16
+      ],
+      "faces": {
+        "down": {
+          "texture": "#iron"
+        }
+      }
+    },
+    {
+      "from": [
+        -10,
+        30,
+        5
+      ],
+      "to": [
+        -8,
+        32,
+        16
+      ],
+      "faces": {
+        "east": {
+          "texture": "#iron"
+        }
+      }
+    },
+    {
+      "from": [
+        -10,
+        30,
+        5
+      ],
+      "to": [
+        -8,
+        32,
+        16
+      ],
+      "faces": {
+        "down": {
+          "texture": "#iron"
+        }
+      }
+    }
+  ],
+  "ambientocclusion": false
+}

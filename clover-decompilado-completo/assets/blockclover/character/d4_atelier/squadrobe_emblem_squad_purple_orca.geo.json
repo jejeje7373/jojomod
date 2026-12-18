@@ -1,0 +1,38 @@
+{
+  "format_version": "1.12.0",
+  "minecraft:geometry": [
+    {
+      "description": {
+        "identifier": "geometry.blockclover_d4_atelier_squadrobe_emblem_squad_purple_orca",
+        "texture_width": 7,
+        "texture_height": 3,
+        "visible_bounds_width": 3,
+        "visible_bounds_height": 3.5,
+        "visible_bounds_offset": [0, 1.25, 0]
+      },
+      "bones": [
+        {
+          "name": "biped",
+          "pivot": [0, 0, 0]
+        },
+        {
+          "name": "bipedBody",
+          "parent": "biped",
+          "pivot": [0, 24, 0],
+          "cubes": [
+            {
+              "origin": [1.735, 20.2875, -3.595],
+              "size": [2.25, 2.625, 0],
+              "uv": {
+                "north": {
+                  "uv": [0.25, 0.25],
+                  "uv_size": [2.25, 2.625]
+                }
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

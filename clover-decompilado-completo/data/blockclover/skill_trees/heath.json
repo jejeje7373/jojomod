@@ -1,0 +1,1203 @@
+{
+  "version": 2,
+  "book": "heath",
+  "role": "Ice magic builds Frost on enemies and coats allies in rime that soaks a hit and frosts whoever strikes them.",
+  "branches": [
+    {
+      "id": "timekeeper",
+      "name": "Frost Countdown",
+      "origin": {
+        "name": "Ice Grimoire",
+        "pages": []
+      },
+      "purpose": "Build and spend Frost"
+    },
+    {
+      "id": "rimeguard",
+      "name": "Rime Coat",
+      "origin": {
+        "name": "Ice Grimoire",
+        "pages": []
+      },
+      "purpose": "Coat allies in rime that frosts attackers"
+    }
+  ],
+  "nodes": [
+    {
+      "id": "white_minute",
+      "name": "Prolonged Chill",
+      "branch": "timekeeper",
+      "type": "minor",
+      "level": 1,
+      "milestone": "grimoire",
+      "requires": [],
+      "pages": [
+        "heath_heavenly_ice_fang"
+      ],
+      "exclusive": null,
+      "summary": "Fang refreshes Frost for 40 additional ticks on its confirmed victim. Apply once per hit, capped at the normal three stacks.",
+      "effects": [
+        {
+          "hook": "heath_white_minute",
+          "params": {
+            "extra_ticks": 40
+          },
+          "rule": "Fang refreshes Frost for 40 additional ticks on its confirmed victim. Apply once per hit, capped at the normal three stacks.",
+          "paramDisplay": {
+            "extra_ticks": {
+              "label": "Longer Frost",
+              "visible": true,
+              "unit": "ticks"
+            }
+          }
+        }
+      ],
+      "playerSummary": "Ice Fang makes Frost last 2 seconds longer, for a total of 10 seconds.",
+      "modifies": "heath_heavenly_ice_fang",
+      "compare": [
+        {
+          "label": "Frost from Ice Fang",
+          "before": 160,
+          "after": 200,
+          "unit": "ticks",
+          "better": "up"
+        }
+      ]
+    },
+    {
+      "id": "biting_rime",
+      "name": "Biting Rime",
+      "branch": "rimeguard",
+      "type": "minor",
+      "level": 1,
+      "milestone": "grimoire",
+      "requires": [],
+      "pages": [
+        "heath_heavenly_ice_fang"
+      ],
+      "exclusive": null,
+      "summary": "After Fang hits a hostile, Heath wears a 60 tick rime shimmer. The first hostile melee hit on Heath in that window gives its attacker 1 Frost under the normal cap. Damage is unchanged. Once per 120 ticks.",
+      "effects": [
+        {
+          "hook": "heath_biting_rime",
+          "params": {
+            "window_ticks": 60,
+            "attacker_frost": 1,
+            "lockout_ticks": 120
+          },
+          "rule": "After Fang hits a hostile, Heath wears a 60 tick rime shimmer. The first hostile melee hit on Heath in that window gives its attacker 1 Frost under the normal cap. Damage is unchanged. Once per 120 ticks.",
+          "paramDisplay": {
+            "window_ticks": {
+              "label": "Rime window",
+              "visible": true,
+              "unit": "ticks"
+            },
+            "attacker_frost": {
+              "label": "Frost on attacker",
+              "visible": true,
+              "unit": "count"
+            },
+            "lockout_ticks": {
+              "label": "Recharge",
+              "visible": true,
+              "unit": "ticks"
+            }
+          }
+        }
+      ],
+      "playerSummary": "After Ice Fang hits, the first enemy to hit you in melee within 3 seconds gains 1 layer of Frost. Once every 6 seconds.",
+      "modifies": "heath_heavenly_ice_fang",
+      "compare": [
+        {
+          "label": "Frost on your attacker",
+          "before": 0,
+          "after": 1,
+          "unit": "count",
+          "better": "up"
+        }
+      ]
+    },
+    {
+      "id": "first_snow",
+      "name": "Sudden Frost",
+      "branch": "timekeeper",
+      "type": "modifier",
+      "level": 2,
+      "milestone": "grimoire",
+      "requires": [
+        "white_minute"
+      ],
+      "pages": [
+        "heath_heavenly_ice_fang"
+      ],
+      "exclusive": null,
+      "summary": "When Fang cleanly hits a target with zero Frost, add one extra stack. Once per caster per 240 ticks, across all targets.",
+      "effects": [
+        {
+          "hook": "heath_first_snow",
+          "params": {
+            "bonus_stacks": 1,
+            "lockout_ticks": 240,
+            "start_stacks": 0
+          },
+          "rule": "When Fang cleanly hits a target with zero Frost, add one extra stack. Once per caster per 240 ticks, across all targets.",
+          "paramDisplay": {
+            "bonus_stacks": {
+              "label": "Extra Frost stacks",
+              "visible": true,
+              "unit": "count"
+            },
+            "lockout_ticks": {
+              "label": "Recharge",
+              "visible": true,
+              "unit": "ticks"
+            },
+            "start_stacks": {
+              "label": "Starting Frost stacks",
+              "visible": false,
+              "unit": "count"
+            }
+          }
+        }
+      ],
+      "playerSummary": "Ice Fang puts 2 layers of Frost on enemies who have none. Once every 12 seconds.",
+      "modifies": "heath_heavenly_ice_fang",
+      "compare": [
+        {
+          "label": "Frost on the first hit",
+          "before": 1,
+          "after": 2,
+          "unit": "count",
+          "better": "up"
+        }
+      ]
+    },
+    {
+      "id": "heel_prints",
+      "name": "Measured Retreat",
+      "branch": "rimeguard",
+      "type": "minor",
+      "level": 2,
+      "milestone": "grimoire",
+      "requires": [
+        "biting_rime"
+      ],
+      "pages": [
+        "heath_heavenly_ice_fang"
+      ],
+      "exclusive": null,
+      "summary": "For 40 ticks after a Fang hit, walking directly away from its victim gains 30% speed. Ends on attack, sprint or dodge.",
+      "effects": [
+        {
+          "hook": "heath_heel_prints",
+          "params": {
+            "window_ticks": 40,
+            "backward_speed_pct": 30
+          },
+          "rule": "For 40 ticks after a Fang hit, walking directly away from its victim gains 30% speed. Ends on attack, sprint or dodge.",
+          "paramDisplay": {
+            "window_ticks": {
+              "label": "Retreat window",
+              "visible": true,
+              "unit": "ticks"
+            },
+            "backward_speed_pct": {
+              "label": "Retreat speed bonus",
+              "visible": true,
+              "unit": "pct"
+            }
+          }
+        }
+      ],
+      "playerSummary": "Walk 30% faster for 2 seconds when backing away from an enemy you hit with Ice Fang. Attacking, sprinting or dodging ends the bonus.",
+      "compare": [
+        {
+          "label": "Retreat speed",
+          "before": 0,
+          "after": 30,
+          "unit": "pct",
+          "better": "up"
+        }
+      ],
+      "modifies": "heath_heavenly_ice_fang"
+    },
+    {
+      "id": "measured_breath",
+      "name": "Frost Reclaimed",
+      "branch": "timekeeper",
+      "type": "minor",
+      "level": 3,
+      "milestone": "grimoire",
+      "requires": [
+        "first_snow"
+      ],
+      "pages": [
+        "heath_heavenly_ice_fang"
+      ],
+      "exclusive": null,
+      "summary": "If Fang strikes an enemy already at two or three Frost, refund 3 paid mana once per 160 ticks. At most one refund node pays for a cast.",
+      "effects": [
+        {
+          "hook": "heath_measured_breath",
+          "params": {
+            "refund_mana": 3,
+            "threshold_stacks": 2,
+            "lockout_ticks": 160
+          },
+          "rule": "If Fang strikes an enemy already at two or three Frost, refund 3 paid mana once per 160 ticks. At most one refund node pays for a cast.",
+          "paramDisplay": {
+            "refund_mana": {
+              "label": "Mana returned",
+              "visible": true,
+              "unit": "mana"
+            },
+            "threshold_stacks": {
+              "label": "Frost required",
+              "visible": true,
+              "unit": "count"
+            },
+            "lockout_ticks": {
+              "label": "Recharge",
+              "visible": true,
+              "unit": "ticks"
+            }
+          }
+        }
+      ],
+      "playerSummary": "Ice Fang restores 3 mana if the enemy already has 2 or more layers of Frost. Once every 8 seconds. Only one skill can restore mana per cast.",
+      "modifies": "heath_heavenly_ice_fang",
+      "compare": [
+        {
+          "label": "Ice Fang cost after recovery",
+          "before": 8,
+          "after": 5,
+          "unit": "mana",
+          "better": "down"
+        }
+      ]
+    },
+    {
+      "id": "clean_break",
+      "name": "Rime Guard",
+      "branch": "rimeguard",
+      "type": "notable",
+      "level": 3,
+      "milestone": "grimoire",
+      "requires": [
+        "biting_rime"
+      ],
+      "pages": [
+        "heath_heavenly_ice_fang"
+      ],
+      "exclusive": null,
+      "summary": "After an unguarded hostile Fang hit, shave 2 HP off the next frontal melee hit Heath successfully guards within 60 ticks. Once per 120 ticks.",
+      "effects": [
+        {
+          "hook": "heath_clean_break",
+          "params": {
+            "guard_window_ticks": 60,
+            "max_absorbed_hp": 2,
+            "lockout_ticks": 120
+          },
+          "rule": "After an unguarded hostile Fang hit, shave 2 HP off the next frontal melee hit Heath successfully guards within 60 ticks. Once per 120 ticks.",
+          "paramDisplay": {
+            "guard_window_ticks": {
+              "label": "Time protected",
+              "visible": true,
+              "unit": "ticks"
+            },
+            "max_absorbed_hp": {
+              "label": "Damage prevented",
+              "visible": true,
+              "unit": "hp"
+            },
+            "lockout_ticks": {
+              "label": "Recharge",
+              "visible": true,
+              "unit": "ticks"
+            }
+          }
+        }
+      ],
+      "playerSummary": "After an unblocked Ice Fang hit, block a melee attack from the front within 3 seconds to take 2 less damage. Once every 6 seconds.",
+      "compare": [
+        {
+          "label": "Extra damage blocked",
+          "before": 0,
+          "after": 2,
+          "unit": "hp",
+          "better": "up"
+        }
+      ],
+      "modifies": "heath_heavenly_ice_fang"
+    },
+    {
+      "id": "hour_hand",
+      "name": "Frozen Minute",
+      "branch": "timekeeper",
+      "type": "modifier",
+      "level": 4,
+      "milestone": "first_lesson",
+      "requires": [],
+      "pages": [
+        "heath_ground_freeze"
+      ],
+      "exclusive": null,
+      "summary": "When Ground Freeze reaches a grounded enemy with at least one Frost, its normal stack application lasts an extra 60 ticks. No extra root time.",
+      "effects": [
+        {
+          "hook": "heath_hour_hand",
+          "params": {
+            "bonus_ticks": 60,
+            "required_stacks": 1
+          },
+          "rule": "When Ground Freeze reaches a grounded enemy with at least one Frost, its normal stack application lasts an extra 60 ticks. No extra root time.",
+          "paramDisplay": {
+            "bonus_ticks": {
+              "label": "Longer Frost",
+              "visible": true,
+              "unit": "ticks"
+            },
+            "required_stacks": {
+              "label": "Frost required",
+              "visible": true,
+              "unit": "count"
+            }
+          }
+        }
+      ],
+      "playerSummary": "Ground Freeze extends Frost by 3 seconds on enemies who already have Frost and are on the ground. The freeze itself lasts the usual time.",
+      "modifies": "heath_ground_freeze",
+      "compare": [
+        {
+          "label": "Frost duration",
+          "before": 160,
+          "after": 220,
+          "unit": "ticks",
+          "better": "up"
+        }
+      ]
+    },
+    {
+      "id": "held_stamp",
+      "name": "Clockwork Stride",
+      "branch": "rimeguard",
+      "type": "modifier",
+      "level": 4,
+      "milestone": "first_lesson",
+      "requires": [],
+      "pages": [
+        "heath_ground_freeze"
+      ],
+      "exclusive": null,
+      "summary": "Walk at 100% instead of 65% during Ground Freeze ticks 0 to 11. Keep the 12 to 19 plant, wave and danger times.",
+      "effects": [
+        {
+          "hook": "heath_held_stamp",
+          "params": {
+            "walk_pct": 100,
+            "from_tick": 0,
+            "to_tick_exclusive": 12
+          },
+          "rule": "Walk at 100% instead of 65% during Ground Freeze ticks 0 to 11. Keep the 12 to 19 plant, wave and danger times.",
+          "paramDisplay": {
+            "walk_pct": {
+              "label": "Windup walking speed",
+              "visible": true,
+              "unit": "pct"
+            },
+            "from_tick": {
+              "label": "Windup starts",
+              "visible": false,
+              "unit": "ticks"
+            },
+            "to_tick_exclusive": {
+              "label": "Windup ends",
+              "visible": false,
+              "unit": "ticks"
+            }
+          }
+        }
+      ],
+      "playerSummary": "Walk at full speed for the first 0.6 seconds of Ground Freeze. You still stop to stamp your foot.",
+      "modifies": "heath_ground_freeze",
+      "compare": [
+        {
+          "label": "Walk speed while casting",
+          "before": 65,
+          "after": 100,
+          "unit": "pct",
+          "better": "up"
+        }
+      ]
+    },
+    {
+      "id": "blue_needle",
+      "name": "Frostbitten Wound",
+      "branch": "timekeeper",
+      "type": "notable",
+      "level": 5,
+      "milestone": "oath",
+      "requires": [
+        "first_snow"
+      ],
+      "pages": [
+        "heath_heavenly_ice_fang"
+      ],
+      "exclusive": null,
+      "summary": "Fang deals 1.25 additional direct HP on an unguarded hit against an enemy already carrying at least two Frost. Once per 120 ticks.",
+      "effects": [
+        {
+          "hook": "heath_blue_needle",
+          "params": {
+            "damage_hp": 1.25,
+            "threshold_stacks": 2,
+            "lockout_ticks": 120
+          },
+          "rule": "Fang deals 1.25 additional direct HP on an unguarded hit against an enemy already carrying at least two Frost. Once per 120 ticks.",
+          "paramDisplay": {
+            "damage_hp": {
+              "label": "Extra damage",
+              "visible": true,
+              "unit": "hp"
+            },
+            "threshold_stacks": {
+              "label": "Frost required",
+              "visible": true,
+              "unit": "count"
+            },
+            "lockout_ticks": {
+              "label": "Recharge",
+              "visible": true,
+              "unit": "ticks"
+            }
+          }
+        }
+      ],
+      "playerSummary": "Ice Fang deals 1.25 more damage to enemies with at least 2 layers of Frost if they fail to block. Once every 6 seconds.",
+      "modifies": "heath_heavenly_ice_fang",
+      "compare": [
+        {
+          "label": "Ice Fang at 2 Frost",
+          "before": 9,
+          "after": 10.25,
+          "unit": "hp",
+          "better": "up"
+        }
+      ]
+    },
+    {
+      "id": "rime_dial",
+      "name": "Rime Ward",
+      "branch": "rimeguard",
+      "type": "active",
+      "level": 5,
+      "milestone": "oath",
+      "requires": [],
+      "pages": [
+        "heath_heavenly_ice_fang"
+      ],
+      "exclusive": null,
+      "summary": "Place a dial on visible ground. The first living party member or caster to step on it gains a Rime Coat for 100 ticks: it absorbs up to 2.5 HP of hostile damage, then breaks. While it holds, each hostile melee hit on the wearer gives the attacker 1 Frost, once per attacker per 20 ticks. One dial per caster; coats don't stack, the strongest pool wins.",
+      "effects": [
+        {
+          "hook": "heath_rime_dial",
+          "params": {
+            "mana": 4,
+            "cooldown_ticks": 240,
+            "commit_tick": 16,
+            "recovery_tick": 38,
+            "target_range_blocks": 6,
+            "radius_blocks": 0.8,
+            "height_blocks": 2,
+            "arm_ticks": 4,
+            "expires_ticks": 80,
+            "coat_ticks": 100,
+            "coat_absorb_hp": 2.5,
+            "attacker_frost": 1,
+            "attacker_frost_lockout_ticks": 20,
+            "claims": 1,
+            "cooldown_on_interrupt_ticks": 120
+          },
+          "rule": "Place a dial on visible ground. The first living party member or caster to step on it gains a Rime Coat for 100 ticks: it absorbs up to 2.5 HP of hostile damage, then breaks. While it holds, each hostile melee hit on the wearer gives the attacker 1 Frost, once per attacker per 20 ticks. One dial per caster; coats don't stack, the strongest pool wins.",
+          "paramDisplay": {
+            "mana": {
+              "label": "Mana cost",
+              "visible": true,
+              "unit": "mana"
+            },
+            "cooldown_ticks": {
+              "label": "Recharge",
+              "visible": true,
+              "unit": "ticks"
+            },
+            "commit_tick": {
+              "label": "Cast commits",
+              "visible": false,
+              "unit": "ticks"
+            },
+            "recovery_tick": {
+              "label": "Cast recovery",
+              "visible": false,
+              "unit": "ticks"
+            },
+            "target_range_blocks": {
+              "label": "Placement range",
+              "visible": true,
+              "unit": "blocks"
+            },
+            "radius_blocks": {
+              "label": "Ward radius",
+              "visible": true,
+              "unit": "blocks"
+            },
+            "height_blocks": {
+              "label": "Ward height",
+              "visible": false,
+              "unit": "blocks"
+            },
+            "arm_ticks": {
+              "label": "Arming delay",
+              "visible": false,
+              "unit": "ticks"
+            },
+            "expires_ticks": {
+              "label": "Ward lifetime",
+              "visible": true,
+              "unit": "ticks"
+            },
+            "coat_ticks": {
+              "label": "Coat duration",
+              "visible": true,
+              "unit": "ticks"
+            },
+            "coat_absorb_hp": {
+              "label": "Damage absorbed",
+              "visible": true,
+              "unit": "hp"
+            },
+            "attacker_frost": {
+              "label": "Frost on attacker",
+              "visible": true,
+              "unit": "count"
+            },
+            "attacker_frost_lockout_ticks": {
+              "label": "Frost per attacker every",
+              "visible": false,
+              "unit": "ticks"
+            },
+            "claims": {
+              "label": "Allies shielded",
+              "visible": true,
+              "unit": "count"
+            },
+            "cooldown_on_interrupt_ticks": {
+              "label": "Interrupt recharge",
+              "visible": false,
+              "unit": "ticks"
+            }
+          }
+        }
+      ],
+      "brief": {
+        "purpose": "Coat an ally holding a lane so the first hit is soaked and the melee attacker is slowed by Frost.",
+        "visual": "Keep the eight spoke blue dial and the four frost motes drawing into the claimant's boots. The motes then hold as a thin rime shimmer over the claimant (same layer, looped) until the coat breaks or expires. On break the shimmer cracks off in the existing Fang shard pieces.",
+        "audio": "Freeze 1-1 on placement, Glass 1-1 on pickup and on break. Reuse Heath's Unreal source sheet.",
+        "animation": "Unchanged: A_GroundCast (ue_ground_cast) at authored 1x, 1.90 seconds.",
+        "geometry": "Unchanged dial: visible walkable ground within 6 blocks, 0.8 radius, 2 high, first contact claims, ties by stable entity ID.",
+        "timing": "Unchanged cast: 4 mana on accept, commit 16, arm 20, expire 100, recovery 38, cooldown 240, half cooldown on pre-commit interrupt. Coat lasts 100 ticks from claim. Look stays free.",
+        "telegraph": "A friendly surface mark draws the true radius. Everyone sees the coat shimmer on the wearer, so attackers can choose not to strike into the Frost. No hostile hit, slow or stun from the dial itself."
+      },
+      "playerSummary": "Unlock Rime Ward to absorb 2.5 damage for 5 seconds. It shields you or an ally, whoever steps on it first. Melee attackers gain 1 layer of Frost."
+    },
+    {
+      "id": "last_grain",
+      "name": "Final Second",
+      "branch": "timekeeper",
+      "type": "minor",
+      "level": 6,
+      "milestone": "oath",
+      "requires": [
+        "white_minute"
+      ],
+      "pages": [
+        "heath_heavenly_ice_fang"
+      ],
+      "exclusive": null,
+      "summary": "If a Fang refresh lands in the last 40 ticks of an existing Frost timer, extend the new timer by 60 ticks once per cast.",
+      "effects": [
+        {
+          "hook": "heath_last_grain",
+          "params": {
+            "threshold_ticks": 40,
+            "bonus_ticks": 60
+          },
+          "rule": "If a Fang refresh lands in the last 40 ticks of an existing Frost timer, extend the new timer by 60 ticks once per cast.",
+          "paramDisplay": {
+            "threshold_ticks": {
+              "label": "Frost remaining",
+              "visible": true,
+              "unit": "ticks"
+            },
+            "bonus_ticks": {
+              "label": "Longer Frost",
+              "visible": true,
+              "unit": "ticks"
+            }
+          }
+        }
+      ],
+      "playerSummary": "Ice Fang extends Frost by 3 more seconds if you hit during the last 2 seconds of Frost.",
+      "compare": [
+        {
+          "label": "Renewed Frost",
+          "before": 160,
+          "after": 220,
+          "unit": "ticks",
+          "better": "up"
+        }
+      ],
+      "modifies": "heath_heavenly_ice_fang"
+    },
+    {
+      "id": "freeze_mantle",
+      "name": "Frozen Mantle",
+      "branch": "rimeguard",
+      "type": "minor",
+      "level": 6,
+      "milestone": "oath",
+      "requires": [
+        "held_stamp"
+      ],
+      "pages": [
+        "heath_ground_freeze"
+      ],
+      "exclusive": null,
+      "summary": "When Heath's Ground Freeze freezes at least one hostile, Heath gains a Rime Coat absorbing 2 HP for 60 ticks, with the normal attacker Frost rule. Once per cast; a stronger existing coat is kept.",
+      "effects": [
+        {
+          "hook": "heath_freeze_mantle",
+          "params": {
+            "coat_absorb_hp": 2,
+            "coat_ticks": 60
+          },
+          "rule": "When Heath's Ground Freeze freezes at least one hostile, Heath gains a Rime Coat absorbing 2 HP for 60 ticks, with the normal attacker Frost rule. Once per cast; a stronger existing coat is kept.",
+          "paramDisplay": {
+            "coat_absorb_hp": {
+              "label": "Damage absorbed",
+              "visible": true,
+              "unit": "hp"
+            },
+            "coat_ticks": {
+              "label": "Coat duration",
+              "visible": true,
+              "unit": "ticks"
+            }
+          }
+        }
+      ],
+      "playerSummary": "Freeze an enemy with Ground Freeze to gain a Rime Coat that absorbs 2 damage for 3 seconds. You keep your current coat if it is stronger.",
+      "modifies": "heath_ground_freeze",
+      "compare": [
+        {
+          "label": "Damage absorbed after a freeze",
+          "before": 0,
+          "after": 2,
+          "unit": "hp",
+          "better": "up"
+        }
+      ]
+    },
+    {
+      "id": "minute_glass",
+      "name": "Eleventh Hour",
+      "branch": "timekeeper",
+      "type": "modifier",
+      "level": 7,
+      "milestone": "oath",
+      "requires": [
+        "last_grain"
+      ],
+      "pages": [
+        "heath_heavenly_ice_fang"
+      ],
+      "exclusive": null,
+      "summary": "Fang grants one extra Frost when it refreshes an occupied timer with at most 20 ticks left. Once per 200 ticks across targets. Three stacks remain the ceiling.",
+      "effects": [
+        {
+          "hook": "heath_minute_glass",
+          "params": {
+            "bonus_stacks": 1,
+            "lockout_ticks": 200,
+            "remaining_ticks": 20
+          },
+          "rule": "Fang grants one extra Frost when it refreshes an occupied timer with at most 20 ticks left. Once per 200 ticks across targets. Three stacks remain the ceiling.",
+          "paramDisplay": {
+            "bonus_stacks": {
+              "label": "Extra Frost stacks",
+              "visible": true,
+              "unit": "count"
+            },
+            "lockout_ticks": {
+              "label": "Recharge",
+              "visible": true,
+              "unit": "ticks"
+            },
+            "remaining_ticks": {
+              "label": "Frost remaining",
+              "visible": true,
+              "unit": "ticks"
+            }
+          }
+        }
+      ],
+      "playerSummary": "Ice Fang adds 1 extra layer of Frost if you hit in the last second before Frost fades, up to 3 layers. Once every 10 seconds.",
+      "modifies": "heath_heavenly_ice_fang",
+      "compare": [
+        {
+          "label": "Frost after hitting at 1 layer",
+          "before": 2,
+          "after": 3,
+          "unit": "count",
+          "better": "up"
+        }
+      ]
+    },
+    {
+      "id": "rime_burst",
+      "name": "Rime Burst",
+      "branch": "rimeguard",
+      "type": "notable",
+      "level": 7,
+      "milestone": "oath",
+      "requires": [
+        "rime_dial"
+      ],
+      "pages": [
+        "heath_heavenly_ice_fang"
+      ],
+      "exclusive": null,
+      "summary": "When any of Heath's Rime Coats breaks from damage, show a 2 block ring around the wearer for 6 ticks, then give each hostile inside it 1 Frost under the normal cap. No damage. Once per coat.",
+      "effects": [
+        {
+          "hook": "heath_rime_burst",
+          "params": {
+            "radius_blocks": 2,
+            "warning_ticks": 6,
+            "frost": 1
+          },
+          "rule": "When any of Heath's Rime Coats breaks from damage, show a 2 block ring around the wearer for 6 ticks, then give each hostile inside it 1 Frost under the normal cap. No damage. Once per coat.",
+          "paramDisplay": {
+            "radius_blocks": {
+              "label": "Burst radius",
+              "visible": true,
+              "unit": "blocks"
+            },
+            "warning_ticks": {
+              "label": "Warning",
+              "visible": false,
+              "unit": "ticks"
+            },
+            "frost": {
+              "label": "Frost per foe",
+              "visible": true,
+              "unit": "count"
+            }
+          }
+        }
+      ],
+      "playerSummary": "When damage breaks your Rime Coat, enemies within 2 blocks of the wearer gain 1 layer of Frost after 0.3 seconds.",
+      "modifies": "heath_rime_dial",
+      "compare": [
+        {
+          "label": "Frost when a coat breaks",
+          "before": 0,
+          "after": 1,
+          "unit": "count",
+          "better": "up"
+        }
+      ]
+    },
+    {
+      "id": "second_hand",
+      "name": "Timed Reclamation",
+      "branch": "timekeeper",
+      "type": "notable",
+      "level": 8,
+      "milestone": "july",
+      "requires": [
+        "hour_hand"
+      ],
+      "pages": [
+        "heath_heavenly_ice_fang",
+        "heath_ground_freeze"
+      ],
+      "exclusive": null,
+      "summary": "Landing Fang on someone Heath personally hit with Ground Freeze in the last 40 ticks returns 2 paid mana. Once per 240 ticks, and at most one refund node pays for that cast.",
+      "effects": [
+        {
+          "hook": "heath_second_hand",
+          "params": {
+            "window_ticks": 40,
+            "refund_mana": 2,
+            "lockout_ticks": 240
+          },
+          "rule": "Landing Fang on someone Heath personally hit with Ground Freeze in the last 40 ticks returns 2 paid mana. Once per 240 ticks, and at most one refund node pays for that cast.",
+          "paramDisplay": {
+            "window_ticks": {
+              "label": "Time to follow up",
+              "visible": true,
+              "unit": "ticks"
+            },
+            "refund_mana": {
+              "label": "Mana returned",
+              "visible": true,
+              "unit": "mana"
+            },
+            "lockout_ticks": {
+              "label": "Recharge",
+              "visible": true,
+              "unit": "ticks"
+            }
+          }
+        }
+      ],
+      "playerSummary": "Ice Fang restores 2 mana if you hit the same enemy with Ground Freeze in the last 2 seconds. Once every 12 seconds. Only one mana bonus per cast."
+    },
+    {
+      "id": "cooled_nerves",
+      "name": "Cold Composure",
+      "branch": "rimeguard",
+      "type": "modifier",
+      "level": 8,
+      "milestone": "july",
+      "requires": [
+        "clean_break"
+      ],
+      "pages": [
+        "heath_ground_freeze"
+      ],
+      "exclusive": null,
+      "summary": "After the caster freezes two distinct enemies with one wave, the first incoming melee hit within 40 ticks loses 1.5 HP after guard. Once per 200 ticks.",
+      "effects": [
+        {
+          "hook": "heath_cooled_nerves",
+          "params": {
+            "window_ticks": 40,
+            "reduction_hp": 1.5,
+            "lockout_ticks": 200
+          },
+          "rule": "After the caster freezes two distinct enemies with one wave, the first incoming melee hit within 40 ticks loses 1.5 HP after guard. Once per 200 ticks.",
+          "paramDisplay": {
+            "window_ticks": {
+              "label": "Protection window",
+              "visible": true,
+              "unit": "ticks"
+            },
+            "reduction_hp": {
+              "label": "Damage prevented",
+              "visible": true,
+              "unit": "hp"
+            },
+            "lockout_ticks": {
+              "label": "Recharge",
+              "visible": true,
+              "unit": "ticks"
+            }
+          }
+        }
+      ],
+      "playerSummary": "Freeze 2 enemies with one Ground Freeze to take 1.5 less damage from the next melee hit within 2 seconds, even if you block. Once every 10 seconds.",
+      "modifies": "heath_ground_freeze",
+      "compare": [
+        {
+          "label": "Damage blocked",
+          "before": 0,
+          "after": 1.5,
+          "unit": "hp",
+          "better": "up"
+        }
+      ]
+    },
+    {
+      "id": "brittle_frost",
+      "name": "Brittle Frost",
+      "branch": "timekeeper",
+      "type": "minor",
+      "level": 9,
+      "milestone": "july",
+      "requires": [
+        "last_grain"
+      ],
+      "pages": [
+        "heath_heavenly_ice_fang"
+      ],
+      "exclusive": null,
+      "summary": "Heath's grimoire melee hits deal +25% damage to a hostile carrying three of Heath's Frost stacks at contact. Never consumes Frost.",
+      "effects": [
+        {
+          "hook": "heath_brittle_frost",
+          "params": {
+            "melee_bonus_pct": 25,
+            "stacks_required": 3
+          },
+          "rule": "Heath's grimoire melee hits deal +25% damage to a hostile carrying three of Heath's Frost stacks at contact. Never consumes Frost.",
+          "paramDisplay": {
+            "melee_bonus_pct": {
+              "label": "Melee damage",
+              "visible": true,
+              "unit": "pct"
+            },
+            "stacks_required": {
+              "label": "Frost required",
+              "visible": true,
+              "unit": "count"
+            }
+          }
+        }
+      ],
+      "playerSummary": "Your grimoire melee attacks deal 25% more damage to enemies with 3 layers of your Frost. They keep all 3 layers.",
+      "compare": [
+        {
+          "label": "Melee vs 3 Frost",
+          "before": 0,
+          "after": 25,
+          "unit": "pct",
+          "better": "up"
+        }
+      ],
+      "modifies": "heath_heavenly_ice_fang"
+    },
+    {
+      "id": "twin_rime",
+      "name": "Twin Rime",
+      "branch": "rimeguard",
+      "type": "minor",
+      "level": 9,
+      "milestone": "july",
+      "requires": [
+        "rime_dial"
+      ],
+      "pages": [
+        "heath_heavenly_ice_fang"
+      ],
+      "exclusive": null,
+      "summary": "Rime Ward can be claimed twice: the first two distinct living party members or the caster to step on it each gain a Rime Coat. The dial expires after the second claim.",
+      "effects": [
+        {
+          "hook": "heath_twin_rime",
+          "params": {
+            "claims": 2
+          },
+          "rule": "Rime Ward can be claimed twice: the first two distinct living party members or the caster to step on it each gain a Rime Coat. The dial expires after the second claim.",
+          "paramDisplay": {
+            "claims": {
+              "label": "Allies shielded",
+              "visible": true,
+              "unit": "count"
+            }
+          }
+        }
+      ],
+      "playerSummary": "Rime Ward gives a Rime Coat to the first 2 different allies who step on it. You can be one of them.",
+      "modifies": "heath_rime_dial",
+      "compare": [
+        {
+          "label": "Allies shielded",
+          "before": 1,
+          "after": 2,
+          "unit": "count",
+          "better": "up"
+        }
+      ]
+    },
+    {
+      "id": "cold_ledger",
+      "name": "Hour of Reckoning",
+      "branch": "timekeeper",
+      "type": "keystone",
+      "level": 10,
+      "milestone": "july",
+      "requires": [
+        "blue_needle"
+      ],
+      "pages": [
+        "heath_heavenly_ice_fang"
+      ],
+      "exclusive": "winter_lesson",
+      "summary": "On a clean Fang hit against a target already at three Frost, consume two existing stacks after normal application for 2.75 direct HP. Once per 160 ticks. Never trigger Shatter or refresh Freeze. Compute all Fang bonuses against the prehit stack count. Consume after the normal application, never below zero.",
+      "effects": [
+        {
+          "hook": "heath_cold_ledger",
+          "params": {
+            "minimum_stacks": 3,
+            "consume_stacks": 2,
+            "damage_hp": 2.75,
+            "lockout_ticks": 160
+          },
+          "rule": "On a clean Fang hit against a target already at three Frost, consume two existing stacks after normal application for 2.75 direct HP. Once per 160 ticks. Never trigger Shatter or refresh Freeze. Compute all Fang bonuses against the prehit stack count. Consume after the normal application, never below zero.",
+          "paramDisplay": {
+            "minimum_stacks": {
+              "label": "Frost required",
+              "visible": true,
+              "unit": "count"
+            },
+            "consume_stacks": {
+              "label": "Frost spent",
+              "visible": true,
+              "unit": "count"
+            },
+            "damage_hp": {
+              "label": "Extra damage",
+              "visible": true,
+              "unit": "hp"
+            },
+            "lockout_ticks": {
+              "label": "Recharge",
+              "visible": true,
+              "unit": "ticks"
+            }
+          }
+        }
+      ],
+      "playerSummary": "An unblocked Ice Fang deals 2.75 more damage to an enemy with 3 layers of Frost, but uses up 2 layers. Once every 8 seconds.",
+      "modifies": "heath_heavenly_ice_fang",
+      "compare": [
+        {
+          "label": "Ice Fang at 3 Frost",
+          "before": 10.25,
+          "after": 13,
+          "unit": "hp",
+          "better": "up"
+        },
+        {
+          "label": "Frost left",
+          "before": 3,
+          "after": 1,
+          "unit": "count",
+          "better": "up"
+        }
+      ]
+    },
+    {
+      "id": "unbroken_rime",
+      "name": "Unbroken Rime",
+      "branch": "rimeguard",
+      "type": "keystone",
+      "level": 10,
+      "milestone": "july",
+      "requires": [
+        "rime_burst"
+      ],
+      "pages": [
+        "heath_heavenly_ice_fang"
+      ],
+      "exclusive": "winter_lesson",
+      "summary": "Heath's Rime Coats no longer have a pool: each absorbs 1 HP from every hostile hit for its full duration, and every hostile melee hit gives the attacker 1 Frost (no per-attacker lockout). Rime Burst fires when the coat expires instead of on break. Exclusive with Hour of Reckoning.",
+      "effects": [
+        {
+          "hook": "heath_unbroken_rime",
+          "params": {
+            "absorb_per_hit_hp": 1,
+            "attacker_frost_lockout_ticks": 0
+          },
+          "rule": "Heath's Rime Coats no longer have a pool: each absorbs 1 HP from every hostile hit for its full duration, and every hostile melee hit gives the attacker 1 Frost (no per-attacker lockout). Rime Burst fires when the coat expires instead of on break. Exclusive with Hour of Reckoning.",
+          "paramDisplay": {
+            "absorb_per_hit_hp": {
+              "label": "Absorbed per hit",
+              "visible": true,
+              "unit": "hp"
+            },
+            "attacker_frost_lockout_ticks": {
+              "label": "Frost per attacker every",
+              "visible": false,
+              "unit": "ticks"
+            }
+          }
+        }
+      ],
+      "playerSummary": "Rime Coats absorb only 1 damage per hit but never break. Each melee hit gives the attacker 1 layer of Frost. Rime Burst triggers when the coat expires.",
+      "modifies": "heath_rime_dial",
+      "compare": [
+        {
+          "label": "Damage blocked from a 6 HP hit",
+          "before": 2.5,
+          "after": 1,
+          "unit": "hp",
+          "better": "up"
+        },
+        {
+          "label": "Damage blocked from 4 hits of 3",
+          "before": 2.5,
+          "after": 4,
+          "unit": "hp",
+          "better": "up"
+        }
+      ]
+    }
+  ],
+  "builds": [
+    {
+      "name": "Exacting Frost",
+      "order": [
+        "white_minute",
+        "first_snow",
+        "measured_breath",
+        "hour_hand",
+        "blue_needle",
+        "last_grain",
+        "minute_glass",
+        "second_hand",
+        "brittle_frost",
+        "cold_ledger"
+      ]
+    },
+    {
+      "name": "Rime Keeper",
+      "order": [
+        "biting_rime",
+        "heel_prints",
+        "clean_break",
+        "held_stamp",
+        "rime_dial",
+        "freeze_mantle",
+        "rime_burst",
+        "cooled_nerves",
+        "twin_rime",
+        "unbroken_rime"
+      ]
+    }
+  ],
+  "retired": [
+    {
+      "id": "wide_stance",
+      "name": "Frozen Footing",
+      "replacedBy": "biting_rime"
+    },
+    {
+      "id": "clockwork_soles",
+      "name": "Recalculated Step",
+      "replacedBy": "freeze_mantle"
+    },
+    {
+      "id": "walking_frost",
+      "name": "Carried Rime",
+      "replacedBy": "rime_burst"
+    },
+    {
+      "id": "watch_crystal",
+      "name": "Warning Chime",
+      "replacedBy": "brittle_frost"
+    },
+    {
+      "id": "sure_ground",
+      "name": "Unmelting Ward",
+      "replacedBy": "twin_rime"
+    },
+    {
+      "id": "last_watch",
+      "name": "Frostbound Sentinel",
+      "replacedBy": "unbroken_rime"
+    }
+  ]
+}

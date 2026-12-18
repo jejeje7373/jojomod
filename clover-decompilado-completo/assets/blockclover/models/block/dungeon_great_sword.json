@@ -1,0 +1,108 @@
+{
+  "parent": "minecraft:block/block",
+  "textures": {
+    "gold": "blockclover:block/dungeon_gold_plate",
+    "grip": "blockclover:block/dungeon_sword_grip",
+    "particle": "blockclover:block/dungeon_scabbard",
+    "scabbard": "blockclover:block/dungeon_scabbard"
+  },
+  "elements": [
+    {
+      "from": [
+        7,
+        3,
+        7.4
+      ],
+      "to": [
+        9,
+        9,
+        8.6
+      ],
+      "faces": {
+        "up": {
+          "texture": "#scabbard"
+        },
+        "down": {
+          "texture": "#scabbard"
+        },
+        "north": {
+          "texture": "#scabbard"
+        },
+        "south": {
+          "texture": "#scabbard"
+        },
+        "west": {
+          "texture": "#scabbard"
+        },
+        "east": {
+          "texture": "#scabbard"
+        }
+      }
+    },
+    {
+      "from": [
+        6,
+        9,
+        7
+      ],
+      "to": [
+        10,
+        16,
+        9
+      ],
+      "faces": {
+        "up": {
+          "texture": "#scabbard"
+        },
+        "down": {
+          "texture": "#scabbard"
+        },
+        "north": {
+          "texture": "#scabbard"
+        },
+        "south": {
+          "texture": "#scabbard"
+        },
+        "west": {
+          "texture": "#scabbard"
+        },
+        "east": {
+          "texture": "#scabbard"
+        }
+      }
+    },
+    {
+      "from": [
+        7.4,
+        0,
+        7.6
+      ],
+      "to": [
+        8.6,
+        3,
+        8.4
+      ],
+      "faces": {
+        "up": {
+          "texture": "#gold"
+        },
+        "down": {
+          "texture": "#gold"
+        },
+        "north": {
+          "texture": "#gold"
+        },
+        "south": {
+          "texture": "#gold"
+        },
+        "west": {
+          "texture": "#gold"
+        },
+        "east": {
+          "texture": "#gold"
+        }
+      }
+    }
+  ],
+  "ambientocclusion": false
+}

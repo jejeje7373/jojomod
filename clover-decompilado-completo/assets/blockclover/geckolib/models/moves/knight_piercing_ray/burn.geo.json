@@ -1,0 +1,114 @@
+{
+ "format_version": "1.12.0",
+ "minecraft:geometry": [
+  {
+   "description": {
+    "identifier": "geometry.blockclover.knight_piercing_ray.burn",
+    "texture_width": 448,
+    "texture_height": 452,
+    "visible_bounds_width": 2,
+    "visible_bounds_height": 2,
+    "visible_bounds_offset": [
+     0,
+     0.5,
+     0
+    ]
+   },
+   "bones": [
+    {
+     "name": "burn",
+     "pivot": [
+      0,
+      0,
+      0
+     ]
+    },
+    {
+     "name": "p0",
+     "parent": "burn",
+     "pivot": [
+      0,
+      0,
+      -232
+     ],
+     "cubes": [
+      {
+       "origin": [
+        -12,
+        -0.5,
+        -456
+       ],
+       "size": [
+        24,
+        1,
+        448
+       ],
+       "uv": {
+        "up": {
+         "uv": [
+          0,
+          0
+         ],
+         "uv_size": [
+          24,
+          448
+         ]
+        },
+        "down": {
+         "uv": [
+          24,
+          0
+         ],
+         "uv_size": [
+          24,
+          448
+         ]
+        },
+        "west": {
+         "uv": [
+          0,
+          448
+         ],
+         "uv_size": [
+          448,
+          1
+         ]
+        },
+        "east": {
+         "uv": [
+          0,
+          449
+         ],
+         "uv_size": [
+          448,
+          1
+         ]
+        },
+        "north": {
+         "uv": [
+          0,
+          450
+         ],
+         "uv_size": [
+          24,
+          1
+         ]
+        },
+        "south": {
+         "uv": [
+          24,
+          450
+         ],
+         "uv_size": [
+          24,
+          1
+         ]
+        }
+       }
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

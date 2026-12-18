@@ -1,0 +1,92 @@
+{
+  "kit": "yuno",
+  "status": "game",
+  "role": "Ranged damage and displacement",
+  "roleDescription": "Throw enemies away from a teammate with Tornado, strafe with Shower to keep pressure on them, and plant for Hawk when another fighter has their attention.",
+  "moves": {
+    "yuno_towering_tornado": {
+      "move": "yuno_towering_tornado",
+      "slot": 1,
+      "label": "Towering Tornado",
+      "role": "Peel an enemy off a teammate",
+      "summary": "Move through the palm gather, then plant for the upward sweep. Move again as the funnel erupts.",
+      "end": 84,
+      "motion": [
+        {
+          "from": 14,
+          "to": 24,
+          "tier": "rooted",
+          "factor": 0,
+          "sprint": false,
+          "facing": "aim"
+        }
+      ]
+    },
+    "yuno_swift_white_hawk": {
+      "move": "yuno_swift_white_hawk",
+      "slot": 2,
+      "label": "Swift White Hawk",
+      "role": "Commit to an aimed burst",
+      "summary": "The whirl holds your position while you aim the hawk. Its dive commits on tick 38. You can step away once your boots land.",
+      "end": 84,
+      "motion": [
+        {
+          "from": 0,
+          "to": 56,
+          "tier": "rooted",
+          "factor": 0,
+          "sprint": false,
+          "facing": "aim"
+        }
+      ]
+    },
+    "yuno_wind_blades_shower": {
+      "move": "yuno_wind_blades_shower",
+      "slot": 3,
+      "label": "Wind Blades Shower",
+      "role": "Keep pressure on a moving target",
+      "summary": "Run into position, then strafe at 65% walk speed while aiming successive knives. Sprint and jump return after the last launch.",
+      "end": 90,
+      "motion": [
+        {
+          "from": 21,
+          "to": 66,
+          "tier": "walk",
+          "factor": 0.65,
+          "sprint": false,
+          "facing": "aim"
+        }
+      ]
+    },
+    "yuno_crescent_kamaitachi": {
+      "move": "yuno_crescent_kamaitachi",
+      "slot": null,
+      "label": "Crescent Kamaitachi",
+      "role": "Quick aimed pressure at mid range",
+      "summary": "Step into range, then strafe at half walk speed while the four sweeps throw five crescents along your aim. Sprint and jump return as the crossed pair leaves.",
+      "end": 50,
+      "motion": [
+        {
+          "from": 10,
+          "to": 29,
+          "tier": "walk",
+          "factor": 0.5,
+          "sprint": false,
+          "facing": "aim"
+        }
+      ]
+    },
+    "yuno_spirit_dive": {
+      "move": "yuno_spirit_dive",
+      "slot": "G",
+      "label": "Spirit Dive",
+      "role": "Sustain the half form while repositioning",
+      "summary": "Move freely throughout the transformation. Cast Shower once the form settles, or dismiss the form and resume casting one second later.",
+      "end": 160,
+      "hold": 44,
+      "loop": 96,
+      "release": 20,
+      "motion": []
+    }
+  }
+}

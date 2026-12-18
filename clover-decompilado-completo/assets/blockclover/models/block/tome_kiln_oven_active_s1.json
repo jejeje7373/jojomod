@@ -1,0 +1,43 @@
+{
+  "parent": "minecraft:block/block",
+  "textures": {
+    "open": "blockclover:block/tome_oven_open",
+    "particle": "blockclover:block/tome_oven_open",
+    "soot": "blockclover:block/tome_soot_brick",
+    "warn": "blockclover:block/tome_oven_warn"
+  },
+  "elements": [
+    {
+      "from": [
+        0,
+        0,
+        0
+      ],
+      "to": [
+        16,
+        16,
+        16
+      ],
+      "faces": {
+        "north": {
+          "texture": "#open"
+        },
+        "south": {
+          "texture": "#open"
+        },
+        "east": {
+          "texture": "#open"
+        },
+        "west": {
+          "texture": "#open"
+        },
+        "up": {
+          "texture": "#soot"
+        },
+        "down": {
+          "texture": "#soot"
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,114 @@
+{
+ "format_version": "1.12.0",
+ "minecraft:geometry": [
+  {
+   "description": {
+    "identifier": "geometry.blockclover.revchi_iron_chain_binding.crack",
+    "texture_width": 68,
+    "texture_height": 34,
+    "visible_bounds_width": 2,
+    "visible_bounds_height": 2,
+    "visible_bounds_offset": [
+     0,
+     0.5,
+     0
+    ]
+   },
+   "bones": [
+    {
+     "name": "crack",
+     "pivot": [
+      0,
+      0,
+      0
+     ]
+    },
+    {
+     "name": "slab",
+     "parent": "crack",
+     "pivot": [
+      0,
+      0,
+      0
+     ],
+     "cubes": [
+      {
+       "origin": [
+        -16,
+        -1,
+        -16
+       ],
+       "size": [
+        32,
+        1,
+        32
+       ],
+       "uv": {
+        "up": {
+         "uv": [
+          0,
+          0
+         ],
+         "uv_size": [
+          32,
+          32
+         ]
+        },
+        "down": {
+         "uv": [
+          32,
+          0
+         ],
+         "uv_size": [
+          32,
+          32
+         ]
+        },
+        "west": {
+         "uv": [
+          0,
+          32
+         ],
+         "uv_size": [
+          32,
+          1
+         ]
+        },
+        "east": {
+         "uv": [
+          32,
+          32
+         ],
+         "uv_size": [
+          32,
+          1
+         ]
+        },
+        "north": {
+         "uv": [
+          0,
+          33
+         ],
+         "uv_size": [
+          32,
+          1
+         ]
+        },
+        "south": {
+         "uv": [
+          32,
+          33
+         ],
+         "uv_size": [
+          32,
+          1
+         ]
+        }
+       }
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

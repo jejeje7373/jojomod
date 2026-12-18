@@ -1,0 +1,224 @@
+{
+  "parent": "minecraft:block/block",
+  "textures": {
+    "bronze": "blockclover:block/route_copper_bronze",
+    "crystal": "blockclover:block/route_verdigris_crystal",
+    "glow": "blockclover:block/hage_lantern_glow",
+    "iron": "blockclover:block/hage_iron",
+    "lichen": "blockclover:block/pass_lichen_ashlar",
+    "mana": "blockclover:block/route_mana_mineral",
+    "pale": "blockclover:block/route_pale_carved",
+    "particle": "blockclover:block/pass_dressed_quoin",
+    "quoin": "blockclover:block/pass_dressed_quoin",
+    "wood": "blockclover:block/route_mine_timber"
+  },
+  "elements": [
+    {
+      "from": [
+        1.2,
+        0,
+        2
+      ],
+      "to": [
+        14.8,
+        5.5,
+        14
+      ],
+      "faces": {
+        "north": {
+          "texture": "#lichen",
+          "uv": [
+            1.2,
+            10.5,
+            14.8,
+            16
+          ]
+        },
+        "south": {
+          "texture": "#lichen",
+          "uv": [
+            1.2,
+            10.5,
+            14.8,
+            16
+          ]
+        },
+        "east": {
+          "texture": "#lichen",
+          "uv": [
+            2,
+            10.5,
+            14,
+            16
+          ]
+        },
+        "west": {
+          "texture": "#lichen",
+          "uv": [
+            2,
+            10.5,
+            14,
+            16
+          ]
+        },
+        "up": {
+          "texture": "#lichen",
+          "uv": [
+            1.2,
+            2,
+            14.8,
+            14
+          ]
+        },
+        "down": {
+          "texture": "#lichen",
+          "uv": [
+            1.2,
+            2,
+            14.8,
+            14
+          ]
+        }
+      }
+    },
+    {
+      "from": [
+        2.6,
+        5.5,
+        3.2
+      ],
+      "to": [
+        13.4,
+        16,
+        12.8
+      ],
+      "faces": {
+        "north": {
+          "texture": "#pale",
+          "uv": [
+            2.6,
+            0,
+            13.4,
+            10.5
+          ]
+        },
+        "south": {
+          "texture": "#pale",
+          "uv": [
+            2.6,
+            0,
+            13.4,
+            10.5
+          ]
+        },
+        "east": {
+          "texture": "#pale",
+          "uv": [
+            3.2,
+            0,
+            12.8,
+            10.5
+          ]
+        },
+        "west": {
+          "texture": "#pale",
+          "uv": [
+            3.2,
+            0,
+            12.8,
+            10.5
+          ]
+        },
+        "up": {
+          "texture": "#pale",
+          "uv": [
+            2.6,
+            3.2,
+            13.4,
+            12.8
+          ]
+        },
+        "down": {
+          "texture": "#pale",
+          "uv": [
+            2.6,
+            3.2,
+            13.4,
+            12.8
+          ]
+        }
+      }
+    },
+    {
+      "from": [
+        6.8,
+        5.5,
+        2.8
+      ],
+      "to": [
+        9.2,
+        16,
+        13.2
+      ],
+      "faces": {
+        "north": {
+          "texture": "#mana",
+          "uv": [
+            6.8,
+            0,
+            9.2,
+            10.5
+          ]
+        },
+        "south": {
+          "texture": "#mana",
+          "uv": [
+            6.8,
+            0,
+            9.2,
+            10.5
+          ]
+        },
+        "east": {
+          "texture": "#mana",
+          "uv": [
+            2.8,
+            0,
+            13.2,
+            10.5
+          ]
+        },
+        "west": {
+          "texture": "#mana",
+          "uv": [
+            2.8,
+            0,
+            13.2,
+            10.5
+          ]
+        },
+        "up": {
+          "texture": "#mana",
+          "uv": [
+            6.8,
+            2.8,
+            9.2,
+            13.2
+          ]
+        },
+        "down": {
+          "texture": "#mana",
+          "uv": [
+            6.8,
+            2.8,
+            9.2,
+            13.2
+          ]
+        }
+      },
+      "light_emission": 10,
+      "shade": false
+    }
+  ],
+  "ambientocclusion": false
+}

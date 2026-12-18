@@ -1,0 +1,105 @@
+{
+  "_note": "Bookless stand-in cast rows for Cinder Kiln and Hollow Belfry enemy moves (docs/design/tomes-scrolls/enemies-hideouts.md). Merged non-destructively into CloverCastTable: any move already in assets/blockclover/grimoire/casts.json always wins.",
+  "casts": {
+    "kiln_flame_vent": {
+      "id": "kiln_flame_vent",
+      "label": "Flame Vent (Kiln Golem)",
+      "look": "commoner",
+      "grimoire": "placeholder",
+      "targetDistance": 4,
+      "beats": { "summon": 0, "open": 0, "flip": 0, "glow": 0, "release": 1, "travel": 9, "impact": 9, "dissipate": 30, "end": 30 },
+      "book": { "placement": "float_front", "from": "none" },
+      "targetReacts": true
+    },
+    "kiln_bellows_breath": {
+      "id": "kiln_bellows_breath",
+      "label": "Bellows Breath (The Kiln Mother)",
+      "look": "commoner",
+      "grimoire": "placeholder",
+      "targetDistance": 6,
+      "beats": { "summon": 0, "open": 0, "flip": 0, "glow": 0, "release": 1, "travel": 17, "impact": 17, "dissipate": 26, "end": 26 },
+      "book": { "placement": "float_front", "from": "none" },
+      "targetReacts": true
+    },
+    "kiln_slag_pools": {
+      "id": "kiln_slag_pools",
+      "label": "Slag Pools (The Kiln Mother)",
+      "look": "commoner",
+      "grimoire": "placeholder",
+      "targetDistance": 10,
+      "beats": { "summon": 0, "open": 0, "flip": 0, "glow": 0, "release": 1, "travel": 15, "impact": 15, "dissipate": 18, "end": 18 },
+      "book": { "placement": "float_front", "from": "none" },
+      "targetReacts": true
+    },
+    "echo_sonic_chirp": {
+      "id": "echo_sonic_chirp",
+      "label": "Sonic Chirp (Echo Bat)",
+      "look": "commoner",
+      "grimoire": "placeholder",
+      "targetDistance": 5,
+      "beats": { "summon": 0, "open": 0, "flip": 0, "glow": 0, "release": 1, "travel": 11, "impact": 11, "dissipate": 18, "end": 18 },
+      "book": { "placement": "float_front", "from": "none" },
+      "targetReacts": true
+    },
+    "bell_toll_cascade": {
+      "id": "bell_toll_cascade",
+      "label": "Toll Cascade (The Bell Colossus)",
+      "look": "commoner",
+      "grimoire": "placeholder",
+      "targetDistance": 7,
+      "beats": { "summon": 0, "open": 0, "flip": 0, "glow": 0, "release": 1, "travel": 43, "impact": 43, "dissipate": 105, "end": 105 },
+      "book": { "placement": "float_front", "from": "none" },
+      "targetReacts": true
+    },
+    "scroll_ember_ash_storm": {
+      "id": "scroll_ember_ash_storm",
+      "label": "Ember Ash Storm (stand-in)",
+      "look": "commoner",
+      "grimoire": "placeholder",
+      "targetDistance": 14,
+      "beats": { "summon": 0, "open": 0, "flip": 0, "glow": 0, "release": 10, "travel": 20, "impact": 20, "dissipate": 54, "end": 54 },
+      "book": { "placement": "float_front", "from": "none" },
+      "targetReacts": true
+    },
+    "scroll_crimson_meteor": {
+      "id": "scroll_crimson_meteor",
+      "label": "Crimson Meteor (stand-in)",
+      "look": "commoner",
+      "grimoire": "placeholder",
+      "targetDistance": 13,
+      "beats": { "summon": 0, "open": 0, "flip": 0, "glow": 0, "release": 6, "travel": 30, "impact": 30, "dissipate": 40, "end": 40 },
+      "book": { "placement": "float_front", "from": "none" },
+      "targetReacts": true
+    },
+    "scroll_falling_bell": {
+      "id": "scroll_falling_bell",
+      "label": "Falling Bell (stand-in)",
+      "look": "commoner",
+      "grimoire": "placeholder",
+      "targetDistance": 12,
+      "beats": { "summon": 0, "open": 0, "flip": 0, "glow": 0, "release": 6, "travel": 30, "impact": 30, "dissipate": 42, "end": 42 },
+      "book": { "placement": "float_front", "from": "none" },
+      "targetReacts": true
+    },
+    "scroll_murmuration": {
+      "id": "scroll_murmuration",
+      "label": "Murmuration (stand-in)",
+      "look": "commoner",
+      "grimoire": "placeholder",
+      "targetDistance": 16,
+      "beats": { "summon": 0, "open": 0, "flip": 0, "glow": 0, "release": 20, "travel": 26, "impact": 26, "dissipate": 62, "end": 62 },
+      "book": { "placement": "float_front", "from": "none" },
+      "targetReacts": true
+    },
+    "scroll_requiem_of_echoes": {
+      "id": "scroll_requiem_of_echoes",
+      "label": "Requiem of Echoes (stand-in)",
+      "look": "commoner",
+      "grimoire": "placeholder",
+      "targetDistance": 7,
+      "beats": { "summon": 0, "open": 0, "flip": 0, "glow": 0, "release": 20, "travel": 28, "impact": 28, "dissipate": 42, "end": 42 },
+      "book": { "placement": "float_front", "from": "none" },
+      "targetReacts": true
+    }
+  }
+}

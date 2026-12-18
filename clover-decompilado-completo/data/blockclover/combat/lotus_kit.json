@@ -1,0 +1,49 @@
+{
+  "kit": "lotus",
+  "mana": {"regen": 0.006, "exhaustTicks": 100, "exhaustSlow": 0.15, "dropCooldown": 0.5},
+  "exposure": {"max": 3, "every": 15, "decay": 40, "weaken": 0.05, "bossCap": 0.05},
+  "assist": {"cone": 6, "lateral": 1.5},
+  "moves": {
+    "garden": {
+      "move": "lotus_smoke_garden", "mana": 9, "cooldown": 120, "commit": 24, "busyTo": 24,
+      "range": 8, "radius": 2, "height": 2, "active": 38, "end": 86, "pulse": [3,3,4], "motion": [],
+      "steerTo": 33, "steerSpeed": 5.0, "pad": 0.3, "bloom": true, "assistPull": 1.0, "contactLock": 10, "slow": 0.25, "slowLinger": 20
+    },
+    "dome": {
+      "move": "lotus_degenerate_kings_smoke_prison", "mana": 26, "cooldown": 520, "commit": 66, "busyTo": 66,
+      "range": 10, "radius": 6.9, "inner": 4.1, "height": 8, "tell": 14, "live": 30, "active": 66, "end": 156, "pulse": [1,2,3], "pulseCap": 6, "pad": 0.3,
+      "assistPull": 1.5, "sectors": 8, "breachDamage": 8, "breachWidth": 2.5, "breachHeight": 2.5, "refill": 24,
+      "slow": 0.3, "slowTicks": 20, "slowRepeat": [1,0.5,0], "slowReset": 240,
+      "motion": [{"from":0,"to":14,"tier":"walk","factor":0.5},{"from":14,"to":66,"tier":"plant","factor":0},{"from":66,"to":156,"tier":"walk","factor":0.45}]
+    },
+    "cross": {
+      "move": "lotus_smoke_binding_cross_prison", "mana": 14, "cooldown": 320, "commit": 14, "busyTo": 40,
+      "range": 9, "radius": 1.15, "height": 2, "impact": 28, "captureTo": 30, "steerTo": 21, "steerSpeed": 14.0, "pad": 0.40,
+      "assistCone": 16, "assistLateral": 1.55, "assistClose": 1.35, "assistCloseCone": 30, "assistPull": 1.25,
+      "lagTrailTicks": 8, "lagTrailBand": 0.45, "lagTrailMaxStep": 0.50, "leadFactor": 0.85, "leadMaxTicks": 7, "leadMaxSpeed": 0.36, "pingLockMax": 4,
+      "damage": 4, "bindTicks": 40, "immunity": 40, "pressCut": 5, "pressGap": 3, "throughAttack": true,
+      "motion": [{"from":0,"to":12,"tier":"walk","factor":0.5},{"from":12,"to":30,"tier":"plant","factor":0},{"from":30,"to":40,"tier":"walk","factor":0.6}]
+    },
+    "hermit": {
+      "move": "lotus_hermits_thick_smoke", "mana": 20, "cooldown": 600, "commit": 36, "busyTo": 36,
+      "radius": 2.75, "allies": 4, "end": 110, "revealedTicks": 100, "motion": [{"from":0,"to":36,"tier":"walk","factor":0.6}]
+    },
+    "cart": {
+      "move": "lotus_bustling_lazy_vehicle", "mana": 12, "cooldown": 400, "commit": 38, "busyTo": 108,
+      "board": 14, "boardRange": 2, "distance": 8, "beats": {"travel":38,"impact":108},
+      "halfWidth": 1.05, "halfLength": 1.65, "height": 2.25,
+      "seats": [[0,0],[0.56,-0.82],[-0.56,-0.82],[0.56,0.82],[-0.56,0.82]],
+      "motion": [{"from":14,"to":38,"tier":"plant","factor":0},{"from":38,"to":108,"tier":"carried","factor":0}]
+    }
+  },
+  "scene": {
+    "fighters": [
+      {"id":"lotus","label":"Lotus","side":"party","kind":"player","pos":[0,0,0],"maxHealth":52.5,"mana":100},
+      {"id":"foe1","label":"Opponent","side":"enemy","kind":"player","pos":[0,0,-6],"maxHealth":52.5,"mana":100},
+      {"id":"ally1","label":"Ally 1","side":"party","kind":"player","pos":[1.35,0,0.5],"maxHealth":52.5},
+      {"id":"ally2","label":"Ally 2","side":"party","kind":"player","pos":[-1.4,0,0.55],"maxHealth":52.5},
+      {"id":"ally3","label":"Ally 3","side":"party","kind":"player","pos":[0.85,0,-1.4],"maxHealth":52.5},
+      {"id":"ally4","label":"Ally 4","side":"party","kind":"player","pos":[-1.2,0,-1.3],"maxHealth":52.5}
+    ]
+  }
+}

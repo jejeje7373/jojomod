@@ -1,0 +1,25 @@
+{
+  "kit": "asta_demon_slayer",
+  "status": "playable",
+  "role": "Close-range anti-magic fighter",
+  "passive": { "enterHealth": 0.15, "releaseHealth": 0.20, "damageBonus": 0.20, "groundSpeedBonus": 0.15, "meleeRate": 1.20 },
+  "fracture": { "cap": 3, "durationTicks": 160, "slamBonusPerMark": 0.06, "flankWindowTicks": 20 },
+  "swordString": { "rate": 1.15 },
+  "moves": {
+    "draw": {
+      "move": "asta_demon_slayer_sword",
+      "summary": "Sword hits and cuts through hostile spells build Fracture on the opponent. At 15% HP, Im not done! raises sword damage, ground speed and melee tempo until health exceeds 20% or the sword returns.",
+      "motion": []
+    },
+    "slam": {
+      "move": "asta_demon_slayer_leap_slam",
+      "summary": "On landing, each enemy hit takes 6% extra damage per Fracture you spend on it, up to three. Your low-health damage bonus also applies.",
+      "motion": [{ "from": 4, "to": 22, "tier": "leaping" }]
+    },
+    "flank": {
+      "move": "asta_demon_slayer_flank_lunge",
+      "summary": "Sidestep the target, then land a manual melee on it to earn two Fractures. Queue the swing at foot plant or press within one second of recovery.",
+      "motion": [{ "from": 4.3333, "to": 11.3333, "tier": "sidestepping" }]
+    }
+  }
+}

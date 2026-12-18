@@ -1,0 +1,114 @@
+{
+ "format_version": "1.12.0",
+ "minecraft:geometry": [
+  {
+   "description": {
+    "identifier": "geometry.blockclover.mage_blaze_lance.tell",
+    "texture_width": 200,
+    "texture_height": 204,
+    "visible_bounds_width": 2,
+    "visible_bounds_height": 2,
+    "visible_bounds_offset": [
+     0,
+     0.5,
+     0
+    ]
+   },
+   "bones": [
+    {
+     "name": "tell",
+     "pivot": [
+      0,
+      0,
+      0
+     ]
+    },
+    {
+     "name": "p0",
+     "parent": "tell",
+     "pivot": [
+      0,
+      0,
+      -104
+     ],
+     "cubes": [
+      {
+       "origin": [
+        -15,
+        -0.5,
+        -204
+       ],
+       "size": [
+        30,
+        1,
+        200
+       ],
+       "uv": {
+        "up": {
+         "uv": [
+          0,
+          0
+         ],
+         "uv_size": [
+          30,
+          200
+         ]
+        },
+        "down": {
+         "uv": [
+          30,
+          0
+         ],
+         "uv_size": [
+          30,
+          200
+         ]
+        },
+        "west": {
+         "uv": [
+          0,
+          200
+         ],
+         "uv_size": [
+          200,
+          1
+         ]
+        },
+        "east": {
+         "uv": [
+          0,
+          201
+         ],
+         "uv_size": [
+          200,
+          1
+         ]
+        },
+        "north": {
+         "uv": [
+          0,
+          202
+         ],
+         "uv_size": [
+          30,
+          1
+         ]
+        },
+        "south": {
+         "uv": [
+          30,
+          202
+         ],
+         "uv_size": [
+          30,
+          1
+         ]
+        }
+       }
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

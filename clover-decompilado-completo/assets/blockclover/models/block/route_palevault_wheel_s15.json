@@ -1,0 +1,160 @@
+{
+  "parent": "minecraft:block/block",
+  "textures": {
+    "bronze": "blockclover:block/route_copper_bronze",
+    "dark": "blockclover:block/route_pale_dark_trim",
+    "mana": "blockclover:block/route_mana_mineral",
+    "pale": "blockclover:block/route_pale_carved",
+    "particle": "blockclover:block/route_mana_mineral",
+    "quoin": "blockclover:block/pass_dressed_quoin"
+  },
+  "elements": [
+    {
+      "from": [
+        0,
+        0,
+        9.8
+      ],
+      "to": [
+        16,
+        16,
+        16
+      ],
+      "faces": {
+        "north": {
+          "texture": "#quoin",
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ]
+        },
+        "south": {
+          "texture": "#quoin",
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ]
+        },
+        "east": {
+          "texture": "#quoin",
+          "uv": [
+            0,
+            0,
+            6.2,
+            16
+          ]
+        },
+        "west": {
+          "texture": "#quoin",
+          "uv": [
+            9.8,
+            0,
+            16,
+            16
+          ]
+        },
+        "up": {
+          "texture": "#quoin",
+          "uv": [
+            0,
+            9.8,
+            16,
+            16
+          ]
+        },
+        "down": {
+          "texture": "#quoin",
+          "uv": [
+            0,
+            0,
+            16,
+            6.2
+          ]
+        }
+      }
+    },
+    {
+      "from": [
+        1.04,
+        -11.9369,
+        2.4
+      ],
+      "to": [
+        12.56,
+        17.5031,
+        9.72
+      ],
+      "faces": {
+        "north": {
+          "texture": "#pale",
+          "uv": [
+            0,
+            0,
+            11.52,
+            16
+          ]
+        },
+        "south": {
+          "texture": "#pale",
+          "uv": [
+            0,
+            0,
+            11.52,
+            16
+          ]
+        },
+        "east": {
+          "texture": "#pale",
+          "uv": [
+            0,
+            0,
+            7.32,
+            16
+          ]
+        },
+        "west": {
+          "texture": "#pale",
+          "uv": [
+            0,
+            0,
+            7.32,
+            16
+          ]
+        },
+        "up": {
+          "texture": "#pale",
+          "uv": [
+            0,
+            0,
+            11.52,
+            7.32
+          ]
+        },
+        "down": {
+          "texture": "#pale",
+          "uv": [
+            0,
+            0,
+            11.52,
+            7.32
+          ]
+        }
+      },
+      "rotation": {
+        "origin": [
+          6.8,
+          2.7831,
+          6.06
+        ],
+        "x": 0,
+        "y": 0,
+        "z": 240
+      }
+    }
+  ],
+  "ambientocclusion": false
+}

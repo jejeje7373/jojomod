@@ -1,0 +1,167 @@
+{
+  "parent": "minecraft:block/block",
+  "textures": {
+    "bark": "blockclover:block/route_gnarled_bark",
+    "bronze": "blockclover:block/route_copper_bronze",
+    "crystal": "blockclover:block/route_verdigris_crystal",
+    "particle": "blockclover:block/route_gnarled_bark",
+    "vein": "blockclover:block/route_copper_vein"
+  },
+  "elements": [
+    {
+      "from": [
+        3.2,
+        0,
+        4
+      ],
+      "to": [
+        12.8,
+        10,
+        16
+      ],
+      "faces": {
+        "north": {
+          "texture": "#bark",
+          "uv": [
+            3.2,
+            6,
+            12.8,
+            16
+          ]
+        },
+        "south": {
+          "texture": "#bark",
+          "uv": [
+            3.2,
+            6,
+            12.8,
+            16
+          ]
+        },
+        "east": {
+          "texture": "#bark",
+          "uv": [
+            0,
+            6,
+            12,
+            16
+          ]
+        },
+        "west": {
+          "texture": "#bark",
+          "uv": [
+            4,
+            6,
+            16,
+            16
+          ]
+        },
+        "up": {
+          "texture": "#bark",
+          "uv": [
+            3.2,
+            4,
+            12.8,
+            16
+          ]
+        },
+        "down": {
+          "texture": "#bark",
+          "uv": [
+            3.2,
+            0,
+            12.8,
+            12
+          ]
+        }
+      },
+      "rotation": {
+        "origin": [
+          8,
+          5,
+          10
+        ],
+        "axis": "x",
+        "angle": -24
+      }
+    },
+    {
+      "from": [
+        4.8,
+        0,
+        -2
+      ],
+      "to": [
+        11.2,
+        5.2,
+        8
+      ],
+      "faces": {
+        "north": {
+          "texture": "#bark",
+          "uv": [
+            0,
+            0,
+            6.4,
+            5.2
+          ]
+        },
+        "south": {
+          "texture": "#bark",
+          "uv": [
+            0,
+            0,
+            6.4,
+            5.2
+          ]
+        },
+        "east": {
+          "texture": "#bark",
+          "uv": [
+            0,
+            0,
+            10,
+            5.2
+          ]
+        },
+        "west": {
+          "texture": "#bark",
+          "uv": [
+            0,
+            0,
+            10,
+            5.2
+          ]
+        },
+        "up": {
+          "texture": "#bark",
+          "uv": [
+            0,
+            0,
+            6.4,
+            10
+          ]
+        },
+        "down": {
+          "texture": "#bark",
+          "uv": [
+            0,
+            0,
+            6.4,
+            10
+          ]
+        }
+      },
+      "rotation": {
+        "origin": [
+          8,
+          2.6,
+          3
+        ],
+        "axis": "x",
+        "angle": -10
+      }
+    }
+  ],
+  "ambientocclusion": false
+}

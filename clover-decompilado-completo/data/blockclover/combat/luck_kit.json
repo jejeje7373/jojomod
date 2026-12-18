@@ -1,0 +1,229 @@
+{
+  "kit": "luck",
+  "status": "lab",
+  "role": "High-speed melee lightning skirmisher",
+  "roleDescription": "Toggle Thunder God's Boots for speed and kicks, Gloves for rapid claw strikes and fast orbs, or wear Both in Full Charge to build Static stacks and unleash Overcharged Lightning Blitz, Mana-Sense Flicker counters, and Thunderclap Crumbling Orb bursts.",
+  "walk": { "speed": 0.216, "sprint": 1.3, "jumpTicks": 12, "jumpHeight": 1.25, "arena": 22 },
+  "mana": { "regen": 0.006, "restRegen": 0.025, "restAfterTicks": 80, "exhaustTicks": 100, "exhaustSlow": 0.15, "dropCooldown": 0.5 },
+  "combat": {
+    "health": 52.5,
+    "mana": 100,
+    "guardArc": 75,
+    "guardDamage": 0.25,
+    "mobStunCap": 30,
+    "mobStunGap": 8,
+    "playerStunCap": 8,
+    "playerStunGap": 10,
+    "stun": 6,
+    "dodgeTicks": 5,
+    "dodgeDistance": 2.4,
+    "dodgeCooldown": 35,
+    "bootsDodgeDistance": 2.9,
+    "bootsDodgeCooldown": 26,
+    "enemyPeriod": 52,
+    "enemyWindup": 15,
+    "enemyDamage": 8,
+    "enemyReach": 2.25,
+    "enemySpeed": 0.125,
+    "magePeriod": 62,
+    "mageWindup": 16,
+    "mageDamage": 7,
+    "mageRange": 14,
+    "mageProjectileSpeed": 0.65,
+    "allyWaterballPeriod": 78,
+    "allyWaterballRange": 15,
+    "allyWaterballDamage": 4
+  },
+  "equipment": {
+    "boots": {
+      "equipMana": 6,
+      "upkeepPerSec": 1.2,
+      "offCooldown": 80,
+      "speedBonus": 0.30,
+      "strafeBackBonus": 0.20,
+      "jumpBonus": 0.25,
+      "blitzRangeBonus": 2.0
+    },
+    "gloves": {
+      "equipMana": 6,
+      "upkeepPerSec": 1.2,
+      "offCooldown": 80,
+      "meleeDamageBonus": 0.25,
+      "blitzDamageBonus": 3.0,
+      "orbSpeedupTicks": 6,
+      "orbDamagePerHit": 4.0
+    },
+    "synergy": {
+      "fullEquipMana": 10,
+      "upkeepPerSec": 2.6,
+      "extraSpeedBonus": 0.10,
+      "extraMeleeDamageBonus": 0.10,
+      "finisherBonus": 4.0,
+      "finisherArcRadius": 1.6,
+      "finisherZeroUpkeepTicks": 30
+    }
+  },
+  "static": {
+    "cap": 3,
+    "durationTicks": 160,
+    "meleeGain": 1,
+    "blitzGain": 1,
+    "flickerGain": 2
+  },
+  "shocked": {
+    "durationTicks": 60,
+    "regenPenalty": 0.20,
+    "manaSap": 4
+  },
+  "soaked": {
+    "durationTicks": 120,
+    "lightningBonus": 0.20
+  },
+  "meleeMotion": {
+    "entryBlendTicks": 2.4,
+    "chainBlendTicks": 3.0,
+    "exitBlendTicks": 5.0
+  },
+  "combos": {
+    "bare": [
+      { "label": "Left jab", "clip": "normal_m1_left_jab", "contact": { "limb": "LeftArm", "frame": 12 }, "length": 16, "hit": 4, "chain": 5, "rootTravel": 0.16, "reach": 1.8, "damage": 4.0, "knockback": 0.10 },
+      { "label": "Right lunge straight", "clip": "normal_m1_right_lunge", "contact": { "limb": "RightArm", "frame": 10 }, "length": 14, "hit": 3, "chain": 5, "rootTravel": 0.00, "reach": 1.8, "damage": 4.0, "knockback": 0.10 },
+      { "label": "Left power hook", "clip": "normal_m1_left_power_hook", "contact": { "limb": "LeftArm", "frame": 8 }, "length": 18, "hit": 3, "chain": 5, "rootTravel": 1.09, "reach": 1.8, "damage": 4.0, "knockback": 0.10 },
+      { "label": "Right haymaker", "clip": "normal_m1_right_haymaker", "contact": { "limb": "RightArm", "frame": 8 }, "length": 15, "hit": 3, "chain": 5, "rootTravel": 2.32, "reach": 1.8, "damage": 5.0, "knockback": 0.15 },
+      { "label": "Air smash finisher", "clip": "normal_m1_air_smash", "contact": { "limb": "RightArm", "frame": 36 }, "length": 33, "hit": 12, "chain": 33, "rootTravel": 1.34, "reach": 1.8, "damage": 6.0, "knockback": 0.40 }
+    ],
+    "gloves": [
+      { "label": "Right claw slash", "clip": "ue_melee_s2_combo_05_1", "contact": { "limb": "RightArm", "frame": 21 }, "length": 13, "hit": 7, "chain": 9, "rootTravel": 0.35, "reach": 2.0, "damage": 5.0, "knockback": 0.10 },
+      { "label": "Claw rake", "clip": "ue_melee_s2_combo_05_2", "contact": { "limb": "RightArm", "frame": 23 }, "length": 15, "hit": 8, "chain": 11, "rootTravel": 0.32, "reach": 2.0, "damage": 5.0, "knockback": 0.10 },
+      { "label": "Cross rend", "clip": "ue_melee_s2_combo_05_3", "contact": { "limb": "RightArm", "frame": 21 }, "length": 14, "hit": 7, "chain": 10, "rootTravel": 0.50, "reach": 2.1, "damage": 5.5, "knockback": 0.18 },
+      { "label": "Volt claw burst", "clip": "ue_melee_s2_combo_05_4", "contact": { "limb": "RightArm", "frame": 8 }, "length": 13, "hit": 3, "chain": 9, "rootTravel": 0.55, "reach": 2.2, "damage": 7.5, "knockback": 0.38 }
+    ],
+    "boots": [
+      { "label": "Low snap kick", "clip": "ue_melee_s2_combo_03_1", "contact": { "limb": "RightLeg", "frame": 16 }, "length": 11, "hit": 5, "chain": 7, "rootTravel": 1.05, "reach": 2.1, "damage": 4.5, "knockback": 0.18 },
+      { "label": "High roundhouse", "clip": "ue_melee_s2_combo_03_2", "contact": { "limb": "RightLeg", "frame": 14 }, "length": 12, "hit": 5, "chain": 8, "rootTravel": 0.35, "reach": 2.0, "damage": 4.5, "knockback": 0.16 },
+      { "label": "Rising front kick", "clip": "ue_melee_s2_combo_03_3", "contact": { "limb": "RightLeg", "frame": 12 }, "length": 11, "hit": 4, "chain": 7, "rootTravel": 0.45, "reach": 2.0, "damage": 5.0, "knockback": 0.22 },
+      { "label": "Thunder kick rush", "clip": "ue_melee_s2_combo_03_4", "contact": { "limb": "LeftLeg", "frame": 27 }, "length": 21, "hit": 9, "chain": 15, "rootTravel": 0.75, "reach": 2.3, "damage": 7.0, "knockback": 0.55 }
+    ],
+    "both": [
+      { "label": "Blitz step kick", "clip": "ue_melee_s2_combo_02_1", "contact": { "limb": "RightLeg", "frame": 22 }, "length": 13, "hit": 7, "chain": 9, "rootTravel": 1.15, "reach": 2.2, "damage": 5.5, "knockback": 0.20 },
+      { "label": "Volt hook kick", "clip": "ue_melee_s2_combo_02_2", "contact": { "limb": "LeftLeg", "frame": 12 }, "length": 10, "hit": 4, "chain": 6, "rootTravel": 0.40, "reach": 2.1, "damage": 5.5, "knockback": 0.18 },
+      { "label": "Volt kick chain", "clip": "ue_melee_s2_combo_02_3", "contact": { "limb": "RightLeg", "frame": 27 }, "length": 15, "hit": 9, "chain": 11, "rootTravel": 0.50, "reach": 2.1, "damage": 6.0, "knockback": 0.22 },
+      { "label": "Full Charge flurry", "clip": "ue_melee_s2_combo_02_4", "contact": { "limb": "LeftArm", "frame": 32 }, "length": 22, "hit": 11, "chain": 17, "rootTravel": 0.85, "reach": 2.4, "damage": 9.0, "knockback": 0.65, "finisher": true }
+    ],
+    "sprint": {
+      "label": "Flying blitz strike",
+      "clip": "ue_melee_s2_run_attack_01",
+      "contact": { "limb": "RightArm", "frame": 25 },
+      "length": 16,
+      "hit": 8,
+      "chain": 11,
+      "rootTravel": 1.5,
+      "reach": 2.4,
+      "damage": 6.5,
+      "knockback": 0.35
+    }
+  },
+  "moves": {
+    "boots": {
+      "move": "luck_thunder_god_boots",
+      "label": "Thunder God's Boots",
+      "slot": 1,
+      "mana": 6,
+      "cooldown": 80,
+      "commit": 0,
+      "busyTo": 6,
+      "summary": "Toggle lightning boots (+30% speed, +20% strafe/backpedal boost, +25% jump, enhanced lightning-step dodge, +2 b Blitz range, Thunder Fiend Kicks). 1.2 mana/s upkeep. Pair with Gloves for Full Charge.",
+      "motion": [],
+      "worn": { "tier": "free", "factor": 1.3, "sprint": true },
+      "beats": { "summon": 0, "open": 4, "flip": 7, "glow": 10, "release": 12, "travel": 24, "impact": 62, "dissipate": 74, "end": 90 }
+    },
+    "gloves": {
+      "move": "luck_thunder_god_gloves",
+      "label": "Thunder God's Gloves",
+      "slot": 2,
+      "mana": 6,
+      "cooldown": 80,
+      "commit": 0,
+      "busyTo": 6,
+      "summary": "Toggle clawed lightning gauntlets (+25% melee damage, rapid Lightning Claw Flurry, +3 Blitz damage, faster free-moving Crumbling Orb). 1.2 mana/s upkeep. Pair with Boots for Full Charge.",
+      "motion": [],
+      "worn": { "tier": "free", "factor": 1.0, "sprint": true },
+      "beats": { "summon": 0, "open": 3, "flip": 5, "glow": 8, "release": 12, "travel": 24, "impact": 32, "dissipate": 72, "end": 96 }
+    },
+    "blitz": {
+      "move": "luck_lightning_blitz",
+      "label": "Lightning Blitz",
+      "slot": 3,
+      "mana": 10,
+      "cooldown": 120,
+      "commit": 6,
+      "busyTo": 14,
+      "tellTicks": 6,
+      "dashTicks": 6,
+      "baseRange": 5.0,
+      "overchargeRangeBonus": 1.5,
+      "laneRadius": 1.1,
+      "baseDamage": 6.0,
+      "overchargeDamage": 12.0,
+      "comboBridgeTicks": 20,
+      "summary": "Crouch for a 0.3 s spark tell, then streak forward in a ribbon bolt (5 b bare / 7 b Boots / 8.5 b Overcharged) to lunge-strike the first enemy in line and bridge straight into M1.",
+      "motion": [
+        { "from": 0, "to": 6, "tier": "walk", "factor": 0.5, "sprint": false },
+        { "from": 6, "to": 12, "tier": "carried", "factor": 0, "facing": "fixed" }
+      ],
+      "beats": { "summon": 0, "open": 2, "flip": 4, "glow": 5, "release": 6, "travel": 12, "impact": 18, "dissipate": 30, "end": 44 }
+    },
+    "flicker": {
+      "move": "luck_mana_sense_flicker",
+      "label": "Mana-Sense Flicker",
+      "slot": 4,
+      "mana": 12,
+      "cooldown": 220,
+      "commit": 0,
+      "busyTo": 13,
+      "windowTicks": 13,
+      "whiffTicks": 12,
+      "meleeCounterRange": 5.0,
+      "meleeBlinkBehind": 2.0,
+      "rangedBlinkDist": 3.5,
+      "baseDamage": 8.0,
+      "glovesDamage": 11.0,
+      "bothDamage": 12.5,
+      "staggerTicks": 6,
+      "rangedBlitzRefund": 0.5,
+      "summary": "Read incoming mana for 0.65 s. Evading a melee hit blinks behind the attacker for a Volt Counter strike (+2 Static). Evading a projectile blinks sideways, grants +2 Static and halves Blitz cooldown. Whiffing leaves a 0.60 s exposed recovery.",
+      "motion": [
+        { "from": 0, "to": 13, "tier": "walk", "factor": 0.4, "sprint": false }
+      ],
+      "beats": { "summon": 0, "open": 2, "flip": 4, "glow": 5, "release": 5, "travel": 18, "impact": 24, "dissipate": 38, "end": 50 }
+    },
+    "orb": {
+      "move": "luck_thunderclap_crumbling_orb",
+      "label": "Thunderclap Crumbling Orb",
+      "slot": 5,
+      "mana": 9,
+      "cooldown": 100,
+      "commit": 14,
+      "busyTo": 22,
+      "range": 18.0,
+      "projectileSpeed": 3.0,
+      "orbCount": 3,
+      "shotsBare": [20, 23, 26],
+      "shotsGloves": [14, 17, 20],
+      "baseDamagePerOrb": 3.5,
+      "glovesDamagePerOrb": 4.0,
+      "overchargeDamagePerOrb": 5.0,
+      "overchargeSplashRadius": 1.8,
+      "overchargeSplashDamage": 4.0,
+      "summary": "Launch three alternating straight-line lightning orbs (3 b/tick). With Gloves, casts freely and 6 ticks faster for 12 total damage. At 3 Static, spends Static for 15 damage, a 1.8 b shock ring and Shocked. Deals +20% against Soaked targets.",
+      "motion": [
+        { "from": 0, "to": 20, "tier": "walk", "factor": 0.75, "sprint": false }
+      ],
+      "beats": { "summon": 0, "open": 4, "flip": 7, "glow": 12, "release": 14, "travel": 20, "impact": 24, "dissipate": 46, "end": 58 }
+    }
+  },
+  "levels": {
+    "1": { "maxHealth": 52.5, "maxMana": 100, "regen": 0.6, "spellDamage": 1, "manaCost": 1, "cooldown": 1 },
+    "100": { "maxHealth": 158.69, "maxMana": 489.5, "regen": 3.9987255, "spellDamage": 1.42175, "manaCost": 0.789125, "cooldown": 0.81925 }
+  }
+}

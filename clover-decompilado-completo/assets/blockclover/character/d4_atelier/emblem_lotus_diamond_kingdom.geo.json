@@ -1,0 +1,48 @@
+{
+  "format_version": "1.12.0",
+  "minecraft:geometry": [
+    {
+      "description": {
+        "identifier": "geometry.blockclover_d4_atelier_emblem_lotus_diamond_kingdom",
+        "texture_width": 3,
+        "texture_height": 6,
+        "visible_bounds_width": 3,
+        "visible_bounds_height": 3.5,
+        "visible_bounds_offset": [0, 1.25, 0]
+      },
+      "bones": [
+        {
+          "name": "biped",
+          "pivot": [0, 0, 0]
+        },
+        {
+          "name": "bipedBody",
+          "parent": "biped",
+          "pivot": [0, 24, 0],
+          "cubes": [
+            {
+              "origin": [-4.22, 18.75, -3.66],
+              "size": [2, 5.25, 0],
+              "uv": {
+                "north": {
+                  "uv": [0.25, 0.25],
+                  "uv_size": [2, 5.25]
+                }
+              }
+            },
+            {
+              "origin": [2.22, 18.75, -3.66],
+              "size": [2, 5.25, 0],
+              "uv": {
+                "north": {
+                  "uv": [0.25, 0.25],
+                  "uv_size": [2, 5.25]
+                }
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

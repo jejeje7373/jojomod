@@ -1,0 +1,75 @@
+{
+  "fps": 60,
+  "sounds": {
+    "whoosh71": {
+      "asset": "SW_Whoosh_7-1", "url": "/audio/SW_Whoosh_7-1.flac",
+      "offset": 0, "duration": 0.485, "peak": 0.157, "attack": 0.008, "release": 0.045, "gain": 0.65
+    },
+    "whoosh72": {
+      "asset": "SW_Whoosh_7-2", "url": "/audio/SW_Whoosh_7-2.flac",
+      "offset": 0, "duration": 0.405, "peak": 0.147, "attack": 0.006, "release": 0.040, "gain": 0.67
+    },
+    "whoosh73": {
+      "asset": "SW_Whoosh_7-3", "url": "/audio/SW_Whoosh_7-3.flac",
+      "offset": 0, "duration": 0.370, "peak": 0.120, "attack": 0.005, "release": 0.035, "gain": 0.70
+    },
+    "whoosh75": {
+      "asset": "SW_Whoosh_7-5", "url": "/audio/SW_Whoosh_7-5.flac",
+      "offset": 0, "duration": 0.505, "peak": 0.177, "attack": 0.007, "release": 0.045, "gain": 0.72
+    },
+    "hit32": {
+      "asset": "SW_Special_Hit_3-2", "url": "/audio/SW_Special_Hit_3-2.flac",
+      "offset": 0, "duration": 0.310, "peak": 0, "attack": 0.004, "release": 0.035, "gain": 0.97
+    },
+    "hit33": {
+      "asset": "SW_Special_Hit_3-3", "url": "/audio/SW_Special_Hit_3-3.flac",
+      "offset": 0, "duration": 0.325, "peak": 0, "attack": 0.004, "release": 0.035, "gain": 0.94
+    },
+    "blunt11": {
+      "asset": "SW_Blunt_1-1", "url": "/audio/SW_Blunt_1-1.flac",
+      "offset": 0, "duration": 0.265, "peak": 0, "attack": 0.004, "release": 0.036, "gain": 0.80
+    }
+  },
+  "strikes": [
+    {
+      "number": 1, "startFrame": 0, "contactFrame": 19, "chainFrame": 36, "durationFrames": 130,
+      "whooshes": [
+        { "frame": 18, "sound": "whoosh73", "duration": 0.145, "release": 0.023, "gain": 0.80 },
+        { "frame": 22, "sound": "whoosh71", "offset": 0.110, "duration": 0.310 }
+      ],
+      "hit": "hit32",
+      "recovery": { "clip": "ue_great_sword_s2_combo_attack_01_01", "fromFrame": 36, "blendSeconds": 0.12 }
+    },
+    {
+      "number": 2, "startFrame": 36, "contactFrame": 55, "chainFrame": 81, "durationFrames": 124,
+      "whooshes": [{ "frame": 55, "sound": "whoosh72" }],
+      "hit": "hit33",
+      "recovery": { "clip": "ue_great_sword_s2_combo_attack_01_02", "fromFrame": 46, "blendSeconds": 0.12 }
+    },
+    {
+      "number": 3, "startFrame": 81, "contactFrame": 100, "chainFrame": 117, "durationFrames": 81,
+      "whooshes": [{ "frame": 100, "sound": "whoosh73" }],
+      "hit": "hit32",
+      "recovery": { "clip": "ue_great_sword_s2_combo_attack_01_03", "fromFrame": 37, "blendSeconds": 0.12 }
+    },
+    {
+      "number": 4, "startFrame": 117, "contactFrame": 138, "chainFrame": 144, "durationFrames": 103,
+      "whooshes": [{ "frame": 138, "sound": "whoosh75" }],
+      "hit": "hit32",
+      "recovery": { "clip": "ue_great_sword_s2_combo_attack_01_all", "fromFrame": 174, "blendSeconds": 0.30 }
+    },
+    {
+      "number": 5, "startFrame": 144, "contactFrame": 167, "chainFrame": 231, "durationFrames": 106,
+      "whooshes": [{ "frame": 166, "sound": "whoosh71" }],
+      "hit": "hit33",
+      "ground": { "frame": 170, "sound": "blunt11" }
+    }
+  ],
+  "clips": {
+    "ue_great_sword_s2_combo_attack_01_all": { "startFrame": 0, "strikes": [1, 2, 3, 4, 5] },
+    "ue_great_sword_s2_combo_attack_01_01": { "startFrame": 0, "strikes": [1] },
+    "ue_great_sword_s2_combo_attack_01_02": { "startFrame": 35, "strikes": [2] },
+    "ue_great_sword_s2_combo_attack_01_03": { "startFrame": 80, "strikes": [3] },
+    "ue_great_sword_s2_combo_attack_01_04": { "startFrame": 116, "strikes": [4, 5] }
+  }
+}

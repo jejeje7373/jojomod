@@ -1,0 +1,159 @@
+{
+  "_note": "Hideout inhabitants (relics, docs/design/tomes-scrolls/enemies-hideouts.md). Merged non-destructively into the shared table at load; spawned only by relic sites behind the relics switch.",
+  "moves": {
+    "kiln_flame_vent": {
+      "shapes": [
+        { "kind": "cone", "params": { "tell": 1, "length": 4, "angle": 20, "burn": 1 }, "from": "9", "to": "28", "every": 5, "damage": 1, "hit": "vent" }
+      ]
+    },
+    "kiln_bellows_breath": {
+      "shapes": [
+        { "kind": "cone", "params": { "tell": 1, "length": 6, "angle": 30, "burn": 1 }, "from": "17", "to": "18", "damage": 8, "knockback": 0.4, "hit": "breath" }
+      ]
+    },
+    "kiln_slag_pools": {
+      "shapes": [
+        { "kind": "circle", "params": { "tell": 1, "at": "aim", "right": 0, "ahead": 0, "hold": 16 }, "radius": 1.5, "from": "15", "to": "75", "every": 20, "damage": 2, "hit": "pool0" },
+        { "kind": "circle", "params": { "tell": 1, "at": "aim", "right": 2.6, "ahead": 1.6, "hold": 16 }, "radius": 1.5, "from": "15", "to": "75", "every": 20, "damage": 2, "hit": "pool1" },
+        { "kind": "circle", "params": { "tell": 1, "at": "aim", "right": -2.6, "ahead": 1.6, "hold": 16 }, "radius": 1.5, "from": "15", "to": "75", "every": 20, "damage": 2, "hit": "pool2" }
+      ]
+    },
+    "hideout_ember_spit": {
+      "thrown": { "launch": 8, "speed": 0.6, "range": 12, "end": 14 },
+      "shapes": [
+        { "kind": "ball", "radius": 0.3, "damage": 2, "stops": true, "params": { "burn": 1 }, "hit": "spit" }
+      ]
+    },
+    "echo_sonic_chirp": {
+      "shapes": [
+        { "kind": "cone", "params": { "tell": 1, "length": 5, "angle": 20, "silence": 20 }, "from": "11", "to": "11", "damage": 0, "hit": "chirp" }
+      ]
+    },
+    "bell_toll_cascade": {
+      "shapes": [
+        { "kind": "circle", "params": { "tell": 1 }, "radius": 7, "from": "43", "to": "43", "damage": 10, "knockback": 0.5, "hit": "toll1" },
+        { "kind": "circle", "params": { "tell": 31 }, "radius": 7, "from": "73", "to": "73", "damage": 10, "knockback": 0.5, "hit": "toll2" },
+        { "kind": "circle", "params": { "tell": 61 }, "radius": 7, "from": "103", "to": "103", "damage": 10, "knockback": 0.5, "hit": "toll3" }
+      ]
+    },
+    "scroll_ember_ash_storm": {
+      "thrown": { "launch": 20, "speed": 0.35, "range": 14, "end": 30 },
+      "shapes": [
+        { "kind": "line", "params": { "tell": 10, "cut": "missile", "fly": [10, 0.35], "near": 0.5, "length": 14, "burn": 1 }, "radius": 1.25, "from": "20", "to": "54", "every": 8, "damage": 2.55, "hit": "storm" }
+      ]
+    },
+    "scroll_crimson_meteor": {
+      "thrown": { "launch": 20, "speed": 0.5, "range": 13, "end": 30 },
+      "shapes": [
+        { "kind": "circle", "params": { "tell": 6, "at": "aim", "cut": "missile", "fly": [24, 0.5], "burn": 2 }, "radius": 4.0, "from": "30", "to": "30", "damage": 15.3, "knockback": 0.6, "hit": "blast" },
+        { "kind": "circle", "params": { "tell": 30, "at": "aim" }, "radius": 3.0, "from": "30", "to": "90", "every": 20, "damage": 0.85, "hit": "crater" }
+      ]
+    },
+    "scroll_falling_bell": {
+      "thrown": { "launch": 20, "speed": 0.5, "range": 12, "end": 30 },
+      "shapes": [
+        { "kind": "circle", "params": { "tell": 6, "at": "aim", "cut": "missile", "fly": [24, 0.5] }, "radius": 2.5, "from": "30", "to": "30", "damage": 13.6, "knockback": 0.5, "hit": "drop" },
+        { "kind": "circle", "params": { "tell": 30, "at": "aim", "offBalance": 10 }, "radius": 5.0, "from": "40", "to": "40", "damage": 0, "hit": "toll" }
+      ]
+    },
+    "scroll_murmuration": {
+      "thrown": { "launch": 20, "speed": 0.9, "range": 18, "end": 30 },
+      "shapes": [
+        { "kind": "line", "params": { "tell": 20, "reaim": true, "cut": "missile", "fly": [6, 0.9], "near": 0.5, "length": 14 }, "radius": 1.0, "from": "26", "to": "26", "damage": 3.4, "hit": "pass1" },
+        { "kind": "line", "params": { "tell": 38, "reaim": true, "cut": "missile", "fly": [6, 0.9], "near": 0.5, "length": 14 }, "radius": 1.0, "from": "44", "to": "44", "damage": 3.4, "hit": "pass2" },
+        { "kind": "line", "params": { "tell": 54, "reaim": true, "cut": "missile", "fly": [6, 0.9], "near": 0.5, "length": 14 }, "radius": 1.0, "from": "60", "to": "60", "damage": 3.4, "hit": "pass3" }
+      ]
+    },
+    "scroll_requiem_of_echoes": {
+      "shapes": [
+        { "kind": "circle", "params": { "tell": 20, "echo": 40 }, "radius": 3, "from": "28", "to": "28", "damage": 5.95, "hit": "ring1" },
+        { "kind": "circle", "params": { "tell": 26, "inner": 3, "echo": 40 }, "radius": 5, "from": "34", "to": "34", "damage": 5.95, "hit": "ring2" },
+        { "kind": "circle", "params": { "tell": 32, "inner": 5, "echo": 40 }, "radius": 7, "from": "40", "to": "40", "damage": 5.95, "hit": "ring3" }
+      ]
+    }
+  },
+  "kits": {
+    "kiln_golem": {
+      "kind": "standard",
+      "side": "hideout",
+      "recovery": 12,
+      "poise": 14,
+      "levels": {
+        "9": {
+          "health": 60,
+          "damage": 1.0,
+          "reaction": 7
+        }
+      }
+    },
+    "cinder_moth": {
+      "kind": "standard",
+      "side": "hideout",
+      "recovery": 6,
+      "poise": 4,
+      "levels": {
+        "9": {
+          "health": 18,
+          "damage": 1.0,
+          "reaction": 7
+        }
+      }
+    },
+    "kiln_mother": {
+      "kind": "boss",
+      "side": "hideout",
+      "music": "kiln_mother",
+      "recovery": 14,
+      "staggerTicks": 50,
+      "poise": 36,
+      "levels": {
+        "9": {
+          "health": 290,
+          "damage": 1.0,
+          "reaction": 7
+        }
+      }
+    },
+    "toll_sentinel": {
+      "kind": "standard",
+      "side": "hideout",
+      "recovery": 12,
+      "poise": 14,
+      "levels": {
+        "9": {
+          "health": 70,
+          "damage": 1.0,
+          "reaction": 7
+        }
+      }
+    },
+    "echo_bat": {
+      "kind": "standard",
+      "side": "hideout",
+      "recovery": 6,
+      "poise": 3,
+      "levels": {
+        "9": {
+          "health": 16,
+          "damage": 1.0,
+          "reaction": 7
+        }
+      }
+    },
+    "bell_colossus": {
+      "kind": "boss",
+      "side": "hideout",
+      "music": "bell_colossus",
+      "recovery": 14,
+      "staggerTicks": 50,
+      "poise": 40,
+      "levels": {
+        "9": {
+          "health": 380,
+          "damage": 1.0,
+          "reaction": 7
+        }
+      }
+    }
+  }
+}

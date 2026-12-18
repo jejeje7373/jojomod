@@ -1,0 +1,114 @@
+{
+ "format_version": "1.12.0",
+ "minecraft:geometry": [
+  {
+   "description": {
+    "identifier": "geometry.blockclover.bandit_lightning_step.rail",
+    "texture_width": 102,
+    "texture_height": 108,
+    "visible_bounds_width": 2,
+    "visible_bounds_height": 2,
+    "visible_bounds_offset": [
+     0,
+     0.5,
+     0
+    ]
+   },
+   "bones": [
+    {
+     "name": "rail",
+     "pivot": [
+      0,
+      0,
+      0
+     ]
+    },
+    {
+     "name": "p0",
+     "parent": "rail",
+     "pivot": [
+      0,
+      0,
+      -49
+     ],
+     "cubes": [
+      {
+       "origin": [
+        -8,
+        -0.5,
+        -100
+       ],
+       "size": [
+        16,
+        1,
+        102
+       ],
+       "uv": {
+        "up": {
+         "uv": [
+          0,
+          0
+         ],
+         "uv_size": [
+          16,
+          102
+         ]
+        },
+        "down": {
+         "uv": [
+          16,
+          0
+         ],
+         "uv_size": [
+          16,
+          102
+         ]
+        },
+        "west": {
+         "uv": [
+          0,
+          102
+         ],
+         "uv_size": [
+          102,
+          1
+         ]
+        },
+        "east": {
+         "uv": [
+          0,
+          103
+         ],
+         "uv_size": [
+          102,
+          1
+         ]
+        },
+        "north": {
+         "uv": [
+          0,
+          104
+         ],
+         "uv_size": [
+          16,
+          1
+         ]
+        },
+        "south": {
+         "uv": [
+          16,
+          104
+         ],
+         "uv_size": [
+          16,
+          1
+         ]
+        }
+       }
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

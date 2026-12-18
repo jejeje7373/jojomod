@@ -1,0 +1,185 @@
+{
+  "capacity": 6,
+  "maxStack": 3,
+  "harvestYield": 2,
+  "items": {
+    "tato": {
+      "kind": "ingredient",
+      "hunger": 0,
+      "saturation": 0
+    },
+    "wheat": {
+      "kind": "ingredient",
+      "hunger": 0,
+      "saturation": 0
+    },
+    "carrot": {
+      "kind": "ingredient",
+      "hunger": 0,
+      "saturation": 0
+    },
+    "moguro": {
+      "kind": "ingredient",
+      "hunger": 0,
+      "saturation": 0
+    },
+    "boiled_tatoes": {
+      "kind": "meal",
+      "hunger": 4,
+      "saturation": 3
+    },
+    "tato_tempura": {
+      "kind": "meal",
+      "hunger": 7,
+      "saturation": 7
+    },
+    "stewed_tatoes": {
+      "kind": "meal",
+      "hunger": 6,
+      "saturation": 8
+    },
+    "hearth_flatbread": {
+      "kind": "meal",
+      "hunger": 4,
+      "saturation": 4
+    },
+    "moguro_juice": {
+      "kind": "drink",
+      "hunger": 2,
+      "saturation": 1,
+      "healing": 2,
+      "cooldownSeconds": 10
+    }
+  },
+  "tasks": {
+    "hoe": {
+      "targets": 3,
+      "seconds": 1.3,
+      "cue": "hoe"
+    },
+    "sow": {
+      "targets": 3,
+      "seconds": 1.15,
+      "cue": "sow"
+    },
+    "water": {
+      "targets": 3,
+      "seconds": 1.2,
+      "cue": "water"
+    },
+    "weed": {
+      "targets": 3,
+      "seconds": 1.15,
+      "cue": "weed"
+    },
+    "harvest": {
+      "targets": 3,
+      "seconds": 1.1,
+      "cue": "harvest"
+    }
+  },
+  "rotations": [
+    [
+      "hoe",
+      "water"
+    ],
+    [
+      "sow",
+      "weed"
+    ],
+    [
+      "water",
+      "sow"
+    ],
+    [
+      "weed",
+      "hoe"
+    ]
+  ],
+  "recipes": {
+    "boiled_tatoes": {
+      "ingredients": [
+        "tato"
+      ],
+      "steps": [
+        {
+          "cue": "plop"
+        },
+        {
+          "cue": "simmer"
+        },
+        {
+          "cue": "serve"
+        }
+      ]
+    },
+    "tato_tempura": {
+      "ingredients": [
+        "tato",
+        "wheat"
+      ],
+      "steps": [
+        {
+          "cue": "grind"
+        },
+        {
+          "cue": "coat"
+        },
+        {
+          "cue": "fry"
+        }
+      ]
+    },
+    "stewed_tatoes": {
+      "ingredients": [
+        "tato",
+        "carrot"
+      ],
+      "steps": [
+        {
+          "cue": "chop"
+        },
+        {
+          "cue": "simmer"
+        },
+        {
+          "cue": "serve"
+        }
+      ]
+    },
+    "hearth_flatbread": {
+      "ingredients": [
+        "wheat"
+      ],
+      "steps": [
+        {
+          "cue": "grind"
+        },
+        {
+          "cue": "pat"
+        },
+        {
+          "cue": "toast"
+        }
+      ]
+    },
+    "moguro_juice": {
+      "ingredients": [
+        "moguro",
+        "moguro",
+        "moguro"
+      ],
+      "steps": [
+        {
+          "cue": "grind"
+        },
+        {
+          "cue": "water"
+        },
+        {
+          "cue": "pour"
+        }
+      ]
+    }
+  }
+}

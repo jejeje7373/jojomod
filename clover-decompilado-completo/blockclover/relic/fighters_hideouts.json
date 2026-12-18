@@ -1,0 +1,1029 @@
+{
+  "_note": "Hideout inhabitants (relics, docs/design/tomes-scrolls/enemies-hideouts.md). Merged into the shared table at load; spawned only by relic sites behind the relics switch.",
+  "kits": {
+    "kiln_golem": {
+      "clips": "kiln_golem",
+      "rig": {
+        "set": "construct",
+        "scale": 1.1,
+        "weight": "heavy"
+      },
+      "senses": {
+        "notice": 16,
+        "cone": 140,
+        "hearing": 10,
+        "lose": 240
+      },
+      "home": {
+        "leash": 24,
+        "heal": 0,
+        "stroll": 0
+      },
+      "group": {
+        "attackers": 2,
+        "tells": 1,
+        "beat": 8,
+        "call": 16
+      },
+      "speeds": {
+        "walk": 2.2,
+        "run": 2.9,
+        "stroll": 1
+      },
+      "patience": {
+        "threshold": 0.1,
+        "relax": 18
+      },
+      "breakout": "shove",
+      "bands": [
+        {
+          "name": "melee",
+          "min": 0,
+          "max": 3,
+          "stance": "circle",
+          "radius": 1.6,
+          "speed": 2.2,
+          "strafe": true
+        },
+        {
+          "name": "walk_in",
+          "min": 3,
+          "max": 999,
+          "stance": "approach",
+          "speed": 2.6,
+          "strafe": false
+        }
+      ],
+      "options": [
+        {
+          "id": "brick_slam",
+          "kind": "gore",
+          "use": "attack",
+          "token": "tell",
+          "max": 1.9,
+          "weight": 1,
+          "cooldown": 30,
+          "windup": 14,
+          "recovery": 22,
+          "turn": 10,
+          "armour": "windup",
+          "shape": {
+            "kind": "cone",
+            "length": 1.5,
+            "angle": 50,
+            "show": true
+          },
+          "damage": 7,
+          "knockback": 0.5,
+          "anim": "slam"
+        },
+        {
+          "id": "flame_vent",
+          "kind": "cast",
+          "move": "kiln_flame_vent",
+          "use": "attack",
+          "token": "tell",
+          "max": 3.8,
+          "weight": 0.12,
+          "cooldown": 200,
+          "recovery": 14,
+          "anim": "flame_vent",
+          "note": "Spec: vents when 2+ players stand in the cone. No Decider condition counts players in a shape, so the lab casts it rarely at one target; a targets_in_shape condition comes with the port."
+        },
+        {
+          "id": "shove",
+          "kind": "stomp",
+          "use": "escape",
+          "token": "tell",
+          "max": 2.6,
+          "weight": 0.25,
+          "cooldown": 300,
+          "windup": 20,
+          "recovery": 22,
+          "up": 0,
+          "shape": {
+            "kind": "circle",
+            "radius": 2.4,
+            "show": true
+          },
+          "damage": 0,
+          "knockback": 0.8,
+          "armour": "windup",
+          "anim": "shove",
+          "when": [
+            {
+              "is": "hurt_recently",
+              "value": 30
+            }
+          ]
+        }
+      ]
+    },
+    "cinder_moth": {
+      "clips": "cinder_moth",
+      "rig": {
+        "set": "flier_small",
+        "scale": 0.8,
+        "hover": 1.6
+      },
+      "senses": {
+        "notice": 16,
+        "cone": 140,
+        "hearing": 10,
+        "lose": 240
+      },
+      "home": {
+        "leash": 26,
+        "heal": 0,
+        "stroll": 0
+      },
+      "group": {
+        "attackers": 2,
+        "tells": 1,
+        "beat": 6,
+        "call": 16
+      },
+      "speeds": {
+        "walk": 4.2,
+        "run": 6.2,
+        "stroll": 1.2
+      },
+      "patience": {
+        "threshold": 0.1,
+        "relax": 18
+      },
+      "breakout": "flit",
+      "bands": [
+        {
+          "name": "too_close",
+          "min": 0,
+          "max": 6,
+          "stance": "keep_away",
+          "speed": 6,
+          "strafe": true
+        },
+        {
+          "name": "perch",
+          "min": 6,
+          "max": 10,
+          "stance": "circle",
+          "radius": 8,
+          "speed": 3.6,
+          "strafe": true
+        },
+        {
+          "name": "far",
+          "min": 10,
+          "max": 999,
+          "stance": "approach",
+          "speed": 5,
+          "strafe": false
+        }
+      ],
+      "options": [
+        {
+          "id": "ember_spit",
+          "kind": "cast",
+          "move": "hideout_ember_spit",
+          "use": "attack",
+          "token": "tell",
+          "min": 3,
+          "max": 12,
+          "weight": 1.2,
+          "cooldown": 70,
+          "recovery": 10,
+          "lead": 6,
+          "error": 1.5,
+          "missile": {
+            "speed": 0.6,
+            "radius": 0.3,
+            "power": 1
+          },
+          "anim": "ember_spit"
+        },
+        {
+          "id": "ember_ash_storm",
+          "kind": "cast",
+          "move": "scroll_ember_ash_storm",
+          "use": "attack",
+          "token": "tell",
+          "min": 4,
+          "max": 14,
+          "weight": 0.9,
+          "cooldown": 240,
+          "recovery": 14,
+          "missile": {
+            "scroll": "scroll_ember_ash_storm",
+            "power": 0.7,
+            "speed": 0.35,
+            "radius": 1.25
+          },
+          "anim": "cast",
+          "note": "Spec: at most one Cinder Moth casts it every 12 s; the lab gives each moth its own 12 s and one live tell per pack."
+        },
+        {
+          "id": "flee",
+          "kind": "retreat",
+          "use": "escape",
+          "max": 6,
+          "weight": 1.4,
+          "cooldown": 50,
+          "active": 24,
+          "speed": 6.4,
+          "when": [
+            {
+              "is": "hurt_recently",
+              "value": 30
+            }
+          ],
+          "anim": "dart",
+          "note": "Spec: flees when hit twice; the lab flees after a hit within 1.5 s (no hit-count condition yet)."
+        },
+        {
+          "id": "flit",
+          "kind": "sidestep",
+          "use": "escape",
+          "to": "back",
+          "active": 8,
+          "blocks": 3,
+          "up": 0.3,
+          "recovery": 6,
+          "weight": 0.6,
+          "cooldown": 40,
+          "max": 3,
+          "when": [
+            {
+              "is": "target_swinging"
+            }
+          ],
+          "anim": "dart"
+        }
+      ]
+    },
+    "kiln_mother": {
+      "clips": "kiln_mother",
+      "rig": {
+        "set": "construct",
+        "scale": 1.5,
+        "weight": "very_heavy"
+      },
+      "senses": {
+        "notice": 22,
+        "cone": 160,
+        "hearing": 14,
+        "lose": 400
+      },
+      "home": {
+        "leash": 26,
+        "heal": 0,
+        "stroll": 0
+      },
+      "group": {
+        "attackers": 1,
+        "tells": 1,
+        "beat": 6,
+        "call": 0
+      },
+      "speeds": {
+        "walk": 1.6,
+        "run": 2.2,
+        "stroll": 1
+      },
+      "patience": {
+        "threshold": 0.12,
+        "relax": 20
+      },
+      "breakout": "shove",
+      "bands": [
+        {
+          "name": "reach",
+          "min": 0,
+          "max": 2.65,
+          "stance": "circle",
+          "radius": 2.2,
+          "speed": 1.6,
+          "strafe": true
+        },
+        {
+          "name": "walk_in",
+          "min": 2.65,
+          "max": 999,
+          "stance": "approach",
+          "speed": 4.3,
+          "strafe": false
+        }
+      ],
+      "options": [
+        {
+          "id": "furnace_fist",
+          "kind": "gore",
+          "use": "attack",
+          "token": "tell",
+          "max": 2.65,
+          "weight": 1,
+          "cooldown": 44,
+          "windup": 16,
+          "recovery": 26,
+          "turn": 12,
+          "armour": "windup",
+          "shape": {
+            "kind": "cone",
+            "length": 2.25,
+            "angle": 35,
+            "show": true
+          },
+          "damage": 7,
+          "knockback": 0.5,
+          "then": [
+            "furnace_fist_2"
+          ],
+          "anim": "furnace_fist"
+        },
+        {
+          "id": "furnace_fist_2",
+          "kind": "gore",
+          "use": "follow_up",
+          "token": "tell",
+          "max": 2.65,
+          "windup": 16,
+          "recovery": 30,
+          "turn": 12,
+          "shape": {
+            "kind": "cone",
+            "length": 2.25,
+            "angle": 35,
+            "show": true
+          },
+          "damage": 7,
+          "knockback": 0.6,
+          "anim": "furnace_fist"
+        },
+        {
+          "id": "bellows_breath",
+          "kind": "cast",
+          "move": "kiln_bellows_breath",
+          "use": "attack",
+          "token": "tell",
+          "max": 6,
+          "weight": 0.9,
+          "cooldown": 85,
+          "recovery": 18,
+          "anim": "bellows_breath"
+        },
+        {
+          "id": "crimson_meteor",
+          "kind": "cast",
+          "move": "scroll_crimson_meteor",
+          "use": "attack",
+          "token": "tell",
+          "min": 5,
+          "max": 24,
+          "weight": 0.9,
+          "cooldown": 160,
+          "recovery": 16,
+          "feet": 1,
+          "missile": {
+            "scroll": "scroll_crimson_meteor",
+            "power": 0.85,
+            "speed": 0.5,
+            "radius": 1.2
+          },
+          "anim": "cast",
+          "lead": 10,
+          "error": 1.4,
+          "armour": "windup"
+        },
+        {
+          "id": "ember_storm_fan",
+          "kind": "cast",
+          "move": "scroll_ember_ash_storm",
+          "use": "attack",
+          "token": "tell",
+          "enabled": false,
+          "min": 3,
+          "max": 14,
+          "weight": 1,
+          "cooldown": 160,
+          "recovery": 16,
+          "missile": {
+            "scroll": "scroll_ember_ash_storm",
+            "power": 0.85,
+            "speed": 0.35,
+            "radius": 1.25
+          },
+          "anim": "cast",
+          "speed": 0.35
+        },
+        {
+          "id": "slag_pools",
+          "kind": "cast",
+          "move": "kiln_slag_pools",
+          "use": "attack",
+          "token": "tell",
+          "enabled": false,
+          "min": 2,
+          "max": 16,
+          "weight": 0.9,
+          "cooldown": 135,
+          "recovery": 14,
+          "feet": 1,
+          "anim": "slag_stomp"
+        },
+        {
+          "id": "stoke",
+          "kind": "shout",
+          "use": "follow_up",
+          "windup": 30,
+          "recovery": 8,
+          "armour": "windup",
+          "anim": "stoked"
+        },
+        {
+          "id": "call_moths",
+          "kind": "call",
+          "use": "follow_up",
+          "windup": 20,
+          "recovery": 10,
+          "range": 24,
+          "summon": {
+            "kit": "cinder_moth",
+            "count": 2,
+            "at": [
+              [
+                -1,
+                -4
+              ],
+              [
+                1,
+                -4
+              ]
+            ],
+            "note": "they drop from the chimney skylight over the room's centre (builds.md 7.2)"
+          },
+          "anim": "cast"
+        },
+        {
+          "id": "shove",
+          "kind": "stomp",
+          "use": "escape",
+          "token": "tell",
+          "max": 2.6,
+          "weight": 0.25,
+          "cooldown": 300,
+          "windup": 20,
+          "recovery": 18,
+          "up": 0,
+          "shape": {
+            "kind": "circle",
+            "radius": 2.4,
+            "show": true
+          },
+          "damage": 0,
+          "knockback": 0.8,
+          "armour": "windup",
+          "anim": "shove",
+          "when": [
+            {
+              "is": "hurt_recently",
+              "value": 30
+            }
+          ]
+        }
+      ],
+      "phases": [
+        {
+          "name": "stoked",
+          "below": 0.5,
+          "intro": "stoke",
+          "enable": [
+            "ember_storm_fan",
+            "slag_pools"
+          ],
+          "speed": 1.05,
+          "stance": "door_open"
+        },
+        {
+          "name": "moths",
+          "below": 0.4,
+          "intro": "call_moths"
+        }
+      ]
+    },
+    "toll_sentinel": {
+      "clips": "toll_sentinel",
+      "rig": {
+        "set": "construct",
+        "scale": 1.2,
+        "weight": "medium"
+      },
+      "senses": {
+        "notice": 16,
+        "cone": 140,
+        "hearing": 10,
+        "lose": 240
+      },
+      "home": {
+        "leash": 24,
+        "heal": 0,
+        "stroll": 0
+      },
+      "group": {
+        "attackers": 2,
+        "tells": 1,
+        "beat": 8,
+        "call": 16
+      },
+      "speeds": {
+        "walk": 3,
+        "run": 4.2,
+        "stroll": 1
+      },
+      "patience": {
+        "threshold": 0.1,
+        "relax": 18
+      },
+      "breakout": "shove",
+      "bands": [
+        {
+          "name": "too_close",
+          "min": 0,
+          "max": 3,
+          "stance": "keep_away",
+          "speed": 3.6,
+          "strafe": true
+        },
+        {
+          "name": "mid",
+          "min": 3,
+          "max": 6,
+          "stance": "circle",
+          "radius": 4.5,
+          "speed": 3.4,
+          "strafe": true
+        },
+        {
+          "name": "far",
+          "min": 6,
+          "max": 999,
+          "stance": "approach",
+          "speed": 4,
+          "strafe": false
+        }
+      ],
+      "options": [
+        {
+          "id": "step_in",
+          "kind": "close",
+          "use": "attack",
+          "token": "none",
+          "min": 2.2,
+          "max": 6,
+          "weight": 1,
+          "cooldown": 30,
+          "windup": 0,
+          "active": 20,
+          "recovery": 4,
+          "speed": 5.5,
+          "stop": 1.6,
+          "ahead": 2,
+          "onHit": [
+            "clapper_strike"
+          ],
+          "anim": "walk"
+        },
+        {
+          "id": "clapper_strike",
+          "kind": "gore",
+          "use": "attack",
+          "token": "tell",
+          "max": 1.9,
+          "weight": 0.8,
+          "cooldown": 18,
+          "windup": 12,
+          "recovery": 18,
+          "turn": 14,
+          "shape": {
+            "kind": "line",
+            "length": 1.5,
+            "radius": 0.5,
+            "show": true
+          },
+          "damage": 6,
+          "knockback": 0.4,
+          "anim": "clapper_strike"
+        },
+        {
+          "id": "requiem",
+          "kind": "cast",
+          "move": "scroll_requiem_of_echoes",
+          "use": "attack",
+          "token": "tell",
+          "max": 6,
+          "weight": 0.9,
+          "cooldown": 280,
+          "recovery": 16,
+          "scroll": "scroll_requiem_of_echoes",
+          "power": 0.7,
+          "anim": "requiem"
+        },
+        {
+          "id": "shove",
+          "kind": "stomp",
+          "use": "escape",
+          "token": "tell",
+          "max": 2.6,
+          "weight": 0.25,
+          "cooldown": 300,
+          "windup": 20,
+          "recovery": 18,
+          "up": 0,
+          "shape": {
+            "kind": "circle",
+            "radius": 2.4,
+            "show": true
+          },
+          "damage": 0,
+          "knockback": 0.8,
+          "armour": "windup",
+          "anim": "shove",
+          "when": [
+            {
+              "is": "hurt_recently",
+              "value": 30
+            }
+          ]
+        }
+      ]
+    },
+    "echo_bat": {
+      "clips": "echo_bat",
+      "rig": {
+        "set": "flier_small",
+        "scale": 0.9,
+        "hover": 2.2
+      },
+      "senses": {
+        "notice": 8,
+        "cone": 360,
+        "hearing": 7,
+        "lose": 200
+      },
+      "home": {
+        "leash": 24,
+        "heal": 0,
+        "stroll": 0
+      },
+      "group": {
+        "attackers": 2,
+        "tells": 1,
+        "beat": 6,
+        "call": 12
+      },
+      "speeds": {
+        "walk": 4.6,
+        "run": 6.6,
+        "stroll": 1.2
+      },
+      "patience": {
+        "threshold": 0.1,
+        "relax": 18
+      },
+      "breakout": "flit",
+      "bands": [
+        {
+          "name": "too_close",
+          "min": 0,
+          "max": 4,
+          "stance": "keep_away",
+          "speed": 6,
+          "strafe": true
+        },
+        {
+          "name": "hang",
+          "min": 4,
+          "max": 8,
+          "stance": "circle",
+          "radius": 6,
+          "speed": 4.6,
+          "strafe": true
+        },
+        {
+          "name": "far",
+          "min": 8,
+          "max": 999,
+          "stance": "approach",
+          "speed": 5.5,
+          "strafe": false
+        }
+      ],
+      "options": [
+        {
+          "id": "sonic_chirp",
+          "kind": "cast",
+          "move": "echo_sonic_chirp",
+          "use": "attack",
+          "token": "tell",
+          "min": 1.5,
+          "max": 5,
+          "weight": 1,
+          "cooldown": 100,
+          "recovery": 12,
+          "anim": "sonic_chirp"
+        },
+        {
+          "id": "swoop",
+          "kind": "pounce",
+          "use": "attack",
+          "token": "tell",
+          "min": 2,
+          "max": 7,
+          "weight": 0.9,
+          "cooldown": 40,
+          "windup": 12,
+          "recovery": 16,
+          "turn": 30,
+          "shape": {
+            "kind": "line",
+            "length": 7,
+            "radius": 0.5,
+            "show": true
+          },
+          "speed": 0.7,
+          "past": 1,
+          "up": 0,
+          "damage": 3,
+          "knockback": 0.2,
+          "anim": "swoop"
+        },
+        {
+          "id": "flit",
+          "kind": "sidestep",
+          "use": "escape",
+          "to": "back",
+          "active": 8,
+          "blocks": 3,
+          "up": 0.3,
+          "recovery": 6,
+          "weight": 0.6,
+          "cooldown": 40,
+          "max": 3,
+          "when": [
+            {
+              "is": "target_swinging"
+            }
+          ],
+          "anim": "dart"
+        }
+      ]
+    },
+    "bell_colossus": {
+      "clips": "bell_colossus",
+      "rig": {
+        "set": "construct",
+        "scale": 1.75,
+        "weight": "very_heavy"
+      },
+      "senses": {
+        "notice": 22,
+        "cone": 160,
+        "hearing": 14,
+        "lose": 400
+      },
+      "home": {
+        "leash": 26,
+        "heal": 0,
+        "stroll": 0
+      },
+      "group": {
+        "attackers": 1,
+        "tells": 1,
+        "beat": 6,
+        "call": 0
+      },
+      "speeds": {
+        "walk": 1.5,
+        "run": 2,
+        "stroll": 1
+      },
+      "patience": {
+        "threshold": 0.12,
+        "relax": 20
+      },
+      "breakout": "shove",
+      "bands": [
+        {
+          "name": "reach",
+          "min": 0,
+          "max": 3.5,
+          "stance": "circle",
+          "radius": 2.4,
+          "speed": 1.5,
+          "strafe": true
+        },
+        {
+          "name": "walk_in",
+          "min": 3.5,
+          "max": 999,
+          "stance": "approach",
+          "speed": 3.4,
+          "strafe": false
+        }
+      ],
+      "options": [
+        {
+          "id": "gear_hammer",
+          "kind": "gore",
+          "use": "attack",
+          "token": "tell",
+          "max": 2.4,
+          "weight": 1,
+          "cooldown": 24,
+          "windup": 18,
+          "recovery": 26,
+          "turn": 8,
+          "armour": "windup",
+          "shape": {
+            "kind": "cone",
+            "length": 2,
+            "angle": 35,
+            "show": true
+          },
+          "damage": 10,
+          "knockback": 0.6,
+          "anim": "gear_hammer"
+        },
+        {
+          "id": "great_toll",
+          "kind": "stomp",
+          "use": "attack",
+          "token": "tell",
+          "max": 6.5,
+          "weight": 0.8,
+          "cooldown": 140,
+          "windup": 42,
+          "recovery": 40,
+          "up": 0,
+          "armour": "windup",
+          "shape": {
+            "kind": "circle",
+            "radius": 7,
+            "show": true
+          },
+          "damage": 10,
+          "knockback": 0.6,
+          "anim": "great_toll",
+          "note": "recovery 40: the pause after each toll is the punish window"
+        },
+        {
+          "id": "falling_bell",
+          "kind": "cast",
+          "move": "scroll_falling_bell",
+          "use": "attack",
+          "token": "tell",
+          "min": 4.5,
+          "max": 16,
+          "weight": 0.9,
+          "cooldown": 150,
+          "recovery": 16,
+          "feet": 1,
+          "missile": {
+            "scroll": "scroll_falling_bell",
+            "power": 0.85,
+            "speed": 0.5,
+            "radius": 1.25
+          },
+          "anim": "cast_falling_bell",
+          "lead": 10,
+          "error": 1.4
+        },
+        {
+          "id": "murmuration",
+          "kind": "cast",
+          "move": "scroll_murmuration",
+          "use": "attack",
+          "token": "tell",
+          "enabled": false,
+          "min": 3,
+          "max": 18,
+          "weight": 1,
+          "cooldown": 200,
+          "recovery": 14,
+          "missile": {
+            "scroll": "scroll_murmuration",
+            "power": 0.85,
+            "speed": 1.25,
+            "radius": 1.25
+          },
+          "anim": "cast_murmuration"
+        },
+        {
+          "id": "requiem",
+          "kind": "cast",
+          "move": "scroll_requiem_of_echoes",
+          "use": "attack",
+          "token": "tell",
+          "enabled": false,
+          "max": 6.5,
+          "weight": 0.9,
+          "cooldown": 300,
+          "recovery": 16,
+          "scroll": "scroll_requiem_of_echoes",
+          "power": 0.85,
+          "anim": "great_toll"
+        },
+        {
+          "id": "toll_cascade",
+          "kind": "cast",
+          "move": "bell_toll_cascade",
+          "use": "attack",
+          "token": "tell",
+          "enabled": false,
+          "max": 6.5,
+          "weight": 0.7,
+          "cooldown": 360,
+          "recovery": 40,
+          "anim": "toll_cascade"
+        },
+        {
+          "id": "unwind",
+          "kind": "shout",
+          "use": "follow_up",
+          "windup": 30,
+          "recovery": 8,
+          "armour": "windup",
+          "anim": "unwound"
+        },
+        {
+          "id": "call_bats",
+          "kind": "call",
+          "use": "follow_up",
+          "windup": 20,
+          "recovery": 10,
+          "range": 24,
+          "summon": {
+            "kit": "echo_bat",
+            "count": 2,
+            "at": [
+              [
+                -3,
+                4
+              ],
+              [
+                11,
+                -4
+              ]
+            ],
+            "note": "they drop from the roost rafters (builds.md 7.3)"
+          },
+          "anim": "cast_murmuration"
+        },
+        {
+          "id": "shove",
+          "kind": "stomp",
+          "use": "escape",
+          "token": "tell",
+          "max": 2.6,
+          "weight": 0.25,
+          "cooldown": 300,
+          "windup": 20,
+          "recovery": 18,
+          "up": 0,
+          "shape": {
+            "kind": "circle",
+            "radius": 2.4,
+            "show": true
+          },
+          "damage": 0,
+          "knockback": 0.8,
+          "armour": "windup",
+          "anim": "shove",
+          "when": [
+            {
+              "is": "hurt_recently",
+              "value": 30
+            }
+          ]
+        }
+      ],
+      "phases": [
+        {
+          "name": "unwound",
+          "below": 0.5,
+          "intro": "unwind",
+          "enable": [
+            "murmuration",
+            "requiem",
+            "toll_cascade"
+          ],
+          "speed": 1.05,
+          "stance": "unwound"
+        },
+        {
+          "name": "bats",
+          "below": 0.4,
+          "intro": "call_bats"
+        }
+      ]
+    }
+  }
+}

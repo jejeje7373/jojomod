@@ -1,0 +1,456 @@
+{
+  "parent": "minecraft:block/block",
+  "textures": {
+    "blue_cloth": "blockclover:block/route_banner_blue",
+    "burlap": "blockclover:block/hage_burlap_cloth",
+    "fence": "blockclover:block/hage_fence_timber",
+    "firewood": "blockclover:block/hage_split_firewood",
+    "firewood_bark": "blockclover:block/hage_firewood_bark",
+    "gold_cloth": "blockclover:block/route_banner_gold",
+    "iron": "blockclover:block/hage_iron",
+    "lichen": "blockclover:block/pass_lichen_ashlar",
+    "particle": "blockclover:block/hage_burlap_cloth",
+    "plank": "blockclover:block/route_aged_planks",
+    "straw_hat": "blockclover:block/hage_straw_hat",
+    "thatch": "blockclover:block/hage_hay_thatch",
+    "wood": "blockclover:block/route_mine_timber"
+  },
+  "elements": [
+    {
+      "from": [
+        4.2,
+        -0.4,
+        4.2
+      ],
+      "to": [
+        11.8,
+        8.8,
+        11.8
+      ],
+      "faces": {
+        "north": {
+          "texture": "#burlap",
+          "uv": [
+            0,
+            0,
+            7.6,
+            9.2
+          ]
+        },
+        "south": {
+          "texture": "#burlap",
+          "uv": [
+            0,
+            0,
+            7.6,
+            9.2
+          ]
+        },
+        "east": {
+          "texture": "#burlap",
+          "uv": [
+            0,
+            0,
+            7.6,
+            9.2
+          ]
+        },
+        "west": {
+          "texture": "#burlap",
+          "uv": [
+            0,
+            0,
+            7.6,
+            9.2
+          ]
+        },
+        "up": {
+          "texture": "#burlap",
+          "uv": [
+            0,
+            0,
+            7.6,
+            7.6
+          ]
+        },
+        "down": {
+          "texture": "#burlap",
+          "uv": [
+            0,
+            0,
+            7.6,
+            7.6
+          ]
+        }
+      }
+    },
+    {
+      "from": [
+        5.4,
+        4.4,
+        3.8
+      ],
+      "to": [
+        6.8,
+        5.8,
+        12.2
+      ],
+      "faces": {
+        "north": {
+          "texture": "#iron",
+          "uv": [
+            9.2,
+            10.2,
+            10.6,
+            11.6
+          ]
+        },
+        "south": {
+          "texture": "#iron",
+          "uv": [
+            5.4,
+            10.2,
+            6.8,
+            11.6
+          ]
+        },
+        "east": {
+          "texture": "#iron",
+          "uv": [
+            3.8,
+            10.2,
+            12.2,
+            11.6
+          ]
+        },
+        "west": {
+          "texture": "#iron",
+          "uv": [
+            3.8,
+            10.2,
+            12.2,
+            11.6
+          ]
+        },
+        "up": {
+          "texture": "#iron",
+          "uv": [
+            5.4,
+            3.8,
+            6.8,
+            12.2
+          ]
+        },
+        "down": {
+          "texture": "#iron",
+          "uv": [
+            5.4,
+            3.8,
+            6.8,
+            12.2
+          ]
+        }
+      }
+    },
+    {
+      "from": [
+        9.2,
+        4.4,
+        3.8
+      ],
+      "to": [
+        10.6,
+        5.8,
+        12.2
+      ],
+      "faces": {
+        "north": {
+          "texture": "#iron",
+          "uv": [
+            5.4,
+            10.2,
+            6.8,
+            11.6
+          ]
+        },
+        "south": {
+          "texture": "#iron",
+          "uv": [
+            9.2,
+            10.2,
+            10.6,
+            11.6
+          ]
+        },
+        "east": {
+          "texture": "#iron",
+          "uv": [
+            3.8,
+            10.2,
+            12.2,
+            11.6
+          ]
+        },
+        "west": {
+          "texture": "#iron",
+          "uv": [
+            3.8,
+            10.2,
+            12.2,
+            11.6
+          ]
+        },
+        "up": {
+          "texture": "#iron",
+          "uv": [
+            9.2,
+            3.8,
+            10.6,
+            12.2
+          ]
+        },
+        "down": {
+          "texture": "#iron",
+          "uv": [
+            9.2,
+            3.8,
+            10.6,
+            12.2
+          ]
+        }
+      }
+    },
+    {
+      "from": [
+        -0.5,
+        8,
+        -0.5
+      ],
+      "to": [
+        16.5,
+        10,
+        16.5
+      ],
+      "faces": {
+        "north": {
+          "texture": "#straw_hat",
+          "uv": [
+            0,
+            0,
+            16,
+            2
+          ]
+        },
+        "south": {
+          "texture": "#straw_hat",
+          "uv": [
+            0,
+            0,
+            16,
+            2
+          ]
+        },
+        "east": {
+          "texture": "#straw_hat",
+          "uv": [
+            0,
+            0,
+            16,
+            2
+          ]
+        },
+        "west": {
+          "texture": "#straw_hat",
+          "uv": [
+            0,
+            0,
+            16,
+            2
+          ]
+        },
+        "up": {
+          "texture": "#straw_hat",
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ]
+        },
+        "down": {
+          "texture": "#straw_hat",
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ]
+        }
+      },
+      "rotation": {
+        "origin": [
+          8,
+          9,
+          8
+        ],
+        "axis": "z",
+        "angle": -5
+      }
+    },
+    {
+      "from": [
+        2.8,
+        9.8,
+        2.8
+      ],
+      "to": [
+        13.2,
+        12.8,
+        13.2
+      ],
+      "faces": {
+        "north": {
+          "texture": "#straw_hat",
+          "uv": [
+            2.8,
+            3.2,
+            13.2,
+            6.2
+          ]
+        },
+        "south": {
+          "texture": "#straw_hat",
+          "uv": [
+            2.8,
+            3.2,
+            13.2,
+            6.2
+          ]
+        },
+        "east": {
+          "texture": "#straw_hat",
+          "uv": [
+            2.8,
+            3.2,
+            13.2,
+            6.2
+          ]
+        },
+        "west": {
+          "texture": "#straw_hat",
+          "uv": [
+            2.8,
+            3.2,
+            13.2,
+            6.2
+          ]
+        },
+        "up": {
+          "texture": "#straw_hat",
+          "uv": [
+            2.8,
+            2.8,
+            13.2,
+            13.2
+          ]
+        },
+        "down": {
+          "texture": "#straw_hat",
+          "uv": [
+            2.8,
+            2.8,
+            13.2,
+            13.2
+          ]
+        }
+      },
+      "rotation": {
+        "origin": [
+          8,
+          9,
+          8
+        ],
+        "axis": "z",
+        "angle": -5
+      }
+    },
+    {
+      "from": [
+        5.2,
+        12.6,
+        5.2
+      ],
+      "to": [
+        10.8,
+        15.4,
+        10.8
+      ],
+      "faces": {
+        "north": {
+          "texture": "#straw_hat",
+          "uv": [
+            5.2,
+            0.6,
+            10.8,
+            3.4
+          ]
+        },
+        "south": {
+          "texture": "#straw_hat",
+          "uv": [
+            5.2,
+            0.6,
+            10.8,
+            3.4
+          ]
+        },
+        "east": {
+          "texture": "#straw_hat",
+          "uv": [
+            5.2,
+            0.6,
+            10.8,
+            3.4
+          ]
+        },
+        "west": {
+          "texture": "#straw_hat",
+          "uv": [
+            5.2,
+            0.6,
+            10.8,
+            3.4
+          ]
+        },
+        "up": {
+          "texture": "#straw_hat",
+          "uv": [
+            5.2,
+            5.2,
+            10.8,
+            10.8
+          ]
+        },
+        "down": {
+          "texture": "#straw_hat",
+          "uv": [
+            5.2,
+            5.2,
+            10.8,
+            10.8
+          ]
+        }
+      },
+      "rotation": {
+        "origin": [
+          8,
+          9,
+          8
+        ],
+        "axis": "z",
+        "angle": -5
+      }
+    }
+  ],
+  "ambientocclusion": false
+}

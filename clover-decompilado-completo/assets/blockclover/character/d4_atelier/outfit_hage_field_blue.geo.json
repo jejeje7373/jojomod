@@ -1,0 +1,164 @@
+{
+  "format_version": "1.12.0",
+  "minecraft:geometry": [
+    {
+      "description": {
+        "identifier": "geometry.blockclover_d4_atelier_outfit_hage_field_blue",
+        "texture_width": 64,
+        "texture_height": 64,
+        "visible_bounds_width": 3,
+        "visible_bounds_height": 3.5,
+        "visible_bounds_offset": [0, 1.25, 0]
+      },
+      "bones": [
+        {
+          "name": "biped",
+          "pivot": [0, 0, 0]
+        },
+        {
+          "name": "bipedBody",
+          "parent": "biped",
+          "pivot": [0, 24, 0],
+          "cubes": [
+            {
+              "origin": [-4, 12.01, -2],
+              "size": [8, 12, 4],
+              "uv": [24, 0],
+              "inflate": 0.12
+            },
+            {
+              "origin": [-4, 11.63, -2],
+              "size": [8, 12.25, 4],
+              "uv": [0, 0],
+              "inflate": 0.41
+            }
+          ]
+        },
+        {
+          "name": "bipedRightArm",
+          "parent": "biped",
+          "pivot": [-5, 22, 0],
+          "cubes": [
+            {
+              "origin": [-8, 18.52, -2],
+              "size": [4, 5.25, 4],
+              "uv": [16, 17],
+              "inflate": 0.32
+            },
+            {
+              "origin": [-8, 17.64, -2],
+              "size": [4, 1.5, 4],
+              "uv": [0, 37],
+              "inflate": 0.25
+            }
+          ]
+        },
+        {
+          "name": "bipedRightLeg",
+          "parent": "biped",
+          "pivot": [-2, 12, 0],
+          "cubes": [
+            {
+              "origin": [-4.45, 10.16, -2.49],
+              "size": [4.75, 2.25, 5],
+              "uv": [16, 29]
+            },
+            {
+              "origin": [-4, 4.84, -2],
+              "size": [4, 7.5, 4],
+              "uv": [48, 0],
+              "inflate": 0.205
+            },
+            {
+              "origin": [-4, 4.48, -2],
+              "size": [4, 1.5, 4],
+              "uv": [16, 37],
+              "inflate": 0.37
+            },
+            {
+              "origin": [-4, 1.13, -2],
+              "size": [4, 3.75, 4],
+              "uv": [48, 17],
+              "inflate": 0.11
+            },
+            {
+              "origin": [-4, 0.12, -2.02],
+              "size": [4, 1.5, 4],
+              "uv": [32, 37],
+              "inflate": 0.21
+            },
+            {
+              "origin": [-3.85, 0.02, -2.91],
+              "size": [3.75, 1, 1.5],
+              "pivot": [-2, 0.6, -2.15],
+              "rotation": [-7, 0, 0],
+              "uv": [32, 43]
+            }
+          ]
+        },
+        {
+          "name": "bipedLeftArm",
+          "parent": "biped",
+          "pivot": [5, 22, 0],
+          "cubes": [
+            {
+              "origin": [4, 18.52, -2],
+              "size": [4, 5.25, 4],
+              "uv": [32, 17],
+              "inflate": 0.32
+            },
+            {
+              "origin": [4, 17.64, -2],
+              "size": [4, 1.5, 4],
+              "uv": [48, 37],
+              "inflate": 0.25
+            }
+          ]
+        },
+        {
+          "name": "bipedLeftLeg",
+          "parent": "biped",
+          "pivot": [2, 12, 0],
+          "cubes": [
+            {
+              "origin": [-0.3, 10.205, -2.55],
+              "size": [4.75, 2.25, 5],
+              "uv": [36, 29]
+            },
+            {
+              "origin": [0, 4.84, -2],
+              "size": [4, 7.5, 4],
+              "uv": [0, 17],
+              "inflate": 0.25
+            },
+            {
+              "origin": [0, 4.48, -2],
+              "size": [4, 1.5, 4],
+              "uv": [0, 43],
+              "inflate": 0.415
+            },
+            {
+              "origin": [0, 1.13, -2],
+              "size": [4, 3.75, 4],
+              "uv": [0, 29],
+              "inflate": 0.155
+            },
+            {
+              "origin": [0, 0.12, -2.02],
+              "size": [4, 1.5, 4],
+              "uv": [16, 43],
+              "inflate": 0.255
+            },
+            {
+              "origin": [0.15, 0.02, -2.91],
+              "size": [3.75, 1, 1.5],
+              "pivot": [2, 0.6, -2.15],
+              "rotation": [-7, 0, 0],
+              "uv": [43, 43]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,114 @@
+{
+ "format_version": "1.12.0",
+ "minecraft:geometry": [
+  {
+   "description": {
+    "identifier": "geometry.blockclover.knight_sentencing_ring.tell_thrust",
+    "texture_width": 168,
+    "texture_height": 172,
+    "visible_bounds_width": 2,
+    "visible_bounds_height": 2,
+    "visible_bounds_offset": [
+     0,
+     0.5,
+     0
+    ]
+   },
+   "bones": [
+    {
+     "name": "tell_thrust",
+     "pivot": [
+      0,
+      0,
+      0
+     ]
+    },
+    {
+     "name": "p0",
+     "parent": "tell_thrust",
+     "pivot": [
+      0,
+      0,
+      -84
+     ],
+     "cubes": [
+      {
+       "origin": [
+        -14,
+        -0.5,
+        -168
+       ],
+       "size": [
+        28,
+        1,
+        168
+       ],
+       "uv": {
+        "up": {
+         "uv": [
+          0,
+          0
+         ],
+         "uv_size": [
+          28,
+          168
+         ]
+        },
+        "down": {
+         "uv": [
+          28,
+          0
+         ],
+         "uv_size": [
+          28,
+          168
+         ]
+        },
+        "west": {
+         "uv": [
+          0,
+          168
+         ],
+         "uv_size": [
+          168,
+          1
+         ]
+        },
+        "east": {
+         "uv": [
+          0,
+          169
+         ],
+         "uv_size": [
+          168,
+          1
+         ]
+        },
+        "north": {
+         "uv": [
+          0,
+          170
+         ],
+         "uv_size": [
+          28,
+          1
+         ]
+        },
+        "south": {
+         "uv": [
+          28,
+          170
+         ],
+         "uv_size": [
+          28,
+          1
+         ]
+        }
+       }
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

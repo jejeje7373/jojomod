@@ -1,0 +1,354 @@
+{
+  "parent": "minecraft:block/block",
+  "textures": {
+    "curtain": "blockclover:block/saussy_curtain_wall",
+    "iron": "blockclover:block/saussy_iron_trim",
+    "lit": "blockclover:block/saussy_lit_glass",
+    "particle": "blockclover:block/saussy_fieldstone",
+    "quoin": "blockclover:block/saussy_quoin_stone",
+    "stone": "blockclover:block/saussy_fieldstone",
+    "wet": "blockclover:block/saussy_wet_stone"
+  },
+  "elements": [
+    {
+      "from": [
+        0,
+        7.8,
+        0
+      ],
+      "to": [
+        16,
+        16,
+        16
+      ],
+      "faces": {
+        "north": {
+          "texture": "#stone",
+          "uv": [
+            0,
+            0,
+            16,
+            8.2
+          ]
+        },
+        "south": {
+          "texture": "#stone",
+          "uv": [
+            0,
+            0,
+            16,
+            8.2
+          ]
+        },
+        "east": {
+          "texture": "#stone",
+          "uv": [
+            0,
+            0,
+            16,
+            8.2
+          ]
+        },
+        "west": {
+          "texture": "#stone",
+          "uv": [
+            0,
+            0,
+            16,
+            8.2
+          ]
+        },
+        "up": {
+          "texture": "#stone",
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ]
+        },
+        "down": {
+          "texture": "#stone",
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ]
+        }
+      }
+    },
+    {
+      "from": [
+        -0.35,
+        6.2,
+        0
+      ],
+      "to": [
+        0,
+        10.4,
+        16
+      ],
+      "faces": {
+        "north": {
+          "texture": "#quoin",
+          "uv": [
+            16,
+            5.6,
+            16,
+            9.8
+          ]
+        },
+        "south": {
+          "texture": "#quoin",
+          "uv": [
+            0,
+            5.6,
+            1,
+            9.8
+          ]
+        },
+        "east": {
+          "texture": "#quoin",
+          "uv": [
+            0,
+            5.6,
+            16,
+            9.8
+          ]
+        },
+        "west": {
+          "texture": "#quoin",
+          "uv": [
+            0,
+            5.6,
+            16,
+            9.8
+          ]
+        },
+        "up": {
+          "texture": "#quoin",
+          "uv": [
+            0,
+            0,
+            1,
+            16
+          ]
+        },
+        "down": {
+          "texture": "#quoin",
+          "uv": [
+            0,
+            0,
+            1,
+            16
+          ]
+        }
+      }
+    },
+    {
+      "from": [
+        16,
+        6.2,
+        0
+      ],
+      "to": [
+        16.35,
+        10.4,
+        16
+      ],
+      "faces": {
+        "north": {
+          "texture": "#quoin",
+          "uv": [
+            0,
+            5.6,
+            1,
+            9.8
+          ]
+        },
+        "south": {
+          "texture": "#quoin",
+          "uv": [
+            16,
+            5.6,
+            16,
+            9.8
+          ]
+        },
+        "east": {
+          "texture": "#quoin",
+          "uv": [
+            0,
+            5.6,
+            16,
+            9.8
+          ]
+        },
+        "west": {
+          "texture": "#quoin",
+          "uv": [
+            0,
+            5.6,
+            16,
+            9.8
+          ]
+        },
+        "up": {
+          "texture": "#quoin",
+          "uv": [
+            16,
+            0,
+            16,
+            16
+          ]
+        },
+        "down": {
+          "texture": "#quoin",
+          "uv": [
+            16,
+            0,
+            16,
+            16
+          ]
+        }
+      }
+    },
+    {
+      "from": [
+        -0.7,
+        4.6,
+        4.8
+      ],
+      "to": [
+        0,
+        11.6,
+        11.2
+      ],
+      "faces": {
+        "north": {
+          "texture": "#quoin",
+          "uv": [
+            16,
+            4.4,
+            16,
+            11.4
+          ]
+        },
+        "south": {
+          "texture": "#quoin",
+          "uv": [
+            0,
+            4.4,
+            1,
+            11.4
+          ]
+        },
+        "east": {
+          "texture": "#quoin",
+          "uv": [
+            4.8,
+            4.4,
+            11.2,
+            11.4
+          ]
+        },
+        "west": {
+          "texture": "#quoin",
+          "uv": [
+            4.8,
+            4.4,
+            11.2,
+            11.4
+          ]
+        },
+        "up": {
+          "texture": "#quoin",
+          "uv": [
+            0,
+            4.8,
+            1,
+            11.2
+          ]
+        },
+        "down": {
+          "texture": "#quoin",
+          "uv": [
+            0,
+            4.8,
+            1,
+            11.2
+          ]
+        }
+      }
+    },
+    {
+      "from": [
+        16,
+        4.6,
+        4.8
+      ],
+      "to": [
+        16.7,
+        11.6,
+        11.2
+      ],
+      "faces": {
+        "north": {
+          "texture": "#quoin",
+          "uv": [
+            0,
+            4.4,
+            1,
+            11.4
+          ]
+        },
+        "south": {
+          "texture": "#quoin",
+          "uv": [
+            16,
+            4.4,
+            16,
+            11.4
+          ]
+        },
+        "east": {
+          "texture": "#quoin",
+          "uv": [
+            4.8,
+            4.4,
+            11.2,
+            11.4
+          ]
+        },
+        "west": {
+          "texture": "#quoin",
+          "uv": [
+            4.8,
+            4.4,
+            11.2,
+            11.4
+          ]
+        },
+        "up": {
+          "texture": "#quoin",
+          "uv": [
+            16,
+            4.8,
+            16,
+            11.2
+          ]
+        },
+        "down": {
+          "texture": "#quoin",
+          "uv": [
+            16,
+            4.8,
+            16,
+            11.2
+          ]
+        }
+      }
+    }
+  ]
+}

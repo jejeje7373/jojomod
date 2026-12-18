@@ -1,0 +1,31 @@
+{
+    "version": 1,
+    "profiles": {
+        "none": {"hpPerPlayer": 0, "damagePerPlayer": 0, "pacePerPlayer": 0},
+        "standard": {"hpPerPlayer": 0.55, "damagePerPlayer": 0.012, "pacePerPlayer": 0.025},
+        "elite": {"hpPerPlayer": 0.65, "damagePerPlayer": 0.016, "pacePerPlayer": 0.030},
+        "boss": {"hpPerPlayer": 0.75, "damagePerPlayer": 0.020, "pacePerPlayer": 0.035},
+        "final_knight": {"hpPerPlayer": 0.8, "damagePerPlayer": 0.15, "pacePerPlayer": 0.035},
+        "warden": {"hpPerPlayer": 0.67, "damagePerPlayer": 0.15, "pacePerPlayer": 0.0}
+    },
+    "kitProfiles": {"chain_bandit": "boss", "hage_trial_knight": "final_knight", "hage_final_knight": "final_knight", "vault_warden": "warden"},
+    "switchTicks": [0, 120, 100, 90, 80, 75, 70, 65],
+    "extraAttackers": [0, 0, 1, 1, 1, 2, 2, 2],
+    "radiusBlocks": 32,
+    "publicContactTicks": 200,
+    "surroundRadius": 5,
+    "surroundAngle": 110,
+    "leaveGraceTicks": 100,
+    "risePerTick": 0.05,
+    "fallPerTick": 0.025,
+    "party": {
+        "levelAllowance": 1,
+        "damagePerLevel": 0.012,
+        "minDamageMultiplier": 0.75,
+        "baseDamagePerSecond": 6,
+        "damagePerSecondPerLevel": 0.20,
+        "burstSeconds": 3,
+        "minimumContribution": 0.02,
+        "helperShare": 0.10
+    }
+}

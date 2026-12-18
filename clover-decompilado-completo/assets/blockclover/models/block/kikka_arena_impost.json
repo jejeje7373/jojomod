@@ -1,0 +1,204 @@
+{
+  "parent": "minecraft:block/block",
+  "textures": {
+    "cove": "blockclover:block/kikka_arena_shade_course",
+    "flute": "blockclover:block/kikka_arena_fluted_pier",
+    "particle": "blockclover:block/kikka_arena_dressed_stone",
+    "rim": "blockclover:block/kikka_arena_dressed_stone",
+    "sand": "blockclover:block/kikka_arena_ashlar"
+  },
+  "elements": [
+    {
+      "from": [
+        1,
+        0,
+        1
+      ],
+      "to": [
+        15,
+        4,
+        15
+      ],
+      "faces": {
+        "up": {
+          "texture": "#flute"
+        },
+        "down": {
+          "texture": "#flute"
+        },
+        "north": {
+          "texture": "#flute"
+        },
+        "south": {
+          "texture": "#flute"
+        },
+        "west": {
+          "texture": "#flute"
+        },
+        "east": {
+          "texture": "#flute"
+        }
+      }
+    },
+    {
+      "from": [
+        0.4,
+        4,
+        0.4
+      ],
+      "to": [
+        15.6,
+        6,
+        15.6
+      ],
+      "faces": {
+        "up": {
+          "texture": "#rim"
+        },
+        "down": {
+          "texture": "#rim"
+        },
+        "north": {
+          "texture": "#rim"
+        },
+        "south": {
+          "texture": "#rim"
+        },
+        "west": {
+          "texture": "#rim"
+        },
+        "east": {
+          "texture": "#rim"
+        }
+      }
+    },
+    {
+      "from": [
+        -0.4,
+        6,
+        -0.4
+      ],
+      "to": [
+        16.4,
+        9,
+        16.4
+      ],
+      "faces": {
+        "up": {
+          "texture": "#sand"
+        },
+        "down": {
+          "texture": "#sand"
+        },
+        "north": {
+          "texture": "#sand"
+        },
+        "south": {
+          "texture": "#sand"
+        },
+        "west": {
+          "texture": "#sand"
+        },
+        "east": {
+          "texture": "#sand"
+        }
+      }
+    },
+    {
+      "from": [
+        -0.8,
+        9,
+        -0.8
+      ],
+      "to": [
+        16.8,
+        10.5,
+        16.8
+      ],
+      "faces": {
+        "up": {
+          "texture": "#cove"
+        },
+        "down": {
+          "texture": "#cove"
+        },
+        "north": {
+          "texture": "#cove"
+        },
+        "south": {
+          "texture": "#cove"
+        },
+        "west": {
+          "texture": "#cove"
+        },
+        "east": {
+          "texture": "#cove"
+        }
+      }
+    },
+    {
+      "from": [
+        -1.4,
+        10.5,
+        -1.4
+      ],
+      "to": [
+        17.4,
+        14,
+        17.4
+      ],
+      "faces": {
+        "up": {
+          "texture": "#sand"
+        },
+        "down": {
+          "texture": "#sand"
+        },
+        "north": {
+          "texture": "#sand"
+        },
+        "south": {
+          "texture": "#sand"
+        },
+        "west": {
+          "texture": "#sand"
+        },
+        "east": {
+          "texture": "#sand"
+        }
+      }
+    },
+    {
+      "from": [
+        -1.8,
+        14,
+        -1.8
+      ],
+      "to": [
+        17.8,
+        16,
+        17.8
+      ],
+      "faces": {
+        "up": {
+          "texture": "#rim"
+        },
+        "down": {
+          "texture": "#rim"
+        },
+        "north": {
+          "texture": "#rim"
+        },
+        "south": {
+          "texture": "#rim"
+        },
+        "west": {
+          "texture": "#rim"
+        },
+        "east": {
+          "texture": "#rim"
+        }
+      }
+    }
+  ]
+}

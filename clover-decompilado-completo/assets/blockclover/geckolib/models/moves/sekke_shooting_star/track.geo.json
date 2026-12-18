@@ -1,0 +1,114 @@
+{
+ "format_version": "1.12.0",
+ "minecraft:geometry": [
+  {
+   "description": {
+    "identifier": "geometry.blockclover.sekke_shooting_star.track",
+    "texture_width": 104,
+    "texture_height": 108,
+    "visible_bounds_width": 2,
+    "visible_bounds_height": 2,
+    "visible_bounds_offset": [
+     0,
+     0.5,
+     0
+    ]
+   },
+   "bones": [
+    {
+     "name": "track",
+     "pivot": [
+      0,
+      0,
+      0
+     ]
+    },
+    {
+     "name": "p0",
+     "parent": "track",
+     "pivot": [
+      0,
+      0,
+      0
+     ],
+     "cubes": [
+      {
+       "origin": [
+        -6,
+        -0.5,
+        -52
+       ],
+       "size": [
+        12,
+        1,
+        104
+       ],
+       "uv": {
+        "up": {
+         "uv": [
+          0,
+          0
+         ],
+         "uv_size": [
+          12,
+          104
+         ]
+        },
+        "down": {
+         "uv": [
+          12,
+          0
+         ],
+         "uv_size": [
+          12,
+          104
+         ]
+        },
+        "west": {
+         "uv": [
+          0,
+          104
+         ],
+         "uv_size": [
+          104,
+          1
+         ]
+        },
+        "east": {
+         "uv": [
+          0,
+          105
+         ],
+         "uv_size": [
+          104,
+          1
+         ]
+        },
+        "north": {
+         "uv": [
+          0,
+          106
+         ],
+         "uv_size": [
+          12,
+          1
+         ]
+        },
+        "south": {
+         "uv": [
+          12,
+          106
+         ],
+         "uv_size": [
+          12,
+          1
+         ]
+        }
+       }
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

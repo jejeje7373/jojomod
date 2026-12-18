@@ -1,0 +1,1126 @@
+{
+  "version": 2,
+  "book": "asta",
+  "role": "Frontline swordsman. Choose sustained strikes, defense with the flat of the sword, or a follow up after Flank Lunge.",
+  "branches": [
+    {
+      "id": "sword_hand",
+      "name": "Relentless Blade",
+      "origin": {
+        "name": "Demon Slayer Sword",
+        "pages": [
+          "asta_demon_slayer_sword"
+        ]
+      },
+      "purpose": "Land the fifth strike"
+    },
+    {
+      "id": "flat_guard",
+      "name": "Unbroken Guard",
+      "origin": {
+        "name": "Demon Slayer Sword",
+        "pages": [
+          "asta_demon_slayer_sword"
+        ]
+      },
+      "purpose": "Guard yourself and allies"
+    },
+    {
+      "id": "flank_training",
+      "name": "Flank Hunter",
+      "origin": {
+        "name": "Flank Lunge",
+        "pages": [
+          "asta_demon_slayer_flank_lunge"
+        ]
+      },
+      "purpose": "Close on a flank"
+    }
+  ],
+  "nodes": [
+    {
+      "id": "opening_cut",
+      "name": "Crushing Opener",
+      "branch": "sword_hand",
+      "type": "minor",
+      "level": 1,
+      "milestone": "grimoire",
+      "requires": [],
+      "pages": [
+        "asta_demon_slayer_sword"
+      ],
+      "exclusive": null,
+      "summary": "First standing sword hit on a hostile deals +1 base HP. Re-arm independently per target after 200 ticks without damaging it with the sword.",
+      "effects": [
+        {
+          "hook": "sword_contact",
+          "params": {
+            "bonus_hp": 1,
+            "reset_ticks": 200
+          },
+          "rule": "First standing sword hit on a hostile deals +1 base HP. Re-arm independently per target after 200 ticks without damaging it with the sword.",
+          "paramDisplay": {
+            "bonus_hp": {
+              "label": "Opening damage",
+              "visible": true,
+              "unit": "hp"
+            },
+            "reset_ticks": {
+              "label": "Time to earn again",
+              "visible": true,
+              "unit": "ticks"
+            }
+          }
+        }
+      ],
+      "playerSummary": "Your first standing sword hit deals 1 more damage. The bonus returns after 10 seconds without a sword hit on that enemy.",
+      "modifies": "asta_demon_slayer_sword",
+      "compare": [
+        {
+          "label": "First sword hit",
+          "before": 8.5,
+          "after": 9.5,
+          "unit": "hp",
+          "better": "up"
+        }
+      ]
+    },
+    {
+      "id": "braced_wrists",
+      "name": "Split Second Guard",
+      "branch": "flat_guard",
+      "type": "minor",
+      "level": 1,
+      "milestone": "grimoire",
+      "requires": [],
+      "pages": [
+        "asta_demon_slayer_sword"
+      ],
+      "exclusive": null,
+      "summary": "For the first frontal physical hit after raising a fresh guard, subtract 12 percentage points from the 25% chip fraction. Per wielder cooldown 100 ticks; clean parries do not spend it.",
+      "effects": [
+        {
+          "hook": "guard_chip",
+          "params": {
+            "chip_points": 12,
+            "cooldown_ticks": 100
+          },
+          "rule": "For the first frontal physical hit after raising a fresh guard, subtract 12 percentage points from the 25% chip fraction. Per wielder cooldown 100 ticks; clean parries do not spend it.",
+          "paramDisplay": {
+            "chip_points": {
+              "label": "Damage kept out",
+              "visible": true,
+              "unit": "pct"
+            },
+            "cooldown_ticks": {
+              "label": "Time between uses",
+              "visible": true,
+              "unit": "ticks"
+            }
+          }
+        }
+      ],
+      "playerSummary": "Raise your sword guard to take only 13% of the first physical hit from the front, down from 25%. Once every 5 seconds.",
+      "modifies": "asta_demon_slayer_sword",
+      "compare": [
+        {
+          "label": "Damage through first block",
+          "before": 25,
+          "after": 13,
+          "unit": "pct",
+          "better": "down"
+        }
+      ]
+    },
+    {
+      "id": "no_escape",
+      "name": "No Escape",
+      "branch": "sword_hand",
+      "type": "minor",
+      "level": 2,
+      "milestone": "grimoire",
+      "requires": [
+        "opening_cut"
+      ],
+      "pages": [
+        "asta_demon_slayer_sword"
+      ],
+      "exclusive": null,
+      "summary": "Standing sword strikes reach 0.5 blocks farther against a hostile that already carries at least one of this wielder's Fracture marks when the strike's contact window opens. Width, height and the guaranteed close hit stay authored.",
+      "effects": [
+        {
+          "hook": "asta_no_escape",
+          "params": {
+            "extra_reach_blocks": 0.5,
+            "min_marks": 1
+          },
+          "rule": "Standing sword strikes reach 0.5 blocks farther against a hostile that already carries at least one of this wielder's Fracture marks when the strike's contact window opens. Width, height and the guaranteed close hit stay authored.",
+          "paramDisplay": {
+            "extra_reach_blocks": {
+              "label": "Extra reach",
+              "visible": true,
+              "unit": "blocks"
+            },
+            "min_marks": {
+              "label": "Fracture needed",
+              "visible": true,
+              "unit": "count"
+            }
+          }
+        }
+      ],
+      "playerSummary": "Standing sword attacks reach 0.5 blocks farther against enemies with your Fracture mark.",
+      "modifies": "asta_demon_slayer_sword",
+      "compare": [
+        {
+          "label": "Reach on a marked foe",
+          "before": 0,
+          "after": 0.5,
+          "unit": "blocks",
+          "better": "up"
+        }
+      ]
+    },
+    {
+      "id": "quiet_breathing",
+      "name": "Rested Blade",
+      "branch": "flat_guard",
+      "type": "minor",
+      "level": 2,
+      "milestone": "grimoire",
+      "requires": [],
+      "pages": [
+        "asta_demon_slayer_sword"
+      ],
+      "exclusive": null,
+      "summary": "After a successful ordinary edge cut, begin passive Strain recovery 20 ticks earlier if no later interception occurs. Does not alter Burnout.",
+      "effects": [
+        {
+          "hook": "strain_recovery",
+          "params": {
+            "earlier_ticks": 20
+          },
+          "rule": "After a successful ordinary edge cut, begin passive Strain recovery 20 ticks earlier if no later interception occurs. Does not alter Burnout.",
+          "paramDisplay": {
+            "earlier_ticks": {
+              "label": "Earlier recovery",
+              "visible": true,
+              "unit": "ticks"
+            }
+          }
+        }
+      ],
+      "playerSummary": "Strain starts to drop 1 second after you cut a spell if you rest your sword. Heavy cuts and Burnout still take the usual time.",
+      "modifies": "asta_demon_slayer_sword",
+      "compare": [
+        {
+          "label": "Recovery delay",
+          "before": 40,
+          "after": 20,
+          "unit": "ticks",
+          "better": "down"
+        }
+      ]
+    },
+    {
+      "id": "stubborn_mark",
+      "name": "Stubborn Fracture",
+      "branch": "sword_hand",
+      "type": "modifier",
+      "level": 3,
+      "milestone": "grimoire",
+      "requires": [
+        "opening_cut"
+      ],
+      "pages": [
+        "asta_demon_slayer_sword"
+      ],
+      "exclusive": null,
+      "summary": "Fracture from a melee hit lasts +24 ticks on that target. Keep the 3 mark cap and the original timer refresh rule.",
+      "effects": [
+        {
+          "hook": "fracture_refresh",
+          "params": {
+            "duration_ticks": 24,
+            "max_marks": 3
+          },
+          "rule": "Fracture from a melee hit lasts +24 ticks on that target. Keep the 3 mark cap and the original timer refresh rule.",
+          "paramDisplay": {
+            "duration_ticks": {
+              "label": "Extra mark time",
+              "visible": true,
+              "unit": "ticks"
+            },
+            "max_marks": {
+              "label": "Mark limit",
+              "visible": false,
+              "unit": "count"
+            }
+          }
+        }
+      ],
+      "playerSummary": "Your melee hits make Fracture last 1.2 seconds longer, for a total of 9.2 seconds. Each enemy can still have up to 3 marks.",
+      "modifies": "asta_demon_slayer_sword",
+      "compare": [
+        {
+          "label": "Fracture time",
+          "before": 160,
+          "after": 184,
+          "unit": "ticks",
+          "better": "up"
+        }
+      ]
+    },
+    {
+      "id": "steady_blade",
+      "name": "Steady Blade",
+      "branch": "flat_guard",
+      "type": "modifier",
+      "level": 3,
+      "milestone": "grimoire",
+      "requires": [
+        "braced_wrists"
+      ],
+      "pages": [
+        "asta_demon_slayer_sword"
+      ],
+      "exclusive": null,
+      "summary": "When a frontal physical hit procs Split Second Guard, remove 20 Strain after the hit resolves. Never during Burnout and never below 0. Shares Split Second Guard's 100 tick cooldown.",
+      "effects": [
+        {
+          "hook": "asta_steady_blade",
+          "params": {
+            "strain_shed": 20
+          },
+          "rule": "When a frontal physical hit procs Split Second Guard, remove 20 Strain after the hit resolves. Never during Burnout and never below 0. Shares Split Second Guard's 100 tick cooldown.",
+          "paramDisplay": {
+            "strain_shed": {
+              "label": "Strain shed",
+              "visible": true,
+              "unit": "count"
+            }
+          }
+        }
+      ],
+      "playerSummary": "Split Second Guard removes 20 Strain when you block a physical hit from the front. Once every 5 seconds outside Burnout.",
+      "modifies": "asta_demon_slayer_sword",
+      "compare": [
+        {
+          "label": "Strain change on first block",
+          "before": 0,
+          "after": -20,
+          "unit": "count",
+          "better": "down"
+        }
+      ]
+    },
+    {
+      "id": "inside_edge",
+      "name": "Blindside Blow",
+      "branch": "flank_training",
+      "type": "modifier",
+      "level": 4,
+      "milestone": "first_lesson",
+      "requires": [],
+      "pages": [
+        "asta_demon_slayer_sword",
+        "asta_demon_slayer_flank_lunge"
+      ],
+      "exclusive": null,
+      "summary": "The first manual melee that earns the Flank follow-up on its named target deals +1.3 base HP once per lunge. A whiff consumes the normal opportunity.",
+      "effects": [
+        {
+          "hook": "flank_followup",
+          "params": {
+            "bonus_hp": 1.3
+          },
+          "rule": "The first manual melee that earns the Flank follow-up on its named target deals +1.3 base HP once per lunge. A whiff consumes the normal opportunity.",
+          "paramDisplay": {
+            "bonus_hp": {
+              "label": "Follow up damage",
+              "visible": true,
+              "unit": "hp"
+            }
+          }
+        }
+      ],
+      "playerSummary": "After Flank Lunge, your next sword attack deals 1.3 more damage to the enemy you flanked. A miss wastes the bonus.",
+      "modifies": "asta_demon_slayer_flank_lunge",
+      "compare": [
+        {
+          "label": "Hit after Flank Lunge",
+          "before": 8.5,
+          "after": 9.8,
+          "unit": "hp",
+          "better": "up"
+        }
+      ]
+    },
+    {
+      "id": "branded_flank",
+      "name": "Branded Flank",
+      "branch": "flank_training",
+      "type": "modifier",
+      "level": 4,
+      "milestone": "first_lesson",
+      "requires": [],
+      "pages": [
+        "asta_demon_slayer_flank_lunge"
+      ],
+      "exclusive": null,
+      "summary": "When Flank Lunge's passing cut connects with its locked target as a hit (not dodged, guarded or missed) and that target already carried at least 1 of this wielder's Fracture marks before the cut, the cut deals +2 HP. Once per lunge.",
+      "effects": [
+        {
+          "hook": "asta_branded_flank",
+          "params": {
+            "bonus_hp": 2,
+            "min_marks": 1
+          },
+          "rule": "When Flank Lunge's passing cut connects with its locked target as a hit (not dodged, guarded or missed) and that target already carried at least 1 of this wielder's Fracture marks before the cut, the cut deals +2 HP. Once per lunge.",
+          "paramDisplay": {
+            "bonus_hp": {
+              "label": "Passing cut damage",
+              "visible": true,
+              "unit": "hp"
+            },
+            "min_marks": {
+              "label": "Fracture needed",
+              "visible": true,
+              "unit": "count"
+            }
+          }
+        }
+      ],
+      "playerSummary": "Flank Lunge deals 2 more damage when its passing cut hits an enemy with your Fracture mark. A block stops this bonus.",
+      "modifies": "asta_demon_slayer_flank_lunge",
+      "compare": [
+        {
+          "label": "Passing cut on a marked foe",
+          "before": 6,
+          "after": 8,
+          "unit": "hp",
+          "better": "up"
+        }
+      ]
+    },
+    {
+      "id": "all_five",
+      "name": "Full Force Finish",
+      "branch": "sword_hand",
+      "type": "notable",
+      "level": 5,
+      "milestone": "oath",
+      "requires": [
+        "opening_cut"
+      ],
+      "pages": [
+        "asta_demon_slayer_sword"
+      ],
+      "exclusive": null,
+      "summary": "If all 5 hits of one standing sword string damage the same hostile in order, add 2.25 base HP to the last hit. Reset on interruption or miss.",
+      "effects": [
+        {
+          "hook": "combo_finisher",
+          "params": {
+            "consecutive_hits": 5,
+            "bonus_hp": 2.25
+          },
+          "rule": "If all 5 hits of one standing sword string damage the same hostile in order, add 2.25 base HP to the last hit. Reset on interruption or miss.",
+          "paramDisplay": {
+            "consecutive_hits": {
+              "label": "Hits on one foe",
+              "visible": true,
+              "unit": "count"
+            },
+            "bonus_hp": {
+              "label": "Finishing damage",
+              "visible": true,
+              "unit": "hp"
+            }
+          }
+        }
+      ],
+      "playerSummary": "Your fifth standing sword hit deals 2.25 more damage if all 5 hits land on the same enemy without a break.",
+      "modifies": "asta_demon_slayer_sword",
+      "compare": [
+        {
+          "label": "Fifth hit on one enemy",
+          "before": 12,
+          "after": 14.25,
+          "unit": "hp",
+          "better": "up"
+        }
+      ]
+    },
+    {
+      "id": "swatted_back",
+      "name": "Swatted Back",
+      "branch": "flat_guard",
+      "type": "minor",
+      "level": 5,
+      "milestone": "oath",
+      "requires": [
+        "steady_blade"
+      ],
+      "pages": [
+        "asta_demon_slayer_sword"
+      ],
+      "exclusive": null,
+      "summary": "A flat-of-the-blade deflect return deals 125% of its normal damage (half the original direct damage), with its cap raised from 15 to 18.75. Aim, range, terrain and the Strain cost are unchanged.",
+      "effects": [
+        {
+          "hook": "asta_swatted_back",
+          "params": {
+            "return_pct": 125,
+            "return_cap_hp": 18.75
+          },
+          "rule": "A flat-of-the-blade deflect return deals 125% of its normal damage (half the original direct damage), with its cap raised from 15 to 18.75. Aim, range, terrain and the Strain cost are unchanged.",
+          "paramDisplay": {
+            "return_pct": {
+              "label": "Return damage",
+              "visible": true,
+              "unit": "pct"
+            },
+            "return_cap_hp": {
+              "label": "Return cap",
+              "visible": false,
+              "unit": "hp"
+            }
+          }
+        }
+      ],
+      "playerSummary": "Spells you deflect with the flat of your sword deal 25% more damage to the caster, up to 18.75 damage.",
+      "modifies": "asta_demon_slayer_sword",
+      "compare": [
+        {
+          "label": "Deflected Fireball damage",
+          "before": 6,
+          "after": 7.5,
+          "unit": "hp",
+          "better": "up"
+        }
+      ]
+    },
+    {
+      "id": "breaking_point",
+      "name": "Breaking Point",
+      "branch": "sword_hand",
+      "type": "modifier",
+      "level": 6,
+      "milestone": "oath",
+      "requires": [
+        "all_five"
+      ],
+      "pages": [
+        "asta_demon_slayer_sword"
+      ],
+      "exclusive": null,
+      "summary": "A standing fifth strike that damages a hostile already carrying 3 of this wielder's Fracture marks deals +3 base HP. The marks stay for Leap Slam. Adds once, after Full Force Finish and All or Nothing.",
+      "effects": [
+        {
+          "hook": "asta_breaking_point",
+          "params": {
+            "bonus_hp": 3,
+            "marks_required": 3
+          },
+          "rule": "A standing fifth strike that damages a hostile already carrying 3 of this wielder's Fracture marks deals +3 base HP. The marks stay for Leap Slam. Adds once, after Full Force Finish and All or Nothing.",
+          "paramDisplay": {
+            "bonus_hp": {
+              "label": "Fifth strike damage",
+              "visible": true,
+              "unit": "hp"
+            },
+            "marks_required": {
+              "label": "Fracture needed",
+              "visible": true,
+              "unit": "count"
+            }
+          }
+        }
+      ],
+      "playerSummary": "Your fifth standing sword hit deals 3 more damage to an enemy with all 3 of your Fracture marks. The marks stay.",
+      "modifies": "asta_demon_slayer_sword",
+      "compare": [
+        {
+          "label": "Fifth strike, 3 marks",
+          "before": 12,
+          "after": 15,
+          "unit": "hp",
+          "better": "up"
+        }
+      ]
+    },
+    {
+      "id": "hilt_check",
+      "name": "Hilt Bash",
+      "branch": "flat_guard",
+      "type": "active",
+      "level": 6,
+      "milestone": "oath",
+      "requires": [
+        "braced_wrists"
+      ],
+      "pages": [
+        "asta_demon_slayer_sword"
+      ],
+      "exclusive": null,
+      "summary": "With drawn sword, tap once for a grounded hilt lunge. Plant, then from tick 6 carry up to 2.25 blocks down the aim (never closer than 1.2 blocks to a foe in the lane, never into a wall, 0.3 short of a drop) and drive the hilt: a box 1.25 long, 0.35 half-width and 1.4 high in front of the feet, for a reach of 3.5 blocks. Deal 2 base physical HP and push 0.6 blocks over 4 ticks to one hostile. Aim commits on tick 5, contact on ticks 10 and 11, recovery tick 20, cooldown 160 ticks from accepted cast, 0 mana. No spell cut, mark, stun, invulnerability or chain reset.",
+      "effects": [
+        {
+          "hook": "hilt_check",
+          "params": {
+            "damage_hp": 2,
+            "push_blocks": 0.6,
+            "push_ticks": 4,
+            "reach_blocks": 1.25,
+            "half_width_blocks": 0.35,
+            "height_blocks": 1.4,
+            "contact_ticks": 10,
+            "end_ticks": 20,
+            "cooldown_ticks": 160,
+            "mana_cost": 0
+          },
+          "rule": "With drawn sword, tap once for a grounded hilt lunge. Plant, then from tick 6 carry up to 2.25 blocks down the aim (never closer than 1.2 blocks to a foe in the lane, never into a wall, 0.3 short of a drop) and drive the hilt: a box 1.25 long, 0.35 half-width and 1.4 high in front of the feet, for a reach of 3.5 blocks. Deal 2 base physical HP and push 0.6 blocks over 4 ticks to one hostile. Aim commits on tick 5, contact on ticks 10 and 11, recovery tick 20, cooldown 160 ticks from accepted cast, 0 mana. No spell cut, mark, stun, invulnerability or chain reset.",
+          "paramDisplay": {
+            "damage_hp": {
+              "label": "Damage",
+              "visible": true,
+              "unit": "hp"
+            },
+            "push_blocks": {
+              "label": "Push distance",
+              "visible": true,
+              "unit": "blocks"
+            },
+            "push_ticks": {
+              "label": "Push time",
+              "visible": false,
+              "unit": "ticks"
+            },
+            "reach_blocks": {
+              "label": "Reach after lunging",
+              "visible": true,
+              "unit": "blocks"
+            },
+            "half_width_blocks": {
+              "label": "Half width",
+              "visible": false,
+              "unit": "blocks"
+            },
+            "height_blocks": {
+              "label": "Hit height",
+              "visible": false,
+              "unit": "blocks"
+            },
+            "contact_ticks": {
+              "label": "Time to contact",
+              "visible": false,
+              "unit": "ticks"
+            },
+            "end_ticks": {
+              "label": "Recovery",
+              "visible": true,
+              "unit": "ticks"
+            },
+            "cooldown_ticks": {
+              "label": "Cooldown",
+              "visible": true,
+              "unit": "ticks"
+            },
+            "mana_cost": {
+              "label": "Mana cost",
+              "visible": false,
+              "unit": "mana"
+            }
+          }
+        }
+      ],
+      "brief": {
+        "purpose": "Peel a foe standing on a friendly caster with a short physical check.",
+        "visual": "Reuse the drawn Demon Slayer and held book aura. One square dust scuff under the leading boot; a two-pixel bone-white nick and three black flecks at confirmed hilt contact. No swing-wide trail.",
+        "audio": "Audition Whoosh 1-1 at thrust and Punch 1-2 only on confirmed contact in the Unreal SFX Lab. The miss carries the air sound.",
+        "animation": "Use UE5 Manny on the project’s articulated sword rig. Block Start is the two-hand grip reference. Author the short pommel drive on the source-rate timeline: both wrists on the hilt through the wind-up, then a one-armed finish (right arm drives the pommel, left hand releases to a chin guard, torso turns about 47 degrees), front heel planted, head held back. Check side, front, rear and first-person sleeves.",
+        "geometry": "From the grounded caster, a lunge of up to 2.25 blocks carries a floor-relative oriented box 1.25 long, 0.7 wide and 1.4 high in front of his feet: reach 3.5. He stops 1.2 blocks short of a foe in the lane, with the pommel on a wall, and 0.3 short of a drop. Aim follows yaw until commitment. Resolve nearest visible enemy by body intersection, break ties by stable entity ID. Standard block, dodge and displacement resistance apply.",
+        "timing": "20 ticks total; freely look throughout. Plant feet at t0, commit the aim at t5, launch at t6, land at t9.5, box live on t10 and t11, release feet at t14, next action at t20. Begin 160-tick cooldown at acceptance. Interrupt before contact for a miss and the spent cooldown.",
+        "telegraph": "Targets and observers see the whole 3.5 by 0.7 footprint in worn chalk at t0, tracking yaw through t5, with a rung where the last 1.25 begins. The hilt lifts then holds the committed line through t10. Hide the ground mark from the caster; no lingering hit."
+      },
+      "playerSummary": "Unlock Hilt Bash to hit an enemy up to 3.5 blocks away for 2 damage and push them back 0.6 blocks. Draw your sword first. You lunge up to 2.25 blocks."
+    },
+    {
+      "id": "cut_through",
+      "name": "Cut Through",
+      "branch": "flank_training",
+      "type": "minor",
+      "level": 7,
+      "milestone": "oath",
+      "requires": [],
+      "pages": [
+        "asta_demon_slayer_flank_lunge"
+      ],
+      "exclusive": null,
+      "summary": "During Flank Lunge's dash, the first hostile spell piece that touches Asta's body is cut as an ordinary edge cut costing 10 Strain instead of its category cost, and marks its caster under the normal cut rule. Once per lunge. No effect during Burnout; later pieces resolve normally.",
+      "effects": [
+        {
+          "hook": "asta_cut_through",
+          "params": {
+            "strain_cost": 10,
+            "cuts_per_lunge": 1
+          },
+          "rule": "During Flank Lunge's dash, the first hostile spell piece that touches Asta's body is cut as an ordinary edge cut costing 10 Strain instead of its category cost, and marks its caster under the normal cut rule. Once per lunge. No effect during Burnout; later pieces resolve normally.",
+          "paramDisplay": {
+            "strain_cost": {
+              "label": "Strain per dash cut",
+              "visible": true,
+              "unit": "count"
+            },
+            "cuts_per_lunge": {
+              "label": "Cuts per lunge",
+              "visible": true,
+              "unit": "count"
+            }
+          }
+        }
+      ],
+      "playerSummary": "Flank Lunge cuts the first enemy spell you dash through for 10 Strain and marks its caster. This only works outside Burnout.",
+      "modifies": "asta_demon_slayer_flank_lunge",
+      "compare": [
+        {
+          "label": "Spells cut while dashing",
+          "before": 0,
+          "after": 1,
+          "unit": "count",
+          "better": "up"
+        }
+      ]
+    },
+    {
+      "id": "hold_the_flat",
+      "name": "Cleave the Volley",
+      "branch": "flat_guard",
+      "type": "notable",
+      "level": 7,
+      "milestone": "oath",
+      "requires": [
+        "quiet_breathing"
+      ],
+      "pages": [
+        "asta_demon_slayer_sword"
+      ],
+      "exclusive": null,
+      "summary": "When one swing cuts several distinct pieces of the same volley, only the first piece adds Strain; the rest add 0. Independent casts and Burnout use their normal rules.",
+      "effects": [
+        {
+          "hook": "strain_cost",
+          "params": {
+            "piece_cost": 0
+          },
+          "rule": "When one swing cuts several distinct pieces of the same volley, only the first piece adds Strain; the rest add 0. Independent casts and Burnout use their normal rules.",
+          "paramDisplay": {
+            "piece_cost": {
+              "label": "Later piece Strain",
+              "visible": true,
+              "unit": "count"
+            }
+          }
+        }
+      ],
+      "playerSummary": "Cut a volley in one swing and each shot after the first adds 0 Strain.",
+      "modifies": "asta_demon_slayer_sword",
+      "compare": [
+        {
+          "label": "Buckshot volley Strain",
+          "before": 30,
+          "after": 20,
+          "unit": "count",
+          "better": "down"
+        }
+      ]
+    },
+    {
+      "id": "bulls_pincer",
+      "name": "Black Bulls Pincer",
+      "branch": "flank_training",
+      "type": "minor",
+      "level": 8,
+      "milestone": "july",
+      "requires": [
+        "inside_edge"
+      ],
+      "pages": [
+        "asta_demon_slayer_flank_lunge"
+      ],
+      "exclusive": null,
+      "summary": "When the same-target Flank follow-up damages that enemy (not blocked) while a living ally is within 3 blocks of it, the strike deals +2.5 base HP, added after every multiplier. Fracture marks are unchanged. Once per lunge.",
+      "effects": [
+        {
+          "hook": "asta_bulls_pincer",
+          "params": {
+            "ally_radius_blocks": 3,
+            "bonus_hp": 2.5
+          },
+          "rule": "When the same-target Flank follow-up damages that enemy (not blocked) while a living ally is within 3 blocks of it, the strike deals +2.5 base HP, added after every multiplier. Fracture marks are unchanged. Once per lunge.",
+          "paramDisplay": {
+            "ally_radius_blocks": {
+              "label": "Ally distance",
+              "visible": true,
+              "unit": "blocks"
+            },
+            "bonus_hp": {
+              "label": "Follow up damage",
+              "visible": true,
+              "unit": "hp"
+            }
+          }
+        }
+      ],
+      "playerSummary": "After Flank Lunge, your next sword hit on that enemy deals 2.5 more damage if an ally is within 3 blocks of them.",
+      "modifies": "asta_demon_slayer_flank_lunge",
+      "compare": [
+        {
+          "label": "Next hit near an ally",
+          "before": 9.8,
+          "after": 12.3,
+          "unit": "hp",
+          "better": "up"
+        }
+      ]
+    },
+    {
+      "id": "marking_hilt",
+      "name": "Fracture Breaker",
+      "branch": "flat_guard",
+      "type": "modifier",
+      "level": 8,
+      "milestone": "july",
+      "requires": [
+        "hilt_check"
+      ],
+      "pages": [
+        "asta_demon_slayer_sword"
+      ],
+      "exclusive": null,
+      "summary": "A confirmed Hilt Bash hit (not blocked or dodged) deals +1 base HP for each of this wielder's Fracture marks its target carried before the hit, up to +3. The marks stay.",
+      "effects": [
+        {
+          "hook": "asta_marking_hilt",
+          "params": {
+            "bonus_hp_per_mark": 1,
+            "max_bonus_hp": 3
+          },
+          "rule": "A confirmed Hilt Bash hit (not blocked or dodged) deals +1 base HP for each of this wielder's Fracture marks its target carried before the hit, up to +3. The marks stay.",
+          "paramDisplay": {
+            "bonus_hp_per_mark": {
+              "label": "Damage per Fracture",
+              "visible": true,
+              "unit": "hp"
+            },
+            "max_bonus_hp": {
+              "label": "Most extra damage",
+              "visible": true,
+              "unit": "hp"
+            }
+          }
+        }
+      ],
+      "playerSummary": "Hilt Bash deals 1 more damage per Fracture mark you placed on the enemy, up to 3 more damage. The marks stay.",
+      "modifies": "asta_hilt_check",
+      "compare": [
+        {
+          "label": "Hilt Bash with 3 marks",
+          "before": 2,
+          "after": 5,
+          "unit": "hp",
+          "better": "up"
+        }
+      ]
+    },
+    {
+      "id": "swing_through_it",
+      "name": "Swing Through It",
+      "branch": "sword_hand",
+      "type": "notable",
+      "level": 9,
+      "milestone": "july",
+      "requires": [
+        "all_five"
+      ],
+      "pages": [
+        "asta_demon_slayer_sword"
+      ],
+      "exclusive": null,
+      "summary": "When a standing fifth strike damages a hostile, remove 15 Strain. Once per string, never during Burnout and never below 0.",
+      "effects": [
+        {
+          "hook": "asta_swing_through_it",
+          "params": {
+            "strain_shed": 15
+          },
+          "rule": "When a standing fifth strike damages a hostile, remove 15 Strain. Once per string, never during Burnout and never below 0.",
+          "paramDisplay": {
+            "strain_shed": {
+              "label": "Strain shed",
+              "visible": true,
+              "unit": "count"
+            }
+          }
+        }
+      ],
+      "playerSummary": "Your fifth standing sword hit removes 15 Strain. This only works outside Burnout.",
+      "modifies": "asta_demon_slayer_sword",
+      "compare": [
+        {
+          "label": "Strain change on hit five",
+          "before": 0,
+          "after": -15,
+          "unit": "count",
+          "better": "down"
+        }
+      ]
+    },
+    {
+      "id": "again_and_again",
+      "name": "Again and Again",
+      "branch": "flat_guard",
+      "type": "notable",
+      "level": 9,
+      "milestone": "july",
+      "requires": [
+        "hilt_check"
+      ],
+      "pages": [
+        "asta_demon_slayer_sword"
+      ],
+      "exclusive": null,
+      "summary": "If a confirmed Hilt Bash hit lands on a hostile that carried at least 1 of this wielder's Fracture marks before the hit, reduce Hilt Bash's remaining cooldown by 60 ticks. Once per cast.",
+      "effects": [
+        {
+          "hook": "asta_again_and_again",
+          "params": {
+            "cooldown_cut_ticks": 60,
+            "min_marks": 1
+          },
+          "rule": "If a confirmed Hilt Bash hit lands on a hostile that carried at least 1 of this wielder's Fracture marks before the hit, reduce Hilt Bash's remaining cooldown by 60 ticks. Once per cast.",
+          "paramDisplay": {
+            "cooldown_cut_ticks": {
+              "label": "Cooldown cut",
+              "visible": true,
+              "unit": "ticks"
+            },
+            "min_marks": {
+              "label": "Fracture needed",
+              "visible": true,
+              "unit": "count"
+            }
+          }
+        }
+      ],
+      "playerSummary": "Hilt Bash recharges 3 seconds sooner if you hit an enemy with your Fracture mark.",
+      "modifies": "asta_hilt_check",
+      "compare": [
+        {
+          "label": "Hilt Bash cooldown on a marked foe",
+          "before": 160,
+          "after": 100,
+          "unit": "ticks",
+          "better": "down"
+        }
+      ]
+    },
+    {
+      "id": "heavy_last_stroke",
+      "name": "All or Nothing",
+      "branch": "sword_hand",
+      "type": "keystone",
+      "level": 10,
+      "milestone": "july",
+      "requires": [
+        "all_five"
+      ],
+      "pages": [
+        "asta_demon_slayer_sword"
+      ],
+      "exclusive": "final_leaf",
+      "summary": "Subtract 2 base HP from every standing combo opener; add 4.5 base HP to the fifth only after the prior four damaged that target. Exclusive with Head On Defiance.",
+      "effects": [
+        {
+          "hook": "combo_damage",
+          "params": {
+            "opening_loss_hp": 2,
+            "finisher_bonus_hp": 4.5
+          },
+          "rule": "Subtract 2 base HP from every standing combo opener; add 4.5 base HP to the fifth only after the prior four damaged that target. Exclusive with Head On Defiance.",
+          "paramDisplay": {
+            "opening_loss_hp": {
+              "label": "Opening damage lost",
+              "visible": true,
+              "unit": "hp"
+            },
+            "finisher_bonus_hp": {
+              "label": "Finisher gain",
+              "visible": true,
+              "unit": "hp"
+            }
+          }
+        }
+      ],
+      "playerSummary": "Your first standing sword hit deals 2 less damage. Your fifth deals 4.5 more damage if all 5 hits land on the same enemy.",
+      "modifies": "asta_demon_slayer_sword",
+      "compare": [
+        {
+          "label": "First sword hit",
+          "before": 9.5,
+          "after": 7.5,
+          "unit": "hp",
+          "better": "up"
+        },
+        {
+          "label": "Fifth hit on one enemy",
+          "before": 14.25,
+          "after": 18.75,
+          "unit": "hp",
+          "better": "up"
+        }
+      ]
+    },
+    {
+      "id": "narrow_guard",
+      "name": "Head On Defiance",
+      "branch": "flat_guard",
+      "type": "keystone",
+      "level": 10,
+      "milestone": "july",
+      "requires": [
+        "braced_wrists"
+      ],
+      "pages": [
+        "asta_demon_slayer_sword"
+      ],
+      "exclusive": "final_leaf",
+      "summary": "The first physical hit that procs Split Second Guard loses another 6 percentage points of base damage as chip, but normal physical guard uses 20 fewer degrees of coverage at each edge. Parry and spell-return geometry remain authored.",
+      "effects": [
+        {
+          "hook": "guard_chip",
+          "params": {
+            "chip_points": 6,
+            "lost_arc_degrees": 20
+          },
+          "rule": "The first physical hit that procs Split Second Guard loses another 6 percentage points of base damage as chip, but normal physical guard uses 20 fewer degrees of coverage at each edge. Parry and spell-return geometry remain authored.",
+          "paramDisplay": {
+            "chip_points": {
+              "label": "Extra chip stopped",
+              "visible": true,
+              "unit": "pct"
+            },
+            "lost_arc_degrees": {
+              "label": "Lost angle per side",
+              "visible": true,
+              "unit": "deg"
+            }
+          }
+        }
+      ],
+      "playerSummary": "Split Second Guard lets only 7% of the first physical hit through. Your sword blocks physical hits within 55 degrees on either side, down from 75.",
+      "modifies": "asta_demon_slayer_sword",
+      "compare": [
+        {
+          "label": "Damage through first block",
+          "before": 13,
+          "after": 7,
+          "unit": "pct",
+          "better": "down"
+        },
+        {
+          "label": "Guard angle on each side",
+          "before": 75,
+          "after": 55,
+          "unit": "deg",
+          "better": "up"
+        }
+      ]
+    }
+  ],
+  "builds": [
+    {
+      "name": "Relentless Breaker",
+      "order": [
+        "opening_cut",
+        "no_escape",
+        "stubborn_mark",
+        "inside_edge",
+        "all_five",
+        "breaking_point",
+        "cut_through",
+        "bulls_pincer",
+        "swing_through_it",
+        "heavy_last_stroke"
+      ]
+    },
+    {
+      "name": "Frontline Defender",
+      "order": [
+        "braced_wrists",
+        "quiet_breathing",
+        "steady_blade",
+        "branded_flank",
+        "swatted_back",
+        "hilt_check",
+        "hold_the_flat",
+        "marking_hilt",
+        "again_and_again",
+        "narrow_guard"
+      ]
+    }
+  ],
+  "retired": [
+    {
+      "id": "boots_in_chalk",
+      "name": "Nowhere to Run",
+      "replacedBy": "no_escape"
+    },
+    {
+      "id": "leather_grip",
+      "name": "Stand Your Ground",
+      "replacedBy": "steady_blade"
+    },
+    {
+      "id": "room_at_my_shoulder",
+      "name": "Left Wide Open",
+      "replacedBy": "branded_flank"
+    },
+    {
+      "id": "iron_soles",
+      "name": "Never Step Back",
+      "replacedBy": "swatted_back"
+    },
+    {
+      "id": "toe_of_the_blade",
+      "name": "Send Them Flying",
+      "replacedBy": "breaking_point"
+    },
+    {
+      "id": "scuffed_heel",
+      "name": "Fracture Remains",
+      "replacedBy": "cut_through"
+    },
+    {
+      "id": "shoulder_to_shoulder",
+      "name": "Fight Beside Me",
+      "replacedBy": "bulls_pincer"
+    },
+    {
+      "id": "lead_boot",
+      "name": "Battering Hilt",
+      "replacedBy": "marking_hilt"
+    },
+    {
+      "id": "last_inch",
+      "name": "Never Stop Swinging",
+      "replacedBy": "swing_through_it"
+    },
+    {
+      "id": "watch_the_lane",
+      "name": "Rebounding Hilt",
+      "replacedBy": "again_and_again"
+    }
+  ]
+}

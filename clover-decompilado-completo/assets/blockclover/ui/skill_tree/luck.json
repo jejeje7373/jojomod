@@ -1,0 +1,1297 @@
+{
+  "version": 2,
+  "book": "luck",
+  "role": "Lightning reinforcement powers melee finishers, dodge counters and equipment upkeep.",
+  "branches": [
+    {
+      "id": "spark",
+      "name": "Chained Lightning",
+      "origin": {
+        "name": "Thunder God Boots",
+        "pages": [
+          "luck_thunder_god_boots"
+        ]
+      },
+      "purpose": "Chain finisher sparks"
+    },
+    {
+      "id": "footwork",
+      "name": "Thrill of Evasion",
+      "origin": {
+        "name": "Thunder God Boots",
+        "pages": [
+          "luck_thunder_god_boots"
+        ]
+      },
+      "purpose": "Dodge and counter"
+    },
+    {
+      "id": "reserve",
+      "name": "Tempered Lightning",
+      "origin": {
+        "name": "Thunder God Boots",
+        "pages": [
+          "luck_thunder_god_boots"
+        ]
+      },
+      "purpose": "Manage Boots and Gloves"
+    }
+  ],
+  "nodes": [
+    {
+      "id": "bright_sole",
+      "name": "Crackling Steps",
+      "branch": "spark",
+      "type": "minor",
+      "level": 1,
+      "milestone": "grimoire",
+      "requires": [],
+      "pages": [
+        "luck_thunder_god_boots"
+      ],
+      "exclusive": null,
+      "summary": "After a clean Boots only M1 finisher, strafe 30% faster for 30 ticks. Ends on a sprint or dodge.",
+      "effects": [
+        {
+          "hook": "luck_bright_sole",
+          "params": {
+            "window_ticks": 30,
+            "side_speed_pct": 30
+          },
+          "rule": "After a clean Boots only M1 finisher, strafe 30% faster for 30 ticks. Ends on a sprint or dodge.",
+          "paramDisplay": {
+            "window_ticks": {
+              "label": "Strafe window",
+              "visible": true,
+              "unit": "ticks"
+            },
+            "side_speed_pct": {
+              "label": "Strafe speed bonus",
+              "visible": true,
+              "unit": "pct"
+            }
+          }
+        }
+      ],
+      "playerSummary": "An unblocked combo finisher in Boots alone lets you sidestep 30% faster for 1.5 seconds. Sprinting or dodging ends the bonus.",
+      "compare": [
+        {
+          "label": "Sidestep bonus",
+          "before": 0,
+          "after": 30,
+          "unit": "pct",
+          "better": "up"
+        }
+      ],
+      "modifies": "luck_thunder_god_boots"
+    },
+    {
+      "id": "dancing_heel",
+      "name": "Teasing Retreat",
+      "branch": "footwork",
+      "type": "minor",
+      "level": 1,
+      "milestone": "grimoire",
+      "requires": [],
+      "pages": [
+        "luck_thunder_god_boots"
+      ],
+      "exclusive": null,
+      "summary": "After a successful Boots only dodge, gain 35% backward walking speed for 30 ticks. Successful means a hostile strike covers the recorded dodge starting body during the five tick sidestep, but misses the moving body. Count once per attempted strike.",
+      "effects": [
+        {
+          "hook": "luck_dancing_heel",
+          "params": {
+            "walk_ticks": 30,
+            "retreat_speed_pct": 35,
+            "dodge_ticks": 5
+          },
+          "rule": "After a successful Boots only dodge, gain 35% backward walking speed for 30 ticks. Successful means a hostile strike covers the recorded dodge starting body during the five tick sidestep, but misses the moving body. Count once per attempted strike.",
+          "paramDisplay": {
+            "walk_ticks": {
+              "label": "Retreat window",
+              "visible": true,
+              "unit": "ticks"
+            },
+            "retreat_speed_pct": {
+              "label": "Retreat speed bonus",
+              "visible": true,
+              "unit": "pct"
+            },
+            "dodge_ticks": {
+              "label": "Dodge movement time",
+              "visible": false,
+              "unit": "ticks"
+            }
+          }
+        }
+      ],
+      "playerSummary": "Dodge a hit in Boots alone to walk backward 35% faster for 1.5 seconds.",
+      "compare": [
+        {
+          "label": "Retreat speed",
+          "before": 0,
+          "after": 35,
+          "unit": "pct",
+          "better": "up"
+        }
+      ],
+      "modifies": "luck_thunder_god_boots"
+    },
+    {
+      "id": "copper_toe",
+      "name": "Recharging Kick",
+      "branch": "reserve",
+      "type": "minor",
+      "level": 2,
+      "milestone": "grimoire",
+      "requires": [],
+      "pages": [
+        "luck_thunder_god_boots"
+      ],
+      "exclusive": null,
+      "summary": "Refund 3 mana on the first Boots only M1 finisher that lands after equipping. A second equip during the 200 tick lockout cannot pay.",
+      "effects": [
+        {
+          "hook": "luck_copper_toe",
+          "params": {
+            "refund_mana": 3,
+            "lockout_ticks": 200
+          },
+          "rule": "Refund 3 mana on the first Boots only M1 finisher that lands after equipping. A second equip during the 200 tick lockout cannot pay.",
+          "paramDisplay": {
+            "refund_mana": {
+              "label": "Mana returned",
+              "visible": true,
+              "unit": "mana"
+            },
+            "lockout_ticks": {
+              "label": "Recharge",
+              "visible": true,
+              "unit": "ticks"
+            }
+          }
+        }
+      ],
+      "playerSummary": "After you equip Boots alone, your first combo finisher that hits an enemy restores 3 mana. Once every 10 seconds.",
+      "modifies": "luck_thunder_god_boots",
+      "compare": [
+        {
+          "label": "Boots cost after first finisher",
+          "before": 6,
+          "after": 3,
+          "unit": "mana",
+          "better": "down"
+        }
+      ]
+    },
+    {
+      "id": "quick_change",
+      "name": "Quick Change",
+      "branch": "reserve",
+      "type": "minor",
+      "level": 2,
+      "milestone": "grimoire",
+      "requires": [],
+      "pages": [
+        "luck_thunder_god_boots"
+      ],
+      "exclusive": null,
+      "summary": "Within 10 ticks of taking off Boots alone and putting on Gloves alone (or the reverse), the next clean M1 hit within 30 ticks deals +1.5 direct HP. Once per 100 ticks. Guard quarters the bonus.",
+      "effects": [
+        {
+          "hook": "luck_quick_change",
+          "params": {
+            "swap_window_ticks": 10,
+            "hit_window_ticks": 30,
+            "bonus_hp": 1.5,
+            "lockout_ticks": 100
+          },
+          "rule": "Within 10 ticks of taking off Boots alone and putting on Gloves alone (or the reverse), the next clean M1 hit within 30 ticks deals +1.5 direct HP. Once per 100 ticks. Guard quarters the bonus.",
+          "paramDisplay": {
+            "swap_window_ticks": {
+              "label": "Swap window",
+              "visible": false,
+              "unit": "ticks"
+            },
+            "hit_window_ticks": {
+              "label": "Hit window",
+              "visible": true,
+              "unit": "ticks"
+            },
+            "bonus_hp": {
+              "label": "Bonus damage",
+              "visible": true,
+              "unit": "hp"
+            },
+            "lockout_ticks": {
+              "label": "Recharge",
+              "visible": true,
+              "unit": "ticks"
+            }
+          }
+        }
+      ],
+      "playerSummary": "Swap Boots and Gloves within 0.5 seconds. Your next melee hit within 1.5 seconds deals 1.5 more damage. Blocks cut the bonus to 25%. Once every 5 seconds.",
+      "compare": [
+        {
+          "label": "Bonus after swapping",
+          "before": 0,
+          "after": 1.5,
+          "unit": "hp",
+          "better": "up"
+        }
+      ],
+      "modifies": "luck_thunder_god_boots"
+    },
+    {
+      "id": "skipping_spark",
+      "name": "Leaping Spark",
+      "branch": "spark",
+      "type": "modifier",
+      "level": 3,
+      "milestone": "grimoire",
+      "requires": [],
+      "pages": [
+        "luck_thunder_god_boots"
+      ],
+      "exclusive": null,
+      "summary": "On a clean Boots only finisher, snapshot the feet of the nearest different visible hostile within 2 blocks of its victim. After a 10 tick warning, one exposed target in that 0.45 block radius takes 2.5 HP. One hop per 120 ticks. Misses spend the proc. Resolve only the warned victim, within the marked radius and 1.8 block height, with line of sight at selection and impact. Ties break by stable entity ID. Guard quarters damage, with no hit stun, Static or Shocked.",
+      "effects": [
+        {
+          "hook": "luck_skipping_spark",
+          "params": {
+            "max_targets": 1,
+            "search_blocks": 2,
+            "radius_blocks": 0.45,
+            "delay_ticks": 10,
+            "damage_hp": 2.5,
+            "lockout_ticks": 120,
+            "height_blocks": 1.8
+          },
+          "rule": "On a clean Boots only finisher, snapshot the feet of the nearest different visible hostile within 2 blocks of its victim. After a 10 tick warning, one exposed target in that 0.45 block radius takes 2.5 HP. One hop per 120 ticks. Misses spend the proc. Resolve only the warned victim, within the marked radius and 1.8 block height, with line of sight at selection and impact. Ties break by stable entity ID. Guard quarters damage, with no hit stun, Static or Shocked.",
+          "paramDisplay": {
+            "max_targets": {
+              "label": "Extra targets",
+              "visible": true,
+              "unit": "count"
+            },
+            "search_blocks": {
+              "label": "Jump range",
+              "visible": true,
+              "unit": "blocks"
+            },
+            "radius_blocks": {
+              "label": "Impact radius",
+              "visible": false,
+              "unit": "blocks"
+            },
+            "delay_ticks": {
+              "label": "Spark warning",
+              "visible": true,
+              "unit": "ticks"
+            },
+            "damage_hp": {
+              "label": "Spark damage",
+              "visible": true,
+              "unit": "hp"
+            },
+            "lockout_ticks": {
+              "label": "Recharge",
+              "visible": true,
+              "unit": "ticks"
+            },
+            "height_blocks": {
+              "label": "Impact height",
+              "visible": false,
+              "unit": "blocks"
+            }
+          }
+        }
+      ],
+      "playerSummary": "An unblocked finisher in Boots alone deals 2.5 spark damage to a second foe within 2 blocks. They have 0.5 seconds to move away. Recharges in 6 seconds.",
+      "modifies": "luck_thunder_god_boots",
+      "compare": [
+        {
+          "label": "Boots spark damage",
+          "before": 0,
+          "after": 2.5,
+          "unit": "hp",
+          "better": "up"
+        }
+      ]
+    },
+    {
+      "id": "rain_runner",
+      "name": "Sustaining Kick",
+      "branch": "footwork",
+      "type": "notable",
+      "level": 3,
+      "milestone": "grimoire",
+      "requires": [
+        "dancing_heel"
+      ],
+      "pages": [
+        "luck_thunder_god_boots"
+      ],
+      "exclusive": null,
+      "summary": "If a Boots only basic kick lands within 20 ticks of a successful dodge, suspend Boots upkeep for 24 ticks. Once per 120 ticks.",
+      "effects": [
+        {
+          "hook": "luck_rain_runner",
+          "params": {
+            "window_ticks": 20,
+            "upkeep_pause_ticks": 24,
+            "lockout_ticks": 120
+          },
+          "rule": "If a Boots only basic kick lands within 20 ticks of a successful dodge, suspend Boots upkeep for 24 ticks. Once per 120 ticks.",
+          "paramDisplay": {
+            "window_ticks": {
+              "label": "Time to follow up",
+              "visible": true,
+              "unit": "ticks"
+            },
+            "upkeep_pause_ticks": {
+              "label": "Time without mana drain",
+              "visible": true,
+              "unit": "ticks"
+            },
+            "lockout_ticks": {
+              "label": "Recharge",
+              "visible": true,
+              "unit": "ticks"
+            }
+          }
+        }
+      ],
+      "playerSummary": "Dodge a hit in Boots alone and land a kick within 1 second to stop the Boots draining mana for 1.2 seconds. Once every 6 seconds."
+    },
+    {
+      "id": "copper_knuckles",
+      "name": "Recharging Fists",
+      "branch": "reserve",
+      "type": "minor",
+      "level": 4,
+      "milestone": "first_lesson",
+      "requires": [
+        "copper_toe"
+      ],
+      "pages": [
+        "luck_thunder_god_gloves"
+      ],
+      "exclusive": null,
+      "summary": "Refund 3 mana the first time an unguarded Gloves only M1 finisher lands after equipping. Re-equipping during the 200 tick lockout cannot pay.",
+      "effects": [
+        {
+          "hook": "luck_copper_knuckles",
+          "params": {
+            "refund_mana": 3,
+            "lockout_ticks": 200
+          },
+          "rule": "Refund 3 mana the first time an unguarded Gloves only M1 finisher lands after equipping. Re-equipping during the 200 tick lockout cannot pay.",
+          "paramDisplay": {
+            "refund_mana": {
+              "label": "Mana returned",
+              "visible": true,
+              "unit": "mana"
+            },
+            "lockout_ticks": {
+              "label": "Recharge",
+              "visible": true,
+              "unit": "ticks"
+            }
+          }
+        }
+      ],
+      "playerSummary": "After you equip Gloves alone, your first unblocked combo finisher restores 3 mana. Once every 10 seconds.",
+      "modifies": "luck_thunder_god_gloves",
+      "compare": [
+        {
+          "label": "Gloves cost after first finisher",
+          "before": 6,
+          "after": 3,
+          "unit": "mana",
+          "better": "down"
+        }
+      ]
+    },
+    {
+      "id": "too_slow",
+      "name": "Too Slow",
+      "branch": "footwork",
+      "type": "modifier",
+      "level": 4,
+      "milestone": "first_lesson",
+      "requires": [],
+      "pages": [
+        "luck_thunder_god_boots"
+      ],
+      "exclusive": null,
+      "summary": "After a successful Boots only dodge (same definition as Teasing Retreat), set the remaining dodge cooldown to 10 ticks instead of 26. Once per 80 ticks. Distance, timing, immunity frames and collision stay standard.",
+      "effects": [
+        {
+          "hook": "luck_too_slow",
+          "params": {
+            "ready_after_ticks": 10,
+            "lockout_ticks": 80
+          },
+          "rule": "After a successful Boots only dodge (same definition as Teasing Retreat), set the remaining dodge cooldown to 10 ticks instead of 26. Once per 80 ticks. Distance, timing, immunity frames and collision stay standard.",
+          "paramDisplay": {
+            "ready_after_ticks": {
+              "label": "Dodge ready after",
+              "visible": true,
+              "unit": "ticks"
+            },
+            "lockout_ticks": {
+              "label": "Recharge",
+              "visible": true,
+              "unit": "ticks"
+            }
+          }
+        }
+      ],
+      "playerSummary": "Dodge a hit in Boots alone to dodge again after 0.5 seconds. Once every 4 seconds.",
+      "modifies": "luck_thunder_god_boots",
+      "compare": [
+        {
+          "label": "Next dodge ready in",
+          "before": 26,
+          "after": 10,
+          "unit": "ticks",
+          "better": "down"
+        }
+      ]
+    },
+    {
+      "id": "street_current",
+      "name": "Sparking Fists",
+      "branch": "spark",
+      "type": "modifier",
+      "level": 5,
+      "milestone": "oath",
+      "requires": [
+        "skipping_spark"
+      ],
+      "pages": [
+        "luck_thunder_god_boots",
+        "luck_thunder_god_gloves"
+      ],
+      "exclusive": null,
+      "summary": "A Gloves only finisher can also trigger Leaping Spark. Both single piece forms share its one 120 tick timer, snapshot, miss and avoidance rules. Full Charge keeps its own finisher.",
+      "effects": [
+        {
+          "hook": "luck_street_current",
+          "params": {
+            "max_targets": 1,
+            "search_blocks": 2,
+            "radius_blocks": 0.45,
+            "delay_ticks": 10,
+            "damage_hp": 2.5,
+            "lockout_ticks": 120
+          },
+          "rule": "A Gloves only finisher can also trigger Leaping Spark. Both single piece forms share its one 120 tick timer, snapshot, miss and avoidance rules. Full Charge keeps its own finisher.",
+          "paramDisplay": {
+            "max_targets": {
+              "label": "Extra targets",
+              "visible": true,
+              "unit": "count"
+            },
+            "search_blocks": {
+              "label": "Jump range",
+              "visible": true,
+              "unit": "blocks"
+            },
+            "radius_blocks": {
+              "label": "Impact radius",
+              "visible": false,
+              "unit": "blocks"
+            },
+            "delay_ticks": {
+              "label": "Spark warning",
+              "visible": true,
+              "unit": "ticks"
+            },
+            "damage_hp": {
+              "label": "Spark damage",
+              "visible": true,
+              "unit": "hp"
+            },
+            "lockout_ticks": {
+              "label": "Shared recharge",
+              "visible": true,
+              "unit": "ticks"
+            }
+          }
+        }
+      ],
+      "playerSummary": "An unblocked finisher in Gloves alone can also hit a second foe for 2.5 damage with Leaping Spark. Both forms share its cooldown of 6 seconds.",
+      "modifies": "luck_thunder_god_gloves",
+      "compare": [
+        {
+          "label": "Gloves spark damage",
+          "before": 0,
+          "after": 2.5,
+          "unit": "hp",
+          "better": "up"
+        }
+      ]
+    },
+    {
+      "id": "counterbeat",
+      "name": "Gleeful Counter",
+      "branch": "footwork",
+      "type": "notable",
+      "level": 5,
+      "milestone": "oath",
+      "requires": [
+        "dancing_heel"
+      ],
+      "pages": [
+        "luck_thunder_god_boots"
+      ],
+      "exclusive": null,
+      "summary": "After a successful Boots only dodge, add 0.9 direct HP to the first unguarded M1 hit within 20 ticks. Once per 160 ticks.",
+      "effects": [
+        {
+          "hook": "luck_counterbeat",
+          "params": {
+            "window_ticks": 20,
+            "damage_hp": 0.9,
+            "lockout_ticks": 160
+          },
+          "rule": "After a successful Boots only dodge, add 0.9 direct HP to the first unguarded M1 hit within 20 ticks. Once per 160 ticks.",
+          "paramDisplay": {
+            "window_ticks": {
+              "label": "Time to follow up",
+              "visible": true,
+              "unit": "ticks"
+            },
+            "damage_hp": {
+              "label": "Extra damage",
+              "visible": true,
+              "unit": "hp"
+            },
+            "lockout_ticks": {
+              "label": "Recharge",
+              "visible": true,
+              "unit": "ticks"
+            }
+          }
+        }
+      ],
+      "playerSummary": "Dodge a hit in Boots alone to deal 0.9 more damage with your next unblocked melee hit within 1 second. Once every 8 seconds."
+    },
+    {
+      "id": "clear_air",
+      "name": "Stray Spark",
+      "branch": "spark",
+      "type": "minor",
+      "level": 6,
+      "milestone": "oath",
+      "requires": [
+        "skipping_spark"
+      ],
+      "pages": [
+        "luck_thunder_god_boots"
+      ],
+      "exclusive": null,
+      "summary": "When Leaping Spark misses, gain 35% walking strafe speed for 30 ticks. Use the larger strafe bonus if Crackling Steps overlaps.",
+      "effects": [
+        {
+          "hook": "luck_clear_air",
+          "params": {
+            "window_ticks": 30,
+            "side_speed_pct": 35
+          },
+          "rule": "When Leaping Spark misses, gain 35% walking strafe speed for 30 ticks. Use the larger strafe bonus if Crackling Steps overlaps.",
+          "paramDisplay": {
+            "window_ticks": {
+              "label": "Strafe window",
+              "visible": true,
+              "unit": "ticks"
+            },
+            "side_speed_pct": {
+              "label": "Strafe speed bonus",
+              "visible": true,
+              "unit": "pct"
+            }
+          }
+        }
+      ],
+      "playerSummary": "When Leaping Spark misses, sidestep 35% faster for 1.5 seconds. If Crackling Steps is active, only the larger bonus applies.",
+      "compare": [
+        {
+          "label": "Sidestep bonus on a miss",
+          "before": 0,
+          "after": 35,
+          "unit": "pct",
+          "better": "up"
+        }
+      ],
+      "modifies": "luck_thunder_god_boots"
+    },
+    {
+      "id": "lightning_riposte",
+      "name": "Lightning Riposte",
+      "branch": "footwork",
+      "type": "minor",
+      "level": 6,
+      "milestone": "oath",
+      "requires": [
+        "too_slow"
+      ],
+      "pages": [
+        "luck_thunder_god_boots"
+      ],
+      "exclusive": null,
+      "summary": "A successful Boots only dodge deals 1.5 direct HP to the hostile whose strike was dodged, if it is within 4 blocks with line of sight when the sidestep ends. Once per 80 ticks. Guard quarters it; no hit stun, Static or Shocked. Only that attacker is hit, so no area telegraph.",
+      "effects": [
+        {
+          "hook": "luck_lightning_riposte",
+          "params": {
+            "damage_hp": 1.5,
+            "range_blocks": 4,
+            "lockout_ticks": 80
+          },
+          "rule": "A successful Boots only dodge deals 1.5 direct HP to the hostile whose strike was dodged, if it is within 4 blocks with line of sight when the sidestep ends. Once per 80 ticks. Guard quarters it; no hit stun, Static or Shocked. Only that attacker is hit, so no area telegraph.",
+          "paramDisplay": {
+            "damage_hp": {
+              "label": "Riposte damage",
+              "visible": true,
+              "unit": "hp"
+            },
+            "range_blocks": {
+              "label": "Range",
+              "visible": false,
+              "unit": "blocks"
+            },
+            "lockout_ticks": {
+              "label": "Recharge",
+              "visible": true,
+              "unit": "ticks"
+            }
+          }
+        }
+      ],
+      "playerSummary": "Dodge a hit in Boots alone to deal 1.5 damage to the attacker if you can see them within 4 blocks when the dodge ends. Once every 4 seconds.",
+      "modifies": "luck_thunder_god_boots",
+      "compare": [
+        {
+          "label": "Damage when you dodge",
+          "before": 0,
+          "after": 1.5,
+          "unit": "hp",
+          "better": "up"
+        }
+      ]
+    },
+    {
+      "id": "spare_current",
+      "name": "Spare Current",
+      "branch": "reserve",
+      "type": "minor",
+      "level": 6,
+      "milestone": "oath",
+      "requires": [
+        "quick_change"
+      ],
+      "pages": [
+        "luck_thunder_god_gloves"
+      ],
+      "exclusive": null,
+      "summary": "Putting on Gloves alone within 10 ticks of taking off Boots alone (or the reverse) costs 3 mana instead of 6. The re-equip cooldown and Full Charge costs are unchanged.",
+      "effects": [
+        {
+          "hook": "luck_spare_current",
+          "params": {
+            "swap_window_ticks": 10,
+            "equip_cost_mana": 3
+          },
+          "rule": "Putting on Gloves alone within 10 ticks of taking off Boots alone (or the reverse) costs 3 mana instead of 6. The re-equip cooldown and Full Charge costs are unchanged.",
+          "paramDisplay": {
+            "swap_window_ticks": {
+              "label": "Swap window",
+              "visible": false,
+              "unit": "ticks"
+            },
+            "equip_cost_mana": {
+              "label": "Swap equip cost",
+              "visible": true,
+              "unit": "mana"
+            }
+          }
+        }
+      ],
+      "playerSummary": "Swap between Boots and Gloves within 0.5 seconds to pay 3 mana instead of 6. Full Charge still costs the usual amount.",
+      "modifies": "luck_thunder_god_gloves",
+      "compare": [
+        {
+          "label": "Equip cost on a swap",
+          "before": 6,
+          "after": 3,
+          "unit": "mana",
+          "better": "down"
+        }
+      ]
+    },
+    {
+      "id": "far_conductor",
+      "name": "Distant Thunder",
+      "branch": "spark",
+      "type": "notable",
+      "level": 7,
+      "milestone": "oath",
+      "requires": [
+        "skipping_spark"
+      ],
+      "pages": [
+        "luck_thunder_god_boots"
+      ],
+      "exclusive": null,
+      "summary": "Select a secondary target up to 2.5 blocks from Leaping Spark’s primary impact. The committed 0.45 block warning and hit stay the same size.",
+      "effects": [
+        {
+          "hook": "luck_far_conductor",
+          "params": {
+            "search_blocks": 2.5
+          },
+          "rule": "Select a secondary target up to 2.5 blocks from Leaping Spark’s primary impact. The committed 0.45 block warning and hit stay the same size.",
+          "paramDisplay": {
+            "search_blocks": {
+              "label": "Jump range",
+              "visible": true,
+              "unit": "blocks"
+            }
+          }
+        }
+      ],
+      "playerSummary": "Leaping Spark can hit a second enemy up to 2.5 blocks from the first. The marked area stays the same size.",
+      "modifies": "luck_thunder_god_boots",
+      "compare": [
+        {
+          "label": "Spark reach",
+          "before": 2,
+          "after": 2.5,
+          "unit": "blocks",
+          "better": "up"
+        }
+      ]
+    },
+    {
+      "id": "dry_ground",
+      "name": "Grounded Current",
+      "branch": "footwork",
+      "type": "minor",
+      "level": 7,
+      "milestone": "oath",
+      "requires": [
+        "rain_runner"
+      ],
+      "pages": [
+        "luck_thunder_god_boots"
+      ],
+      "exclusive": null,
+      "summary": "After a successful Boots only dodge on solid dry ground, land an ordinary melee finisher within 24 ticks to reclaim 2 mana from Boots upkeep already paid. Once per 200 ticks; one refund per point spent.",
+      "effects": [
+        {
+          "hook": "luck_dry_ground",
+          "params": {
+            "window_ticks": 24,
+            "mana_refund": 2,
+            "lockout_ticks": 200
+          },
+          "rule": "After a successful Boots only dodge on solid dry ground, land an ordinary melee finisher within 24 ticks to reclaim 2 mana from Boots upkeep already paid. Once per 200 ticks; one refund per point spent.",
+          "paramDisplay": {
+            "window_ticks": {
+              "label": "Finisher window",
+              "visible": true,
+              "unit": "ticks"
+            },
+            "mana_refund": {
+              "label": "Mana recovered",
+              "visible": true,
+              "unit": "mana"
+            },
+            "lockout_ticks": {
+              "label": "Recharge",
+              "visible": true,
+              "unit": "ticks"
+            }
+          }
+        }
+      ],
+      "playerSummary": "Dodge a hit on dry ground in Boots alone, then finish a combo within 1.2 seconds to recover up to 2 mana spent keeping Boots on. Once every 10 seconds."
+    },
+    {
+      "id": "current_break",
+      "name": "Numbing Current",
+      "branch": "spark",
+      "type": "modifier",
+      "level": 8,
+      "milestone": "july",
+      "requires": [
+        "skipping_spark"
+      ],
+      "pages": [
+        "luck_thunder_god_boots"
+      ],
+      "exclusive": null,
+      "summary": "On a single piece finisher while sneaking, use a 14 tick warning then replace the spark’s damage with 20% movement slow for 24 ticks. Apply shared slow resistance, immunity and guard. Affected targets can turn, jump, dodge and cast.",
+      "effects": [
+        {
+          "hook": "luck_current_break",
+          "params": {
+            "warning_ticks": 14,
+            "walk_slow_pct": 20,
+            "slow_ticks": 24,
+            "damage_hp": 0
+          },
+          "rule": "On a single piece finisher while sneaking, use a 14 tick warning then replace the spark’s damage with 20% movement slow for 24 ticks. Apply shared slow resistance, immunity and guard. Affected targets can turn, jump, dodge and cast.",
+          "paramDisplay": {
+            "warning_ticks": {
+              "label": "Spark warning",
+              "visible": true,
+              "unit": "ticks"
+            },
+            "walk_slow_pct": {
+              "label": "Movement slow",
+              "visible": true,
+              "unit": "pct"
+            },
+            "slow_ticks": {
+              "label": "Slow duration",
+              "visible": true,
+              "unit": "ticks"
+            },
+            "damage_hp": {
+              "label": "Spark damage",
+              "visible": true,
+              "unit": "hp"
+            }
+          }
+        }
+      ],
+      "playerSummary": "Crouch to make your spark slow an enemy by 20% for 1.2 seconds instead of doing damage. Finish a combo in Boots or Gloves alone. The warning lasts 0.7 seconds.",
+      "modifies": "luck_thunder_god_boots",
+      "compare": [
+        {
+          "label": "Slow while crouching",
+          "before": 0,
+          "after": 20,
+          "unit": "pct",
+          "better": "up"
+        },
+        {
+          "label": "Spark damage while crouching",
+          "before": 2.5,
+          "after": 0,
+          "unit": "hp",
+          "better": "up"
+        },
+        {
+          "label": "Spark warning",
+          "before": 10,
+          "after": 14,
+          "unit": "ticks",
+          "better": "neutral"
+        }
+      ]
+    },
+    {
+      "id": "live_ground",
+      "name": "Lightning Parry",
+      "branch": "footwork",
+      "type": "notable",
+      "level": 8,
+      "milestone": "july",
+      "requires": [
+        "counterbeat"
+      ],
+      "pages": [
+        "luck_thunder_god_boots",
+        "luck_thunder_god_gloves"
+      ],
+      "exclusive": null,
+      "summary": "After a successful Boots dodge followed by a clean Gloves only M1 within 20 ticks, reduce the next hostile contact by up to 1.5 HP for 20 ticks. Once per 160 ticks. Requires the actual equipment swap.",
+      "effects": [
+        {
+          "hook": "luck_live_ground",
+          "params": {
+            "window_ticks": 20,
+            "max_absorbed_hp": 1.5,
+            "lockout_ticks": 160
+          },
+          "rule": "After a successful Boots dodge followed by a clean Gloves only M1 within 20 ticks, reduce the next hostile contact by up to 1.5 HP for 20 ticks. Once per 160 ticks. Requires the actual equipment swap.",
+          "paramDisplay": {
+            "window_ticks": {
+              "label": "Time to follow up",
+              "visible": true,
+              "unit": "ticks"
+            },
+            "max_absorbed_hp": {
+              "label": "Damage prevented",
+              "visible": true,
+              "unit": "hp"
+            },
+            "lockout_ticks": {
+              "label": "Recharge",
+              "visible": true,
+              "unit": "ticks"
+            }
+          }
+        }
+      ],
+      "playerSummary": "Dodge in Boots, switch to Gloves and land an unblocked hit within 1 second to block up to 1.5 damage from the next hit within 1 second. Once every 8 seconds."
+    },
+    {
+      "id": "blue_afterglow",
+      "name": "Returning Charge",
+      "branch": "spark",
+      "type": "minor",
+      "level": 9,
+      "milestone": "july",
+      "requires": [
+        "far_conductor"
+      ],
+      "pages": [
+        "luck_thunder_god_boots"
+      ],
+      "exclusive": null,
+      "summary": "When a Leaping Spark hits a second hostile, refund 2 mana from single piece upkeep already paid in that encounter, once per 200 ticks.",
+      "effects": [
+        {
+          "hook": "luck_blue_afterglow",
+          "params": {
+            "refund_mana": 2,
+            "lockout_ticks": 200
+          },
+          "rule": "When a Leaping Spark hits a second hostile, refund 2 mana from single piece upkeep already paid in that encounter, once per 200 ticks.",
+          "paramDisplay": {
+            "refund_mana": {
+              "label": "Mana recovered",
+              "visible": true,
+              "unit": "mana"
+            },
+            "lockout_ticks": {
+              "label": "Recharge",
+              "visible": true,
+              "unit": "ticks"
+            }
+          }
+        }
+      ],
+      "playerSummary": "When Leaping Spark hits a second enemy, recover up to 2 mana spent keeping Boots or Gloves active this fight. Once every 10 seconds."
+    },
+    {
+      "id": "laughing_retreat",
+      "name": "Laughing Escape",
+      "branch": "footwork",
+      "type": "minor",
+      "level": 9,
+      "milestone": "july",
+      "requires": [
+        "dancing_heel"
+      ],
+      "pages": [
+        "luck_thunder_god_boots"
+      ],
+      "exclusive": null,
+      "summary": "When a hostile guards the Boots finisher, gain 50% backward walking speed for 30 ticks, once per 160 ticks. Overlapping retreat bonuses use the larger.",
+      "effects": [
+        {
+          "hook": "luck_laughing_retreat",
+          "params": {
+            "window_ticks": 30,
+            "move_pct": 50,
+            "lockout_ticks": 160
+          },
+          "rule": "When a hostile guards the Boots finisher, gain 50% backward walking speed for 30 ticks, once per 160 ticks. Overlapping retreat bonuses use the larger.",
+          "paramDisplay": {
+            "window_ticks": {
+              "label": "Retreat window",
+              "visible": true,
+              "unit": "ticks"
+            },
+            "move_pct": {
+              "label": "Retreat speed bonus",
+              "visible": true,
+              "unit": "pct"
+            },
+            "lockout_ticks": {
+              "label": "Recharge",
+              "visible": true,
+              "unit": "ticks"
+            }
+          }
+        }
+      ],
+      "playerSummary": "When an enemy blocks your finisher in Boots alone, walk backward 50% faster for 1.5 seconds. Once every 8 seconds.",
+      "compare": [
+        {
+          "label": "Retreat speed when blocked",
+          "before": 0,
+          "after": 50,
+          "unit": "pct",
+          "better": "up"
+        }
+      ],
+      "modifies": "luck_thunder_god_boots"
+    },
+    {
+      "id": "forked_anklet",
+      "name": "Overcharged Arc",
+      "branch": "spark",
+      "type": "keystone",
+      "level": 10,
+      "milestone": "july",
+      "requires": [
+        "far_conductor"
+      ],
+      "pages": [
+        "luck_thunder_god_boots"
+      ],
+      "exclusive": "lightning_habit",
+      "summary": "In damage mode, add 1 HP to each clean Boots finisher, or Gloves finisher with Sparking Fists. The direct bonus also works against a lone foe. The spark deals 3.25 HP to its second foe. Both spark modes share a 160 tick cooldown.",
+      "effects": [
+        {
+          "hook": "luck_forked_anklet",
+          "params": {
+            "damage_hp": 3.25,
+            "damage_cycle_ticks": 160,
+            "slow_cycle_ticks": 160,
+            "finisher_bonus_hp": 1
+          },
+          "rule": "In damage mode, add 1 HP to each clean Boots finisher, or Gloves finisher with Sparking Fists. The direct bonus also works against a lone foe. The spark deals 3.25 HP to its second foe. Both spark modes share a 160 tick cooldown.",
+          "paramDisplay": {
+            "damage_hp": {
+              "label": "Spark damage",
+              "visible": true,
+              "unit": "hp"
+            },
+            "damage_cycle_ticks": {
+              "label": "Spark recharge",
+              "visible": true,
+              "unit": "ticks"
+            },
+            "slow_cycle_ticks": {
+              "label": "Shared slow recharge",
+              "visible": false,
+              "unit": "ticks"
+            },
+            "finisher_bonus_hp": {
+              "label": "Finisher bonus",
+              "visible": true,
+              "unit": "hp"
+            }
+          }
+        }
+      ],
+      "playerSummary": "Unblocked Boots finishers and Sparking Fists deal 1 more damage with damaging sparks. Sparks deal 3.25 damage. Both types recharge in 8 seconds instead of 6.",
+      "modifies": "luck_thunder_god_boots",
+      "compare": [
+        {
+          "label": "Spark damage",
+          "before": 2.5,
+          "after": 3.25,
+          "unit": "hp",
+          "better": "up"
+        },
+        {
+          "label": "Spark recharge",
+          "before": 120,
+          "after": 160,
+          "unit": "ticks",
+          "better": "down"
+        },
+        {
+          "label": "Finisher bonus",
+          "before": 0,
+          "after": 1,
+          "unit": "hp",
+          "better": "up"
+        }
+      ]
+    },
+    {
+      "id": "closed_circuit",
+      "name": "Endless Battle",
+      "branch": "footwork",
+      "type": "keystone",
+      "level": 10,
+      "milestone": "july",
+      "requires": [
+        "counterbeat"
+      ],
+      "pages": [
+        "luck_thunder_god_boots"
+      ],
+      "exclusive": "lightning_habit",
+      "summary": "After a successful dodge, Gleeful Counter’s clean M1 contact reclaims 2 mana of Boots upkeep already paid in place of its 0.9 HP bonus. Once per 160 ticks, inside the same 20 tick window. A point of upkeep can be reimbursed once.",
+      "effects": [
+        {
+          "hook": "luck_closed_circuit",
+          "params": {
+            "refund_mana": 2,
+            "lockout_ticks": 160,
+            "bonus_hp": 0,
+            "window_ticks": 20
+          },
+          "rule": "After a successful dodge, Gleeful Counter’s clean M1 contact reclaims 2 mana of Boots upkeep already paid in place of its 0.9 HP bonus. Once per 160 ticks, inside the same 20 tick window. A point of upkeep can be reimbursed once.",
+          "paramDisplay": {
+            "refund_mana": {
+              "label": "Mana recovered",
+              "visible": true,
+              "unit": "mana"
+            },
+            "lockout_ticks": {
+              "label": "Recharge",
+              "visible": true,
+              "unit": "ticks"
+            },
+            "bonus_hp": {
+              "label": "Extra damage",
+              "visible": true,
+              "unit": "hp"
+            },
+            "window_ticks": {
+              "label": "Time to follow up",
+              "visible": true,
+              "unit": "ticks"
+            }
+          }
+        }
+      ],
+      "playerSummary": "Dodge in Boots alone, then land an unblocked hit within 1 second to recover up to 2 mana spent on Boots. You lose the 0.9 bonus damage. Recharges in 8 seconds.",
+      "modifies": "luck_thunder_god_boots",
+      "compare": [
+        {
+          "label": "Dodge cost after recovery",
+          "before": 5,
+          "after": 3,
+          "unit": "mana",
+          "better": "down"
+        },
+        {
+          "label": "Mana recovered",
+          "before": 0,
+          "after": 2,
+          "unit": "mana",
+          "better": "up"
+        },
+        {
+          "label": "Bonus damage",
+          "before": 0.9,
+          "after": 0,
+          "unit": "hp",
+          "better": "up"
+        }
+      ]
+    },
+    {
+      "id": "still_smiling",
+      "name": "Still Smiling",
+      "branch": "reserve",
+      "type": "minor",
+      "level": 10,
+      "milestone": "july",
+      "requires": [],
+      "pages": [
+        "luck_thunder_god_boots"
+      ],
+      "exclusive": null,
+      "summary": "While Luck's mana is below 25% of maximum, Boots, Gloves and Full Charge upkeep cost 30% less per second. Equip costs, the 0-mana shatter and exhaustion are unchanged.",
+      "effects": [
+        {
+          "hook": "luck_still_smiling",
+          "params": {
+            "mana_threshold_pct": 25,
+            "upkeep_cut_pct": 30
+          },
+          "rule": "While Luck's mana is below 25% of maximum, Boots, Gloves and Full Charge upkeep cost 30% less per second. Equip costs, the 0-mana shatter and exhaustion are unchanged.",
+          "paramDisplay": {
+            "mana_threshold_pct": {
+              "label": "Mana below",
+              "visible": true,
+              "unit": "pct"
+            },
+            "upkeep_cut_pct": {
+              "label": "Less upkeep",
+              "visible": true,
+              "unit": "pct"
+            }
+          }
+        }
+      ],
+      "playerSummary": "Below 25% mana, keeping Boots, Gloves or Full Charge active costs 30% less mana per second. Equipping them costs the usual amount.",
+      "modifies": "luck_thunder_god_boots",
+      "compare": [
+        {
+          "label": "Mana drain below 25% mana",
+          "before": 100,
+          "after": 70,
+          "unit": "pct",
+          "better": "down"
+        }
+      ]
+    }
+  ],
+  "builds": [
+    {
+      "name": "Storm of Sparks",
+      "order": [
+        "bright_sole",
+        "copper_toe",
+        "skipping_spark",
+        "copper_knuckles",
+        "street_current",
+        "clear_air",
+        "far_conductor",
+        "current_break",
+        "blue_afterglow",
+        "forked_anklet"
+      ]
+    },
+    {
+      "name": "Untouchable Fighter",
+      "order": [
+        "dancing_heel",
+        "quick_change",
+        "rain_runner",
+        "too_slow",
+        "counterbeat",
+        "lightning_riposte",
+        "dry_ground",
+        "live_ground",
+        "laughing_retreat",
+        "closed_circuit"
+      ]
+    }
+  ],
+  "retired": [
+    {
+      "id": "quiet_landing",
+      "name": "Braced Landing",
+      "replacedBy": "quick_change"
+    },
+    {
+      "id": "brake_step",
+      "name": "Hairbreadth Dodge",
+      "replacedBy": "too_slow"
+    },
+    {
+      "id": "heel_turn",
+      "name": "Point Blank Finish",
+      "replacedBy": "lightning_riposte"
+    },
+    {
+      "id": "storm_balance",
+      "name": "Rooted Thunder",
+      "replacedBy": "spare_current"
+    },
+    {
+      "id": "soft_descent",
+      "name": "Fearless Drop",
+      "replacedBy": "still_smiling"
+    }
+  ]
+}

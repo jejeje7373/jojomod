@@ -1,0 +1,43 @@
+{
+  "parent": "minecraft:block/block",
+  "textures": {
+    "core": "blockclover:block/tome_seal_core",
+    "crag": "blockclover:block/tome_crag_ashlar",
+    "frame": "blockclover:block/tome_seal_frame",
+    "particle": "blockclover:block/tome_seal_core"
+  },
+  "elements": [
+    {
+      "from": [
+        0,
+        0,
+        0
+      ],
+      "to": [
+        16,
+        16,
+        16
+      ],
+      "faces": {
+        "north": {
+          "texture": "#core"
+        },
+        "south": {
+          "texture": "#core"
+        },
+        "east": {
+          "texture": "#crag"
+        },
+        "west": {
+          "texture": "#crag"
+        },
+        "up": {
+          "texture": "#crag"
+        },
+        "down": {
+          "texture": "#crag"
+        }
+      }
+    }
+  ]
+}

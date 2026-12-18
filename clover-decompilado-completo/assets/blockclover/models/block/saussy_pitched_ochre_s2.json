@@ -1,0 +1,92 @@
+{
+  "parent": "minecraft:block/block",
+  "textures": {
+    "cap": "blockclover:block/saussy_ochre_tile_scap",
+    "copper": "blockclover:block/saussy_copper_patina",
+    "fascia": "blockclover:block/saussy_quoin_stone",
+    "lime": "blockclover:block/saussy_limewash",
+    "particle": "blockclover:block/saussy_ochre_tile",
+    "stone": "blockclover:block/saussy_fieldstone",
+    "tile": "blockclover:block/saussy_ochre_tile",
+    "timber": "blockclover:block/saussy_dark_timber"
+  },
+  "elements": [
+    {
+      "from": [
+        0,
+        11.2,
+        -1.4
+      ],
+      "to": [
+        16,
+        13.3,
+        17.6
+      ],
+      "faces": {
+        "north": {
+          "texture": "#tile",
+          "uv": [
+            0,
+            2.7,
+            16,
+            4.8
+          ]
+        },
+        "south": {
+          "texture": "#tile",
+          "uv": [
+            0,
+            2.7,
+            16,
+            4.8
+          ]
+        },
+        "east": {
+          "texture": "#tile",
+          "uv": [
+            0,
+            2.7,
+            16,
+            4.8
+          ]
+        },
+        "west": {
+          "texture": "#tile",
+          "uv": [
+            0,
+            2.7,
+            16,
+            4.8
+          ]
+        },
+        "up": {
+          "texture": "#cap",
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ]
+        },
+        "down": {
+          "texture": "#timber",
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ]
+        }
+      },
+      "rotation": {
+        "origin": [
+          8,
+          12,
+          8
+        ],
+        "axis": "x",
+        "angle": -26.565
+      }
+    }
+  ]
+}

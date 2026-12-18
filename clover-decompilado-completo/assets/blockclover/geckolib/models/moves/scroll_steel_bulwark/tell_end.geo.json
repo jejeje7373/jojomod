@@ -1,0 +1,114 @@
+{
+ "format_version": "1.12.0",
+ "minecraft:geometry": [
+  {
+   "description": {
+    "identifier": "geometry.blockclover.scroll_steel_bulwark.tell_end",
+    "texture_width": 50,
+    "texture_height": 56,
+    "visible_bounds_width": 2,
+    "visible_bounds_height": 2,
+    "visible_bounds_offset": [
+     0,
+     0.5,
+     0
+    ]
+   },
+   "bones": [
+    {
+     "name": "tell_end",
+     "pivot": [
+      0,
+      0,
+      0
+     ]
+    },
+    {
+     "name": "p0",
+     "parent": "tell_end",
+     "pivot": [
+      0,
+      0,
+      -25
+     ],
+     "cubes": [
+      {
+       "origin": [
+        -1,
+        -0.5,
+        -50
+       ],
+       "size": [
+        2,
+        1,
+        50
+       ],
+       "uv": {
+        "up": {
+         "uv": [
+          0,
+          0
+         ],
+         "uv_size": [
+          2,
+          50
+         ]
+        },
+        "down": {
+         "uv": [
+          2,
+          0
+         ],
+         "uv_size": [
+          2,
+          50
+         ]
+        },
+        "west": {
+         "uv": [
+          0,
+          50
+         ],
+         "uv_size": [
+          50,
+          1
+         ]
+        },
+        "east": {
+         "uv": [
+          0,
+          51
+         ],
+         "uv_size": [
+          50,
+          1
+         ]
+        },
+        "north": {
+         "uv": [
+          0,
+          52
+         ],
+         "uv_size": [
+          2,
+          1
+         ]
+        },
+        "south": {
+         "uv": [
+          2,
+          52
+         ],
+         "uv_size": [
+          2,
+          1
+         ]
+        }
+       }
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

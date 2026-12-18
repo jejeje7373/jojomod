@@ -1,0 +1,38 @@
+{
+  "format_version": "1.12.0",
+  "minecraft:geometry": [
+    {
+      "description": {
+        "identifier": "geometry.blockclover_d4_atelier_headpiece_emblem_rades_headwrap",
+        "texture_width": 4,
+        "texture_height": 4,
+        "visible_bounds_width": 3,
+        "visible_bounds_height": 3.5,
+        "visible_bounds_offset": [0, 1.25, 0]
+      },
+      "bones": [
+        {
+          "name": "biped",
+          "pivot": [0, 0, 0]
+        },
+        {
+          "name": "bipedHead",
+          "parent": "biped",
+          "pivot": [0, 24, 0],
+          "cubes": [
+            {
+              "origin": [0.395, 25.85, -4.58],
+              "size": [3.25, 4, 0],
+              "uv": {
+                "north": {
+                  "uv": [0.375, 0],
+                  "uv_size": [3.25, 4]
+                }
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

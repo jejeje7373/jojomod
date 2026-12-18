@@ -1,0 +1,45 @@
+{
+  "parent": "minecraft:block/block",
+  "textures": {
+    "hoop": "blockclover:block/tome_iron_hoop",
+    "iron": "blockclover:block/tome_dark_iron",
+    "nozzle": "blockclover:block/tome_iron_nozzle",
+    "particle": "blockclover:block/tome_iron_hoop",
+    "rail": "blockclover:block/tome_furnace_rail",
+    "soot": "blockclover:block/tome_soot_brick"
+  },
+  "elements": [
+    {
+      "from": [
+        0,
+        0,
+        0
+      ],
+      "to": [
+        16,
+        16,
+        16
+      ],
+      "faces": {
+        "north": {
+          "texture": "#hoop"
+        },
+        "south": {
+          "texture": "#hoop"
+        },
+        "east": {
+          "texture": "#hoop"
+        },
+        "west": {
+          "texture": "#hoop"
+        },
+        "up": {
+          "texture": "#soot"
+        },
+        "down": {
+          "texture": "#soot"
+        }
+      }
+    }
+  ]
+}

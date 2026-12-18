@@ -1,0 +1,34 @@
+modLoader = "javafml"
+loaderVersion = "[4,)"
+license = "All Rights Reserved"
+
+[[mixins]]
+config = "blockclover.mixins.json"
+
+[[mods]]
+modId = "blockclover"
+version = "0.1.0"
+displayName = "Clover Kingdom: Rebirth"
+authors = "hunt3"
+description = '''Clover Kingdom: Rebirth for Minecraft 26.2 (NeoForge).'''
+
+[[dependencies.blockclover]]
+modId = "neoforge"
+type = "required"
+versionRange = "[26.2.0.76,)"
+ordering = "NONE"
+side = "BOTH"
+
+[[dependencies.blockclover]]
+modId = "minecraft"
+type = "required"
+versionRange = "[26.2,26.3)"
+ordering = "NONE"
+side = "BOTH"
+
+[[dependencies.blockclover]]
+modId = "geckolib"
+type = "required"
+versionRange = "[5.5.6,)"
+ordering = "AFTER"
+side = "BOTH"

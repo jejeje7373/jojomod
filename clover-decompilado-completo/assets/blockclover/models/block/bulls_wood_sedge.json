@@ -1,0 +1,93 @@
+{
+  "parent": "minecraft:block/block",
+  "textures": {
+    "leaves": "blockclover:block/bulls_wood_sedge",
+    "particle": "blockclover:block/bulls_wood_sedge"
+  },
+  "elements": [
+    {
+      "from": [
+        2.5,
+        0,
+        7
+      ],
+      "to": [
+        11.5,
+        5,
+        7
+      ],
+      "rotation": {
+        "origin": [
+          7,
+          0,
+          7
+        ],
+        "axis": "y",
+        "angle": 45
+      },
+      "shade": false,
+      "faces": {
+        "north": {
+          "texture": "#leaves",
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ]
+        },
+        "south": {
+          "texture": "#leaves",
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ]
+        }
+      }
+    },
+    {
+      "from": [
+        4.5,
+        0,
+        9
+      ],
+      "to": [
+        13.5,
+        5,
+        9
+      ],
+      "rotation": {
+        "origin": [
+          9,
+          0,
+          9
+        ],
+        "axis": "y",
+        "angle": -45
+      },
+      "shade": false,
+      "faces": {
+        "north": {
+          "texture": "#leaves",
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ]
+        },
+        "south": {
+          "texture": "#leaves",
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ]
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,94 @@
+{
+ "format_version": "1.12.0",
+ "minecraft:geometry": [
+  {
+   "description": {
+    "identifier": "geometry.blockclover.luck_mana_sense_flicker.sense_halo",
+    "texture_width": 56,
+    "texture_height": 22,
+    "visible_bounds_width": 2,
+    "visible_bounds_height": 2,
+    "visible_bounds_offset": [
+     0,
+     0.5,
+     0
+    ]
+   },
+   "bones": [
+    {
+     "name": "sense_halo",
+     "pivot": [
+      0,
+      0,
+      0
+     ]
+    },
+    {
+     "name": "cards",
+     "parent": "sense_halo",
+     "pivot": [
+      0,
+      0,
+      0
+     ],
+     "cubes": [
+      {
+       "origin": [
+        -7,
+        4,
+        -7
+       ],
+       "size": [
+        14,
+        22,
+        14
+       ],
+       "uv": {
+        "north": {
+         "uv": [
+          0,
+          0
+         ],
+         "uv_size": [
+          14,
+          22
+         ]
+        },
+        "east": {
+         "uv": [
+          14,
+          0
+         ],
+         "uv_size": [
+          14,
+          22
+         ]
+        },
+        "south": {
+         "uv": [
+          28,
+          0
+         ],
+         "uv_size": [
+          14,
+          22
+         ]
+        },
+        "west": {
+         "uv": [
+          42,
+          0
+         ],
+         "uv_size": [
+          14,
+          22
+         ]
+        }
+       }
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

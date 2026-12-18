@@ -1,0 +1,28 @@
+{
+  "id": "scroll_requiem_of_echoes",
+  "name": "relic.blockclover.scroll_requiem_of_echoes",
+  "element": "dark",
+  "tier": 1,
+  "move": "scroll_requiem_of_echoes",
+  "take": "mv_scroll_requiem_of_echoes",
+  "cast": { "commit": 12, "release": 26, "end": 110 },
+  "art": { "item": "blockclover:scroll_requiem_of_echoes" },
+  "sound": "scroll/requiem_of_echoes",
+  "source": ["hideout:hideout_hollow_belfry"],
+  "npc": true,
+  "spell": {
+    "windupTicks": 26,
+    "radii": [3, 5, 7],
+    "ringEveryTicks": 6,
+    "warnTicks": 8,
+    "speed": 1,
+    "thickness": 1,
+    "damage": 7,
+    "silenceAfterHits": 2,
+    "silenceTicks": 40,
+    "reachUp": 3,
+    "reachDown": 2,
+    "wallBlocks": 2,
+    "chest": 0.7
+  }
+}

@@ -1,0 +1,996 @@
+{
+  "scores": {
+    "heath_ground_freeze": [
+      {
+        "sound": "heath/heath_ground_heel",
+        "trigger": "cast",
+        "offset": 18,
+        "anchor": "origin",
+        "gain": 0.8414
+      },
+      {
+        "sound": "heath/heath_ground_crawl",
+        "trigger": "cast",
+        "offset": 18,
+        "anchor": "origin",
+        "gain": 0.8414
+      },
+      {
+        "sound": "heath/heath_ground_heave",
+        "trigger": "cast",
+        "offset": 21,
+        "anchor": "origin",
+        "gain": 0.8414
+      },
+      {
+        "sound": "heath/heath_ground_wrap",
+        "trigger": "freeze",
+        "offset": 0,
+        "anchor": "ground",
+        "gain": 0.8414
+      },
+      {
+        "sound": "heath/heath_ground_far_teeth",
+        "trigger": "cast",
+        "offset": 37,
+        "anchor": "ground",
+        "gain": 0.8414
+      },
+      {
+        "sound": "heath/heath_ground_encase",
+        "trigger": "freeze",
+        "offset": 10,
+        "anchor": "ground",
+        "gain": 0.8414
+      },
+      {
+        "sound": "heath/heath_ground_thaw",
+        "trigger": "cast",
+        "offset": 60,
+        "anchor": "ground",
+        "gain": 0.8414
+      },
+      {
+        "sound": "heath/heath_ground_split",
+        "trigger": "thaw",
+        "offset": 0,
+        "anchor": "ground",
+        "gain": 0.8414
+      },
+      {
+        "sound": "heath/heath_ground_scatter",
+        "trigger": "thaw",
+        "offset": 0,
+        "anchor": "ground",
+        "gain": 0.8414
+      },
+      {
+        "sound": "heath/heath_ground_settle",
+        "trigger": "thaw",
+        "offset": 5,
+        "anchor": "ground",
+        "gain": 0.8414
+      }
+    ],
+    "heath_heavenly_ice_fang": [
+      {
+        "sound": "heath/heath_fang_site",
+        "trigger": "cast",
+        "offset": 10,
+        "anchor": "ground",
+        "gain": 0.81283
+      },
+      {
+        "sound": "heath/heath_fang_pressure",
+        "trigger": "cast",
+        "offset": 15,
+        "anchor": "ground",
+        "gain": 0.81283
+      },
+      {
+        "sound": "heath/heath_fang_lock",
+        "trigger": "lock",
+        "offset": 0,
+        "anchor": "ground",
+        "gain": 0.81283
+      },
+      {
+        "sound": "heath/heath_fang_sweep",
+        "trigger": "cast",
+        "offset": 22,
+        "anchor": "origin",
+        "gain": 0.81283
+      },
+      {
+        "sound": "heath/heath_fang_eruption",
+        "trigger": "cast",
+        "offset": 26,
+        "anchor": "ground",
+        "gain": 0.81283
+      },
+      {
+        "sound": "heath/heath_fang_lift",
+        "trigger": "lift",
+        "offset": 0.5,
+        "anchor": "ground",
+        "gain": 0.81283
+      },
+      {
+        "sound": "heath/heath_fang_ground_ice",
+        "trigger": "cast",
+        "offset": 29,
+        "anchor": "ground",
+        "gain": 0.81283
+      },
+      {
+        "sound": "heath/heath_fang_landing",
+        "trigger": "land",
+        "offset": 0,
+        "anchor": "ground",
+        "gain": 0.81283
+      },
+      {
+        "sound": "heath/heath_fang_crown",
+        "trigger": "cast",
+        "offset": 52,
+        "anchor": "ground",
+        "gain": 0.81283
+      },
+      {
+        "sound": "heath/heath_fang_chips",
+        "trigger": "cast",
+        "offset": 61,
+        "anchor": "ground",
+        "gain": 0.81283
+      }
+    ],
+    "heath_ice_block": [
+      {
+        "sound": "heath/heath_block_snow_draw",
+        "trigger": "cast",
+        "offset": 14,
+        "anchor": "owner",
+        "gain": 0.72444
+      },
+      {
+        "sound": "heath/heath_block_frost_growth",
+        "trigger": "cast",
+        "offset": 18,
+        "anchor": "owner",
+        "gain": 0.72444
+      },
+      {
+        "sound": "heath/heath_block_grind",
+        "trigger": "cast",
+        "offset": 23,
+        "anchor": "owner",
+        "gain": 0.72444
+      },
+      {
+        "sound": "heath/heath_block_pack",
+        "trigger": "cast",
+        "offset": 33,
+        "anchor": "owner",
+        "gain": 0.72444
+      },
+      {
+        "sound": "heath/heath_block_throw",
+        "trigger": "cast",
+        "offset": 59,
+        "anchor": "owner",
+        "gain": 0.72444
+      },
+      {
+        "sound": "heath/heath_block_impact",
+        "trigger": "cast",
+        "offset": 70,
+        "anchor": "ground",
+        "gain": 0.72444
+      },
+      {
+        "sound": "heath/heath_block_weight",
+        "trigger": "cast",
+        "offset": 70,
+        "anchor": "ground",
+        "gain": 0.72444
+      },
+      {
+        "sound": "heath/heath_block_ground_shock",
+        "trigger": "cast",
+        "offset": 70.4,
+        "anchor": "ground",
+        "gain": 0.72444
+      },
+      {
+        "sound": "heath/heath_block_splinters",
+        "trigger": "cast",
+        "offset": 71,
+        "anchor": "ground",
+        "gain": 0.72444
+      },
+      {
+        "sound": "heath/heath_block_ground_roll",
+        "trigger": "cast",
+        "offset": 74,
+        "anchor": "ground",
+        "gain": 0.72444
+      },
+      {
+        "sound": "heath/heath_block_fallout",
+        "trigger": "cast",
+        "offset": 80,
+        "anchor": "ground",
+        "gain": 0.72444
+      }
+    ],
+    "heath_cage_of_infinite_hail": [
+      {
+        "sound": "heath/heath_cage_gale",
+        "trigger": "cast",
+        "offset": 12,
+        "anchor": "ground",
+        "gain": 0.75858
+      },
+      {
+        "sound": "heath/heath_cage_crown",
+        "trigger": "cast",
+        "offset": 17,
+        "anchor": "ground",
+        "gain": 0.75858
+      },
+      {
+        "sound": "heath/heath_cage_facet",
+        "trigger": "cast",
+        "offset": 21.2,
+        "anchor": "ground",
+        "gain": 0.75858
+      },
+      {
+        "sound": "heath/heath_cage_spine",
+        "trigger": "cast",
+        "offset": 27.8,
+        "anchor": "ground",
+        "gain": 0.75858
+      },
+      {
+        "sound": "heath/heath_cage_facet",
+        "trigger": "cast",
+        "offset": 31.1,
+        "anchor": "ground",
+        "gain": 0.63721
+      },
+      {
+        "sound": "heath/heath_cage_spine",
+        "trigger": "cast",
+        "offset": 33.3,
+        "anchor": "ground",
+        "gain": 0.56893
+      },
+      {
+        "sound": "heath/heath_cage_descent",
+        "trigger": "cast",
+        "offset": 44,
+        "anchor": "ground",
+        "gain": 0.75858
+      },
+      {
+        "sound": "heath/heath_cage_tip",
+        "trigger": "cast",
+        "offset": 50,
+        "anchor": "ground",
+        "gain": 0.75858
+      },
+      {
+        "sound": "heath/heath_cage_splinter",
+        "trigger": "cast",
+        "offset": 50.6,
+        "anchor": "ground",
+        "gain": 0.34895
+      },
+      {
+        "sound": "heath/heath_cage_splinter",
+        "trigger": "cast",
+        "offset": 51.2,
+        "anchor": "ground",
+        "gain": 0.43997
+      },
+      {
+        "sound": "heath/heath_cage_tip",
+        "trigger": "cast",
+        "offset": 51.8,
+        "anchor": "ground",
+        "gain": 0.65238
+      },
+      {
+        "sound": "heath/heath_cage_splinter",
+        "trigger": "cast",
+        "offset": 52.4,
+        "anchor": "ground",
+        "gain": 0.31102
+      },
+      {
+        "sound": "heath/heath_cage_splinter",
+        "trigger": "cast",
+        "offset": 53,
+        "anchor": "ground",
+        "gain": 0.39446
+      },
+      {
+        "sound": "heath/heath_cage_tip",
+        "trigger": "cast",
+        "offset": 53.6,
+        "anchor": "ground",
+        "gain": 0.66755
+      },
+      {
+        "sound": "heath/heath_cage_splinter",
+        "trigger": "cast",
+        "offset": 54.2,
+        "anchor": "ground",
+        "gain": 0.32619
+      },
+      {
+        "sound": "heath/heath_cage_splinter",
+        "trigger": "cast",
+        "offset": 54.8,
+        "anchor": "ground",
+        "gain": 0.40205
+      },
+      {
+        "sound": "heath/heath_cage_tip",
+        "trigger": "cast",
+        "offset": 55.4,
+        "anchor": "ground",
+        "gain": 0.5841
+      },
+      {
+        "sound": "heath/heath_cage_plant",
+        "trigger": "cast",
+        "offset": 56,
+        "anchor": "ground",
+        "gain": 0.75858
+      },
+      {
+        "sound": "heath/heath_cage_heel",
+        "trigger": "cast",
+        "offset": 56.6,
+        "anchor": "ground",
+        "gain": 0.50066
+      },
+      {
+        "sound": "heath/heath_cage_heel",
+        "trigger": "cast",
+        "offset": 57.2,
+        "anchor": "ground",
+        "gain": 0.43997
+      },
+      {
+        "sound": "heath/heath_cage_plant",
+        "trigger": "cast",
+        "offset": 57.8,
+        "anchor": "ground",
+        "gain": 0.67513
+      },
+      {
+        "sound": "heath/heath_cage_fissure",
+        "trigger": "cast",
+        "offset": 67,
+        "anchor": "ground",
+        "gain": 0.75858
+      },
+      {
+        "sound": "heath/heath_cage_rupture",
+        "trigger": "cast",
+        "offset": 70,
+        "anchor": "ground",
+        "gain": 0.75858
+      },
+      {
+        "sound": "heath/heath_cage_rattle",
+        "trigger": "cast",
+        "offset": 71.4,
+        "anchor": "ground",
+        "gain": 0.75858
+      },
+      {
+        "sound": "heath/heath_cage_powder",
+        "trigger": "cast",
+        "offset": 71,
+        "anchor": "ground",
+        "gain": 0.75858
+      }
+    ],
+    "heath_ice_wall": [
+      {
+        "sound": "heath/heath_wall_roots",
+        "trigger": "cast",
+        "offset": 12,
+        "anchor": "wall",
+        "gain": 0.85114
+      },
+      {
+        "sound": "heath/heath_wall_set",
+        "trigger": "cast",
+        "offset": 16,
+        "anchor": "wall",
+        "gain": 0.85114
+      },
+      {
+        "sound": "heath/heath_wall_lip",
+        "trigger": "cast",
+        "offset": 24,
+        "anchor": "wall",
+        "gain": 0.85114
+      },
+      {
+        "sound": "heath/heath_wall_block_a",
+        "trigger": "intercept0",
+        "offset": 0,
+        "anchor": "ground",
+        "gain": 0.85114
+      },
+      {
+        "sound": "heath/heath_wall_hiss",
+        "trigger": "intercept0",
+        "offset": 0.5,
+        "anchor": "ground",
+        "gain": 0.85114
+      },
+      {
+        "sound": "heath/heath_wall_block_b",
+        "trigger": "intercept1",
+        "offset": 0,
+        "anchor": "ground",
+        "gain": 0.85114
+      },
+      {
+        "sound": "heath/heath_wall_hiss",
+        "trigger": "intercept1",
+        "offset": 1,
+        "anchor": "ground",
+        "gain": 0.64686
+      },
+      {
+        "sound": "heath/heath_wall_crack",
+        "trigger": "cast",
+        "offset": 58,
+        "anchor": "wall",
+        "gain": 0.85114
+      },
+      {
+        "sound": "heath/heath_wall_tear",
+        "trigger": "cast",
+        "offset": 61,
+        "anchor": "wall",
+        "gain": 0.85114
+      },
+      {
+        "sound": "heath/heath_wall_spill",
+        "trigger": "cast",
+        "offset": 65,
+        "anchor": "wall",
+        "gain": 0.85114
+      },
+      {
+        "sound": "heath/heath_wall_chips",
+        "trigger": "cast",
+        "offset": 71,
+        "anchor": "wall",
+        "gain": 0.85114
+      },
+      {
+        "sound": "heath/heath_wall_chips",
+        "trigger": "cast",
+        "offset": 75,
+        "anchor": "wall",
+        "gain": 0.52771
+      }
+    ],
+    "heath_ice_funeral": [
+      {
+        "sound": "heath/heath_funeral_swirl",
+        "trigger": "cast",
+        "offset": 10,
+        "anchor": "owner",
+        "gain": 0.81283
+      },
+      {
+        "sound": "heath/heath_funeral_rime",
+        "trigger": "charge",
+        "offset": 0,
+        "anchor": "owner",
+        "gain": 0.81283
+      },
+      {
+        "sound": "heath/heath_funeral_lock",
+        "trigger": "backlash",
+        "offset": 0,
+        "anchor": "owner",
+        "gain": 0.81283
+      },
+      {
+        "sound": "heath/heath_funeral_fall",
+        "trigger": "backlash",
+        "offset": 2,
+        "anchor": "owner",
+        "gain": 0.81283
+      },
+      {
+        "sound": "heath/heath_funeral_shell_break",
+        "trigger": "release",
+        "offset": 0,
+        "anchor": "origin",
+        "gain": 0.81283
+      },
+      {
+        "sound": "heath/heath_funeral_lance",
+        "trigger": "launch",
+        "offset": 0,
+        "anchor": "origin",
+        "gain": 0.81283
+      },
+      {
+        "sound": "heath/heath_funeral_wake",
+        "trigger": "launch",
+        "offset": 2,
+        "anchor": "origin",
+        "gain": 0.81283
+      },
+      {
+        "sound": "heath/heath_funeral_impact",
+        "trigger": "impact",
+        "offset": 0,
+        "anchor": "ground",
+        "gain": 0.81283
+      },
+      {
+        "sound": "heath/heath_funeral_petals",
+        "trigger": "impact",
+        "offset": 1,
+        "anchor": "ground",
+        "gain": 0.81283
+      },
+      {
+        "sound": "heath/heath_funeral_dust",
+        "trigger": "impact",
+        "offset": 5,
+        "anchor": "ground",
+        "gain": 0.81283
+      }
+    ],
+    "heath_rime_dial": [
+      {
+        "sound": "heath/heath_dial_place",
+        "trigger": "dial_place",
+        "offset": 0,
+        "anchor": "ground",
+        "gain": 0.87096
+      },
+      {
+        "sound": "heath/heath_dial_pickup",
+        "trigger": "dial_claim",
+        "offset": 0,
+        "anchor": "ground",
+        "gain": 0.87096
+      },
+      {
+        "sound": "heath/heath_dial_brace_break",
+        "trigger": "dial_break",
+        "offset": 0,
+        "anchor": "ground",
+        "gain": 0.87096
+      },
+      {
+        "sound": "heath/heath_dial_rim_snap",
+        "trigger": "dial_break",
+        "offset": 0,
+        "anchor": "ground",
+        "gain": 0.87096
+      }
+    ],
+    "heath_tree_fx": [
+      {
+        "sound": "heath/heath_frost_pip",
+        "trigger": "frost_pip",
+        "offset": 0,
+        "anchor": "ground",
+        "gain": 0.89125
+      },
+      {
+        "sound": "heath/heath_blue_needle",
+        "trigger": "blue_needle",
+        "offset": 0,
+        "anchor": "ground",
+        "gain": 0.89125
+      },
+      {
+        "sound": "heath/heath_cold_ledger_tick",
+        "trigger": "cold_ledger",
+        "offset": 0,
+        "anchor": "ground",
+        "gain": 0.89125
+      },
+      {
+        "sound": "heath/heath_watch_crystal_tick",
+        "trigger": "watch_crystal",
+        "offset": 0,
+        "anchor": "owner",
+        "gain": 0.89125
+      },
+      {
+        "sound": "heath/heath_guard_shave",
+        "trigger": "guard_shave",
+        "offset": 0,
+        "anchor": "owner",
+        "gain": 0.89125
+      }
+    ]
+  },
+  "clips": {
+    "heath/heath_ground_heel": {
+      "samples": 16255,
+      "rate": 48000,
+      "sha256": "acede76f3cd89a69b476fca2f5952c9fd92a880bad62459484f6bc8fc012b6de"
+    },
+    "heath/heath_ground_crawl": {
+      "samples": 58473,
+      "rate": 48000,
+      "sha256": "12e46b8894af0960c9dc3bbf8828780911b46a6920a31a8daba8ef751f568955"
+    },
+    "heath/heath_ground_heave": {
+      "samples": 47916,
+      "rate": 48000,
+      "sha256": "84f42d8a62c60441c25b5468c491c46b2b09ca2b6767b7f33f21a40f8d5f6f8e"
+    },
+    "heath/heath_ground_wrap": {
+      "samples": 24429,
+      "rate": 48000,
+      "sha256": "7786d99eb4ed6d12580ddbb87bbb5cf16c7ea9d26e787e49fed151f5a2ceebf2"
+    },
+    "heath/heath_ground_far_teeth": {
+      "samples": 27035,
+      "rate": 48000,
+      "sha256": "85694194025d12a9330946950cebf87d5b2feeb75b86f977bbb82a9af22171db"
+    },
+    "heath/heath_ground_encase": {
+      "samples": 18012,
+      "rate": 48000,
+      "sha256": "afa5a4cc8b937b92b8a3c56637bc766f3d99a288efb64d85d312ab448c99e659"
+    },
+    "heath/heath_ground_thaw": {
+      "samples": 45552,
+      "rate": 48000,
+      "sha256": "ce667432e4d07d6e429ebb2cfa6366bd5cc03d3b1339c0f5068b7e296a400d0f"
+    },
+    "heath/heath_ground_split": {
+      "samples": 22875,
+      "rate": 48000,
+      "sha256": "7f632b0958392dea064d0885674f17970f8bb32973410d49b24cde6d1aba82eb"
+    },
+    "heath/heath_ground_scatter": {
+      "samples": 37965,
+      "rate": 48000,
+      "sha256": "0fb1242fd0ee92d34fa22735f16081ead28a399d88c30ed46fda54d7390914b1"
+    },
+    "heath/heath_ground_settle": {
+      "samples": 41760,
+      "rate": 48000,
+      "sha256": "7eb55904754c479c56a68547aab4936272ad024a779ee6ad76bcc913d22ba9ae"
+    },
+    "heath/heath_fang_site": {
+      "samples": 35281,
+      "rate": 48000,
+      "sha256": "ba8468959955dbe301eb4c48387266d5e6ee97d2db1a1112a6c248fa3cd61ff5"
+    },
+    "heath/heath_fang_pressure": {
+      "samples": 24100,
+      "rate": 48000,
+      "sha256": "8f1065caecf83e09ddb7789a629baa9a3921d89f7aed733cdebe25bc51ece8b5"
+    },
+    "heath/heath_fang_lock": {
+      "samples": 7665,
+      "rate": 48000,
+      "sha256": "60f5fbcc97fb7ffb6d18cd348dd0c3116b836a260077cc0d91bd91b41b904d27"
+    },
+    "heath/heath_fang_sweep": {
+      "samples": 14786,
+      "rate": 48000,
+      "sha256": "2913a8874471430d90527c10e32ec87f6dfba7e1aa5946baca72f4d0931c3a5c"
+    },
+    "heath/heath_fang_eruption": {
+      "samples": 42683,
+      "rate": 48000,
+      "sha256": "e81480431a3ac9ac188ae0b64811315f253a720fd7c9ce86b36791fa0cb117e1"
+    },
+    "heath/heath_fang_lift": {
+      "samples": 10849,
+      "rate": 48000,
+      "sha256": "8a61a03fbb21d25217a05bc36259a89a6924f07ef4c38ed40300dd8cca849beb"
+    },
+    "heath/heath_fang_ground_ice": {
+      "samples": 41019,
+      "rate": 48000,
+      "sha256": "6556ac7c1308a7dfd0170dc2df741f517ae012b1d483674737d765c5ed46902b"
+    },
+    "heath/heath_fang_landing": {
+      "samples": 16657,
+      "rate": 48000,
+      "sha256": "dfddc444f90c2e9a0a5ee4e568080f9aa384fcc3fa67db7db199bdf0fd2d2105"
+    },
+    "heath/heath_fang_crown": {
+      "samples": 35512,
+      "rate": 48000,
+      "sha256": "8c0a6fee8e431889f77cf9ed94f030e6ec100b8259424e9033cf5ba95b488ab0"
+    },
+    "heath/heath_fang_chips": {
+      "samples": 30858,
+      "rate": 48000,
+      "sha256": "cd4632b33a1e75a905994ede1896a3ac4e7cdc8cf0fad222e80a1ca442522f3e"
+    },
+    "heath/heath_block_snow_draw": {
+      "samples": 107040,
+      "rate": 48000,
+      "sha256": "792524b41cf4ffec91394866844fc023e846a1883c4d3e56c7ddd7d30c818f61"
+    },
+    "heath/heath_block_frost_growth": {
+      "samples": 103000,
+      "rate": 48000,
+      "sha256": "bc31d4df31472fda75a78002ce5548cd9137fefd29dfc5f5bbeb7a14abbcbb78"
+    },
+    "heath/heath_block_grind": {
+      "samples": 101455,
+      "rate": 48000,
+      "sha256": "b1a444d69f2256134f2cc8dbb13fe1351de66c456401a6f2fd0e774abde92f11"
+    },
+    "heath/heath_block_pack": {
+      "samples": 77269,
+      "rate": 48000,
+      "sha256": "fc24584370685241555c30024d9cb743835c70ed758d926f9aeb3ccc488fdb8e"
+    },
+    "heath/heath_block_throw": {
+      "samples": 28267,
+      "rate": 48000,
+      "sha256": "77119a8b716d865ab32688af2614f41960597553686027dbae20d678fb3a23c1"
+    },
+    "heath/heath_block_impact": {
+      "samples": 51009,
+      "rate": 48000,
+      "sha256": "c325b7816308f1258d9e8e42ec8be86fcfdd948a84539dcc8381668990769ba7"
+    },
+    "heath/heath_block_weight": {
+      "samples": 29097,
+      "rate": 48000,
+      "sha256": "81567f59a740796c5c47c08bddbac3af4eabb7a66f976ed2586fb5b354357e58"
+    },
+    "heath/heath_block_ground_shock": {
+      "samples": 34692,
+      "rate": 48000,
+      "sha256": "167f9534cd0488e8e61c2f20a88ae8db9dcb67c0223953bf65cc70329814da2c"
+    },
+    "heath/heath_block_splinters": {
+      "samples": 41932,
+      "rate": 48000,
+      "sha256": "2dcd3945e8332d3009ef6fbcc45fa7a6036bc892e4d743cc7107efe71b4a67ea"
+    },
+    "heath/heath_block_ground_roll": {
+      "samples": 79200,
+      "rate": 48000,
+      "sha256": "360b02eba598e84771814b2eb4d70c5cf33c069f758d018a629521a0d1ecd620"
+    },
+    "heath/heath_block_fallout": {
+      "samples": 49157,
+      "rate": 48000,
+      "sha256": "8ed071908eb0e726a9481da982f9c988328361061f7d66d143c0426481f50b25"
+    },
+    "heath/heath_cage_gale": {
+      "samples": 48522,
+      "rate": 48000,
+      "sha256": "38a1613c898e4f5042064df247000d36695b9aa37b5f4fbc8e57b821337aae02"
+    },
+    "heath/heath_cage_crown": {
+      "samples": 58776,
+      "rate": 48000,
+      "sha256": "320a569dff24d31f323693471af7016e19c11d693cad4b928169d4ed916860c2"
+    },
+    "heath/heath_cage_facet": {
+      "samples": 9056,
+      "rate": 48000,
+      "sha256": "563c5623a355f67e57b34dcadae8af73f16b14990b6abe3d3ac98742be86786e"
+    },
+    "heath/heath_cage_spine": {
+      "samples": 9660,
+      "rate": 48000,
+      "sha256": "d4e6f2b8f778f256c685d20c6b280fd2232db8cefd588a3e87b1744fd2d6a220"
+    },
+    "heath/heath_cage_descent": {
+      "samples": 33544,
+      "rate": 48000,
+      "sha256": "c0d734e8d012d0004a986205ff31c554479b1d0167a767334413cd619ca8c2f5"
+    },
+    "heath/heath_cage_tip": {
+      "samples": 5415,
+      "rate": 48000,
+      "sha256": "fbd7b72f3c6401226b9b6c31b9308977ee0b0c65acd282ed1966176096be9951"
+    },
+    "heath/heath_cage_splinter": {
+      "samples": 2673,
+      "rate": 48000,
+      "sha256": "c3aba0f8c714f415c43cec32fca32c8a7af698ee7f86c37a34596a2c997707db"
+    },
+    "heath/heath_cage_plant": {
+      "samples": 12928,
+      "rate": 48000,
+      "sha256": "7219b985fbd608e6f5b110f9e99fcda51ae28a7209bd2ebbe9ea1b954d869b92"
+    },
+    "heath/heath_cage_heel": {
+      "samples": 3784,
+      "rate": 48000,
+      "sha256": "cdd54d3d0eb1886ac11d6b27a681251182859a686a65a8a9c4a35a819c0adb9a"
+    },
+    "heath/heath_cage_fissure": {
+      "samples": 3461,
+      "rate": 48000,
+      "sha256": "4a7ad4db8338cd8ddd9d384c0d9dc6905e14adb4c511c16fd7a1897b685e7568"
+    },
+    "heath/heath_cage_rupture": {
+      "samples": 20802,
+      "rate": 48000,
+      "sha256": "2ec69c995eb5537b999a485ac71e6d6bc34e74948a3286d84d30e8f88eb09089"
+    },
+    "heath/heath_cage_rattle": {
+      "samples": 17236,
+      "rate": 48000,
+      "sha256": "8f6432636e2e1714d1400f5aa9ceb5e67b44022324f8c1f6169e5046256a9d0c"
+    },
+    "heath/heath_cage_powder": {
+      "samples": 54720,
+      "rate": 48000,
+      "sha256": "160240c68a3c46971c5e29cb70f384d5410709194e07cb86cf5ecd2271d4bb19"
+    },
+    "heath/heath_wall_roots": {
+      "samples": 38182,
+      "rate": 48000,
+      "sha256": "cd09f4b8b42ae21ed4c0e2319ee4b05eef1a06748a07a81b5d6299ed2964368f"
+    },
+    "heath/heath_wall_set": {
+      "samples": 44800,
+      "rate": 48000,
+      "sha256": "d702d3918e80dcc6aeb8972de6833ce932840655d7af9179b2afce86ded3e5be"
+    },
+    "heath/heath_wall_lip": {
+      "samples": 11734,
+      "rate": 48000,
+      "sha256": "0a63c8f5bb5fd64da3c018f38d39700459729e8c88ca6adf3b707f3a38c9bf3a"
+    },
+    "heath/heath_wall_block_a": {
+      "samples": 25983,
+      "rate": 48000,
+      "sha256": "be0b0bd8d7ac56baa612b6e59ddb96ee635815ab4d02b30fd30377718d7b87dd"
+    },
+    "heath/heath_wall_hiss": {
+      "samples": 21216,
+      "rate": 48000,
+      "sha256": "444a86fb6d41b95eb913dd07cd74937d5068e2e9838db98c95b269c18d45738d"
+    },
+    "heath/heath_wall_block_b": {
+      "samples": 29218,
+      "rate": 48000,
+      "sha256": "717d01d459c759b0adae05ed9030d395c9bf2b8a70115a803eeb159da56a8862"
+    },
+    "heath/heath_wall_crack": {
+      "samples": 34755,
+      "rate": 48000,
+      "sha256": "014fe3e7e337e9050fa62ba253ab22a206de326ec675082a3048c6441010caa2"
+    },
+    "heath/heath_wall_tear": {
+      "samples": 28048,
+      "rate": 48000,
+      "sha256": "5db0a9a92269ff1415cbd702df3b5e5672943e884c07c854d3cfb820a6f38fb5"
+    },
+    "heath/heath_wall_spill": {
+      "samples": 58364,
+      "rate": 48000,
+      "sha256": "f4ff9217e13c94d4bb105eef96baab89c30947b1e389e854375f7633de63fc4e"
+    },
+    "heath/heath_wall_chips": {
+      "samples": 15360,
+      "rate": 48000,
+      "sha256": "e458df3c94ea46c89be7db2c525b46f12de3834241af8e657fa0c86a285b0f92"
+    },
+    "heath/heath_funeral_swirl": {
+      "samples": 96000,
+      "rate": 48000,
+      "sha256": "d7adf03c629f54872790f5c6eb10ff0a049679e3a298c3519a4f5058fc1a703a"
+    },
+    "heath/heath_funeral_rime": {
+      "samples": 22260,
+      "rate": 48000,
+      "sha256": "420f1b80053409a1f84c227a613727f3d8181e1ddf9bb678b6ba4dc40c35965d"
+    },
+    "heath/heath_funeral_lock": {
+      "samples": 53618,
+      "rate": 48000,
+      "sha256": "290062dc7c91affd8c6accf76d07f285f7b6ecc97c9cf840a18a6589aa3cda5d"
+    },
+    "heath/heath_funeral_fall": {
+      "samples": 33033,
+      "rate": 48000,
+      "sha256": "9482d84ae37f86f4b8e9875e74ede06e110ce0fda840a661f1d75f1e48ed4387"
+    },
+    "heath/heath_funeral_shell_break": {
+      "samples": 23526,
+      "rate": 48000,
+      "sha256": "9129a045c75ec019326337f553e58afa54e15618696154aa2a1555351cf83740"
+    },
+    "heath/heath_funeral_lance": {
+      "samples": 9441,
+      "rate": 48000,
+      "sha256": "d34b2c054e62cd93a2622203f3edd72c264335f5861275b13cd44d7a816ed54a"
+    },
+    "heath/heath_funeral_wake": {
+      "samples": 19200,
+      "rate": 48000,
+      "sha256": "1f03f6bc49124ec2e8856da7260f9756b7b79e928986c71903f6e94c1bcb33f5"
+    },
+    "heath/heath_funeral_impact": {
+      "samples": 12409,
+      "rate": 48000,
+      "sha256": "5bc9bd39141dd69aadde7a5cc89eab5d95eed7400c9f712da198fd5a98bbdcb1"
+    },
+    "heath/heath_funeral_petals": {
+      "samples": 18363,
+      "rate": 48000,
+      "sha256": "ffa3ad995bae0c6b5e4a610db91d378f9969b91be268058e505572cf4190309e"
+    },
+    "heath/heath_funeral_dust": {
+      "samples": 36000,
+      "rate": 48000,
+      "sha256": "ee35b4c735b5c4e3518c62bc5d876b4111587a9b31a0b3d37acb6026f7ef88fd"
+    },
+    "heath/heath_dial_place": {
+      "samples": 21736,
+      "rate": 48000,
+      "sha256": "132cdeb8c086f88a7646999055a16b584e046b45bfbcb7d0aec9f0a580076a27"
+    },
+    "heath/heath_dial_pickup": {
+      "samples": 9763,
+      "rate": 48000,
+      "sha256": "1766011379af20b04cf8a1e6914c3b80d118ebe6057d45958d64d310ef922b95"
+    },
+    "heath/heath_dial_brace_break": {
+      "samples": 27131,
+      "rate": 48000,
+      "sha256": "bcb92f52bde98154fac3aa02061b4f0850868be87b81ce475c9a9058cacc6379"
+    },
+    "heath/heath_dial_rim_snap": {
+      "samples": 10853,
+      "rate": 48000,
+      "sha256": "d0dc65f2f236d8d090e46ecb5bbbb3f10de6b2e41aaf793559de510648746b7e"
+    },
+    "heath/heath_frost_pip": {
+      "samples": 12445,
+      "rate": 48000,
+      "sha256": "fb907191a7bb92ab64ade9b7329585538c412f3083f4e98a6bbbde89fc7c070f"
+    },
+    "heath/heath_blue_needle": {
+      "samples": 16154,
+      "rate": 48000,
+      "sha256": "23b10cd6f1a7b87c870e484d37824ac4552e4f66d36b65c470d425c63e642326"
+    },
+    "heath/heath_cold_ledger_tick": {
+      "samples": 9057,
+      "rate": 48000,
+      "sha256": "1a532a783fbc9bb3ba9e9678c5cbaa3baece30ea67ca9c2feb9ea7ebe4cbab30"
+    },
+    "heath/heath_watch_crystal_tick": {
+      "samples": 4697,
+      "rate": 48000,
+      "sha256": "4b900d12210cda155b4fbb1e72b3ac7478006f5046d7e4d7f59280fdd5b48966"
+    },
+    "heath/heath_guard_shave": {
+      "samples": 11112,
+      "rate": 48000,
+      "sha256": "f869a747de297713c5061e7d465dfaf268771642c9630d0ca1476e5096d9595f"
+    }
+  }
+}

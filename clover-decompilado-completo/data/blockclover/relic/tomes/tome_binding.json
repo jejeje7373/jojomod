@@ -1,0 +1,16 @@
+{
+  "id": "tome_binding",
+  "name": "relic.blockclover.tome_binding",
+  "element": "none",
+  "tier": 1,
+  "maxTier": 3,
+  "move": "tome_binding",
+  "take": "mv_tome_binding",
+  "cooldownTicks": 1000,
+  "cast": { "commit": 17, "release": 18, "end": 186 },
+  "interruptible": "before_release",
+  "art": { "item": "blockclover:tome_binding", "book": "tome_binding" },
+  "sound": "tome/binding",
+  "source": [ "dungeon:vault_three_vows" ],
+  "npc": true
+}

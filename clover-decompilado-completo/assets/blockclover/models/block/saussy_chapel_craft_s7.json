@@ -1,0 +1,219 @@
+{
+  "parent": "minecraft:block/block",
+  "textures": {
+    "copper": "blockclover:block/saussy_copper_patina",
+    "finial": "blockclover:block/saussy_gold_finial",
+    "glass": "blockclover:block/saussy_clouded_glass",
+    "particle": "blockclover:block/saussy_fieldstone",
+    "quoin": "blockclover:block/saussy_quoin_stone",
+    "stained": "blockclover:block/saussy_stained_glass",
+    "stone": "blockclover:block/saussy_fieldstone",
+    "timber": "blockclover:block/saussy_dark_timber"
+  },
+  "elements": [
+    {
+      "from": [
+        0,
+        0,
+        0.8
+      ],
+      "to": [
+        16,
+        16,
+        16
+      ],
+      "faces": {
+        "north": {
+          "texture": "#stone",
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ]
+        },
+        "south": {
+          "texture": "#stone",
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ]
+        },
+        "east": {
+          "texture": "#stone",
+          "uv": [
+            0,
+            0,
+            15.2,
+            16
+          ]
+        },
+        "west": {
+          "texture": "#stone",
+          "uv": [
+            0.8,
+            0,
+            16,
+            16
+          ]
+        },
+        "up": {
+          "texture": "#stone",
+          "uv": [
+            0,
+            0.8,
+            16,
+            16
+          ]
+        },
+        "down": {
+          "texture": "#stone",
+          "uv": [
+            0,
+            0,
+            16,
+            15.2
+          ]
+        }
+      }
+    },
+    {
+      "from": [
+        0,
+        4.4,
+        -0.7
+      ],
+      "to": [
+        16,
+        11.6,
+        0.8
+      ],
+      "faces": {
+        "north": {
+          "texture": "#quoin",
+          "uv": [
+            0,
+            4.4,
+            16,
+            11.6
+          ]
+        },
+        "south": {
+          "texture": "#quoin",
+          "uv": [
+            0,
+            4.4,
+            16,
+            11.6
+          ]
+        },
+        "east": {
+          "texture": "#quoin",
+          "uv": [
+            15.2,
+            4.4,
+            16,
+            11.6
+          ]
+        },
+        "west": {
+          "texture": "#quoin",
+          "uv": [
+            0,
+            4.4,
+            0.8,
+            11.6
+          ]
+        },
+        "up": {
+          "texture": "#quoin",
+          "uv": [
+            0,
+            0,
+            16,
+            0.8
+          ]
+        },
+        "down": {
+          "texture": "#quoin",
+          "uv": [
+            0,
+            15.2,
+            16,
+            16
+          ]
+        }
+      }
+    },
+    {
+      "from": [
+        0,
+        5.4,
+        -1.5
+      ],
+      "to": [
+        16,
+        10.6,
+        -0.7
+      ],
+      "faces": {
+        "north": {
+          "texture": "#quoin",
+          "uv": [
+            0,
+            5.4,
+            16,
+            10.6
+          ]
+        },
+        "south": {
+          "texture": "#quoin",
+          "uv": [
+            0,
+            5.4,
+            16,
+            10.6
+          ]
+        },
+        "east": {
+          "texture": "#quoin",
+          "uv": [
+            16,
+            5.4,
+            16,
+            10.6
+          ]
+        },
+        "west": {
+          "texture": "#quoin",
+          "uv": [
+            0,
+            5.4,
+            1,
+            10.6
+          ]
+        },
+        "up": {
+          "texture": "#quoin",
+          "uv": [
+            0,
+            0,
+            16,
+            1
+          ]
+        },
+        "down": {
+          "texture": "#quoin",
+          "uv": [
+            0,
+            16,
+            16,
+            16
+          ]
+        }
+      }
+    }
+  ]
+}

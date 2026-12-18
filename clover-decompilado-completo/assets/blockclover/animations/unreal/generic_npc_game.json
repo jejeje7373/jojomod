@@ -1,0 +1,119 @@
+{
+  "cutscenes": {
+    "ue_npc_body_stretch_1": "Hage people · village chore (chopping wood), Asta idle variation",
+    "ue_npc_brush_of_dust": "Hage people · village chore (sweeping)",
+    "ue_npc_fixing_something": "Hage people · village chore (field hoeing), village chore (drawing water), village chore (tending yard)",
+    "ue_npc_head_scratch": "Hage people · idle variation",
+    "ue_npc_hold_baby": "Hage people · village chore (carrying food/sacks)",
+    "ue_npc_idle_1": "Grimoire Tower · participant, waiting candidates / Kikka · Sekke Bronzazza, Player, avenue onlookers and arena applicants / Hage people · idle",
+    "ue_npc_idle_2": "Grimoire Tower · Drouot, entrance friend, waiting candidates, candidate 7 / Hage people · idle",
+    "ue_npc_idle_3": "Grimoire Tower · waiting candidates / Hage people · idle",
+    "ue_npc_idle_4": "Grimoire Tower · waiting candidates / Hage people · idle",
+    "ue_npc_idle_5": "Grimoire Tower · waiting candidates / Hage people · idle",
+    "ue_npc_idle_6": "Hage people · idle",
+    "ue_npc_laugh": "Hage people · village chore (porch chat)",
+    "ue_npc_look_around": "Hage people · idle variation, village chore (tending yard), Asta idle variation",
+    "ue_npc_salute": "Kikka · Fuegoleon Vermillion",
+    "ue_npc_showing_goods_1": "Hage people · village chore (carrying food/sacks)",
+    "ue_npc_smith_working": "Hage people · village chore (field hoeing), village chore (chopping wood)",
+    "ue_npc_take_from_floor": "Hage people · village chore (field hoeing), village chore (hanging washing), village chore (tending yard)",
+    "ue_npc_take_from_table": "Hage people · village chore (drawing water), village chore (carrying food/sacks)",
+    "ue_npc_talking_1": "Grimoire Tower · Drouot / Kikka · William Vangeance / Hage people · talking, village chore (porch chat)",
+    "ue_npc_talking_2": "Hage people · talking, village chore (porch chat)",
+    "ue_npc_talking_3": "Hage people · talking, village chore (porch chat)",
+    "ue_npc_thinking": "Grimoire Tower · candidate 7 / Hage people · idle variation",
+    "ue_npc_washing_window": "Hage people · village chore (sweeping), village chore (hanging washing)",
+    "ue_npc_watching_somewhere": "Hage people · idle variation",
+    "ue_npc_wave_1": "Hage people · greeting",
+    "ue_npc_wave_2": "Kikka · Yami Sukehiro / Hage people · greeting",
+    "ue_npc_wave_3": "Grimoire Tower · entrance friend / Hage people · greeting"
+  },
+  "people": {
+    "idle": [
+      "ue_npc_idle_1",
+      "ue_npc_idle_2",
+      "ue_npc_idle_3",
+      "ue_npc_idle_4",
+      "ue_npc_idle_5",
+      "ue_npc_idle_6"
+    ],
+    "variations": [
+      "ue_npc_thinking",
+      "ue_npc_look_around",
+      "ue_npc_head_scratch",
+      "ue_npc_watching_somewhere"
+    ],
+    "greet": [
+      "ue_npc_wave_1",
+      "ue_npc_wave_2",
+      "ue_npc_wave_3"
+    ],
+    "talk": [
+      "ue_npc_talking_1",
+      "ue_npc_talking_2",
+      "ue_npc_talking_3"
+    ],
+    "chore_hoe": [
+      "ue_npc_take_from_floor",
+      "ue_npc_fixing_something",
+      "ue_npc_smith_working"
+    ],
+    "chore_chop": [
+      "ue_npc_smith_working",
+      "ue_npc_body_stretch_1"
+    ],
+    "chore_sweep": [
+      "ue_npc_brush_of_dust",
+      "ue_npc_washing_window"
+    ],
+    "chore_washing": [
+      "ue_npc_washing_window",
+      "ue_npc_take_from_floor"
+    ],
+    "chore_water": [
+      "ue_npc_take_from_table",
+      "ue_npc_fixing_something"
+    ],
+    "chore_carry": [
+      "ue_npc_hold_baby",
+      "ue_npc_showing_goods_1",
+      "ue_npc_take_from_table"
+    ],
+    "chore_porch_chat": [
+      "ue_npc_talking_1",
+      "ue_npc_talking_2",
+      "ue_npc_talking_3",
+      "ue_npc_laugh"
+    ],
+    "chore_tend_yard": [
+      "ue_npc_fixing_something",
+      "ue_npc_take_from_floor",
+      "ue_npc_look_around"
+    ],
+    "move": [
+      {
+        "alias": "walk_loop_f_0",
+        "speed": 1.328
+      },
+      {
+        "alias": "run_loop_f_0",
+        "speed": 3.522
+      },
+      {
+        "alias": "run_fast_loop",
+        "speed": 6.581
+      }
+    ],
+    "byNpc": {
+      "asta": {
+        "idle": {
+          "meleeAlias": "idle"
+        },
+        "variations": [
+          "ue_npc_look_around",
+          "ue_npc_body_stretch_1"
+        ]
+      }
+    }
+  }
+}

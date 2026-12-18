@@ -1,0 +1,114 @@
+{
+ "format_version": "1.12.0",
+ "minecraft:geometry": [
+  {
+   "description": {
+    "identifier": "geometry.blockclover.knight_awakening.tell",
+    "texture_width": 316,
+    "texture_height": 404,
+    "visible_bounds_width": 2,
+    "visible_bounds_height": 2,
+    "visible_bounds_offset": [
+     0,
+     0.5,
+     0
+    ]
+   },
+   "bones": [
+    {
+     "name": "tell",
+     "pivot": [
+      0,
+      0,
+      0
+     ]
+    },
+    {
+     "name": "p0",
+     "parent": "tell",
+     "pivot": [
+      0,
+      0,
+      0
+     ],
+     "cubes": [
+      {
+       "origin": [
+        -100,
+        -0.5,
+        -100
+       ],
+       "size": [
+        200,
+        1,
+        200
+       ],
+       "uv": {
+        "up": {
+         "uv": [
+          0,
+          0
+         ],
+         "uv_size": [
+          200,
+          200
+         ]
+        },
+        "down": {
+         "uv": [
+          0,
+          200
+         ],
+         "uv_size": [
+          200,
+          200
+         ]
+        },
+        "west": {
+         "uv": [
+          0,
+          400
+         ],
+         "uv_size": [
+          200,
+          1
+         ]
+        },
+        "east": {
+         "uv": [
+          0,
+          401
+         ],
+         "uv_size": [
+          200,
+          1
+         ]
+        },
+        "north": {
+         "uv": [
+          0,
+          402
+         ],
+         "uv_size": [
+          200,
+          1
+         ]
+        },
+        "south": {
+         "uv": [
+          0,
+          403
+         ],
+         "uv_size": [
+          200,
+          1
+         ]
+        }
+       }
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

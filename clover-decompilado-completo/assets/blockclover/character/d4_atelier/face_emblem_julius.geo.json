@@ -1,0 +1,38 @@
+{
+  "format_version": "1.12.0",
+  "minecraft:geometry": [
+    {
+      "description": {
+        "identifier": "geometry.blockclover_d4_atelier_face_emblem_julius",
+        "texture_width": 2,
+        "texture_height": 2,
+        "visible_bounds_width": 3,
+        "visible_bounds_height": 3.5,
+        "visible_bounds_offset": [0, 1.25, 0]
+      },
+      "bones": [
+        {
+          "name": "biped",
+          "pivot": [0, 0, 0]
+        },
+        {
+          "name": "bipedHead",
+          "parent": "biped",
+          "pivot": [0, 24, 0],
+          "cubes": [
+            {
+              "origin": [0.84, 29.43, -4.06],
+              "size": [1.58, 1.68, 0],
+              "uv": {
+                "north": {
+                  "uv": [0, 0],
+                  "uv_size": [2, 2]
+                }
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

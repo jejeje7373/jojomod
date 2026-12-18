@@ -1,0 +1,108 @@
+{
+ "format_version": "1.12.0",
+ "minecraft:geometry": [
+  {
+   "description": {
+    "identifier": "geometry.blockclover.luck_lightning_blitz.wake",
+    "texture_width": 44,
+    "texture_height": 60,
+    "visible_bounds_width": 2,
+    "visible_bounds_height": 2,
+    "visible_bounds_offset": [
+     0,
+     0.5,
+     0
+    ]
+   },
+   "bones": [
+    {
+     "name": "wake",
+     "pivot": [
+      0,
+      0,
+      0
+     ]
+    },
+    {
+     "name": "cards",
+     "parent": "wake",
+     "pivot": [
+      0,
+      0,
+      0
+     ],
+     "cubes": [
+      {
+       "origin": [
+        -11,
+        0.2,
+        0
+       ],
+       "size": [
+        22,
+        30,
+        0
+       ],
+       "uv": {
+        "north": {
+         "uv": [
+          0,
+          0
+         ],
+         "uv_size": [
+          22,
+          30
+         ]
+        }
+       },
+       "pivot": [
+        0,
+        15.2,
+        0
+       ],
+       "rotation": [
+        0,
+        0,
+        0
+       ]
+      },
+      {
+       "origin": [
+        -13,
+        0.2,
+        0
+       ],
+       "size": [
+        26,
+        30,
+        0
+       ],
+       "uv": {
+        "north": {
+         "uv": [
+          0,
+          30
+         ],
+         "uv_size": [
+          26,
+          30
+         ]
+        }
+       },
+       "pivot": [
+        0,
+        15.2,
+        0
+       ],
+       "rotation": [
+        0,
+        -90,
+        0
+       ]
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

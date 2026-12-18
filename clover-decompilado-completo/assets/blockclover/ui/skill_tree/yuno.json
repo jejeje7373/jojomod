@@ -1,0 +1,1063 @@
+{
+  "version": 2,
+  "book": "yuno",
+  "role": "Wind mage. Specialize in Towering Tornado, Crescent Kamaitachi or Swift White Hawk for focused attacks and ally support.",
+  "branches": [
+    {
+      "id": "falcon_eye",
+      "name": "Tornado Command",
+      "origin": {
+        "name": "Towering Tornado",
+        "pages": [
+          "yuno_towering_tornado"
+        ]
+      },
+      "purpose": "Control the funnel"
+    },
+    {
+      "id": "crosswind",
+      "name": "Crescent Winds",
+      "origin": {
+        "name": "Crescent Kamaitachi",
+        "pages": [
+          "yuno_crescent_kamaitachi"
+        ]
+      },
+      "purpose": "Cut and cut again"
+    },
+    {
+      "id": "hawk_training",
+      "name": "Hunting Hawk",
+      "origin": {
+        "name": "Swift White Hawk",
+        "pages": [
+          "yuno_swift_white_hawk"
+        ]
+      },
+      "purpose": "Strike, then hunt"
+    }
+  ],
+  "nodes": [
+    {
+      "id": "needle_point",
+      "name": "Opening Gale",
+      "branch": "falcon_eye",
+      "type": "minor",
+      "level": 1,
+      "milestone": "grimoire",
+      "requires": [],
+      "pages": [
+        "yuno_towering_tornado"
+      ],
+      "exclusive": null,
+      "summary": "The first funnel damage tick on its first hostile deals +0.7 HP once per cast. Ties use the closest body to the column centre.",
+      "effects": [
+        {
+          "hook": "tornado_damage",
+          "params": {
+            "bonus_hp": 0.7
+          },
+          "rule": "The first funnel damage tick on its first hostile deals +0.7 HP once per cast. Ties use the closest body to the column centre.",
+          "paramDisplay": {
+            "bonus_hp": {
+              "label": "First hit bonus",
+              "visible": true,
+              "unit": "hp"
+            }
+          }
+        }
+      ],
+      "playerSummary": "The first enemy caught by Towering Tornado takes 0.7 more damage on the first hit.",
+      "modifies": "yuno_towering_tornado",
+      "compare": [
+        {
+          "label": "First Tornado hit",
+          "before": 6,
+          "after": 6.7,
+          "unit": "hp",
+          "better": "up"
+        }
+      ]
+    },
+    {
+      "id": "back_to_the_wind",
+      "name": "Yielding Breeze",
+      "branch": "falcon_eye",
+      "type": "minor",
+      "level": 1,
+      "milestone": "grimoire",
+      "requires": [],
+      "pages": [
+        "yuno_towering_tornado"
+      ],
+      "exclusive": null,
+      "summary": "After Tornado releases, stepping backward arms an 80 tick window. Reduce the first hostile physical hit inside it by 30%. Once per cast; interrupted casts grant nothing.",
+      "effects": [
+        {
+          "hook": "tornado_recovery",
+          "params": {
+            "window_ticks": 80,
+            "reduce_pct": 30
+          },
+          "rule": "After Tornado releases, stepping backward arms an 80 tick window. Reduce the first hostile physical hit inside it by 30%. Once per cast; interrupted casts grant nothing.",
+          "paramDisplay": {
+            "window_ticks": {
+              "label": "Window",
+              "visible": true,
+              "unit": "ticks"
+            },
+            "reduce_pct": {
+              "label": "Damage reduced",
+              "visible": true,
+              "unit": "pct"
+            }
+          }
+        }
+      ],
+      "playerSummary": "Step back after releasing Towering Tornado to take 30% less damage from the next physical hit within 4 seconds.",
+      "modifies": "yuno_towering_tornado",
+      "compare": [
+        {
+          "label": "Next hit taken",
+          "before": 100,
+          "after": 70,
+          "unit": "pct",
+          "better": "down"
+        }
+      ]
+    },
+    {
+      "id": "lingering_gale",
+      "name": "Lingering Gale",
+      "branch": "falcon_eye",
+      "type": "minor",
+      "level": 2,
+      "milestone": "grimoire",
+      "requires": [
+        "needle_point"
+      ],
+      "pages": [
+        "yuno_towering_tornado"
+      ],
+      "exclusive": null,
+      "summary": "The erupted funnel stands 20 ticks longer (life 44 to 64). Each foe keeps the 11 tick pulse gap and can take at most one pulse (6 HP) more than without this talent. The ground footprint stays shown for the full life.",
+      "effects": [
+        {
+          "hook": "tornado_duration",
+          "params": {
+            "extra_ticks": 20,
+            "extra_pulses_per_foe": 1
+          },
+          "rule": "The erupted funnel stands 20 ticks longer (life 44 to 64). Each foe keeps the 11 tick pulse gap and can take at most one pulse (6 HP) more than without this talent. The ground footprint stays shown for the full life.",
+          "paramDisplay": {
+            "extra_ticks": {
+              "label": "Extra funnel time",
+              "visible": true,
+              "unit": "ticks"
+            },
+            "extra_pulses_per_foe": {
+              "label": "Extra pulses per foe",
+              "visible": true,
+              "unit": "count"
+            }
+          }
+        }
+      ],
+      "playerSummary": "Towering Tornado lasts 1 second longer and can hit each enemy 1 more time.",
+      "modifies": "yuno_towering_tornado",
+      "compare": [
+        {
+          "label": "Tornado duration",
+          "before": 2.2,
+          "after": 3.2,
+          "unit": "s",
+          "better": "up"
+        }
+      ]
+    },
+    {
+      "id": "tailwind_step",
+      "name": "Crosswind Step",
+      "branch": "falcon_eye",
+      "type": "minor",
+      "level": 2,
+      "milestone": "grimoire",
+      "requires": [],
+      "pages": [
+        "yuno_towering_tornado"
+      ],
+      "exclusive": null,
+      "summary": "For 30 ticks after release, walking sideways gains 40% ground speed. Does not affect sprint, jump, cast locks or fall.",
+      "effects": [
+        {
+          "hook": "tornado_recovery",
+          "params": {
+            "duration_ticks": 30,
+            "speed_pct": 40
+          },
+          "rule": "For 30 ticks after release, walking sideways gains 40% ground speed. Does not affect sprint, jump, cast locks or fall.",
+          "paramDisplay": {
+            "duration_ticks": {
+              "label": "Duration",
+              "visible": true,
+              "unit": "ticks"
+            },
+            "speed_pct": {
+              "label": "Sidestep bonus",
+              "visible": true,
+              "unit": "pct"
+            }
+          }
+        }
+      ],
+      "playerSummary": "Sidestep 40% faster for 1.5 seconds after releasing Towering Tornado. This only affects walking on the ground.",
+      "modifies": "yuno_towering_tornado",
+      "compare": [
+        {
+          "label": "Sidestep speed",
+          "before": 100,
+          "after": 140,
+          "unit": "pct",
+          "better": "up"
+        }
+      ]
+    },
+    {
+      "id": "second_turn",
+      "name": "Returning Gale",
+      "branch": "falcon_eye",
+      "type": "modifier",
+      "level": 3,
+      "milestone": "grimoire",
+      "requires": [
+        "needle_point"
+      ],
+      "pages": [
+        "yuno_towering_tornado"
+      ],
+      "exclusive": null,
+      "summary": "When consecutive tornado ticks hit the same body, the 2nd tick gains 0.9 HP once per cast. No additional pulse.",
+      "effects": [
+        {
+          "hook": "tornado_damage",
+          "params": {
+            "pulse_number": 2,
+            "bonus_hp": 0.9
+          },
+          "rule": "When consecutive tornado ticks hit the same body, the 2nd tick gains 0.9 HP once per cast. No additional pulse.",
+          "paramDisplay": {
+            "pulse_number": {
+              "label": "Which hit",
+              "visible": false,
+              "unit": "count"
+            },
+            "bonus_hp": {
+              "label": "Second hit bonus",
+              "visible": true,
+              "unit": "hp"
+            }
+          }
+        }
+      ],
+      "playerSummary": "Towering Tornado deals 0.9 more damage on the second hit if it hits the same enemy twice in a row. This happens once per cast.",
+      "modifies": "yuno_towering_tornado",
+      "compare": [
+        {
+          "label": "Second Tornado hit",
+          "before": 6,
+          "after": 6.9,
+          "unit": "hp",
+          "better": "up"
+        }
+      ]
+    },
+    {
+      "id": "watch_my_back",
+      "name": "Companion Wind",
+      "branch": "falcon_eye",
+      "type": "minor",
+      "level": 3,
+      "milestone": "grimoire",
+      "requires": [
+        "tailwind_step"
+      ],
+      "pages": [
+        "yuno_towering_tornado"
+      ],
+      "exclusive": null,
+      "summary": "Allies within 4 blocks of the funnel deal 15% more damage to each foe it has caught, from the first pulse while the funnel stands, and until 20 ticks after that foe lands. Yuno's own damage is unchanged.",
+      "effects": [
+        {
+          "hook": "tornado_damage",
+          "params": {
+            "ally_radius_blocks": 4,
+            "ally_damage_pct": 15,
+            "after_land_ticks": 20
+          },
+          "rule": "Allies within 4 blocks of the funnel deal 15% more damage to each foe it has caught, from the first pulse while the funnel stands, and until 20 ticks after that foe lands. Yuno's own damage is unchanged.",
+          "paramDisplay": {
+            "ally_radius_blocks": {
+              "label": "Ally range",
+              "visible": true,
+              "unit": "blocks"
+            },
+            "ally_damage_pct": {
+              "label": "Ally damage bonus",
+              "visible": true,
+              "unit": "pct"
+            },
+            "after_land_ticks": {
+              "label": "Lasts after landing",
+              "visible": true,
+              "unit": "ticks"
+            }
+          }
+        }
+      ],
+      "playerSummary": "Allies within 4 blocks of Towering Tornado deal 15% more damage to enemies it catches. The bonus lasts until 1 second after each enemy lands.",
+      "modifies": "yuno_towering_tornado",
+      "compare": [
+        {
+          "label": "Ally damage on caught foes",
+          "before": 100,
+          "after": 115,
+          "unit": "pct",
+          "better": "up"
+        }
+      ]
+    },
+    {
+      "id": "falling_gale",
+      "name": "Falling Gale",
+      "branch": "falcon_eye",
+      "type": "notable",
+      "level": 4,
+      "milestone": "first_lesson",
+      "requires": [
+        "lingering_gale"
+      ],
+      "pages": [
+        "yuno_towering_tornado"
+      ],
+      "exclusive": null,
+      "summary": "A hostile lifted off the ground by this cast's funnel takes 2 HP when it next lands, within 60 ticks of the lift. Once per foe per cast. No effect if it never left the ground. Bosses that resist lift are skipped.",
+      "effects": [
+        {
+          "hook": "tornado_contact",
+          "params": {
+            "land_bonus_hp": 2,
+            "window_ticks": 60
+          },
+          "rule": "A hostile lifted off the ground by this cast's funnel takes 2 HP when it next lands, within 60 ticks of the lift. Once per foe per cast. No effect if it never left the ground. Bosses that resist lift are skipped.",
+          "paramDisplay": {
+            "land_bonus_hp": {
+              "label": "Landing damage",
+              "visible": true,
+              "unit": "hp"
+            },
+            "window_ticks": {
+              "label": "Window",
+              "visible": false,
+              "unit": "ticks"
+            }
+          }
+        }
+      ],
+      "playerSummary": "Enemies lifted by Towering Tornado take 2 damage if they land within 3 seconds. Each enemy takes this damage once per cast.",
+      "modifies": "yuno_towering_tornado",
+      "compare": [
+        {
+          "label": "Landing damage",
+          "before": 0,
+          "after": 2,
+          "unit": "hp",
+          "better": "up"
+        }
+      ]
+    },
+    {
+      "id": "rising_current",
+      "name": "Rising Current",
+      "branch": "falcon_eye",
+      "type": "minor",
+      "level": 4,
+      "milestone": "first_lesson",
+      "requires": [],
+      "pages": [
+        "yuno_towering_tornado"
+      ],
+      "exclusive": null,
+      "summary": "The funnel erupts on tick 20 instead of 24 and the plant ends with it. The ground tell still starts on tick 9 and shows the true eruption time (11 ticks of warning).",
+      "effects": [
+        {
+          "hook": "tornado_commit",
+          "params": {
+            "eruption_ticks_earlier": 4
+          },
+          "rule": "The funnel erupts on tick 20 instead of 24 and the plant ends with it. The ground tell still starts on tick 9 and shows the true eruption time (11 ticks of warning).",
+          "paramDisplay": {
+            "eruption_ticks_earlier": {
+              "label": "Erupts sooner by",
+              "visible": true,
+              "unit": "ticks"
+            }
+          }
+        }
+      ],
+      "playerSummary": "Towering Tornado erupts 0.2 seconds sooner. You can move as soon as it erupts.",
+      "modifies": "yuno_towering_tornado",
+      "compare": [
+        {
+          "label": "Time until Tornado erupts",
+          "before": 24,
+          "after": 20,
+          "unit": "ticks",
+          "better": "down"
+        }
+      ]
+    },
+    {
+      "id": "follow_the_draft",
+      "name": "Updraft Crescent",
+      "branch": "crosswind",
+      "type": "modifier",
+      "level": 5,
+      "milestone": "oath",
+      "requires": [],
+      "pages": [
+        "yuno_towering_tornado",
+        "yuno_crescent_kamaitachi"
+      ],
+      "exclusive": null,
+      "summary": "The first Crescent packet to hit an enemy Yuno damaged with Tornado in the previous 120 ticks deals +0.75 HP. Once per volley.",
+      "effects": [
+        {
+          "hook": "crescent_damage",
+          "params": {
+            "window_ticks": 120,
+            "bonus_hp": 0.75
+          },
+          "rule": "The first Crescent packet to hit an enemy Yuno damaged with Tornado in the previous 120 ticks deals +0.75 HP. Once per volley.",
+          "paramDisplay": {
+            "window_ticks": {
+              "label": "Time to follow up",
+              "visible": true,
+              "unit": "ticks"
+            },
+            "bonus_hp": {
+              "label": "First crescent bonus",
+              "visible": true,
+              "unit": "hp"
+            }
+          }
+        }
+      ],
+      "playerSummary": "Crescent Kamaitachi deals 0.75 more damage on its first hit against an enemy your Tornado hit in the last 6 seconds. Once per cast.",
+      "modifies": "yuno_crescent_kamaitachi",
+      "compare": [
+        {
+          "label": "First crescent hit",
+          "before": 4,
+          "after": 4.75,
+          "unit": "hp",
+          "better": "up"
+        }
+      ]
+    },
+    {
+      "id": "sweeping_sleeves",
+      "name": "Gliding Blades",
+      "branch": "crosswind",
+      "type": "modifier",
+      "level": 5,
+      "milestone": "oath",
+      "requires": [],
+      "pages": [
+        "yuno_crescent_kamaitachi"
+      ],
+      "exclusive": null,
+      "summary": "During Crescent's strafe window, walk at full walking speed instead of 50%. Sprint and jump still wait for the final launch.",
+      "effects": [
+        {
+          "hook": "crescent_motion",
+          "params": {
+            "walk_pct": 100
+          },
+          "rule": "During Crescent's strafe window, walk at full walking speed instead of 50%. Sprint and jump still wait for the final launch.",
+          "paramDisplay": {
+            "walk_pct": {
+              "label": "Walk speed while casting",
+              "visible": true,
+              "unit": "pct"
+            }
+          }
+        }
+      ],
+      "playerSummary": "Sidestep at 100% of normal walking speed while casting Crescent Kamaitachi, up from 50%.",
+      "modifies": "yuno_crescent_kamaitachi",
+      "compare": [
+        {
+          "label": "Walk speed while casting",
+          "before": 50,
+          "after": 100,
+          "unit": "pct",
+          "better": "up"
+        }
+      ]
+    },
+    {
+      "id": "honing_wind",
+      "name": "Honing Wind",
+      "branch": "crosswind",
+      "type": "minor",
+      "level": 6,
+      "milestone": "oath",
+      "requires": [],
+      "pages": [
+        "yuno_crescent_kamaitachi"
+      ],
+      "exclusive": null,
+      "summary": "Within one cast, each crescent packet that already hit a foe adds 0.5 HP to every later packet that hits that foe, up to +1.5. Each packet counts once per foe.",
+      "effects": [
+        {
+          "hook": "crescent_damage",
+          "params": {
+            "bonus_per_hit_hp": 0.5,
+            "max_bonus_hp": 1.5
+          },
+          "rule": "Within one cast, each crescent packet that already hit a foe adds 0.5 HP to every later packet that hits that foe, up to +1.5. Each packet counts once per foe.",
+          "paramDisplay": {
+            "bonus_per_hit_hp": {
+              "label": "Bonus per earlier hit",
+              "visible": true,
+              "unit": "hp"
+            },
+            "max_bonus_hp": {
+              "label": "Most bonus",
+              "visible": true,
+              "unit": "hp"
+            }
+          }
+        }
+      ],
+      "playerSummary": "Each crescent adds 0.5 damage to later crescents that hit the same enemy, up to 1.5 extra damage per hit. This resets with each cast.",
+      "modifies": "yuno_crescent_kamaitachi",
+      "compare": [
+        {
+          "label": "Crossed blades after both hits",
+          "before": 7,
+          "after": 8.5,
+          "unit": "hp",
+          "better": "up"
+        }
+      ]
+    },
+    {
+      "id": "returning_crescent",
+      "name": "Returning Crescent",
+      "branch": "crosswind",
+      "type": "notable",
+      "level": 6,
+      "milestone": "oath",
+      "requires": [],
+      "pages": [
+        "yuno_crescent_kamaitachi"
+      ],
+      "exclusive": null,
+      "summary": "10 ticks after the crossed pair launches, a second crossed pair follows the same line, length and width for 3 HP, no stun and no push. It shows its own ground line to targets and onlookers, filling to its hit, never to Yuno. Once per cast. It counts as a packet for Honing Wind and Crescent Convergence, not for Updraft Crescent.",
+      "effects": [
+        {
+          "hook": "crescent_launch",
+          "params": {
+            "delay_ticks": 10,
+            "damage_hp": 3
+          },
+          "rule": "10 ticks after the crossed pair launches, a second crossed pair follows the same line, length and width for 3 HP, no stun and no push. It shows its own ground line to targets and onlookers, filling to its hit, never to Yuno. Once per cast. It counts as a packet for Honing Wind and Crescent Convergence, not for Updraft Crescent.",
+          "paramDisplay": {
+            "delay_ticks": {
+              "label": "Returns after",
+              "visible": true,
+              "unit": "ticks"
+            },
+            "damage_hp": {
+              "label": "Return cut",
+              "visible": true,
+              "unit": "hp"
+            }
+          }
+        }
+      ],
+      "playerSummary": "The crossed crescents strike again along the same path after 0.5 seconds for 3 damage. The second strike cannot stun or push enemies.",
+      "modifies": "yuno_crescent_kamaitachi",
+      "compare": [
+        {
+          "label": "Hits from crossed blades",
+          "before": 1,
+          "after": 2,
+          "unit": "count",
+          "better": "up"
+        }
+      ]
+    },
+    {
+      "id": "clip_the_grass",
+      "name": "Cut the Horizon",
+      "branch": "crosswind",
+      "type": "modifier",
+      "level": 7,
+      "milestone": "oath",
+      "requires": [],
+      "pages": [
+        "yuno_crescent_kamaitachi"
+      ],
+      "exclusive": null,
+      "summary": "Allow the final crossed pair 2.5 extra blocks of line length. Width, blocking, cast aim and hit tick stay the same; show the full line to targets.",
+      "effects": [
+        {
+          "hook": "crescent_launch",
+          "params": {
+            "reach_blocks": 2.5
+          },
+          "rule": "Allow the final crossed pair 2.5 extra blocks of line length. Width, blocking, cast aim and hit tick stay the same; show the full line to targets.",
+          "paramDisplay": {
+            "reach_blocks": {
+              "label": "Extra reach",
+              "visible": true,
+              "unit": "blocks"
+            }
+          }
+        }
+      ],
+      "playerSummary": "Crescent Kamaitachi's final crossed blades travel 2.5 blocks farther, reaching 16.5 blocks.",
+      "modifies": "yuno_crescent_kamaitachi",
+      "compare": [
+        {
+          "label": "Crossed blade range",
+          "before": 14,
+          "after": 16.5,
+          "unit": "blocks",
+          "better": "up"
+        }
+      ]
+    },
+    {
+      "id": "broad_crescent",
+      "name": "Broad Crescent",
+      "branch": "crosswind",
+      "type": "minor",
+      "level": 7,
+      "milestone": "oath",
+      "requires": [
+        "sweeping_sleeves"
+      ],
+      "pages": [
+        "yuno_crescent_kamaitachi"
+      ],
+      "exclusive": null,
+      "summary": "The crossed pair hits foes up to 1.4 blocks either side of its line instead of 0.9. Solo crescents are unchanged. Its ground line shows the true width to targets and onlookers.",
+      "effects": [
+        {
+          "hook": "crescent_launch",
+          "params": {
+            "pair_width_blocks": 1.4
+          },
+          "rule": "The crossed pair hits foes up to 1.4 blocks either side of its line instead of 0.9. Solo crescents are unchanged. Its ground line shows the true width to targets and onlookers.",
+          "paramDisplay": {
+            "pair_width_blocks": {
+              "label": "Reach on each side",
+              "visible": true,
+              "unit": "blocks"
+            }
+          }
+        }
+      ],
+      "playerSummary": "Crescent Kamaitachi's crossed blades hit enemies up to 1.4 blocks on either side of your aim, up from 0.9 blocks.",
+      "modifies": "yuno_crescent_kamaitachi",
+      "compare": [
+        {
+          "label": "Reach on each side",
+          "before": 0.9,
+          "after": 1.4,
+          "unit": "blocks",
+          "better": "up"
+        }
+      ]
+    },
+    {
+      "id": "hawk_alone",
+      "name": "Lone Prey",
+      "branch": "hawk_training",
+      "type": "modifier",
+      "level": 8,
+      "milestone": "july",
+      "requires": [],
+      "pages": [
+        "yuno_swift_white_hawk"
+      ],
+      "exclusive": null,
+      "summary": "Hawk gains +2.75 HP on its one shared hit when no other hostile is within 3 blocks of the struck body.",
+      "effects": [
+        {
+          "hook": "hawk_impact",
+          "params": {
+            "bonus_hp": 2.75,
+            "radius_blocks": 3
+          },
+          "rule": "Hawk gains +2.75 HP on its one shared hit when no other hostile is within 3 blocks of the struck body.",
+          "paramDisplay": {
+            "bonus_hp": {
+              "label": "Extra damage",
+              "visible": true,
+              "unit": "hp"
+            },
+            "radius_blocks": {
+              "label": "Isolation distance",
+              "visible": true,
+              "unit": "blocks"
+            }
+          }
+        }
+      ],
+      "playerSummary": "Swift White Hawk deals 2.75 more damage if no other enemy is within 3 blocks of the target.",
+      "modifies": "yuno_swift_white_hawk",
+      "compare": [
+        {
+          "label": "Hawk against a lone enemy",
+          "before": 13,
+          "after": 15.75,
+          "unit": "hp",
+          "better": "up"
+        }
+      ]
+    },
+    {
+      "id": "swift_descent",
+      "name": "Swift Descent",
+      "branch": "hawk_training",
+      "type": "modifier",
+      "level": 8,
+      "milestone": "july",
+      "requires": [],
+      "pages": [
+        "yuno_swift_white_hawk"
+      ],
+      "exclusive": null,
+      "summary": "Walk and sprint return on tick 46 instead of 56, 10 ticks sooner, while Yuno still descends; jump returns on landing (tick 56). The take plays whole at its authored rate and the legs keep the authored landing; throw, dive and impact timing are unchanged.",
+      "effects": [
+        {
+          "hook": "hawk_recovery",
+          "params": {
+            "free_ticks_earlier": 10
+          },
+          "rule": "Walk and sprint return on tick 46 instead of 56, 10 ticks sooner, while Yuno still descends; jump returns on landing (tick 56). The take plays whole at its authored rate and the legs keep the authored landing; throw, dive and impact timing are unchanged.",
+          "paramDisplay": {
+            "free_ticks_earlier": {
+              "label": "Free sooner by",
+              "visible": true,
+              "unit": "ticks"
+            }
+          }
+        }
+      ],
+      "playerSummary": "You can walk and sprint 0.5 seconds sooner as Swift White Hawk descends. You can jump once you land.",
+      "modifies": "yuno_swift_white_hawk",
+      "compare": [
+        {
+          "label": "Time until you can move",
+          "before": 2.8,
+          "after": 2.3,
+          "unit": "s",
+          "better": "down"
+        }
+      ]
+    },
+    {
+      "id": "hunted_prey",
+      "name": "Hunted Prey",
+      "branch": "hawk_training",
+      "type": "notable",
+      "level": 9,
+      "milestone": "july",
+      "requires": [],
+      "pages": [
+        "yuno_swift_white_hawk",
+        "yuno_crescent_kamaitachi",
+        "yuno_towering_tornado"
+      ],
+      "exclusive": null,
+      "summary": "A confirmed Hawk impact marks the struck hostile with a pale feather that everyone can see, until 60 ticks after Yuno lands from the Hawk (tick 56). Each of Yuno's Crescent packets and funnel pulses that hits the marked foe deals 1 extra HP.",
+      "effects": [
+        {
+          "hook": "hawk_impact",
+          "params": {
+            "window_ticks": 60,
+            "bonus_hp": 1
+          },
+          "rule": "A confirmed Hawk impact marks the struck hostile with a pale feather that everyone can see, until 60 ticks after Yuno lands from the Hawk (tick 56). Each of Yuno's Crescent packets and funnel pulses that hits the marked foe deals 1 extra HP.",
+          "paramDisplay": {
+            "window_ticks": {
+              "label": "Mark time after landing",
+              "visible": true,
+              "unit": "ticks"
+            },
+            "bonus_hp": {
+              "label": "Bonus per hit",
+              "visible": true,
+              "unit": "hp"
+            }
+          }
+        }
+      ],
+      "playerSummary": "Each crescent and Tornado hit deals 1 more damage to the enemy hit by Swift White Hawk. The bonus lasts until 3 seconds after you land.",
+      "modifies": "yuno_swift_white_hawk",
+      "compare": [
+        {
+          "label": "Crescent volley on a marked foe",
+          "before": 19,
+          "after": 23,
+          "unit": "hp",
+          "better": "up"
+        }
+      ]
+    },
+    {
+      "id": "windward_friend",
+      "name": "Shared Tailwind",
+      "branch": "falcon_eye",
+      "type": "notable",
+      "level": 9,
+      "milestone": "july",
+      "requires": [
+        "watch_my_back"
+      ],
+      "pages": [
+        "yuno_towering_tornado"
+      ],
+      "exclusive": null,
+      "summary": "On a Tornado hit, the closest ally within 3 blocks of the hostile gets 40 ticks of 40% sideways walk speed. One ally per cast, strongest copy only.",
+      "effects": [
+        {
+          "hook": "tornado_recovery",
+          "params": {
+            "radius_blocks": 3,
+            "duration_ticks": 40,
+            "speed_pct": 40
+          },
+          "rule": "On a Tornado hit, the closest ally within 3 blocks of the hostile gets 40 ticks of 40% sideways walk speed. One ally per cast, strongest copy only.",
+          "paramDisplay": {
+            "radius_blocks": {
+              "label": "Ally range",
+              "visible": true,
+              "unit": "blocks"
+            },
+            "duration_ticks": {
+              "label": "Duration",
+              "visible": true,
+              "unit": "ticks"
+            },
+            "speed_pct": {
+              "label": "Ally sidestep bonus",
+              "visible": true,
+              "unit": "pct"
+            }
+          }
+        }
+      ],
+      "playerSummary": "When Towering Tornado hits, the closest ally within 3 blocks of the enemy can sidestep 40% faster for 2 seconds. Only 1 ally benefits per cast.",
+      "modifies": "yuno_towering_tornado",
+      "compare": [
+        {
+          "label": "Ally sidestep",
+          "before": 100,
+          "after": 140,
+          "unit": "pct",
+          "better": "up"
+        }
+      ]
+    },
+    {
+      "id": "a_single_feather",
+      "name": "Crescent Convergence",
+      "branch": "crosswind",
+      "type": "keystone",
+      "level": 10,
+      "milestone": "july",
+      "requires": [
+        "honing_wind"
+      ],
+      "pages": [
+        "yuno_crescent_kamaitachi"
+      ],
+      "exclusive": "final_leaf",
+      "summary": "The crossed pair adds 2.25 HP against a victim hit by both prior solo packets; it loses 2 HP against any other target. Each existing packet is counted once.",
+      "effects": [
+        {
+          "hook": "crescent_damage",
+          "params": {
+            "bonus_hp": 2.25,
+            "split_loss_hp": 2
+          },
+          "rule": "The crossed pair adds 2.25 HP against a victim hit by both prior solo packets; it loses 2 HP against any other target. Each existing packet is counted once.",
+          "paramDisplay": {
+            "bonus_hp": {
+              "label": "Focused hit gain",
+              "visible": true,
+              "unit": "hp"
+            },
+            "split_loss_hp": {
+              "label": "Split damage lost",
+              "visible": true,
+              "unit": "hp"
+            }
+          }
+        }
+      ],
+      "playerSummary": "Crossed crescents deal 2.25 more damage to enemies hit by both earlier slashes but 2 less damage to all other enemies.",
+      "modifies": "yuno_crescent_kamaitachi",
+      "compare": [
+        {
+          "label": "Damage after both slashes",
+          "before": 7,
+          "after": 9.25,
+          "unit": "hp",
+          "better": "up"
+        },
+        {
+          "label": "Damage to other enemies",
+          "before": 7,
+          "after": 5,
+          "unit": "hp",
+          "better": "up"
+        }
+      ]
+    },
+    {
+      "id": "shepherds_wind",
+      "name": "Sweeping Whirlwind",
+      "branch": "falcon_eye",
+      "type": "keystone",
+      "level": 10,
+      "milestone": "july",
+      "requires": [],
+      "pages": [
+        "yuno_towering_tornado"
+      ],
+      "exclusive": "final_leaf",
+      "summary": "Scale the funnel collision and drawn horizontal radii to 140% of base, and vertical lift to 70% for every tick. Preserve damage, duration, tick limit and the announced footprint.",
+      "effects": [
+        {
+          "hook": "tornado_geometry",
+          "params": {
+            "radius_pct": 140,
+            "lift_pct": 70
+          },
+          "rule": "Scale the funnel collision and drawn horizontal radii to 140% of base, and vertical lift to 70% for every tick. Preserve damage, duration, tick limit and the announced footprint.",
+          "paramDisplay": {
+            "radius_pct": {
+              "label": "Tornado width",
+              "visible": true,
+              "unit": "pct"
+            },
+            "lift_pct": {
+              "label": "Lift strength",
+              "visible": true,
+              "unit": "pct"
+            }
+          }
+        }
+      ],
+      "playerSummary": "Towering Tornado's radius grows by 40%, but enemies rise 30% less.",
+      "modifies": "yuno_towering_tornado",
+      "compare": [
+        {
+          "label": "Tornado width",
+          "before": 100,
+          "after": 140,
+          "unit": "pct",
+          "better": "up"
+        },
+        {
+          "label": "Height enemies rise",
+          "before": 100,
+          "after": 70,
+          "unit": "pct",
+          "better": "up"
+        }
+      ]
+    }
+  ],
+  "builds": [
+    {
+      "name": "Precise Winds",
+      "order": [
+        "needle_point",
+        "lingering_gale",
+        "second_turn",
+        "falling_gale",
+        "follow_the_draft",
+        "honing_wind",
+        "clip_the_grass",
+        "hawk_alone",
+        "hunted_prey",
+        "a_single_feather"
+      ]
+    },
+    {
+      "name": "Guardian Winds",
+      "order": [
+        "back_to_the_wind",
+        "tailwind_step",
+        "watch_my_back",
+        "rising_current",
+        "sweeping_sleeves",
+        "returning_crescent",
+        "broad_crescent",
+        "swift_descent",
+        "windward_friend",
+        "shepherds_wind"
+      ]
+    }
+  ],
+  "retired": [
+    {
+      "id": "feather_sight",
+      "name": "Marked by Wind",
+      "replacedBy": "lingering_gale"
+    },
+    {
+      "id": "clear_line",
+      "name": "Unbroken Gaze",
+      "replacedBy": "falling_gale"
+    },
+    {
+      "id": "funnel_footing",
+      "name": "Unshaken Calm",
+      "replacedBy": "rising_current"
+    },
+    {
+      "id": "low_flight",
+      "name": "Twin Wind Scars",
+      "replacedBy": "honing_wind"
+    },
+    {
+      "id": "interposing_breeze",
+      "name": "Protective Gust",
+      "replacedBy": "returning_crescent"
+    },
+    {
+      "id": "turning_leaf",
+      "name": "Unspent Breeze",
+      "replacedBy": "broad_crescent"
+    },
+    {
+      "id": "light_landing",
+      "name": "Grounded Talons",
+      "replacedBy": "swift_descent"
+    },
+    {
+      "id": "steady_plumage",
+      "name": "Swift Withdrawal",
+      "replacedBy": "hunted_prey"
+    }
+  ]
+}

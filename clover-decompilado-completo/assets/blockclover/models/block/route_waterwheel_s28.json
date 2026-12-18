@@ -1,0 +1,91 @@
+{
+  "parent": "minecraft:block/block",
+  "textures": {
+    "bronze": "blockclover:block/route_copper_bronze",
+    "iron": "blockclover:block/hage_iron",
+    "particle": "blockclover:block/route_mine_timber",
+    "plank": "blockclover:block/route_aged_planks",
+    "wood": "blockclover:block/route_mine_timber"
+  },
+  "elements": [
+    {
+      "from": [
+        -1.92,
+        6.72,
+        5.856
+      ],
+      "to": [
+        17.92,
+        10.88,
+        10.144
+      ],
+      "faces": {
+        "north": {
+          "texture": "#wood",
+          "uv": [
+            0,
+            0,
+            16,
+            4.16
+          ]
+        },
+        "south": {
+          "texture": "#wood",
+          "uv": [
+            0,
+            0,
+            16,
+            4.16
+          ]
+        },
+        "east": {
+          "texture": "#wood",
+          "uv": [
+            0,
+            0,
+            4.288,
+            4.16
+          ]
+        },
+        "west": {
+          "texture": "#wood",
+          "uv": [
+            0,
+            0,
+            4.288,
+            4.16
+          ]
+        },
+        "up": {
+          "texture": "#wood",
+          "uv": [
+            0,
+            0,
+            16,
+            4.288
+          ]
+        },
+        "down": {
+          "texture": "#wood",
+          "uv": [
+            0,
+            0,
+            16,
+            4.288
+          ]
+        }
+      },
+      "rotation": {
+        "origin": [
+          8,
+          8.8,
+          8
+        ],
+        "x": 0,
+        "y": 0,
+        "z": 90
+      }
+    }
+  ],
+  "ambientocclusion": false
+}

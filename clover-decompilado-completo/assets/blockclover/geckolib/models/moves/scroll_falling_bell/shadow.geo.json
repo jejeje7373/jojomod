@@ -1,0 +1,114 @@
+{
+ "format_version": "1.12.0",
+ "minecraft:geometry": [
+  {
+   "description": {
+    "identifier": "geometry.blockclover.scroll_falling_bell.shadow",
+    "texture_width": 120,
+    "texture_height": 156,
+    "visible_bounds_width": 2,
+    "visible_bounds_height": 2,
+    "visible_bounds_offset": [
+     0,
+     0.5,
+     0
+    ]
+   },
+   "bones": [
+    {
+     "name": "shadow",
+     "pivot": [
+      0,
+      0,
+      0
+     ]
+    },
+    {
+     "name": "p0",
+     "parent": "shadow",
+     "pivot": [
+      0,
+      0,
+      0
+     ],
+     "cubes": [
+      {
+       "origin": [
+        -38,
+        -0.5,
+        -38
+       ],
+       "size": [
+        76,
+        1,
+        76
+       ],
+       "uv": {
+        "up": {
+         "uv": [
+          0,
+          0
+         ],
+         "uv_size": [
+          76,
+          76
+         ]
+        },
+        "down": {
+         "uv": [
+          0,
+          76
+         ],
+         "uv_size": [
+          76,
+          76
+         ]
+        },
+        "west": {
+         "uv": [
+          0,
+          152
+         ],
+         "uv_size": [
+          76,
+          1
+         ]
+        },
+        "east": {
+         "uv": [
+          0,
+          153
+         ],
+         "uv_size": [
+          76,
+          1
+         ]
+        },
+        "north": {
+         "uv": [
+          0,
+          154
+         ],
+         "uv_size": [
+          76,
+          1
+         ]
+        },
+        "south": {
+         "uv": [
+          0,
+          155
+         ],
+         "uv_size": [
+          76,
+          1
+         ]
+        }
+       }
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

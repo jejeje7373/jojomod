@@ -1,0 +1,160 @@
+{
+  "parent": "minecraft:block/block",
+  "textures": {
+    "cap": "blockclover:block/saussy_russet_tile_scap",
+    "copper": "blockclover:block/saussy_copper_patina",
+    "fascia": "blockclover:block/saussy_quoin_stone",
+    "lime": "blockclover:block/saussy_limewash",
+    "particle": "blockclover:block/saussy_russet_tile",
+    "stone": "blockclover:block/saussy_fieldstone",
+    "tile": "blockclover:block/saussy_russet_tile",
+    "timber": "blockclover:block/saussy_dark_timber"
+  },
+  "elements": [
+    {
+      "from": [
+        0,
+        0,
+        8
+      ],
+      "to": [
+        16,
+        8,
+        16
+      ],
+      "faces": {
+        "north": {
+          "texture": "#timber",
+          "uv": [
+            0,
+            8,
+            16,
+            16
+          ]
+        },
+        "south": {
+          "texture": "#timber",
+          "uv": [
+            0,
+            8,
+            16,
+            16
+          ]
+        },
+        "east": {
+          "texture": "#timber",
+          "uv": [
+            0,
+            8,
+            8,
+            16
+          ]
+        },
+        "west": {
+          "texture": "#timber",
+          "uv": [
+            8,
+            8,
+            16,
+            16
+          ]
+        },
+        "up": {
+          "texture": "#timber",
+          "uv": [
+            0,
+            8,
+            16,
+            16
+          ]
+        },
+        "down": {
+          "texture": "#timber",
+          "uv": [
+            0,
+            0,
+            16,
+            8
+          ]
+        }
+      }
+    },
+    {
+      "from": [
+        0,
+        7.6,
+        -3.31
+      ],
+      "to": [
+        16,
+        9.4,
+        19.31
+      ],
+      "faces": {
+        "north": {
+          "texture": "#tile",
+          "uv": [
+            0,
+            6.6,
+            16,
+            8.4
+          ]
+        },
+        "south": {
+          "texture": "#tile",
+          "uv": [
+            0,
+            6.6,
+            16,
+            8.4
+          ]
+        },
+        "east": {
+          "texture": "#tile",
+          "uv": [
+            0,
+            6.6,
+            16,
+            8.4
+          ]
+        },
+        "west": {
+          "texture": "#tile",
+          "uv": [
+            0,
+            6.6,
+            16,
+            8.4
+          ]
+        },
+        "up": {
+          "texture": "#cap",
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ]
+        },
+        "down": {
+          "texture": "#timber",
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ]
+        }
+      },
+      "rotation": {
+        "origin": [
+          8,
+          8.5,
+          8
+        ],
+        "axis": "x",
+        "angle": -45
+      }
+    }
+  ]
+}

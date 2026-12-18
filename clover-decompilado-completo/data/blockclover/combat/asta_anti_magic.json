@@ -1,0 +1,84 @@
+{
+  "tickRate": 20,
+  "meter": {
+    "capacity": 100,
+    "warnAt": 75,
+    "cut": 20,
+    "heavyCut": 35,
+    "extraPiece": 5,
+    "deflect": 35,
+    "heavyDeflect": 50,
+    "quietTicks": 40,
+    "coolPerSecond": 15,
+    "burnoutTicks": 120,
+    "recoveredHeat": 40
+  },
+  "guard": {
+    "inputHoldTicks": 0,
+    "braceFrame": 15,
+    "windowTicks": 4,
+    "raiseFrames": 35,
+    "hitFrames": 50,
+    "endFrames": 55,
+    "frontDegrees": 75,
+    "damageFraction": 0.25,
+    "returnFraction": 0.5,
+    "returnDamageCap": 15
+  },
+  "cut": {
+    "plantFrame": 18,
+    "beforeTicks": 3,
+    "afterTicks": 2,
+    "durationFrames": 130,
+    "reach": 2.5,
+    "angle": 50,
+    "bottom": -0.5,
+    "top": 3.2
+  },
+  "ward": {
+    "reach": 3.6, "angle": 150, "bottom": -0.5, "top": 3.4, "shell": 1.1, "shellAngle": 180,
+    "beforeTicks": 4, "afterTicks": 6
+  },
+  "sounds": { "wardCut": "sfx/asta_ward_cut.ogg", "wardCutHeavy": "sfx/asta_ward_cut_heavy.ogg" },
+  "coverage": {
+    "scenarios": ["bolt", "beam", "crescent", "chains", "smoke"],
+    "angles": [0, 45, -45, 75, -75, 90, 135],
+    "pressOffsets": [-6, -5, -4, -3, -2, -1, 0, 1, 2, 3, 4, 5, 6]
+  },
+  "arena": {
+    "caster": [0, 0, -6],
+    "boltHeight": 1.10,
+    "guardZ": -0.85,
+    "bodyZ": -0.30,
+    "targetRadius": 0.45,
+    "returnRange": 9
+  },
+  "spells": {
+    "bolt":    { "move": "hage_three_leaf_mana_bolt", "damage": 8, "radius": 0.33, "flightTicks": 27,
+                 "pieces": [{"arc":[0.13,0,0],"delay":0}] },
+    "fireball":{ "move": "magna_exploding_fireball", "damage": 12, "radius": 0.38, "flightTicks": 28 },
+    "volley":  { "move": "magna_exploding_buckshot", "damage": 2, "radius": 0.22, "flightTicks": 27,
+                 "pieces": [{"arc":[0.135,-0.135,0.022],"delay":0}, {"arc":[0.427,0.034,-0.023],"delay":0},
+                            {"arc":[0.743,0.191,-0.040],"delay":0}] },
+    "heavy":   { "move": "magna_grand_slam", "damage": 14, "radius": 0.50, "flightTicks": 26, "heavy": true },
+    "beam":    { "move": "drill_beam", "art": "knight_piercing_ray", "damage": 1, "radius": 0.25, "flightTicks": 4,
+                 "beamTicks": 14, "heavy": true },
+    "crescent":{ "move": "drill_crescent", "art": "yuno_crescent_kamaitachi", "damage": 10, "radius": 0.3, "halfWidth": 1.1,
+                 "flightTicks": 22 },
+    "chains":  { "move": "drill_chains", "art": "revchi_iron_chain_binding", "damage": 3, "radius": 0.2, "flightTicks": 12,
+                 "pieces": [{"delay":0}, {"delay":2}, {"delay":4}, {"delay":6}, {"delay":8}] },
+    "smoke":   { "move": "drill_smoke", "art": "lotus_smoke_garden", "damage": 6, "radius": 1.0, "flightTicks": 44, "heavy": true }
+  },
+  "scenarios": {
+    "bolt":    { "durationTicks":110, "casts": [{"kind":"bolt", "windup":0, "launch":18, "action":"cut"}] },
+    "fireball":{ "durationTicks":144, "casts": [{"kind":"fireball", "windup":0, "launch":20, "action":"guard"}] },
+    "volley":  { "durationTicks":128, "casts": [{"kind":"volley", "windup":0, "launch":19, "action":"cut"}] },
+    "heavy":   { "durationTicks":160, "initialHeat":85, "casts":[{"kind":"heavy", "windup":0, "launch":12, "action":"cut"},
+                                             {"kind":"bolt", "windup":57, "launch":75, "action":"cut"}] },
+    "side_bolt":{ "durationTicks":110, "aim":45, "casts": [{"kind":"bolt", "windup":0, "launch":18, "action":"cut"}] },
+    "beam":    { "durationTicks":96, "aim":-45, "casts": [{"kind":"beam", "windup":0, "launch":20, "action":"cut"}] },
+    "crescent":{ "durationTicks":104, "aim":60, "casts": [{"kind":"crescent", "windup":0, "launch":18, "action":"cut"}] },
+    "chains":  { "durationTicks":100, "casts": [{"kind":"chains", "windup":0, "launch":18, "action":"cut"}] },
+    "smoke":   { "durationTicks":130, "aim":-60, "casts": [{"kind":"smoke", "windup":0, "launch":18, "action":"cut"}] }
+  }
+}

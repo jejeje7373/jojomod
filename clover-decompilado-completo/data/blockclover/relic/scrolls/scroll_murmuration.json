@@ -1,0 +1,33 @@
+{
+  "id": "scroll_murmuration",
+  "name": "relic.blockclover.scroll_murmuration",
+  "element": "dark",
+  "tier": 1,
+  "move": "scroll_murmuration",
+  "take": "mv_scroll_murmuration",
+  "cast": { "commit": 12, "release": 12, "end": 146 },
+  "art": { "item": "blockclover:scroll_murmuration" },
+  "sound": "scroll/murmuration",
+  "source": ["hideout:hideout_hollow_belfry"],
+  "npc": true,
+  "spell": {
+    "windupTicks": 12,
+    "batCount": 12,
+    "orbitTicks": 40,
+    "orbitRadius": 2.6,
+    "orbitHeightMin": 0.4,
+    "orbitHeightMax": 2.8,
+    "maxCatches": 3,
+    "batsPerCatch": 2,
+    "maxRange": 18,
+    "flightSpeed": 1.25,
+    "passes": 3,
+    "passDamage": 4,
+    "gatherTicks": 6,
+    "swoopTicks": 6,
+    "pullupTicks": 6,
+    "swoopRadius": 1.25,
+    "swoopReachY": 2.2,
+    "scatterTicks": 18
+  }
+}

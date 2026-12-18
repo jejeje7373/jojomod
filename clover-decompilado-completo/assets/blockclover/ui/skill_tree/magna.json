@@ -1,0 +1,1157 @@
+{
+  "version": 2,
+  "book": "magna",
+  "role": "Control an area with Fireball, land repeated hits with Buckshot, or use Flame Dash to escape.",
+  "branches": [
+    {
+      "id": "fireball_pitcher",
+      "name": "Explosive Fire",
+      "origin": {
+        "name": "Exploding Fireball",
+        "pages": [
+          "magna_exploding_fireball"
+        ]
+      },
+      "purpose": "Shape impact and blast"
+    },
+    {
+      "id": "cinder_runner",
+      "name": "Flame Step",
+      "origin": {
+        "name": "Fire Grimoire",
+        "pages": []
+      },
+      "purpose": "Escape with fire magic"
+    },
+    {
+      "id": "close_quarters",
+      "name": "Scattered Fire",
+      "origin": {
+        "name": "Exploding Buckshot",
+        "pages": [
+          "magna_exploding_buckshot"
+        ]
+      },
+      "purpose": "Spread or focus pellets"
+    }
+  ],
+  "nodes": [
+    {
+      "id": "hot_stitch",
+      "name": "Burning Impact",
+      "branch": "fireball_pitcher",
+      "type": "minor",
+      "level": 1,
+      "milestone": "grimoire",
+      "requires": [],
+      "pages": [
+        "magna_exploding_fireball"
+      ],
+      "exclusive": null,
+      "summary": "Add 1.1 direct damage to the first enemy struck by the flying Fireball. Expanding plume contacts receive ordinary damage.",
+      "effects": [
+        {
+          "hook": "magna_hot_stitch",
+          "params": {
+            "bonus_hp": 1.1
+          },
+          "rule": "Add 1.1 direct damage to the first enemy struck by the flying Fireball. Expanding plume contacts receive ordinary damage.",
+          "paramDisplay": {
+            "bonus_hp": {
+              "label": "Extra direct damage",
+              "visible": true,
+              "unit": "hp"
+            }
+          }
+        }
+      ],
+      "playerSummary": "Fireball deals 1.1 more damage to the first enemy it hits directly.",
+      "modifies": "magna_exploding_fireball",
+      "compare": [
+        {
+          "label": "First direct hit",
+          "before": 11,
+          "after": 12.1,
+          "unit": "hp",
+          "better": "up"
+        }
+      ]
+    },
+    {
+      "id": "cold_cuff",
+      "name": "Flame Tempered",
+      "branch": "cinder_runner",
+      "type": "minor",
+      "level": 1,
+      "milestone": "grimoire",
+      "requires": [],
+      "pages": [],
+      "exclusive": null,
+      "summary": "Once Magna has left lava, flame or other continuing ignition, set his remaining vanilla fire to 20 ticks, once per 200 ticks. Extinguish when the timer reaches zero. His existing custom Burn immunity still applies.",
+      "effects": [
+        {
+          "hook": "magna_cold_cuff",
+          "params": {
+            "fire_left_ticks": 20,
+            "cooldown_ticks": 200
+          },
+          "rule": "Once Magna has left lava, flame or other continuing ignition, set his remaining vanilla fire to 20 ticks, once per 200 ticks. Extinguish when the timer reaches zero. His existing custom Burn immunity still applies.",
+          "paramDisplay": {
+            "fire_left_ticks": {
+              "label": "Fire goes out after",
+              "visible": true,
+              "unit": "ticks"
+            },
+            "cooldown_ticks": {
+              "label": "Cooldown",
+              "visible": true,
+              "unit": "ticks"
+            }
+          }
+        }
+      ],
+      "playerSummary": "You burn for at most 1 more second after leaving fire or lava. Once every 10 seconds."
+    },
+    {
+      "id": "outer_seam",
+      "name": "Spreading Inferno",
+      "branch": "fireball_pitcher",
+      "type": "modifier",
+      "level": 2,
+      "milestone": "grimoire",
+      "requires": [],
+      "pages": [
+        "magna_exploding_fireball"
+      ],
+      "exclusive": null,
+      "summary": "Add 0.5 blocks to Fireball's final blast radius over the same eight ticks. Expand the painted plume and defender warning with the hit test. The hot crater keeps its original size.",
+      "effects": [
+        {
+          "hook": "magna_outer_seam",
+          "params": {
+            "radius_add_blocks": 0.5
+          },
+          "rule": "Add 0.5 blocks to Fireball's final blast radius over the same eight ticks. Expand the painted plume and defender warning with the hit test. The hot crater keeps its original size.",
+          "paramDisplay": {
+            "radius_add_blocks": {
+              "label": "Extra blast radius",
+              "visible": true,
+              "unit": "blocks"
+            }
+          }
+        }
+      ],
+      "playerSummary": "Fireball's blast radius grows from 3.5 to 4 blocks. The burning ground stays the same size.",
+      "modifies": "magna_exploding_fireball",
+      "compare": [
+        {
+          "label": "Blast radius",
+          "before": 3.5,
+          "after": 4,
+          "unit": "blocks",
+          "better": "up"
+        }
+      ]
+    },
+    {
+      "id": "loose_laces",
+      "name": "Blazing Footwork",
+      "branch": "cinder_runner",
+      "type": "minor",
+      "level": 2,
+      "milestone": "grimoire",
+      "requires": [],
+      "pages": [
+        "magna_exploding_fireball"
+      ],
+      "exclusive": null,
+      "summary": "After Fireball releases, ordinary grounded walking and strafing (not sprint) is 30% faster for 40 ticks. Sprint speed stays fixed.",
+      "effects": [
+        {
+          "hook": "magna_loose_laces",
+          "params": {
+            "strafe_pct": 30,
+            "duration_ticks": 40
+          },
+          "rule": "After Fireball releases, ordinary grounded walking and strafing (not sprint) is 30% faster for 40 ticks. Sprint speed stays fixed.",
+          "paramDisplay": {
+            "strafe_pct": {
+              "label": "Walk and strafe speed",
+              "visible": true,
+              "unit": "pct"
+            },
+            "duration_ticks": {
+              "label": "Lasts",
+              "visible": true,
+              "unit": "ticks"
+            }
+          }
+        }
+      ],
+      "playerSummary": "Walk or sidestep 30% faster for 2 seconds after casting Fireball. Sprint speed stays the same.",
+      "modifies": "magna_exploding_fireball",
+      "compare": [
+        {
+          "label": "Walk speed after Fireball",
+          "before": 100,
+          "after": 130,
+          "unit": "pct",
+          "better": "up"
+        }
+      ]
+    },
+    {
+      "id": "hot_count",
+      "name": "Fuel the Fire",
+      "branch": "fireball_pitcher",
+      "type": "modifier",
+      "level": 3,
+      "milestone": "grimoire",
+      "requires": [
+        "hot_stitch"
+      ],
+      "pages": [
+        "magna_exploding_fireball"
+      ],
+      "exclusive": null,
+      "summary": "Add 1.55 direct damage once when the first enemy struck by the flying Fireball already carries Burn. This adds to Burning Impact.",
+      "effects": [
+        {
+          "hook": "magna_hot_count",
+          "params": {
+            "bonus_hp": 1.55,
+            "stacks": 1
+          },
+          "rule": "Add 1.55 direct damage once when the first enemy struck by the flying Fireball already carries Burn. This adds to Burning Impact.",
+          "paramDisplay": {
+            "bonus_hp": {
+              "label": "Extra damage",
+              "visible": true,
+              "unit": "hp"
+            },
+            "stacks": {
+              "label": "Burn stacks needed",
+              "visible": true,
+              "unit": "count"
+            }
+          }
+        }
+      ],
+      "playerSummary": "Fireball deals 1.55 more damage if the first enemy it hits directly is already burning.",
+      "modifies": "magna_exploding_fireball",
+      "compare": [
+        {
+          "label": "Hit on burning foe",
+          "before": 12.1,
+          "after": 13.65,
+          "unit": "hp",
+          "better": "up"
+        }
+      ]
+    },
+    {
+      "id": "wind_in_the_furnace",
+      "name": "Wind Fed Flame",
+      "branch": "fireball_pitcher",
+      "type": "notable",
+      "level": 3,
+      "milestone": "grimoire",
+      "requires": [],
+      "pages": [
+        "magna_exploding_fireball"
+      ],
+      "exclusive": null,
+      "summary": "After hostile Wind damage reaches health, the next accepted Fireball within 100 ticks adds 15% of base direct damage to its first hostile hit. A miss spends it. Once per 240 ticks. Burn and scorch receive no bonus.",
+      "effects": [
+        {
+          "hook": "magna_wind_in_the_furnace",
+          "params": {
+            "bonus_pct": 15,
+            "window_ticks": 100,
+            "icd_ticks": 240
+          },
+          "rule": "After hostile Wind damage reaches health, the next accepted Fireball within 100 ticks adds 15% of base direct damage to its first hostile hit. A miss spends it. Once per 240 ticks. Burn and scorch receive no bonus.",
+          "paramDisplay": {
+            "bonus_pct": {
+              "label": "Extra direct damage",
+              "visible": true,
+              "unit": "pct"
+            },
+            "window_ticks": {
+              "label": "Time to cast",
+              "visible": true,
+              "unit": "ticks"
+            },
+            "icd_ticks": {
+              "label": "Charge cooldown",
+              "visible": true,
+              "unit": "ticks"
+            }
+          }
+        }
+      ],
+      "playerSummary": "Take Wind damage to add 15% of Fireball's base damage to its first direct hit. Cast within 5 seconds. A miss uses the bonus. Once every 12 seconds.",
+      "modifies": "magna_exploding_fireball",
+      "compare": [
+        {
+          "label": "Fireball after Wind damage",
+          "before": 11,
+          "after": 12.65,
+          "unit": "hp",
+          "better": "up"
+        }
+      ]
+    },
+    {
+      "id": "sidearm",
+      "name": "Advancing Fire",
+      "branch": "close_quarters",
+      "type": "modifier",
+      "level": 4,
+      "milestone": "first_lesson",
+      "requires": [],
+      "pages": [
+        "magna_exploding_buckshot"
+      ],
+      "exclusive": null,
+      "summary": "Walk at 80% of normal speed during Buckshot's heave. No sprint or jump.",
+      "effects": [
+        {
+          "hook": "magna_sidearm",
+          "params": {
+            "walk_pct": 80
+          },
+          "rule": "Walk at 80% of normal speed during Buckshot's heave. No sprint or jump.",
+          "paramDisplay": {
+            "walk_pct": {
+              "label": "Walk while casting",
+              "visible": true,
+              "unit": "pct"
+            }
+          }
+        }
+      ],
+      "playerSummary": "Walk at 80% of your normal speed while casting Buckshot, up from 50%.",
+      "modifies": "magna_exploding_buckshot",
+      "compare": [
+        {
+          "label": "Walk while casting",
+          "before": 50,
+          "after": 80,
+          "unit": "pct",
+          "better": "up"
+        }
+      ]
+    },
+    {
+      "id": "cinder_step",
+      "name": "Flame Dash",
+      "branch": "cinder_runner",
+      "type": "active",
+      "level": 4,
+      "milestone": "first_lesson",
+      "requires": [
+        "loose_laces"
+      ],
+      "pages": [],
+      "exclusive": null,
+      "summary": "Pay 8 mana to blast 5 blocks along the aim on ticks 4 through 12, leaving a burning trail. The first enemy in the way is crashed for 3 damage and 1 Burn; the exit blast hits within 2 blocks for 2.5 damage and 1 Burn. Walk at tick 17, act at 19, cooldown 240 ticks.",
+      "effects": [
+        {
+          "hook": "magna_cinder_step",
+          "params": {
+            "mana": 8,
+            "cooldown_ticks": 240,
+            "travel_blocks": 5,
+            "start_tick": 4,
+            "stop_tick": 12,
+            "blast_tick": 13,
+            "walk_tick": 17,
+            "action_tick": 19,
+            "crash_damage_hp": 3,
+            "blast_radius_blocks": 2,
+            "blast_height_blocks": 2,
+            "blast_damage_hp": 2.5,
+            "burn_stacks": 1,
+            "trail_half_width_blocks": 0.6,
+            "trail_ticks": 60,
+            "trail_every_ticks": 20,
+            "trail_max_stacks": 2
+          },
+          "rule": "Pay 8 mana, cooldown 240 ticks. The heading follows the aim through the wind-up (ticks 0-3) and locks at 4; he travels 5 blocks on ticks 4-12, once in the air until he lands. Flight holds his height and crosses gaps, climbs rises up to 1 block, and stops at walls, low ceilings, lava or fire, unloaded ground and arena bounds; a grounded dash never ends over a drop deeper than 3 blocks. A trail 0.6 blocks either side of his path burns for 60 ticks: 1 Burn on touching it, another every 20 ticks in it, at most 2 per trail. Until the lock his heading steers up to 20 degrees toward the nearest enemy within 30 degrees of it and his reach (Wildfire Turn adds on top). The first enemy body his fire shroud meets (0.3 around him) stops him there: 3 damage and 1 Burn, no knockback or stun. In flight (ticks 4-12) a hit's flinch does not stop him (its damage lands); binds, stun effects and death do. The exit blast at tick 13 on the warning ring locked at tick 8 (the predicted stop; a crash before the lock moves it to the crash point): radius 2, height 2, 2.5 damage and 1 Burn, each enemy once. The trail lies only on floor within the landable drop. Walking at 17, next action at 19. No invulnerability.",
+          "paramDisplay": {
+            "mana": {
+              "label": "Mana cost",
+              "visible": true,
+              "unit": "mana"
+            },
+            "cooldown_ticks": {
+              "label": "Cooldown",
+              "visible": true,
+              "unit": "ticks"
+            },
+            "travel_blocks": {
+              "label": "Dash distance",
+              "visible": true,
+              "unit": "blocks"
+            },
+            "start_tick": {
+              "label": "Travel begins",
+              "visible": false,
+              "unit": "ticks"
+            },
+            "stop_tick": {
+              "label": "Travel ends",
+              "visible": false,
+              "unit": "ticks"
+            },
+            "blast_tick": {
+              "label": "Exit blast",
+              "visible": false,
+              "unit": "ticks"
+            },
+            "walk_tick": {
+              "label": "Time until you can walk",
+              "visible": true,
+              "unit": "ticks"
+            },
+            "action_tick": {
+              "label": "Time until you can act",
+              "visible": true,
+              "unit": "ticks"
+            },
+            "crash_damage_hp": {
+              "label": "Damage on contact",
+              "visible": true,
+              "unit": "hp"
+            },
+            "blast_radius_blocks": {
+              "label": "Final blast radius",
+              "visible": true,
+              "unit": "blocks"
+            },
+            "blast_height_blocks": {
+              "label": "Exit blast height",
+              "visible": false,
+              "unit": "blocks"
+            },
+            "blast_damage_hp": {
+              "label": "Final blast damage",
+              "visible": true,
+              "unit": "hp"
+            },
+            "burn_stacks": {
+              "label": "Burn per hit",
+              "visible": false,
+              "unit": "count"
+            },
+            "trail_half_width_blocks": {
+              "label": "Trail width each side",
+              "visible": true,
+              "unit": "blocks"
+            },
+            "trail_ticks": {
+              "label": "Trail lasts",
+              "visible": true,
+              "unit": "ticks"
+            },
+            "trail_every_ticks": {
+              "label": "Trail Burn interval",
+              "visible": false,
+              "unit": "ticks"
+            },
+            "trail_max_stacks": {
+              "label": "Burn from the trail",
+              "visible": true,
+              "unit": "count"
+            }
+          }
+        }
+      ],
+      "brief": {
+        "purpose": "Magna's charge: a long fire-propelled dash that re-angles him between pitches and hurts on the way, crashing the first enemy in the way and finishing with a blast. The mover remains hittable throughout.",
+        "visual": "As rich as Exploding Fireball in the red grimoire's palette and painted 16-texel-per-block volumes: volumetric flame at the heels through wind-up and flight, a launch burst, a burning trail along the ground with smoke and embers, braking spark fans, and the exit blast (fireball-family dome, shock ring, white-hot sparks cooling to red, smoke, scorch). Glow is soft bloom; few big effects, no plane spam.",
+        "audio": "Ignition on the wind-up, a flight roar with a wind tail, and a heavy stop (skid plus blast with body and a short hall). Owned material only (the Unreal fire score and the project library), levelled by LUFS.",
+        "animation": "A custom take through art/take_lib.mjs: a batter's load with the fist cocked (0-3), the head-first lean of the flight just off the ground (4-9), heels digging into the skid with a shoulder roll (10-12), the heavy stop at 13. Its root rides the rules' curve (motion.js stepAt) and respects the rig limits.",
+        "geometry": "Sweep the upright player box along the locked heading, 5 blocks over the curve 1-(1-u)^2.2. Flight needs no floor and holds height; rises up to 1 block are climbed; walls, low ceilings (the dashLead margin), lava or fire at foot level, unloaded chunks, the world border and arena bounds stop it at the last clear spot. A grounded start never ends over a drop deeper than 3 blocks. The crash uses each tick's swept segment, body radius 0.3 plus the target's.",
+        "timing": "20 ticks/s. 8 mana on acceptance, cooldown 240 ticks. Wind-up 0-3 with live aim, launch at 4, travel 4-12, exit blast at 13 (at once on a crash), walking at 17, next action at 19. Once in the air until he lands. A hard interrupt before takeoff uses the shared precommit interrupt rule; once moving, a stun, bind or death ends it with no blast.",
+        "telegraph": "The exit blast's true ring shows at the predicted stop from the launch and moves with him, hidden from the caster. The visible trail fire is the trail's own warning."
+      },
+      "playerSummary": "Unlock Flame Dash to dash 5 blocks for 8 mana. Leave a burning trail and deal 3 damage to the first enemy you hit. The final blast deals 2.5 damage."
+    },
+    {
+      "id": "extra_innings",
+      "name": "Crossfire",
+      "branch": "close_quarters",
+      "type": "notable",
+      "level": 5,
+      "milestone": "oath",
+      "requires": [],
+      "pages": [
+        "magna_exploding_buckshot"
+      ],
+      "exclusive": null,
+      "summary": "Return 3 mana once after the final Buckshot pop if the same cast directly hit at least two distinct enemies.",
+      "effects": [
+        {
+          "hook": "magna_extra_innings",
+          "params": {
+            "refund_mana": 3,
+            "targets": 2
+          },
+          "rule": "Return 3 mana once after the final Buckshot pop if the same cast directly hit at least two distinct enemies.",
+          "paramDisplay": {
+            "refund_mana": {
+              "label": "Mana returned",
+              "visible": true,
+              "unit": "mana"
+            },
+            "targets": {
+              "label": "Enemies needed",
+              "visible": true,
+              "unit": "count"
+            }
+          }
+        }
+      ],
+      "playerSummary": "Recover 3 mana when one Buckshot cast hits at least 2 different enemies directly.",
+      "modifies": "magna_exploding_buckshot",
+      "compare": [
+        {
+          "label": "Buckshot cost with 2 enemies",
+          "before": 14,
+          "after": 11,
+          "unit": "mana",
+          "better": "down"
+        }
+      ]
+    },
+    {
+      "id": "stoked_embers",
+      "name": "Stoked Embers",
+      "branch": "cinder_runner",
+      "type": "modifier",
+      "level": 5,
+      "milestone": "oath",
+      "requires": [
+        "cinder_step"
+      ],
+      "pages": [
+        "magna_exploding_fireball"
+      ],
+      "exclusive": null,
+      "summary": "After Flame Dash, the next Fireball released within 60 ticks of the dash's end (its tick 19, also after a crash) deals 2.5 more direct damage to the first enemy it damages. A miss spends it.",
+      "effects": [
+        {
+          "hook": "magna_stoked_embers",
+          "params": {
+            "window_ticks": 60,
+            "bonus_hp": 2.5
+          },
+          "rule": "After Flame Dash, the next Fireball released within 60 ticks of the dash's end (its tick 19, also after a crash) deals 2.5 more direct damage to the first enemy it damages. A miss spends it.",
+          "paramDisplay": {
+            "window_ticks": {
+              "label": "Primed for",
+              "visible": true,
+              "unit": "ticks"
+            },
+            "bonus_hp": {
+              "label": "Extra damage on the first hit",
+              "visible": true,
+              "unit": "hp"
+            }
+          }
+        }
+      ],
+      "playerSummary": "After Flame Dash, your next Fireball deals 2.5 more damage on its first direct hit. Cast within 3 seconds. A miss uses the bonus.",
+      "modifies": "magna_exploding_fireball",
+      "compare": [
+        {
+          "label": "Fireball's first hit after a dash",
+          "before": 11,
+          "after": 13.5,
+          "unit": "hp",
+          "better": "up"
+        }
+      ]
+    },
+    {
+      "id": "wick_line",
+      "name": "Scorched Earth",
+      "branch": "fireball_pitcher",
+      "type": "modifier",
+      "level": 6,
+      "milestone": "oath",
+      "requires": [
+        "outer_seam"
+      ],
+      "pages": [
+        "magna_exploding_fireball"
+      ],
+      "exclusive": null,
+      "summary": "Add 0.45 blocks to the actual Fireball scorch patch and its dense glowing coals. Duration and Burn stack timing stay fixed.",
+      "effects": [
+        {
+          "hook": "magna_wick_line",
+          "params": {
+            "scorch_add_blocks": 0.45
+          },
+          "rule": "Add 0.45 blocks to the actual Fireball scorch patch and its dense glowing coals. Duration and Burn stack timing stay fixed.",
+          "paramDisplay": {
+            "scorch_add_blocks": {
+              "label": "Added scorch radius",
+              "visible": true,
+              "unit": "blocks"
+            }
+          }
+        }
+      ],
+      "playerSummary": "The patch of burning ground left by Fireball grows from 1.95 to 2.4 blocks in radius.",
+      "modifies": "magna_exploding_fireball",
+      "compare": [
+        {
+          "label": "Scorch radius",
+          "before": 1.95,
+          "after": 2.4,
+          "unit": "blocks",
+          "better": "up"
+        }
+      ]
+    },
+    {
+      "id": "singe_the_hem",
+      "name": "Shed the Flames",
+      "branch": "cinder_runner",
+      "type": "notable",
+      "level": 6,
+      "milestone": "oath",
+      "requires": [
+        "cinder_step"
+      ],
+      "pages": [],
+      "exclusive": null,
+      "summary": "A full Flame Dash ends Slow on Magna and removes 40 ticks of ordinary fire when he is outside ongoing ignition, once every 200 ticks. The separate Flame Tempered proc already caps remaining fire at 20 ticks when leaving ignition.",
+      "effects": [
+        {
+          "hook": "magna_singe_the_hem",
+          "params": {
+            "cut_ticks": 40,
+            "icd_ticks": 200
+          },
+          "rule": "A full Flame Dash ends Slow on Magna and removes 40 ticks of ordinary fire when he is outside ongoing ignition, once every 200 ticks. The separate Flame Tempered proc already caps remaining fire at 20 ticks when leaving ignition.",
+          "paramDisplay": {
+            "cut_ticks": {
+              "label": "Fire time removed",
+              "visible": true,
+              "unit": "ticks"
+            },
+            "icd_ticks": {
+              "label": "Reuse time",
+              "visible": true,
+              "unit": "ticks"
+            }
+          }
+        }
+      ],
+      "playerSummary": "A full Flame Dash ends Slow and cuts 2 seconds off burning if you are out of fire or lava. Once every 10 seconds.",
+      "modifies": "magna_cinder_step",
+      "compare": [
+        {
+          "label": "Time left on an 8 second burn",
+          "before": 8,
+          "after": 6,
+          "unit": "s",
+          "better": "down"
+        }
+      ]
+    },
+    {
+      "id": "crooked_stitch",
+      "name": "Triple Ignition",
+      "branch": "close_quarters",
+      "type": "modifier",
+      "level": 7,
+      "milestone": "oath",
+      "requires": [],
+      "pages": [
+        "magna_exploding_buckshot"
+      ],
+      "exclusive": null,
+      "summary": "When three Buckshot pops hit the same enemy, add 1 direct damage to the third pop once per target and cast. Five pops per target is still the maximum.",
+      "effects": [
+        {
+          "hook": "magna_crooked_stitch",
+          "params": {
+            "last_bonus_hp": 1,
+            "pops": 3
+          },
+          "rule": "When three Buckshot pops hit the same enemy, add 1 direct damage to the third pop once per target and cast. Five pops per target is still the maximum.",
+          "paramDisplay": {
+            "last_bonus_hp": {
+              "label": "Third pop bonus",
+              "visible": true,
+              "unit": "hp"
+            },
+            "pops": {
+              "label": "Hits needed",
+              "visible": true,
+              "unit": "count"
+            }
+          }
+        }
+      ],
+      "playerSummary": "Hit the same enemy 3 times with one Buckshot cast to deal 1 more damage on the third hit.",
+      "modifies": "magna_exploding_buckshot",
+      "compare": [
+        {
+          "label": "Total damage from 3 hits",
+          "before": 4.5,
+          "after": 5.5,
+          "unit": "hp",
+          "better": "up"
+        }
+      ]
+    },
+    {
+      "id": "infield_turn",
+      "name": "Wildfire Turn",
+      "branch": "cinder_runner",
+      "type": "modifier",
+      "level": 7,
+      "milestone": "oath",
+      "requires": [
+        "cinder_step"
+      ],
+      "pages": [],
+      "exclusive": null,
+      "summary": "Steer up to 60 degrees total with the strafe keys until the exit-blast warning locks at tick 8; the rest of the flight is straight. The caster, burning trail and crash sweep follow the same curved path.",
+      "effects": [
+        {
+          "hook": "magna_infield_turn",
+          "params": {
+            "turn_deg": 60
+          },
+          "rule": "Steer up to 60 degrees total with the strafe keys until the exit-blast warning locks at tick 8; the rest of the flight is straight. The caster, burning trail and crash sweep follow the same curved path.",
+          "paramDisplay": {
+            "turn_deg": {
+              "label": "Maximum turn",
+              "visible": true,
+              "unit": "deg"
+            }
+          }
+        }
+      ],
+      "playerSummary": "Turn up to 60 degrees during the first 0.4 seconds of Flame Dash. Use the left and right movement keys to steer.",
+      "modifies": "magna_cinder_step",
+      "compare": [
+        {
+          "label": "Dash turn",
+          "before": 0,
+          "after": 60,
+          "unit": "deg",
+          "better": "up"
+        }
+      ]
+    },
+    {
+      "id": "packed_inferno",
+      "name": "Rekindling Blast",
+      "branch": "fireball_pitcher",
+      "type": "notable",
+      "level": 8,
+      "milestone": "july",
+      "requires": [],
+      "pages": [
+        "magna_exploding_fireball"
+      ],
+      "exclusive": null,
+      "summary": "Fireball's blast sets every Burn it touches to run 120 ticks from that moment (normally 80), so the stacks last past Fireball's 90-tick cooldown. A later Burn stack never shortens it.",
+      "effects": [
+        {
+          "hook": "magna_packed_inferno",
+          "params": {
+            "burn_ticks": 120
+          },
+          "rule": "Fireball's blast sets every Burn it touches to run 120 ticks from that moment (normally 80), so the stacks last past Fireball's 90-tick cooldown. A later Burn stack never shortens it.",
+          "paramDisplay": {
+            "burn_ticks": {
+              "label": "Burn lasts",
+              "visible": true,
+              "unit": "ticks"
+            }
+          }
+        }
+      ],
+      "playerSummary": "Fireball's blast makes enemies burn for 6 seconds instead of 4.",
+      "modifies": "magna_exploding_fireball",
+      "compare": [
+        {
+          "label": "Burn after a Fireball blast",
+          "before": 4,
+          "after": 6,
+          "unit": "s",
+          "better": "up"
+        }
+      ]
+    },
+    {
+      "id": "catchers_mitt",
+      "name": "Unshaken Flame",
+      "branch": "fireball_pitcher",
+      "type": "notable",
+      "level": 8,
+      "milestone": "july",
+      "requires": [
+        "wind_in_the_furnace"
+      ],
+      "pages": [
+        "magna_exploding_fireball"
+      ],
+      "exclusive": null,
+      "summary": "After Wind Fed Flame activates, subtract 1.25 damage from the next direct hostile Wind hit within 40 ticks. The first Wind hit is paid in full.",
+      "effects": [
+        {
+          "hook": "magna_catchers_mitt",
+          "params": {
+            "window_ticks": 40,
+            "reduce_hp": 1.25
+          },
+          "rule": "After Wind Fed Flame activates, subtract 1.25 damage from the next direct hostile Wind hit within 40 ticks. The first Wind hit is paid in full.",
+          "paramDisplay": {
+            "window_ticks": {
+              "label": "Time protected",
+              "visible": true,
+              "unit": "ticks"
+            },
+            "reduce_hp": {
+              "label": "Damage blocked",
+              "visible": true,
+              "unit": "hp"
+            }
+          }
+        }
+      ],
+      "playerSummary": "After Wind Fed Flame activates, the next direct Wind hit you take within 2 seconds deals 1.25 less damage."
+    },
+    {
+      "id": "point_blank",
+      "name": "Point Blank Blaze",
+      "branch": "close_quarters",
+      "type": "modifier",
+      "level": 9,
+      "milestone": "july",
+      "requires": [
+        "sidearm"
+      ],
+      "pages": [
+        "magna_exploding_buckshot"
+      ],
+      "exclusive": null,
+      "summary": "Each Buckshot pop that damages a hostile within 4 blocks of Magna at the pop adds 0.35 damage. The 5-pops-per-target cap stays.",
+      "effects": [
+        {
+          "hook": "magna_point_blank",
+          "params": {
+            "range_blocks": 4,
+            "bonus_hp": 0.35
+          },
+          "rule": "Each Buckshot pop that damages a hostile within 4 blocks of Magna at the pop adds 0.35 damage. The 5-pops-per-target cap stays.",
+          "paramDisplay": {
+            "range_blocks": {
+              "label": "Close range",
+              "visible": true,
+              "unit": "blocks"
+            },
+            "bonus_hp": {
+              "label": "Extra damage per pop",
+              "visible": true,
+              "unit": "hp"
+            }
+          }
+        }
+      ],
+      "playerSummary": "Each Buckshot hit deals 0.35 more damage to enemies within 4 blocks of you.",
+      "modifies": "magna_exploding_buckshot",
+      "compare": [
+        {
+          "label": "5 hits within 4 blocks",
+          "before": 7.5,
+          "after": 9.25,
+          "unit": "hp",
+          "better": "up"
+        }
+      ]
+    },
+    {
+      "id": "cinder_return",
+      "name": "Regroup and Reignite",
+      "branch": "cinder_runner",
+      "type": "notable",
+      "level": 9,
+      "milestone": "july",
+      "requires": [
+        "cinder_step"
+      ],
+      "pages": [],
+      "exclusive": null,
+      "summary": "If Flame Dash starts within 3 blocks of a hostile and ends more than 3 blocks from it, refund 3 mana. A stun, bind or death mid-dash never refunds.",
+      "effects": [
+        {
+          "hook": "magna_cinder_return",
+          "params": {
+            "refund_mana": 3,
+            "within_blocks": 3
+          },
+          "rule": "If Flame Dash starts within 3 blocks of a hostile and ends more than 3 blocks from it, refund 3 mana. A stun, bind or death mid-dash never refunds.",
+          "paramDisplay": {
+            "refund_mana": {
+              "label": "Mana returned",
+              "visible": true,
+              "unit": "mana"
+            },
+            "within_blocks": {
+              "label": "Starting range",
+              "visible": true,
+              "unit": "blocks"
+            }
+          }
+        }
+      ],
+      "playerSummary": "Recover 3 mana if you start Flame Dash within 3 blocks of an enemy and finish more than 3 blocks away from it.",
+      "modifies": "magna_cinder_step",
+      "compare": [
+        {
+          "label": "Mana returned",
+          "before": 0,
+          "after": 3,
+          "unit": "mana",
+          "better": "up"
+        }
+      ]
+    },
+    {
+      "id": "catching_blaze",
+      "name": "Catching Blaze",
+      "branch": "fireball_pitcher",
+      "type": "notable",
+      "level": 9,
+      "milestone": "july",
+      "requires": [],
+      "pages": [
+        "magna_exploding_fireball"
+      ],
+      "exclusive": null,
+      "summary": "If Fireball's first direct victim already carries Burn, every other hostile damaged by that blast gains 1 extra Burn stack, once per cast. Burn cap 3. The direct victim gets nothing extra.",
+      "effects": [
+        {
+          "hook": "magna_catching_blaze",
+          "params": {
+            "extra_stacks": 1
+          },
+          "rule": "If Fireball's first direct victim already carries Burn, every other hostile damaged by that blast gains 1 extra Burn stack, once per cast. Burn cap 3. The direct victim gets nothing extra.",
+          "paramDisplay": {
+            "extra_stacks": {
+              "label": "Extra Burn on the others",
+              "visible": true,
+              "unit": "count"
+            }
+          }
+        }
+      ],
+      "playerSummary": "Hit a burning enemy directly with Fireball to add 1 extra layer of Burn to every other enemy in the blast. Each enemy can have up to 3 layers.",
+      "modifies": "magna_exploding_fireball",
+      "compare": [
+        {
+          "label": "Burn on other enemies",
+          "before": 1,
+          "after": 2,
+          "unit": "count",
+          "better": "up"
+        }
+      ]
+    },
+    {
+      "id": "long_fly",
+      "name": "Grand Detonation",
+      "branch": "fireball_pitcher",
+      "type": "keystone",
+      "level": 10,
+      "milestone": "july",
+      "requires": [
+        "outer_seam"
+      ],
+      "pages": [
+        "magna_exploding_fireball"
+      ],
+      "exclusive": "final_leaf",
+      "summary": "Add 1 block to the trained Fireball radius and subtract 1.3 base direct damage from every target. Keep the fire and defender warning at the true radius throughout the original expansion.",
+      "effects": [
+        {
+          "hook": "magna_long_fly",
+          "params": {
+            "radius_add_blocks": 1,
+            "direct_cost_hp": 1.3
+          },
+          "rule": "Add 1 block to the trained Fireball radius and subtract 1.3 base direct damage from every target. Keep the fire and defender warning at the true radius throughout the original expansion.",
+          "paramDisplay": {
+            "radius_add_blocks": {
+              "label": "Extra blast radius",
+              "visible": true,
+              "unit": "blocks"
+            },
+            "direct_cost_hp": {
+              "label": "Direct damage lost",
+              "visible": true,
+              "unit": "hp"
+            }
+          }
+        }
+      ],
+      "playerSummary": "Fireball's blast radius grows from 4 to 5 blocks, but each direct hit deals 1.3 less damage.",
+      "modifies": "magna_exploding_fireball",
+      "compare": [
+        {
+          "label": "Blast radius",
+          "before": 4,
+          "after": 5,
+          "unit": "blocks",
+          "better": "up"
+        },
+        {
+          "label": "Direct damage",
+          "before": 11,
+          "after": 9.7,
+          "unit": "hp",
+          "better": "up"
+        }
+      ]
+    },
+    {
+      "id": "dugout_slide",
+      "name": "Blazing Charge",
+      "branch": "cinder_runner",
+      "type": "keystone",
+      "level": 10,
+      "milestone": "july",
+      "requires": [
+        "cinder_step"
+      ],
+      "pages": [],
+      "exclusive": "final_leaf",
+      "summary": "Flame Dash travels 2 blocks farther over the same ticks, and its exit blast grows by 1 block of radius and 1.5 damage. The dash takes 60 more ticks to recharge.",
+      "effects": [
+        {
+          "hook": "magna_dugout_slide",
+          "params": {
+            "travel_add_blocks": 2,
+            "cooldown_add_ticks": 60,
+            "blast_radius_add_blocks": 1,
+            "blast_damage_add_hp": 1.5
+          },
+          "rule": "Flame Dash travels 2 blocks farther over the same ticks, and its exit blast grows by 1 block of radius and 1.5 damage. The dash takes 60 more ticks to recharge.",
+          "paramDisplay": {
+            "travel_add_blocks": {
+              "label": "Extra dash distance",
+              "visible": true,
+              "unit": "blocks"
+            },
+            "cooldown_add_ticks": {
+              "label": "Added cooldown",
+              "visible": true,
+              "unit": "ticks"
+            },
+            "blast_radius_add_blocks": {
+              "label": "Extra blast radius",
+              "visible": true,
+              "unit": "blocks"
+            },
+            "blast_damage_add_hp": {
+              "label": "Extra blast damage",
+              "visible": true,
+              "unit": "hp"
+            }
+          }
+        }
+      ],
+      "playerSummary": "Flame Dash travels 7 blocks instead of 5. Its blast reaches 1 block farther and deals 1.5 more damage, but the dash takes 3 more seconds to recharge.",
+      "modifies": "magna_cinder_step",
+      "compare": [
+        {
+          "label": "Dash distance",
+          "before": 5,
+          "after": 7,
+          "unit": "blocks",
+          "better": "up"
+        },
+        {
+          "label": "Final blast radius",
+          "before": 2,
+          "after": 3,
+          "unit": "blocks",
+          "better": "up"
+        },
+        {
+          "label": "Cooldown",
+          "before": 12,
+          "after": 15,
+          "unit": "s",
+          "better": "down"
+        }
+      ]
+    }
+  ],
+  "builds": [
+    {
+      "name": "Fireball and Buckshot",
+      "order": [
+        "hot_stitch",
+        "outer_seam",
+        "hot_count",
+        "sidearm",
+        "extra_innings",
+        "wick_line",
+        "crooked_stitch",
+        "packed_inferno",
+        "point_blank",
+        "long_fly"
+      ]
+    },
+    {
+      "name": "Flame Dash and Wind Defense",
+      "order": [
+        "cold_cuff",
+        "loose_laces",
+        "wind_in_the_furnace",
+        "cinder_step",
+        "stoked_embers",
+        "singe_the_hem",
+        "infield_turn",
+        "catchers_mitt",
+        "cinder_return",
+        "dugout_slide"
+      ]
+    }
+  ],
+  "retired": [
+    {
+      "id": "kick_the_dust",
+      "name": "Unbroken Stride",
+      "replacedBy": "stoked_embers"
+    },
+    {
+      "id": "warmup_toss",
+      "name": "Rekindled Mana",
+      "replacedBy": "packed_inferno"
+    },
+    {
+      "id": "close_the_stance",
+      "name": "Relentless Advance",
+      "replacedBy": "point_blank"
+    },
+    {
+      "id": "soft_toss",
+      "name": "Controlled Burn",
+      "replacedBy": "catching_blaze"
+    }
+  ]
+}

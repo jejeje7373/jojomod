@@ -1,0 +1,93 @@
+{
+  "id": "vault_three_vows",
+  "build": "prelude_tome_barrow",
+  "bounds": [-50, 67, -389, 8, 128, -251],
+  "entry": [-20, 111, -252],
+  "door": [-23, 98, -272, -17, 103, -272],
+  "rooms": [
+    {
+      "id": "antechamber",
+      "box": [-32, 95, -285, -8, 108, -272],
+      "trigger": { "rune": [-20, 95, -278], "radius": 2.5 },
+      "gates": [
+        { "kind": "back", "box": [-23, 98, -272, -17, 103, -272] },
+        { "kind": "forward", "box": [-22, 96, -285, -18, 101, -285] }
+      ]
+    },
+    {
+      "id": "scriptorium",
+      "box": [-32, 92, -304, -8, 105, -289],
+      "trigger": { "line": [-22, 93, -290, -18, 95, -290] },
+      "gates": [
+        { "kind": "back", "box": [-22, 93, -289, -18, 97, -289] },
+        { "kind": "forward", "box": [-22, 93, -304, -18, 98, -304] }
+      ]
+    },
+    {
+      "id": "vows_hall",
+      "box": [-32, 89, -322, -8, 102, -308],
+      "gates": [
+        { "kind": "back", "box": [-22, 90, -308, -18, 95, -308] },
+        { "kind": "seal", "box": [-22, 90, -322, -18, 95, -322] }
+      ]
+    },
+    {
+      "id": "cistern",
+      "box": [-34, 82, -340, -6, 100, -326],
+      "trigger": { "line": [-22, 86, -327, -18, 88, -327] },
+      "gates": [
+        { "kind": "back", "box": [-22, 86, -326, -18, 90, -326] },
+        { "kind": "forward", "box": [-22, 86, -340, -18, 91, -340] }
+      ]
+    },
+    {
+      "id": "chained_stair",
+      "box": [-33, 69, -354, -7, 97, -343],
+      "trigger": { "line": [-23, 82, -345, -17, 84, -345] },
+      "gates": [
+        { "kind": "back", "box": [-22, 82, -344, -18, 87, -344] },
+        { "kind": "forward", "box": [-23, 76, -355, -17, 82, -355] }
+      ]
+    },
+    { "id": "rotunda", "box": [-36, 75, -382, -4, 97, -353], "boss": true }
+  ],
+  "glyphs": {
+    "room": "scriptorium",
+    "origin": [-22, 92, -291],
+    "cols": 5,
+    "rows": 12,
+    "patterns": [
+      ["##..#", "#...#", "#..##", "...##", "..###", "...##", "#...#", "##..#", "#...#", "#..##", "...##", "..###"],
+      ["#..##", "#..##", "#...#", "##..#", "##...", "###..", "##...", "##..#", "#...#", "#..##", "...##", "..###"],
+      ["#..##", "#...#", "##..#", "##...", "###..", "##...", "#...#", "#..##", "#...#", "##..#", "##...", "###.."]
+    ]
+  },
+  "pillars": {
+    "room": "vows_hall",
+    "door": [-20, 90, -322],
+    "list": [
+      { "id": "pillar_reversal", "pos": [-26, 91, -315], "solution": "shield" },
+      { "id": "pillar_confinement", "pos": [-20, 91, -317], "solution": "wall" },
+      { "id": "pillar_binding", "pos": [-14, 91, -315], "solution": "chain" }
+    ]
+  },
+  "shelf": [-8, 93, -298],
+  "shelfGate": [-8, 93, -299, -8, 96, -297],
+  "chest": [4, 93, -298],
+  "vowWall": {
+    "box": [-27, 76, -381, -13, 84, -378],
+    "swap": {
+      "blockclover:tome_word_script[section=0]": "blockclover:tome_word_script_awake[section=0]",
+      "blockclover:tome_word_script[section=1]": "blockclover:tome_word_script_awake[section=1]",
+      "blockclover:tome_ember_script[section=0]": "blockclover:tome_word_script_awake[section=2]",
+      "blockclover:tome_ember_script[section=1]": "blockclover:tome_word_script_awake[section=3]"
+    },
+    "lecterns": [[-26, 78, -376], [-20, 78, -375], [-14, 78, -376]],
+    "reliefs": {
+      "tome_reversal": [-26, 79, -379, -24, 81, -379],
+      "tome_confinement": [-21, 81, -381, -19, 83, -381],
+      "tome_binding": [-16, 79, -379, -14, 81, -379]
+    }
+  },
+  "shortcut": [-38, 111, -258, -38, 114, -256]
+}

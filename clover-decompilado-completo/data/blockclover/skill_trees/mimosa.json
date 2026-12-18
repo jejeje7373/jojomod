@@ -1,0 +1,1052 @@
+{
+  "version": 2,
+  "book": "mimosa",
+  "role": "Plant healer. Sustain one injured ally with flower magic, bind foes with thorned roots, or dust enemies with pollen so your party hits them harder.",
+  "branches": [
+    {
+      "id": "petal_nurse",
+      "name": "Healing Blossoms",
+      "origin": {
+        "name": "Plant Grimoire",
+        "pages": []
+      },
+      "purpose": "Restore ally health"
+    },
+    {
+      "id": "garden_keeper",
+      "name": "Thorned Garden",
+      "origin": {
+        "name": "Plant Grimoire",
+        "pages": []
+      },
+      "purpose": "Strike with plant magic"
+    },
+    {
+      "id": "trail_reader",
+      "name": "Withering Pollen",
+      "origin": {
+        "name": "Plant Grimoire",
+        "pages": []
+      },
+      "purpose": "Make foes take more damage"
+    }
+  ],
+  "nodes": [
+    {
+      "id": "first_petal",
+      "name": "Soothing Petal",
+      "branch": "petal_nurse",
+      "type": "minor",
+      "level": 1,
+      "milestone": "grimoire",
+      "requires": [],
+      "pages": [
+        "mimosa_flowerbud_shot"
+      ],
+      "exclusive": null,
+      "summary": "The first injured friendly touched by a field receives +0.75 HP on its first pulse. One recipient and one bonus per field; stable nearest-first order on ties.",
+      "effects": [
+        {
+          "hook": "field_contact",
+          "params": {
+            "bonus_hp": 0.75
+          },
+          "rule": "The first injured friendly touched by a field receives +0.75 HP on its first pulse. One recipient and one bonus per field; stable nearest-first order on ties.",
+          "paramDisplay": {
+            "bonus_hp": {
+              "label": "Extra healing",
+              "visible": true,
+              "unit": "hp"
+            }
+          }
+        }
+      ],
+      "playerSummary": "Flowerfield's first pulse restores 0.75 extra HP to the first injured ally it heals.",
+      "modifies": "mimosa_flowerbud_shot",
+      "compare": [
+        {
+          "label": "First pulse heal",
+          "before": 0.5,
+          "after": 1.25,
+          "unit": "hp",
+          "better": "up"
+        }
+      ]
+    },
+    {
+      "id": "seed_scratch",
+      "name": "First Thorns",
+      "branch": "garden_keeper",
+      "type": "minor",
+      "level": 1,
+      "milestone": "grimoire",
+      "requires": [],
+      "pages": [
+        "mimosa_flowerbud_shot"
+      ],
+      "exclusive": null,
+      "summary": "The first hostile damaged by Flowerfield takes +0.6 HP on its first pulse, once per cast. Use nearest body to field centre to break simultaneous contacts.",
+      "effects": [
+        {
+          "hook": "field_damage",
+          "params": {
+            "bonus_hp": 0.6
+          },
+          "rule": "The first hostile damaged by Flowerfield takes +0.6 HP on its first pulse, once per cast. Use nearest body to field centre to break simultaneous contacts.",
+          "paramDisplay": {
+            "bonus_hp": {
+              "label": "First hit bonus",
+              "visible": true,
+              "unit": "hp"
+            }
+          }
+        }
+      ],
+      "playerSummary": "Flowerfield deals 0.6 more damage to the first enemy it hits. This happens once per cast.",
+      "modifies": "mimosa_flowerbud_shot",
+      "compare": [
+        {
+          "label": "Full field damage",
+          "before": 6,
+          "after": 6.6,
+          "unit": "hp",
+          "better": "up"
+        }
+      ]
+    },
+    {
+      "id": "walk_beside_me",
+      "name": "Invigorating Petals",
+      "branch": "petal_nurse",
+      "type": "minor",
+      "level": 2,
+      "milestone": "grimoire",
+      "requires": [
+        "first_petal"
+      ],
+      "pages": [
+        "mimosa_flowerbud_shot"
+      ],
+      "exclusive": null,
+      "summary": "A friendly actually healed by your field gains 25% grounded walk speed for 40 ticks; refresh only, strongest copy wins.",
+      "effects": [
+        {
+          "hook": "field_contact",
+          "params": {
+            "walk_pct": 25,
+            "duration_ticks": 40
+          },
+          "rule": "A friendly actually healed by your field gains 25% grounded walk speed for 40 ticks; refresh only, strongest copy wins.",
+          "paramDisplay": {
+            "walk_pct": {
+              "label": "Walk speed",
+              "visible": true,
+              "unit": "pct"
+            },
+            "duration_ticks": {
+              "label": "Lasts",
+              "visible": true,
+              "unit": "ticks"
+            }
+          }
+        }
+      ],
+      "playerSummary": "Allies healed by Flowerfield walk 25% faster for 2 seconds. Each heal restarts the timer.",
+      "modifies": "mimosa_flowerbud_shot",
+      "compare": [
+        {
+          "label": "Ally walk speed",
+          "before": 100,
+          "after": 125,
+          "unit": "pct",
+          "better": "up"
+        }
+      ]
+    },
+    {
+      "id": "bitter_pollen",
+      "name": "Bitter Pollen",
+      "branch": "trail_reader",
+      "type": "minor",
+      "level": 2,
+      "milestone": "grimoire",
+      "requires": [],
+      "pages": [
+        "mimosa_flowerbud_shot"
+      ],
+      "exclusive": null,
+      "summary": "The first hostile damaged by Flowerfield is dusted for 80 ticks. The next direct hit on it from Mimosa or a teammate (not a Flowerfield pulse, not damage over time) adds 1.5 HP and consumes the dust. One dusted foe per field; recasting moves it.",
+      "effects": [
+        {
+          "hook": "mimosa_bitter_pollen",
+          "params": {
+            "duration_ticks": 80,
+            "bonus_hp": 1.5
+          },
+          "rule": "The first hostile damaged by Flowerfield is dusted for 80 ticks. The next direct hit on it from Mimosa or a teammate (not a Flowerfield pulse, not damage over time) adds 1.5 HP and consumes the dust. One dusted foe per field; recasting moves it.",
+          "paramDisplay": {
+            "duration_ticks": {
+              "label": "Pollen lasts",
+              "visible": true,
+              "unit": "ticks"
+            },
+            "bonus_hp": {
+              "label": "Extra damage on the next hit",
+              "visible": true,
+              "unit": "hp"
+            }
+          }
+        }
+      ],
+      "playerSummary": "Flowerfield coats the first enemy it hits in pollen for 4 seconds. The next direct hit from you or an ally deals 1.5 more damage.",
+      "modifies": "mimosa_flowerbud_shot",
+      "compare": [
+        {
+          "label": "Extra damage from pollen",
+          "before": 0,
+          "after": 1.5,
+          "unit": "hp",
+          "better": "up"
+        }
+      ]
+    },
+    {
+      "id": "six_petals",
+      "name": "Full Bloom",
+      "branch": "petal_nurse",
+      "type": "modifier",
+      "level": 3,
+      "milestone": "grimoire",
+      "requires": [
+        "first_petal"
+      ],
+      "pages": [
+        "mimosa_flowerbud_shot"
+      ],
+      "exclusive": null,
+      "summary": "If Soothing Petal’s patient receives 6 successful healing pulses from that same field, its final pulse heals +0.5 HP. Missing or full-health ticks cannot advance it.",
+      "effects": [
+        {
+          "hook": "field_heal",
+          "params": {
+            "pulses": 6,
+            "bonus_hp": 0.5
+          },
+          "rule": "If Soothing Petal’s patient receives 6 successful healing pulses from that same field, its final pulse heals +0.5 HP. Missing or full-health ticks cannot advance it.",
+          "paramDisplay": {
+            "pulses": {
+              "label": "Heals on one patient",
+              "visible": true,
+              "unit": "count"
+            },
+            "bonus_hp": {
+              "label": "Last petal bonus",
+              "visible": true,
+              "unit": "hp"
+            }
+          }
+        }
+      ],
+      "playerSummary": "Flowerfield restores 0.5 extra HP on the last pulse if all 6 pulses heal the first injured ally.",
+      "modifies": "mimosa_flowerbud_shot",
+      "compare": [
+        {
+          "label": "Full field healing",
+          "before": 3.75,
+          "after": 4.25,
+          "unit": "hp",
+          "better": "up"
+        }
+      ]
+    },
+    {
+      "id": "burr_at_the_hem",
+      "name": "Deepest Thorn",
+      "branch": "garden_keeper",
+      "type": "modifier",
+      "level": 3,
+      "milestone": "grimoire",
+      "requires": [
+        "seed_scratch"
+      ],
+      "pages": [
+        "mimosa_flowerbud_shot"
+      ],
+      "exclusive": null,
+      "summary": "If the first scratched foe takes all 6 damaging pulses from this field, add 0.9 HP on the last pulse once.",
+      "effects": [
+        {
+          "hook": "field_damage",
+          "params": {
+            "pulses": 6,
+            "bonus_hp": 0.9
+          },
+          "rule": "If the first scratched foe takes all 6 damaging pulses from this field, add 0.9 HP on the last pulse once.",
+          "paramDisplay": {
+            "pulses": {
+              "label": "Hits on one foe",
+              "visible": true,
+              "unit": "count"
+            },
+            "bonus_hp": {
+              "label": "Last hit bonus",
+              "visible": true,
+              "unit": "hp"
+            }
+          }
+        }
+      ],
+      "playerSummary": "Flowerfield deals 0.9 more damage on the sixth pulse if all 6 pulses hit the first enemy.",
+      "modifies": "mimosa_flowerbud_shot",
+      "compare": [
+        {
+          "label": "Full field damage",
+          "before": 6.6,
+          "after": 7.5,
+          "unit": "hp",
+          "better": "up"
+        }
+      ]
+    },
+    {
+      "id": "tender_hands",
+      "name": "Swift Relief",
+      "branch": "petal_nurse",
+      "type": "modifier",
+      "level": 4,
+      "milestone": "first_lesson",
+      "requires": [],
+      "pages": [
+        "mimosa_healing_flower_touch"
+      ],
+      "exclusive": null,
+      "summary": "After the first 20 ticks of aimed Touch on one injured ally, apply +0.55 HP once to that tick. Excludes self and Robe auto-heals.",
+      "effects": [
+        {
+          "hook": "touch_heal",
+          "params": {
+            "continuous_ticks": 20,
+            "bonus_hp": 0.55
+          },
+          "rule": "After the first 20 ticks of aimed Touch on one injured ally, apply +0.55 HP once to that tick. Excludes self and Robe auto-heals.",
+          "paramDisplay": {
+            "continuous_ticks": {
+              "label": "Time on one patient",
+              "visible": true,
+              "unit": "ticks"
+            },
+            "bonus_hp": {
+              "label": "Bonus healing",
+              "visible": true,
+              "unit": "hp"
+            }
+          }
+        }
+      ],
+      "playerSummary": "Healing Flower Touch restores 0.55 extra HP after 1 second of healing the same injured ally. This happens once per cast.",
+      "modifies": "mimosa_healing_flower_touch",
+      "compare": [
+        {
+          "label": "First second at level 10",
+          "before": 3.2634,
+          "after": 3.8134,
+          "unit": "hp",
+          "better": "up"
+        }
+      ]
+    },
+    {
+      "id": "gardeners_pace",
+      "name": "Walking Garden",
+      "branch": "garden_keeper",
+      "type": "modifier",
+      "level": 4,
+      "milestone": "first_lesson",
+      "requires": [],
+      "pages": [
+        "mimosa_flower_of_truth"
+      ],
+      "exclusive": null,
+      "summary": "Walk at 85% during Truth's ordinary 50% windup. Plant timing, line of sight, roots, tell and dodge remain the same.",
+      "effects": [
+        {
+          "hook": "mimosa_gardeners_pace",
+          "params": {
+            "walk_pct": 85
+          },
+          "rule": "Walk at 85% during Truth's ordinary 50% windup. Plant timing, line of sight, roots, tell and dodge remain the same.",
+          "paramDisplay": {
+            "walk_pct": {
+              "label": "Walk while casting",
+              "visible": true,
+              "unit": "pct"
+            }
+          }
+        }
+      ],
+      "playerSummary": "Walk at 85% of normal speed while casting Flower of Truth, up from 50%.",
+      "modifies": "mimosa_flower_of_truth",
+      "compare": [
+        {
+          "label": "Walk while casting",
+          "before": 50,
+          "after": 85,
+          "unit": "pct",
+          "better": "up"
+        }
+      ]
+    },
+    {
+      "id": "stay_with_me",
+      "name": "Unwavering Care",
+      "branch": "petal_nurse",
+      "type": "notable",
+      "level": 5,
+      "milestone": "oath",
+      "requires": [
+        "tender_hands"
+      ],
+      "pages": [
+        "mimosa_healing_flower_touch"
+      ],
+      "exclusive": null,
+      "summary": "Channel aimed Touch on one injured ally for all 80 ticks to add +2.2 HP on the closing tick. Releasing, breaking aim or switching cancels credit.",
+      "effects": [
+        {
+          "hook": "touch_heal",
+          "params": {
+            "continuous_ticks": 80,
+            "bonus_hp": 2.2
+          },
+          "rule": "Channel aimed Touch on one injured ally for all 80 ticks to add +2.2 HP on the closing tick. Releasing, breaking aim or switching cancels credit.",
+          "paramDisplay": {
+            "continuous_ticks": {
+              "label": "Full channel",
+              "visible": true,
+              "unit": "ticks"
+            },
+            "bonus_hp": {
+              "label": "Closing heal bonus",
+              "visible": true,
+              "unit": "hp"
+            }
+          }
+        }
+      ],
+      "playerSummary": "Healing Flower Touch restores 2.2 extra HP at the end if you keep healing the same injured ally for 4 seconds.",
+      "modifies": "mimosa_healing_flower_touch",
+      "compare": [
+        {
+          "label": "4 seconds of healing at level 10",
+          "before": 13.6036,
+          "after": 15.8036,
+          "unit": "hp",
+          "better": "up"
+        }
+      ]
+    },
+    {
+      "id": "root_after_rain",
+      "name": "Fertile Ground",
+      "branch": "garden_keeper",
+      "type": "modifier",
+      "level": 5,
+      "milestone": "oath",
+      "requires": [
+        "seed_scratch"
+      ],
+      "pages": [
+        "mimosa_flowerbud_shot",
+        "mimosa_flower_of_truth"
+      ],
+      "exclusive": null,
+      "summary": "When Truth blooms on the first target previously damaged by your Flowerfield within 120 ticks, deal +1.1 HP once per Truth cast. A rescued sprout cannot bloom.",
+      "effects": [
+        {
+          "hook": "truth_bloom",
+          "params": {
+            "window_ticks": 120,
+            "bonus_hp": 1.1
+          },
+          "rule": "When Truth blooms on the first target previously damaged by your Flowerfield within 120 ticks, deal +1.1 HP once per Truth cast. A rescued sprout cannot bloom.",
+          "paramDisplay": {
+            "window_ticks": {
+              "label": "Time to follow up",
+              "visible": true,
+              "unit": "ticks"
+            },
+            "bonus_hp": {
+              "label": "Bloom damage bonus",
+              "visible": true,
+              "unit": "hp"
+            }
+          }
+        }
+      ],
+      "playerSummary": "Flower of Truth deals 1.1 more damage to the first enemy it hits that your Flowerfield damaged in the last 6 seconds.",
+      "modifies": "mimosa_flower_of_truth",
+      "compare": [
+        {
+          "label": "Bloom damage",
+          "before": 6,
+          "after": 7.1,
+          "unit": "hp",
+          "better": "up"
+        }
+      ]
+    },
+    {
+      "id": "close_enough",
+      "name": "Bond Beyond Reach",
+      "branch": "petal_nurse",
+      "type": "minor",
+      "level": 6,
+      "milestone": "oath",
+      "requires": [
+        "tender_hands"
+      ],
+      "pages": [
+        "mimosa_healing_flower_touch"
+      ],
+      "exclusive": null,
+      "summary": "A directed ally already caught by Touch can stay latched 1.25 blocks farther. Walls, stun and the original acquisition range still break or refuse as usual.",
+      "effects": [
+        {
+          "hook": "touch_channel",
+          "params": {
+            "range_blocks": 1.25
+          },
+          "rule": "A directed ally already caught by Touch can stay latched 1.25 blocks farther. Walls, stun and the original acquisition range still break or refuse as usual.",
+          "paramDisplay": {
+            "range_blocks": {
+              "label": "Extra held reach",
+              "visible": true,
+              "unit": "blocks"
+            }
+          }
+        }
+      ],
+      "playerSummary": "Healing Flower Touch stays on an ally up to 8.25 blocks away once healing starts. Keep them in sight.",
+      "modifies": "mimosa_healing_flower_touch",
+      "compare": [
+        {
+          "label": "Range while healing",
+          "before": 7,
+          "after": 8.25,
+          "unit": "blocks",
+          "better": "up"
+        }
+      ]
+    },
+    {
+      "id": "strangling_roots",
+      "name": "Strangling Roots",
+      "branch": "garden_keeper",
+      "type": "modifier",
+      "level": 6,
+      "milestone": "oath",
+      "requires": [
+        "root_after_rain"
+      ],
+      "pages": [
+        "mimosa_flowerbud_shot",
+        "mimosa_flower_of_truth"
+      ],
+      "exclusive": null,
+      "summary": "A foe whose body overlaps your live Flowerfield area at Truth's tick-38 root sample stays bound 10 ticks longer (5 on the halved second bind). Bosses and bind-immune foes keep only the slow. Breakout and the sprout-break rule still apply.",
+      "effects": [
+        {
+          "hook": "mimosa_strangling_roots",
+          "params": {
+            "bind_add_ticks": 10
+          },
+          "rule": "A foe whose body overlaps your live Flowerfield area at Truth's tick-38 root sample stays bound 10 ticks longer (5 on the halved second bind). Bosses and bind-immune foes keep only the slow. Breakout and the sprout-break rule still apply.",
+          "paramDisplay": {
+            "bind_add_ticks": {
+              "label": "Extra bind time",
+              "visible": true,
+              "unit": "ticks"
+            }
+          }
+        }
+      ],
+      "playerSummary": "Flower of Truth holds enemies in your Flowerfield for 0.5 seconds longer. A second bind adds 0.25 seconds. Bosses are only slowed.",
+      "modifies": "mimosa_flower_of_truth",
+      "compare": [
+        {
+          "label": "Time held in Flowerfield",
+          "before": 40,
+          "after": 50,
+          "unit": "ticks",
+          "better": "up"
+        }
+      ]
+    },
+    {
+      "id": "find_the_patient",
+      "name": "Wide Embrace",
+      "branch": "petal_nurse",
+      "type": "notable",
+      "level": 7,
+      "milestone": "oath",
+      "requires": [
+        "close_enough"
+      ],
+      "pages": [
+        "mimosa_healing_flower_touch"
+      ],
+      "exclusive": null,
+      "summary": "Widen the initial aimed acquisition cone by 4 degrees for injured teammates only; nearest to crosshair first. Never heal through a wall.",
+      "effects": [
+        {
+          "hook": "touch_channel",
+          "params": {
+            "angle_degrees": 4
+          },
+          "rule": "Widen the initial aimed acquisition cone by 4 degrees for injured teammates only; nearest to crosshair first. Never heal through a wall.",
+          "paramDisplay": {
+            "angle_degrees": {
+              "label": "Wider aim angle",
+              "visible": true,
+              "unit": "deg"
+            }
+          }
+        }
+      ],
+      "playerSummary": "Healing Flower Touch widens your aim from 20 to 24 degrees when you target an injured ally. You still need a clear view.",
+      "modifies": "mimosa_healing_flower_touch",
+      "compare": [
+        {
+          "label": "Aim angle for allies",
+          "before": 20,
+          "after": 24,
+          "unit": "deg",
+          "better": "up"
+        }
+      ]
+    },
+    {
+      "id": "wilting_bloom",
+      "name": "Wilting Bloom",
+      "branch": "trail_reader",
+      "type": "notable",
+      "level": 7,
+      "milestone": "oath",
+      "requires": [],
+      "pages": [
+        "mimosa_flower_of_truth"
+      ],
+      "exclusive": null,
+      "summary": "A foe that receives Truth's bloom takes 15% more damage from all hostile sources for 60 ticks. Never stacks with Guidepost's mark: the stronger one counts; a longer Guidepost mark resumes after it. A broken sprout grants nothing.",
+      "effects": [
+        {
+          "hook": "mimosa_wilting_bloom",
+          "params": {
+            "vuln_pct": 15,
+            "duration_ticks": 60
+          },
+          "rule": "A foe that receives Truth's bloom takes 15% more damage from all hostile sources for 60 ticks. Never stacks with Guidepost's mark: the stronger one counts; a longer Guidepost mark resumes after it. A broken sprout grants nothing.",
+          "paramDisplay": {
+            "vuln_pct": {
+              "label": "Extra damage taken",
+              "visible": true,
+              "unit": "pct"
+            },
+            "duration_ticks": {
+              "label": "Lasts",
+              "visible": true,
+              "unit": "ticks"
+            }
+          }
+        }
+      ],
+      "playerSummary": "Enemies hit by Flower of Truth's bloom take 15% more damage for 3 seconds. If Guidepost also marks them, only the stronger effect applies.",
+      "modifies": "mimosa_flower_of_truth",
+      "compare": [
+        {
+          "label": "Damage taken after the bloom",
+          "before": 100,
+          "after": 115,
+          "unit": "pct",
+          "better": "up"
+        }
+      ]
+    },
+    {
+      "id": "little_wayside_bloom",
+      "name": "Guiding Mercy",
+      "branch": "petal_nurse",
+      "type": "modifier",
+      "level": 8,
+      "milestone": "july",
+      "requires": [],
+      "pages": [
+        "mimosa_magic_flower_guidepost"
+      ],
+      "exclusive": null,
+      "summary": "At the first Guidepost regeneration pulse that heals a teammate, the lowest-health-share eligible teammate gets +0.95 HP once. Break ties by stable entity ID; no self bonus.",
+      "effects": [
+        {
+          "hook": "guidepost_heal",
+          "params": {
+            "bonus_hp": 0.95
+          },
+          "rule": "At the first Guidepost regeneration pulse that heals a teammate, the lowest-health-share eligible teammate gets +0.95 HP once. Break ties by stable entity ID; no self bonus.",
+          "paramDisplay": {
+            "bonus_hp": {
+              "label": "First heal bonus",
+              "visible": true,
+              "unit": "hp"
+            }
+          }
+        }
+      ],
+      "playerSummary": "Guidepost's first pulse that heals a teammate restores 0.95 extra HP to the ally with the lowest percentage of health.",
+      "modifies": "mimosa_magic_flower_guidepost",
+      "compare": [
+        {
+          "label": "Guidepost healing at level 10",
+          "before": 4.3512,
+          "after": 5.3012,
+          "unit": "hp",
+          "better": "up"
+        }
+      ]
+    },
+    {
+      "id": "heavy_pollen",
+      "name": "Heavy Pollen",
+      "branch": "trail_reader",
+      "type": "modifier",
+      "level": 8,
+      "milestone": "july",
+      "requires": [],
+      "pages": [
+        "mimosa_magic_flower_guidepost"
+      ],
+      "exclusive": null,
+      "summary": "Guidepost's 10-block damage mark lasts 140 ticks instead of 100. Its 10% value, radius and no-stack rule stay the same; the marked player's own indicator shows the true time.",
+      "effects": [
+        {
+          "hook": "mimosa_heavy_pollen",
+          "params": {
+            "mark_ticks": 140
+          },
+          "rule": "Guidepost's 10-block damage mark lasts 140 ticks instead of 100. Its 10% value, radius and no-stack rule stay the same; the marked player's own indicator shows the true time.",
+          "paramDisplay": {
+            "mark_ticks": {
+              "label": "Mark lasts",
+              "visible": true,
+              "unit": "ticks"
+            }
+          }
+        }
+      ],
+      "playerSummary": "Guidepost makes marked enemies take 10% more damage for 7 seconds, up from 5 seconds.",
+      "modifies": "mimosa_magic_flower_guidepost",
+      "compare": [
+        {
+          "label": "Mark time",
+          "before": 100,
+          "after": 140,
+          "unit": "ticks",
+          "better": "up"
+        }
+      ]
+    },
+    {
+      "id": "shared_sap",
+      "name": "Shared Sap",
+      "branch": "petal_nurse",
+      "type": "minor",
+      "level": 9,
+      "milestone": "july",
+      "requires": [
+        "tender_hands"
+      ],
+      "pages": [
+        "mimosa_healing_flower_touch"
+      ],
+      "exclusive": null,
+      "summary": "For each full 20 ticks that directed Touch actually heals an injured ally, restore 1 mana to Mimosa, up to 2 per channel. Self Touch, Robe auto-heal and full-health ticks grant none.",
+      "effects": [
+        {
+          "hook": "mimosa_shared_sap",
+          "params": {
+            "mana_per_second": 1,
+            "cap_mana": 2
+          },
+          "rule": "For each full 20 ticks that directed Touch actually heals an injured ally, restore 1 mana to Mimosa, up to 2 per channel. Self Touch, Robe auto-heal and full-health ticks grant none.",
+          "paramDisplay": {
+            "mana_per_second": {
+              "label": "Mana per second",
+              "visible": true,
+              "unit": "mana"
+            },
+            "cap_mana": {
+              "label": "Most per channel",
+              "visible": true,
+              "unit": "mana"
+            }
+          }
+        }
+      ],
+      "playerSummary": "Healing Flower Touch restores 1 mana to you for each second you heal an injured ally, up to 2 mana per cast.",
+      "modifies": "mimosa_healing_flower_touch",
+      "compare": [
+        {
+          "label": "Mana from a full heal",
+          "before": 0,
+          "after": 2,
+          "unit": "mana",
+          "better": "up"
+        }
+      ]
+    },
+    {
+      "id": "pollen_burst",
+      "name": "Bursting Pollen",
+      "branch": "trail_reader",
+      "type": "minor",
+      "level": 9,
+      "milestone": "july",
+      "requires": [
+        "bitter_pollen"
+      ],
+      "pages": [
+        "mimosa_flowerbud_shot",
+        "mimosa_magic_flower_guidepost"
+      ],
+      "exclusive": null,
+      "summary": "At Guidepost's bloom, a foe inside the 10-block mark radius that still carries Mimosa's Bitter Pollen bursts for 1.5 damage; then every foe in that radius is dusted afresh for 80 ticks (+1.5 HP on the next direct hit from Mimosa or a teammate). The bloom ignores the one-dusted-foe limit; the burst cannot start another proc.",
+      "effects": [
+        {
+          "hook": "mimosa_pollen_burst",
+          "params": {
+            "burst_hp": 1.5,
+            "dust_ticks": 80,
+            "dust_hp": 1.5
+          },
+          "rule": "At Guidepost's bloom, a foe inside the 10-block mark radius that still carries Mimosa's Bitter Pollen bursts for 1.5 damage; then every foe in that radius is dusted afresh for 80 ticks (+1.5 HP on the next direct hit from Mimosa or a teammate). The bloom ignores the one-dusted-foe limit; the burst cannot start another proc.",
+          "paramDisplay": {
+            "burst_hp": {
+              "label": "Burst damage",
+              "visible": true,
+              "unit": "hp"
+            },
+            "dust_ticks": {
+              "label": "Fresh dust lasts",
+              "visible": true,
+              "unit": "ticks"
+            },
+            "dust_hp": {
+              "label": "Extra damage on the next hit",
+              "visible": true,
+              "unit": "hp"
+            }
+          }
+        }
+      ],
+      "playerSummary": "Guidepost deals 1.5 damage to enemies with pollen within 10 blocks. Your team's next direct hit on each foe there deals 1.5 more damage within 4 seconds.",
+      "modifies": "mimosa_magic_flower_guidepost",
+      "compare": [
+        {
+          "label": "Total bonus with pollen",
+          "before": 1.5,
+          "after": 3,
+          "unit": "hp",
+          "better": "up"
+        },
+        {
+          "label": "Extra damage without prior pollen",
+          "before": 0,
+          "after": 1.5,
+          "unit": "hp",
+          "better": "up"
+        }
+      ]
+    },
+    {
+      "id": "one_patient",
+      "name": "Selfless Devotion",
+      "branch": "petal_nurse",
+      "type": "keystone",
+      "level": 10,
+      "milestone": "july",
+      "requires": [
+        "stay_with_me"
+      ],
+      "pages": [
+        "mimosa_healing_flower_touch"
+      ],
+      "exclusive": "final_leaf",
+      "summary": "An unbroken 80-tick directed ally Touch grants +4.4 HP at completion. Self Touch instead heals 25% less during every tick. Exclude auto-heal and keep PvP reduction.",
+      "effects": [
+        {
+          "hook": "touch_heal",
+          "params": {
+            "continuous_ticks": 80,
+            "bonus_hp": 4.4,
+            "self_loss_pct": 25
+          },
+          "rule": "An unbroken 80-tick directed ally Touch grants +4.4 HP at completion. Self Touch instead heals 25% less during every tick. Exclude auto-heal and keep PvP reduction.",
+          "paramDisplay": {
+            "continuous_ticks": {
+              "label": "Full channel",
+              "visible": true,
+              "unit": "ticks"
+            },
+            "bonus_hp": {
+              "label": "Extra closing heal",
+              "visible": true,
+              "unit": "hp"
+            },
+            "self_loss_pct": {
+              "label": "Self healing lost",
+              "visible": true,
+              "unit": "pct"
+            }
+          }
+        }
+      ],
+      "playerSummary": "Healing Flower Touch heals an ally for 4.4 extra HP after 4 seconds, but heals you for 25% less when you cast it on yourself.",
+      "modifies": "mimosa_healing_flower_touch",
+      "compare": [
+        {
+          "label": "4 seconds of healing at level 10",
+          "before": 15.8036,
+          "after": 20.2036,
+          "unit": "hp",
+          "better": "up"
+        },
+        {
+          "label": "Self heal per sec",
+          "before": 3,
+          "after": 2.25,
+          "unit": "pct",
+          "better": "up"
+        }
+      ]
+    },
+    {
+      "id": "briar_mouth",
+      "name": "Fierce Bloom",
+      "branch": "garden_keeper",
+      "type": "keystone",
+      "level": 10,
+      "milestone": "july",
+      "requires": [
+        "root_after_rain"
+      ],
+      "pages": [
+        "mimosa_flower_of_truth"
+      ],
+      "exclusive": "final_leaf",
+      "summary": "The first successful Truth bloom gains 2.1 HP damage and weakens that target’s next attack by 20% instead of its usual 30%. Other sprouts use base values. Applies to ordinary unrobed Truth only.",
+      "effects": [
+        {
+          "hook": "truth_bloom",
+          "params": {
+            "bonus_hp": 2.1,
+            "weaken_pct": 20
+          },
+          "rule": "The first successful Truth bloom gains 2.1 HP damage and weakens that target’s next attack by 20% instead of its usual 30%. Other sprouts use base values. Applies to ordinary unrobed Truth only.",
+          "paramDisplay": {
+            "bonus_hp": {
+              "label": "First bloom bonus",
+              "visible": true,
+              "unit": "hp"
+            },
+            "weaken_pct": {
+              "label": "Next attack weakened",
+              "visible": true,
+              "unit": "pct"
+            }
+          }
+        }
+      ],
+      "playerSummary": "Without Flower Robe, Flower of Truth's first bloom deals 2.1 more damage but cuts the enemy's next attack by 20% instead of 30%.",
+      "modifies": "mimosa_flower_of_truth",
+      "compare": [
+        {
+          "label": "Bloom after Flowerfield",
+          "before": 7.1,
+          "after": 9.2,
+          "unit": "hp",
+          "better": "up"
+        },
+        {
+          "label": "Next attack damage reduction",
+          "before": 30,
+          "after": 20,
+          "unit": "pct",
+          "better": "up"
+        }
+      ]
+    }
+  ],
+  "builds": [
+    {
+      "name": "Devoted Healer",
+      "order": [
+        "first_petal",
+        "walk_beside_me",
+        "six_petals",
+        "tender_hands",
+        "stay_with_me",
+        "close_enough",
+        "find_the_patient",
+        "little_wayside_bloom",
+        "shared_sap",
+        "one_patient"
+      ]
+    },
+    {
+      "name": "Thorned Pursuit",
+      "order": [
+        "seed_scratch",
+        "bitter_pollen",
+        "burr_at_the_hem",
+        "gardeners_pace",
+        "root_after_rain",
+        "strangling_roots",
+        "wilting_bloom",
+        "heavy_pollen",
+        "pollen_burst",
+        "briar_mouth"
+      ]
+    }
+  ],
+  "retired": [
+    {
+      "id": "soil_reader",
+      "name": "Clinging Pollen",
+      "replacedBy": "bitter_pollen"
+    },
+    {
+      "id": "green_thumb",
+      "name": "Roots Released",
+      "replacedBy": "strangling_roots"
+    },
+    {
+      "id": "read_the_sprout",
+      "name": "Lingering Truth",
+      "replacedBy": "wilting_bloom"
+    },
+    {
+      "id": "watch_the_clearing",
+      "name": "Watchful Flowers",
+      "replacedBy": "heavy_pollen"
+    },
+    {
+      "id": "kneeling_by_the_stem",
+      "name": "Steadfast Healer",
+      "replacedBy": "shared_sap"
+    },
+    {
+      "id": "pollen_trail",
+      "name": "Unfading Pollen",
+      "replacedBy": "pollen_burst"
+    }
+  ]
+}

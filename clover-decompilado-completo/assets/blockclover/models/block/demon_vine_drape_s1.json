@@ -1,0 +1,89 @@
+{
+  "parent": "minecraft:block/block",
+  "textures": {
+    "ivy_full": "blockclover:block/demon_ivy_full",
+    "ivy_mid": "blockclover:block/demon_ivy_mid",
+    "ivy_tips": "blockclover:block/demon_ivy_tips",
+    "particle": "blockclover:block/demon_ivy_full",
+    "root": "blockclover:block/demon_surface_root",
+    "turf": "blockclover:block/demon_moss_turf"
+  },
+  "elements": [
+    {
+      "from": [
+        0,
+        0,
+        14.9
+      ],
+      "to": [
+        16,
+        16,
+        15.2
+      ],
+      "faces": {
+        "north": {
+          "texture": "#ivy_full",
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ]
+        },
+        "south": {
+          "texture": "#ivy_full",
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ]
+        }
+      },
+      "shade": false
+    },
+    {
+      "from": [
+        -0.4,
+        0,
+        13.1
+      ],
+      "to": [
+        16.4,
+        16,
+        13.4
+      ],
+      "faces": {
+        "north": {
+          "texture": "#ivy_mid",
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ]
+        },
+        "south": {
+          "texture": "#ivy_mid",
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ]
+        }
+      },
+      "shade": false,
+      "rotation": {
+        "origin": [
+          8,
+          8,
+          13.2
+        ],
+        "axis": "y",
+        "angle": 5
+      }
+    }
+  ],
+  "ambientocclusion": false
+}

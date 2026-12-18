@@ -1,0 +1,26 @@
+{
+  "id": "scroll_great_tree_sanctuary",
+  "name": "relic.blockclover.scroll_great_tree_sanctuary",
+  "element": "plant",
+  "tier": 1,
+  "move": "scroll_great_tree_sanctuary",
+  "take": "mv_scroll_great_tree_sanctuary",
+  "cast": { "commit": 12, "release": 17, "end": 212 },
+  "art": { "item": "blockclover:scroll_great_tree_sanctuary" },
+  "sound": "scroll/great_tree_sanctuary",
+  "source": ["event:event_cornered_farmhand"],
+  "npc": true,
+  "spell": {
+    "rangeBlocks": 12,
+    "stepBlocks": 0.25,
+    "maxDropBlocks": 24,
+    "radiusBlocks": 6,
+    "heightBelowBlocks": 2,
+    "heightAboveBlocks": 4,
+    "durationTicks": 160,
+    "healEveryTicks": 20,
+    "healHp": 1,
+    "damageReduction": 0.15,
+    "cleanse": ["slow", "burn"]
+  }
+}

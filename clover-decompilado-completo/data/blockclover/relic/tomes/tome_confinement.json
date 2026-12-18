@@ -1,0 +1,16 @@
+{
+  "id": "tome_confinement",
+  "name": "relic.blockclover.tome_confinement",
+  "element": "none",
+  "tier": 1,
+  "maxTier": 3,
+  "move": "tome_confinement",
+  "take": "mv_tome_confinement",
+  "cooldownTicks": 1200,
+  "cast": { "commit": 17, "release": 18, "end": 311 },
+  "interruptible": "before_release",
+  "art": { "item": "blockclover:tome_confinement", "book": "tome_confinement" },
+  "sound": "tome/confinement",
+  "source": [ "dungeon:vault_three_vows" ],
+  "npc": true
+}

@@ -1,0 +1,46 @@
+{
+  "parent": "minecraft:block/block",
+  "textures": {
+    "chain": "blockclover:block/tome_emblem_chain",
+    "crag": "blockclover:block/tome_crag_ashlar",
+    "particle": "blockclover:block/tome_cyclopean_stone",
+    "shield": "blockclover:block/tome_emblem_shield",
+    "stone": "blockclover:block/tome_cyclopean_stone",
+    "visage": "blockclover:block/tome_statue_visage",
+    "wall": "blockclover:block/tome_emblem_wall"
+  },
+  "elements": [
+    {
+      "from": [
+        0,
+        0,
+        0
+      ],
+      "to": [
+        16,
+        16,
+        16
+      ],
+      "faces": {
+        "north": {
+          "texture": "#shield"
+        },
+        "south": {
+          "texture": "#shield"
+        },
+        "east": {
+          "texture": "#stone"
+        },
+        "west": {
+          "texture": "#stone"
+        },
+        "up": {
+          "texture": "#stone"
+        },
+        "down": {
+          "texture": "#stone"
+        }
+      }
+    }
+  ]
+}

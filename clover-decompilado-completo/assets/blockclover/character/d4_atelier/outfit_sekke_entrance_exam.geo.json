@@ -1,0 +1,180 @@
+{
+  "format_version": "1.12.0",
+  "minecraft:geometry": [
+    {
+      "description": {
+        "identifier": "geometry.blockclover_d4_atelier_outfit_sekke_entrance_exam",
+        "texture_width": 64,
+        "texture_height": 128,
+        "visible_bounds_width": 3,
+        "visible_bounds_height": 3.5,
+        "visible_bounds_offset": [0, 1.25, 0]
+      },
+      "bones": [
+        {
+          "name": "biped",
+          "pivot": [0, 0, 0]
+        },
+        {
+          "name": "bipedBody",
+          "parent": "biped",
+          "pivot": [0, 24, 0],
+          "cubes": [
+            {
+              "origin": [-4, 12.305, -2],
+              "size": [8, 11.75, 4],
+              "uv": [28, 0],
+              "inflate": 0.08
+            },
+            {
+              "origin": [-4.5, 10.56, -2.5],
+              "size": [9, 13.75, 5],
+              "uv": [0, 0]
+            },
+            {
+              "origin": [-4.25, 12.125, -2.25],
+              "size": [8.5, 2.25, 4.5],
+              "uv": [0, 54]
+            },
+            {
+              "origin": [-4.25, 14.2, -2.25],
+              "size": [8.5, 1, 4.5],
+              "uv": [0, 61],
+              "inflate": 0.055
+            }
+          ]
+        },
+        {
+          "name": "bipedRightArm",
+          "parent": "biped",
+          "pivot": [-5, 22, 0],
+          "cubes": [
+            {
+              "origin": [-8.25, 15.975, -2.25],
+              "size": [4.5, 8.25, 4.5],
+              "uv": [38, 19]
+            },
+            {
+              "origin": [-8, 14.23, -2],
+              "size": [4, 2.5, 4],
+              "uv": [26, 54],
+              "inflate": 0.14
+            }
+          ]
+        },
+        {
+          "name": "bipedRightLeg",
+          "parent": "biped",
+          "pivot": [-2, 12, 0],
+          "cubes": [
+            {
+              "origin": [-4, 4.47, -2],
+              "size": [4, 8, 4],
+              "uv": [18, 32],
+              "inflate": 0.192
+            },
+            {
+              "origin": [-4, 0.05, -2],
+              "size": [4, 4.75, 4],
+              "uv": [0, 45],
+              "inflate": 0.11
+            },
+            {
+              "origin": [-3.875, 0.015, -3.31],
+              "size": [3.75, 1.25, 2],
+              "pivot": [-2, 0.85, -1.56],
+              "rotation": [-5, 0, 0],
+              "uv": [38, 61]
+            },
+            {
+              "origin": [-4.43, 6.57, -2.335],
+              "size": [4.5, 8.25, 4.75],
+              "pivot": [-4.43, 14.82, 0.04],
+              "rotation": [0, 0, 8.65],
+              "uv": [0, 19]
+            }
+          ]
+        },
+        {
+          "name": "bipedLeftArm",
+          "parent": "biped",
+          "pivot": [5, 22, 0],
+          "cubes": [
+            {
+              "origin": [3.75, 15.975, -2.25],
+              "size": [4.5, 8.25, 4.5],
+              "uv": [0, 32]
+            },
+            {
+              "origin": [4, 14.23, -2],
+              "size": [4, 2.5, 4],
+              "uv": [42, 54],
+              "inflate": 0.185
+            }
+          ]
+        },
+        {
+          "name": "bipedLeftLeg",
+          "parent": "biped",
+          "pivot": [2, 12, 0],
+          "cubes": [
+            {
+              "origin": [0, 4.47, -2],
+              "size": [4, 8, 4],
+              "uv": [34, 32],
+              "inflate": 0.286
+            },
+            {
+              "origin": [0, 0.05, -2],
+              "size": [4, 4.75, 4],
+              "uv": [16, 45],
+              "inflate": 0.155
+            },
+            {
+              "origin": [0.125, 0.015, -3.31],
+              "size": [3.75, 1.25, 2],
+              "pivot": [2, 0.85, -1.56],
+              "rotation": [-5, 0, 0],
+              "uv": [50, 61]
+            },
+            {
+              "origin": [-0.07, 6.57, -2.335],
+              "size": [4.5, 8.25, 4.75],
+              "pivot": [4.43, 14.82, 0.04],
+              "rotation": [0, 0, -8.65],
+              "uv": [19, 19]
+            },
+            {
+              "origin": [4.195, 10.715, -2.715],
+              "size": [0.75, 2.5, 0.5],
+              "pivot": [4.57, 11.965, -2.465],
+              "rotation": [-12.234, 0, -50.693],
+              "uv": [0, 67]
+            },
+            {
+              "origin": [4.755, 9.105, -0.225],
+              "size": [0.5, 4.25, 0.5],
+              "pivot": [5.005, 11.23, 0.025],
+              "rotation": [-2.7, 0, -26.692],
+              "uv": [26, 61]
+            },
+            {
+              "origin": [4.735, 7.825, -2.88],
+              "size": [1.25, 4.25, 3],
+              "pivot": [5.36, 12.08, -1.38],
+              "rotation": [0, 0, -11],
+              "uv": [32, 45]
+            },
+            {
+              "origin": [4.61, 8.2, -3.005],
+              "size": [1.5, 1.5, 3.25],
+              "pivot": [5.36, 12.08, -1.38],
+              "rotation": [0, 0, -11],
+              "uv": [28, 61]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

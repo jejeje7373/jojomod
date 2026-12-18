@@ -1,0 +1,1299 @@
+{
+  "version": 1,
+  "rarities": [
+    {
+      "id": "common",
+      "name": "blockclover.loot.rarity.common",
+      "order": 0,
+      "tones": {
+        "d": "#55524b",
+        "b": "#949085",
+        "l": "#cbc7bb",
+        "h": "#f0ece0"
+      }
+    },
+    {
+      "id": "uncommon",
+      "name": "blockclover.loot.rarity.uncommon",
+      "order": 1,
+      "tones": {
+        "d": "#24522b",
+        "b": "#458c4b",
+        "l": "#82c87b",
+        "h": "#d0f4c4"
+      }
+    },
+    {
+      "id": "rare",
+      "name": "blockclover.loot.rarity.rare",
+      "order": 2,
+      "tones": {
+        "d": "#203e72",
+        "b": "#3f72c4",
+        "l": "#7cb0f2",
+        "h": "#d0e8ff"
+      }
+    },
+    {
+      "id": "epic",
+      "name": "blockclover.loot.rarity.epic",
+      "order": 3,
+      "tones": {
+        "d": "#45206e",
+        "b": "#8048c0",
+        "l": "#bc8cf0",
+        "h": "#ecdcff"
+      }
+    },
+    {
+      "id": "legendary",
+      "name": "blockclover.loot.rarity.legendary",
+      "order": 4,
+      "tones": {
+        "d": "#6f5114",
+        "b": "#c2962a",
+        "l": "#f0cf64",
+        "h": "#fff6c4"
+      }
+    },
+    {
+      "id": "mythic",
+      "name": "blockclover.loot.rarity.mythic",
+      "order": 5,
+      "tones": {
+        "d": "#5c1218",
+        "b": "#b4242c",
+        "l": "#ea5652",
+        "h": "#ffb8aa"
+      }
+    }
+  ],
+  "effectKinds": {
+    "core": {
+      "values": {
+        "common": 4,
+        "uncommon": 6,
+        "rare": 9,
+        "epic": 12,
+        "legendary": 15,
+        "mythic": 18
+      }
+    },
+    "focus": {
+      "values": {
+        "common": 5,
+        "uncommon": 7,
+        "rare": 10,
+        "epic": 13,
+        "legendary": 16,
+        "mythic": 20
+      }
+    },
+    "wardElement": {
+      "values": {
+        "common": 6,
+        "uncommon": 9,
+        "rare": 13,
+        "epic": 17,
+        "legendary": 21,
+        "mythic": 27
+      }
+    },
+    "wardBroad": {
+      "values": {
+        "common": 4,
+        "uncommon": 6,
+        "rare": 8,
+        "epic": 11,
+        "legendary": 14,
+        "mythic": 17
+      }
+    },
+    "cooldownCut": {
+      "values": {
+        "common": 2,
+        "uncommon": 3,
+        "rare": 4,
+        "epic": 6,
+        "legendary": 8,
+        "mythic": 10
+      }
+    },
+    "movement": {
+      "values": {
+        "common": 3,
+        "uncommon": 4,
+        "rare": 5,
+        "epic": 6,
+        "legendary": 7,
+        "mythic": 8
+      }
+    },
+    "knockback": {
+      "values": {
+        "common": 5,
+        "uncommon": 8,
+        "rare": 11,
+        "epic": 14,
+        "legendary": 17,
+        "mythic": 20
+      }
+    }
+  },
+  "rowCaps": {
+    "health": 40,
+    "mana": 40,
+    "activeRegen": 40,
+    "restingRegen": 40,
+    "meleeDamage": 40,
+    "manaCostCut": 25,
+    "movementSpeed": 15,
+    "knockbackResist": 100,
+    "cooldownCut": 15,
+    "wardMelee": 50,
+    "wardMagic": 50,
+    "ward": 50,
+    "focus": 40,
+    "magicTaken": 50
+  },
+  "chapters": [
+    {
+      "id": "hage",
+      "maxRarity": "rare"
+    },
+    {
+      "id": "road",
+      "maxRarity": "rare"
+    },
+    {
+      "id": "kikka",
+      "maxRarity": "epic"
+    },
+    {
+      "id": "mid",
+      "maxRarity": "legendary"
+    },
+    {
+      "id": "end",
+      "maxRarity": "mythic"
+    }
+  ],
+  "slots": [
+    "crown",
+    "necklace",
+    "bracelet",
+    "ring"
+  ],
+  "elements": [
+    {
+      "id": "fire",
+      "book": "magna",
+      "name": "blockclover.loot.element.fire",
+      "colour": "#d6541e"
+    },
+    {
+      "id": "water",
+      "book": "noelle",
+      "name": "blockclover.loot.element.water",
+      "colour": "#2e7cd0"
+    },
+    {
+      "id": "wind",
+      "book": "yuno",
+      "name": "blockclover.loot.element.wind",
+      "colour": "#74c298"
+    },
+    {
+      "id": "plant",
+      "book": "mimosa",
+      "name": "blockclover.loot.element.plant",
+      "colour": "#76b848"
+    },
+    {
+      "id": "bronze",
+      "book": "sekke",
+      "name": "blockclover.loot.element.bronze",
+      "colour": "#b0803c"
+    },
+    {
+      "id": "anti_magic",
+      "book": "asta",
+      "name": "blockclover.loot.element.anti_magic",
+      "colour": "#a41628"
+    },
+    {
+      "id": "ice",
+      "book": "heath",
+      "name": "blockclover.loot.element.ice",
+      "colour": "#6cb8e6"
+    },
+    {
+      "id": "smoke",
+      "book": "lotus",
+      "name": "blockclover.loot.element.smoke",
+      "colour": "#a8b4c4"
+    },
+    {
+      "id": "mineral",
+      "book": "mars",
+      "name": "blockclover.loot.element.mineral",
+      "colour": "#8fc4ec"
+    },
+    {
+      "id": "lightning",
+      "book": "luck",
+      "name": "blockclover.loot.element.lightning",
+      "colour": "#43b1d7"
+    },
+    {
+      "id": "chain",
+      "book": "revchi",
+      "name": "blockclover.loot.element.chain",
+      "colour": "#88bdf5"
+    }
+  ],
+  "races": [
+    "human",
+    "elf",
+    "dwarf",
+    "witch",
+    "devil"
+  ],
+  "groups": [
+    "general",
+    "ward",
+    "focus",
+    "race"
+  ],
+  "bases": [
+    {
+      "id": "watchpost_cuff",
+      "group": "event",
+      "slot": "bracelet",
+      "effects": [
+        {
+          "row": "knockbackResist",
+          "kind": "knockback"
+        }
+      ],
+      "accent": "#6eaaad",
+      "concept": "A leather watch cuff bearing the turquoise crossed bars of the palisade."
+    },
+    {
+      "id": "broom_knot_charm",
+      "group": "event",
+      "slot": "necklace",
+      "effects": [
+        {
+          "row": "wardMagic",
+          "kind": "wardBroad"
+        }
+      ],
+      "accent": "#b797cf",
+      "concept": "Violet binding thread wraps a bundle of golden broom straw on a cord."
+    },
+    {
+      "id": "drovers_bell_ring",
+      "group": "event",
+      "slot": "ring",
+      "effects": [
+        {
+          "row": "health",
+          "kind": "core"
+        }
+      ],
+      "accent": "#e5b865",
+      "concept": "A small square brass cattle bell with a dark iron clapper on a copper band."
+    },
+    {
+      "id": "cart_lamp_charm",
+      "group": "event",
+      "slot": "necklace",
+      "effects": [
+        {
+          "row": "movementSpeed",
+          "kind": "movement"
+        }
+      ],
+      "accent": "#dc935e",
+      "concept": "A teamster's travel lamp in miniature with amber glass and an iron cage."
+    },
+    {
+      "id": "chapel_bell_ring",
+      "group": "general",
+      "slot": "ring",
+      "effects": [
+        {
+          "row": "health",
+          "kind": "core"
+        }
+      ],
+      "accent": "#c9a646",
+      "concept": "A thick brass band cast from a chip of the chapel bell, a tiny bell boss on top."
+    },
+    {
+      "id": "wellstone_pendant",
+      "group": "general",
+      "slot": "necklace",
+      "effects": [
+        {
+          "row": "mana",
+          "kind": "core"
+        }
+      ],
+      "accent": "#6fa8c8",
+      "concept": "A smooth grey stone from the village well, wet blue at its heart, on a hemp cord."
+    },
+    {
+      "id": "wheat_plait_band",
+      "group": "general",
+      "slot": "bracelet",
+      "effects": [
+        {
+          "row": "activeRegen",
+          "kind": "core"
+        }
+      ],
+      "accent": "#e0c060",
+      "concept": "Three wheat stalks plaited into a band, a green clover knot where the ends meet."
+    },
+    {
+      "id": "shepherds_crook_pin",
+      "group": "general",
+      "slot": "crown",
+      "effects": [
+        {
+          "row": "restingRegen",
+          "kind": "core"
+        }
+      ],
+      "accent": "#a07848",
+      "concept": "A wooden pin carved like a shepherd's crook, worn in the hair or a cap."
+    },
+    {
+      "id": "bramble_knuckle_ring",
+      "group": "general",
+      "slot": "ring",
+      "effects": [
+        {
+          "row": "meleeDamage",
+          "kind": "core"
+        }
+      ],
+      "accent": "#5a7a3a",
+      "concept": "A twisted iron ring wound with dried bramble, thorns standing proud over the knuckle."
+    },
+    {
+      "id": "ox_hide_cuff",
+      "group": "general",
+      "slot": "bracelet",
+      "effects": [
+        {
+          "row": "knockbackResist",
+          "kind": "knockback"
+        }
+      ],
+      "accent": "#8a5a34",
+      "concept": "A wide cuff of tanned ox hide, laced with leather thong and two iron studs."
+    },
+    {
+      "id": "lamplighters_circlet",
+      "group": "general",
+      "slot": "crown",
+      "effects": [
+        {
+          "row": "movementSpeed",
+          "kind": "movement"
+        }
+      ],
+      "accent": "#f0b040",
+      "concept": "A thin copper circlet with a small lamp flame enamelled at the brow."
+    },
+    {
+      "id": "prayer_bead_cord",
+      "group": "general",
+      "slot": "necklace",
+      "effects": [
+        {
+          "row": "cooldownCut",
+          "kind": "cooldownCut"
+        }
+      ],
+      "accent": "#9a6a9a",
+      "concept": "Worn wooden prayer beads from the church, one clover bead at the centre."
+    },
+    {
+      "id": "warding_necklace",
+      "group": "ward",
+      "slot": "necklace",
+      "effects": [
+        {
+          "row": "wardMagic",
+          "kind": "wardBroad"
+        }
+      ],
+      "accent": "#b8c0e0",
+      "concept": "A silver chain with a round church ward sigil, three leaves cut through it."
+    },
+    {
+      "id": "iron_hearth_ring",
+      "group": "ward",
+      "slot": "ring",
+      "effects": [
+        {
+          "row": "wardMelee",
+          "kind": "wardBroad"
+        }
+      ],
+      "accent": "#707880",
+      "concept": "A heavy ring forged from an old hearth grate, black iron with a square bezel."
+    },
+    {
+      "id": "ash_glass_charm",
+      "group": "ward",
+      "slot": "bracelet",
+      "effects": [
+        {
+          "row": "ward",
+          "element": "fire",
+          "kind": "wardElement"
+        }
+      ],
+      "accent": "#d6541e",
+      "concept": "A bead of dark glass melted from hearth ash, hung on a red thread."
+    },
+    {
+      "id": "riverstone_charm",
+      "group": "ward",
+      "slot": "bracelet",
+      "effects": [
+        {
+          "row": "ward",
+          "element": "water",
+          "kind": "wardElement"
+        }
+      ],
+      "accent": "#2e7cd0",
+      "concept": "A flat river pebble with a hole worn through, tied on a blue cord."
+    },
+    {
+      "id": "gale_feather_charm",
+      "group": "ward",
+      "slot": "crown",
+      "effects": [
+        {
+          "row": "ward",
+          "element": "wind",
+          "kind": "wardElement"
+        }
+      ],
+      "accent": "#74c298",
+      "concept": "A hawk feather bound to a hair band with green thread."
+    },
+    {
+      "id": "cairn_stone_ring",
+      "group": "ward",
+      "slot": "ring",
+      "effects": [
+        {
+          "row": "ward",
+          "element": "mineral",
+          "kind": "wardElement"
+        },
+        {
+          "row": "ward",
+          "element": "bronze",
+          "kind": "wardElement"
+        }
+      ],
+      "accent": "#8a8478",
+      "concept": "A ring of rough cairn stone, one face polished flat with a scratched rune."
+    },
+    {
+      "id": "ember_band",
+      "group": "focus",
+      "slot": "bracelet",
+      "element": "fire",
+      "effects": [
+        {
+          "row": "focus",
+          "element": "fire",
+          "kind": "focus"
+        }
+      ],
+      "accent": "#d6541e",
+      "concept": "A blackened iron band with a glowing ember set in a cage of wire."
+    },
+    {
+      "id": "tide_band",
+      "group": "focus",
+      "slot": "bracelet",
+      "element": "water",
+      "effects": [
+        {
+          "row": "focus",
+          "element": "water",
+          "kind": "focus"
+        }
+      ],
+      "accent": "#2e7cd0",
+      "concept": "A band of blue river shell plates, edged in tin."
+    },
+    {
+      "id": "zephyr_band",
+      "group": "focus",
+      "slot": "bracelet",
+      "element": "wind",
+      "effects": [
+        {
+          "row": "focus",
+          "element": "wind",
+          "kind": "focus"
+        }
+      ],
+      "accent": "#74c298",
+      "concept": "A light silver band with three swept slits, it hums in a breeze."
+    },
+    {
+      "id": "thornvine_band",
+      "group": "focus",
+      "slot": "bracelet",
+      "element": "plant",
+      "effects": [
+        {
+          "row": "focus",
+          "element": "plant",
+          "kind": "focus"
+        }
+      ],
+      "accent": "#76b848",
+      "concept": "A living vine coiled into a band, one small white flower budding."
+    },
+    {
+      "id": "bronze_rivet_ring",
+      "group": "focus",
+      "slot": "ring",
+      "element": "bronze",
+      "effects": [
+        {
+          "row": "focus",
+          "element": "bronze",
+          "kind": "focus"
+        }
+      ],
+      "accent": "#b0803c",
+      "concept": "A bronze ring studded with four rivets, filed bright on top."
+    },
+    {
+      "id": "null_iron_band",
+      "group": "focus",
+      "slot": "bracelet",
+      "element": "anti_magic",
+      "effects": [
+        {
+          "row": "focus",
+          "element": "anti_magic",
+          "kind": "focus"
+        }
+      ],
+      "accent": "#3a3a3e",
+      "concept": "A dull black iron band that drinks the light, no shine at any angle."
+    },
+    {
+      "id": "frost_clasp",
+      "group": "focus",
+      "slot": "bracelet",
+      "element": "ice",
+      "effects": [
+        {
+          "row": "focus",
+          "element": "ice",
+          "kind": "focus"
+        }
+      ],
+      "accent": "#6cb8e6",
+      "concept": "A pale clasp of frosted pewter, a hexagon of clear crystal at its lock."
+    },
+    {
+      "id": "ashen_censer_ring",
+      "group": "focus",
+      "slot": "ring",
+      "element": "smoke",
+      "effects": [
+        {
+          "row": "focus",
+          "element": "smoke",
+          "kind": "focus"
+        }
+      ],
+      "accent": "#a8b4c4",
+      "concept": "A ring shaped like a tiny church censer, its lid pierced with smoke holes."
+    },
+    {
+      "id": "quartz_ring",
+      "group": "focus",
+      "slot": "ring",
+      "element": "mineral",
+      "effects": [
+        {
+          "row": "focus",
+          "element": "mineral",
+          "kind": "focus"
+        }
+      ],
+      "accent": "#8fc4ec",
+      "concept": "A plain band holding a raw quartz point from the cairn field."
+    },
+    {
+      "id": "storm_coil",
+      "group": "focus",
+      "slot": "bracelet",
+      "element": "lightning",
+      "effects": [
+        {
+          "row": "focus",
+          "element": "lightning",
+          "kind": "focus"
+        }
+      ],
+      "accent": "#43b1d7",
+      "concept": "A copper wire wound in a tight coil round the wrist, ends fused by a strike."
+    },
+    {
+      "id": "iron_link_ring",
+      "group": "focus",
+      "slot": "ring",
+      "element": "chain",
+      "effects": [
+        {
+          "row": "focus",
+          "element": "chain",
+          "kind": "focus"
+        }
+      ],
+      "accent": "#88bdf5",
+      "concept": "A single forged chain link closed into a ring."
+    },
+    {
+      "id": "commoners_lucky_clover",
+      "group": "race",
+      "slot": "necklace",
+      "race": "human",
+      "effects": [
+        {
+          "row": "health",
+          "kind": "core",
+          "share": 0.6
+        },
+        {
+          "row": "mana",
+          "kind": "core",
+          "share": 0.6
+        }
+      ],
+      "accent": "#3f9a4a",
+      "concept": "A pressed three leaf clover sealed in a drop of clear resin."
+    },
+    {
+      "id": "elder_leaf_circlet",
+      "group": "race",
+      "slot": "crown",
+      "race": "elf",
+      "effects": [
+        {
+          "row": "activeRegen",
+          "kind": "core",
+          "share": 0.6
+        },
+        {
+          "row": "focus",
+          "element": "all",
+          "kind": "focus",
+          "share": 0.5
+        }
+      ],
+      "accent": "#9ad070",
+      "concept": "A circlet of silvered leaves from an old forest tree, veins picked out in light."
+    },
+    {
+      "id": "delvers_brass_band",
+      "group": "race",
+      "slot": "bracelet",
+      "race": "dwarf",
+      "effects": [
+        {
+          "row": "manaCostCut",
+          "kind": "core"
+        }
+      ],
+      "accent": "#c89a3a",
+      "concept": "A thick brass band hammered with mining marks and a tiny pick."
+    },
+    {
+      "id": "coven_knot_cord",
+      "group": "race",
+      "slot": "necklace",
+      "race": "witch",
+      "effects": [
+        {
+          "row": "cooldownCut",
+          "kind": "cooldownCut"
+        },
+        {
+          "row": "hexSeconds",
+          "flat": 1
+        }
+      ],
+      "accent": "#7a4a9a",
+      "concept": "A cord of black and violet thread tied in a witch's knot."
+    },
+    {
+      "id": "ember_horn_ring",
+      "group": "race",
+      "slot": "ring",
+      "race": "devil",
+      "effects": [
+        {
+          "row": "meleeDamage",
+          "kind": "core",
+          "share": 0.6
+        },
+        {
+          "row": "knockbackResist",
+          "kind": "knockback",
+          "share": 0.6
+        }
+      ],
+      "accent": "#a42030",
+      "concept": "A ring carved from a dark curled horn, warm to the touch."
+    }
+  ],
+  "keepsakes": [
+    {
+      "id": "broken_chain_ring",
+      "quest": "prelude/m7",
+      "group": "keepsake",
+      "slot": "ring",
+      "rarity": "uncommon",
+      "bound": true,
+      "effects": [
+        {
+          "row": "ward",
+          "element": "chain",
+          "kind": "wardElement"
+        },
+        {
+          "row": "wardMelee",
+          "kind": "wardBroad"
+        }
+      ],
+      "accent": "#88bdf5",
+      "concept": "A link of Revchi's binding chain, snapped open and bent round into a ring."
+    },
+    {
+      "id": "ridgehowl_fang_bracelet",
+      "quest": "prelude/jul_wolves",
+      "group": "keepsake",
+      "slot": "bracelet",
+      "rarity": "uncommon",
+      "bound": true,
+      "effects": [
+        {
+          "row": "meleeDamage",
+          "kind": "core",
+          "share": 0.6
+        },
+        {
+          "row": "movementSpeed",
+          "kind": "movement"
+        }
+      ],
+      "accent": "#c8c0a8",
+      "concept": "Wolf fangs from the farm raid strung on the bandit leader's cut wrist strap."
+    },
+    {
+      "id": "matriarchs_tusk_circlet",
+      "quest": "prelude/jul_matriarch",
+      "group": "keepsake",
+      "slot": "crown",
+      "rarity": "uncommon",
+      "bound": true,
+      "effects": [
+        {
+          "row": "health",
+          "kind": "core",
+          "share": 0.6
+        },
+        {
+          "row": "knockbackResist",
+          "kind": "knockback"
+        }
+      ],
+      "accent": "#e8dcc0",
+      "concept": "Two short tusks of the run's queen bound to a band of boar hide."
+    },
+    {
+      "id": "crypt_rune_pendant",
+      "quest": "prelude/aug_skull_crypt",
+      "group": "keepsake",
+      "slot": "necklace",
+      "rarity": "uncommon",
+      "bound": true,
+      "effects": [
+        {
+          "row": "wardMagic",
+          "kind": "wardBroad"
+        },
+        {
+          "row": "mana",
+          "kind": "core",
+          "share": 0.6
+        }
+      ],
+      "accent": "#7ad0c0",
+      "concept": "A rune tile lifted from the Skull Crypt pedestal, still faintly lit, on a crypt chain."
+    },
+    {
+      "id": "hill_captains_signet",
+      "quest": "prelude/aug_stronghold",
+      "group": "keepsake",
+      "slot": "ring",
+      "rarity": "uncommon",
+      "bound": true,
+      "effects": [
+        {
+          "row": "wardMelee",
+          "kind": "wardBroad"
+        },
+        {
+          "row": "health",
+          "kind": "core",
+          "share": 0.6
+        }
+      ],
+      "accent": "#9a8a6a",
+      "concept": "The stronghold captain's iron signet, a crude hill mark scratched over a noble crest."
+    }
+  ],
+  "road": [
+    {
+      "id": "copper_cuff",
+      "slot": "bracelet",
+      "tier": "T1",
+      "rarity": "uncommon",
+      "effects": [
+        {
+          "row": "meleeDamage",
+          "pct": 5
+        }
+      ]
+    },
+    {
+      "id": "braided_cord",
+      "slot": "bracelet",
+      "tier": "T1",
+      "rarity": "uncommon",
+      "effects": [
+        {
+          "row": "activeRegen",
+          "pct": 15
+        }
+      ]
+    },
+    {
+      "id": "bell_bangle",
+      "slot": "bracelet",
+      "tier": "T1",
+      "rarity": "uncommon",
+      "effects": [
+        {
+          "row": "movementSpeed",
+          "pct": 6
+        }
+      ]
+    },
+    {
+      "id": "warden_iron_ring",
+      "slot": "ring",
+      "tier": "T1",
+      "rarity": "uncommon",
+      "effects": [
+        {
+          "row": "health",
+          "pct": 6
+        }
+      ]
+    },
+    {
+      "id": "cinder_seal_ring",
+      "slot": "ring",
+      "tier": "T1",
+      "rarity": "uncommon",
+      "effects": [
+        {
+          "row": "focus",
+          "element": "fire",
+          "pct": 6
+        }
+      ]
+    },
+    {
+      "id": "waystone_ring",
+      "slot": "ring",
+      "tier": "T3",
+      "rarity": "rare",
+      "perk": "waymark",
+      "effects": [
+        {
+          "row": "health",
+          "pct": 3
+        }
+      ]
+    },
+    {
+      "id": "gale_waystone_ring",
+      "slot": "ring",
+      "tier": "T3",
+      "rarity": "rare",
+      "perk": "waymark",
+      "effects": [
+        {
+          "row": "focus",
+          "element": "wind",
+          "pct": 3
+        }
+      ]
+    },
+    {
+      "id": "mural_circlet",
+      "slot": "crown",
+      "tier": "T1",
+      "rarity": "uncommon",
+      "perk": "composure",
+      "effects": []
+    },
+    {
+      "id": "limestone_circlet",
+      "slot": "crown",
+      "tier": "T1",
+      "rarity": "uncommon",
+      "perk": "quick_rest",
+      "effects": [
+        {
+          "row": "knockbackResist",
+          "pct": 8
+        }
+      ]
+    },
+    {
+      "id": "inkstone_pendant",
+      "slot": "necklace",
+      "tier": "T1",
+      "rarity": "uncommon",
+      "effects": [
+        {
+          "row": "mana",
+          "pct": 8
+        },
+        {
+          "row": "restingRegen",
+          "pct": 25
+        }
+      ]
+    },
+    {
+      "id": "riverglass_pendant",
+      "slot": "necklace",
+      "tier": "T1",
+      "rarity": "uncommon",
+      "effects": [
+        {
+          "row": "focus",
+          "element": "water",
+          "pct": 6
+        }
+      ]
+    },
+    {
+      "id": "wolf_fang_cord",
+      "slot": "necklace",
+      "tier": "T1",
+      "rarity": "uncommon",
+      "perk": "hunters_rush",
+      "effects": []
+    },
+    {
+      "id": "bridge_iron_band",
+      "slot": "bracelet",
+      "tier": "T1",
+      "rarity": "uncommon",
+      "effects": [
+        {
+          "row": "health",
+          "pct": 4
+        },
+        {
+          "row": "knockbackResist",
+          "pct": 5
+        }
+      ]
+    }
+  ],
+  "roadTierMap": {
+    "T1": "uncommon",
+    "T2": "uncommon",
+    "T3": "rare"
+  },
+  "pools": [
+    {
+      "id": "skirmish",
+      "name": "blockclover.loot.pool.skirmish",
+      "chapter": "hage",
+      "rolls": 1,
+      "firstRollMin": "common",
+      "weights": {
+        "common": 8400,
+        "uncommon": 1600,
+        "rare": 0
+      },
+      "groupWeights": {
+        "general": 40,
+        "ward": 25,
+        "focus": 25,
+        "race": 10
+      }
+    },
+    {
+      "id": "story",
+      "name": "blockclover.loot.pool.story",
+      "chapter": "hage",
+      "rolls": 1,
+      "firstRollMin": "common",
+      "weights": {
+        "common": 7300,
+        "uncommon": 2600,
+        "rare": 100
+      },
+      "groupWeights": {
+        "general": 40,
+        "ward": 25,
+        "focus": 25,
+        "race": 10
+      }
+    },
+    {
+      "id": "major",
+      "name": "blockclover.loot.pool.major",
+      "chapter": "hage",
+      "rolls": 2,
+      "firstRollMin": "uncommon",
+      "weights": {
+        "common": 4750,
+        "uncommon": 5000,
+        "rare": 250
+      },
+      "groupWeights": {
+        "general": 35,
+        "ward": 25,
+        "focus": 28,
+        "race": 12
+      }
+    }
+  ],
+  "smartLoot": {
+    "share": 0.6,
+    "groups": [
+      "focus",
+      "race"
+    ]
+  },
+  "pity": {
+    "uncommonStep": 0,
+    "uncommonGuaranteeAfter": 5,
+    "rareStep": 25,
+    "rareCap": 300
+  },
+  "quests": [
+    {
+      "id": "prelude/m4",
+      "pool": "story",
+      "main": true,
+      "month": "march",
+      "fight": "kill boar x4"
+    },
+    {
+      "id": "prelude/m7",
+      "pool": "major",
+      "main": true,
+      "month": "march",
+      "fight": "kill chain_bandit (Revchi)",
+      "keepsake": "broken_chain_ring"
+    },
+    {
+      "id": "prelude/apr_water",
+      "pool": "story",
+      "main": true,
+      "month": "april",
+      "fight": "kill boar x2"
+    },
+    {
+      "id": "prelude/apr_ridge_scouts",
+      "pool": "skirmish",
+      "main": false,
+      "month": "april",
+      "fight": "kill bandit x2"
+    },
+    {
+      "id": "prelude/may_mark",
+      "pool": "story",
+      "main": true,
+      "month": "may",
+      "fight": "field deed runner"
+    },
+    {
+      "id": "prelude/may_first_to_yield",
+      "pool": "skirmish",
+      "main": false,
+      "month": "may",
+      "fight": "field deed footwork (spar)"
+    },
+    {
+      "id": "prelude/may_west_fence",
+      "pool": "skirmish",
+      "main": false,
+      "month": "may",
+      "fight": "kill wolf x2"
+    },
+    {
+      "id": "prelude/may_waybill",
+      "pool": "skirmish",
+      "main": false,
+      "month": "may",
+      "fight": "field deed waybill"
+    },
+    {
+      "id": "prelude/ev_boar",
+      "pool": "skirmish",
+      "main": false,
+      "month": "may",
+      "fight": "kill boar"
+    },
+    {
+      "id": "prelude/jun_grow",
+      "pool": "story",
+      "main": true,
+      "month": "june",
+      "fight": "kill bandit x2, boar x2"
+    },
+    {
+      "id": "prelude/jun_tower_road",
+      "pool": "skirmish",
+      "main": false,
+      "month": "june",
+      "fight": "kill bandit x3"
+    },
+    {
+      "id": "prelude/jun_whisper",
+      "pool": "skirmish",
+      "main": false,
+      "month": "june",
+      "fight": "kill bandit x2"
+    },
+    {
+      "id": "prelude/jun_fence_prowler",
+      "pool": "skirmish",
+      "main": false,
+      "month": "june",
+      "fight": "field deed prowler"
+    },
+    {
+      "id": "prelude/jul_wolves",
+      "pool": "major",
+      "main": true,
+      "month": "july",
+      "fight": "kill wolf x2, bandit x2, bandit_leader",
+      "keepsake": "ridgehowl_fang_bracelet"
+    },
+    {
+      "id": "prelude/jul_pouch",
+      "pool": "skirmish",
+      "main": false,
+      "month": "july",
+      "fight": "kill bandit"
+    },
+    {
+      "id": "prelude/jul_ridge_pack",
+      "pool": "skirmish",
+      "main": false,
+      "month": "july",
+      "fight": "field deed ridge"
+    },
+    {
+      "id": "prelude/jul_yuno_practice",
+      "pool": "skirmish",
+      "main": false,
+      "month": "july",
+      "fight": "field deed wind_spar"
+    },
+    {
+      "id": "prelude/jul_cairn_bobcat",
+      "pool": "skirmish",
+      "main": false,
+      "month": "july",
+      "fight": "field deed den_bobcat"
+    },
+    {
+      "id": "prelude/jul_matriarch",
+      "pool": "major",
+      "main": false,
+      "month": "august",
+      "fight": "field deed matriarch",
+      "keepsake": "matriarchs_tusk_circlet"
+    },
+    {
+      "id": "prelude/aug_spar",
+      "pool": "story",
+      "main": true,
+      "month": "august",
+      "fight": "spar asta, spar yuno"
+    },
+    {
+      "id": "prelude/aug_lane_watch",
+      "pool": "skirmish",
+      "main": false,
+      "month": "august",
+      "fight": "kill bandit x2"
+    },
+    {
+      "id": "prelude/aug_skull_crypt",
+      "pool": "major",
+      "main": false,
+      "month": "august",
+      "fight": "kill bandit x2, bandit_leader",
+      "keepsake": "crypt_rune_pendant"
+    },
+    {
+      "id": "prelude/aug_stronghold",
+      "pool": "major",
+      "main": false,
+      "month": "august",
+      "fight": "kill bandit x2, bandit_leader",
+      "keepsake": "hill_captains_signet"
+    },
+    {
+      "id": "prelude/sep_final_trial",
+      "pool": "story",
+      "main": true,
+      "month": "september",
+      "fight": "spar passing knight"
+    },
+    {
+      "id": "prelude/sep_gate_patrol",
+      "pool": "skirmish",
+      "main": false,
+      "month": "september",
+      "fight": "kill wolf x2"
+    }
+  ],
+  "_generated": "Generated by tools/lab-common/loot/export.mjs from loot_data.json. Never edit by hand."
+}

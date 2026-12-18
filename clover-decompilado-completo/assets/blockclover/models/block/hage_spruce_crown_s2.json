@@ -1,0 +1,140 @@
+{
+  "parent": "minecraft:block/block",
+  "textures": {
+    "bark": "blockclover:block/hage_spruce_bark",
+    "core": "blockclover:block/hage_spruce_core",
+    "fringe": "blockclover:block/hage_spruce_fringe",
+    "leader": "blockclover:block/hage_spruce_leader",
+    "mantle": "blockclover:block/hage_spruce_mantle",
+    "particle": "blockclover:block/hage_spruce_core",
+    "rings": "blockclover:block/hage_spruce_endgrain",
+    "shoot": "blockclover:block/hage_spruce_shoot",
+    "spray": "blockclover:block/hage_spruce_spray"
+  },
+  "elements": [
+    {
+      "from": [
+        -0.5,
+        11,
+        15
+      ],
+      "to": [
+        16.5,
+        32,
+        15
+      ],
+      "faces": {
+        "south": {
+          "texture": "#fringe",
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ]
+        },
+        "north": {
+          "texture": "#fringe",
+          "uv": [
+            16,
+            0,
+            0,
+            16
+          ]
+        }
+      },
+      "rotation": {
+        "origin": [
+          8,
+          11,
+          15
+        ],
+        "x": -116,
+        "y": 5
+      }
+    },
+    {
+      "from": [
+        -1,
+        10,
+        12
+      ],
+      "to": [
+        13,
+        25,
+        12
+      ],
+      "faces": {
+        "south": {
+          "texture": "#fringe",
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ]
+        },
+        "north": {
+          "texture": "#fringe",
+          "uv": [
+            16,
+            0,
+            0,
+            16
+          ]
+        }
+      },
+      "rotation": {
+        "origin": [
+          6,
+          10,
+          12
+        ],
+        "x": -103,
+        "y": 50
+      }
+    },
+    {
+      "from": [
+        2.5,
+        9,
+        14
+      ],
+      "to": [
+        17.5,
+        25,
+        14
+      ],
+      "faces": {
+        "south": {
+          "texture": "#fringe",
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ]
+        },
+        "north": {
+          "texture": "#fringe",
+          "uv": [
+            16,
+            0,
+            0,
+            16
+          ]
+        }
+      },
+      "rotation": {
+        "origin": [
+          10,
+          9,
+          14
+        ],
+        "x": -96,
+        "y": -36
+      }
+    }
+  ],
+  "ambientocclusion": false
+}

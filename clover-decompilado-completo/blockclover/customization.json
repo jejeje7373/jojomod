@@ -1,0 +1,791 @@
+{
+  "_note": "Character customization: what a player may pick, per mode. Read by the GUI lab (tools/gui-lab/customize.html) and by the server. Option ids are appearance_catalog.json ids; a label's lang key is blockclover.screen.customize.<field>.<id>.",
+  "version": 1,
+  "variant": "d4_atelier",
+  "headwear": {
+    "mysterious_mage": { "id": "mysterious_mage_hood", "label": "hood" },
+    "sekke_entrance_exam": { "id": "sekke_headband", "label": "headband", "open": true },
+    "lotus_diamond_kingdom": { "id": "lotus_diamond_band", "label": "diamond band", "open": true },
+    "lily_hage_sister": { "id": "lily_veil", "label": "veil" },
+    "drouot_tower_keeper": { "id": "drouot_hat", "label": "felt hat", "top": 42 },
+    "klaus_golden_dawn": { "id": "klaus_glasses", "label": "glasses", "open": true },
+    "magna_black_bulls": { "id": "magna_glasses", "label": "sunglasses", "open": true },
+    "vanessa_black_bulls": { "id": "vanessa_hat", "label": "witch hat", "top": 42 },
+    "william_golden_dawn": { "id": "william_mask", "label": "plumed mask", "top": 42 },
+    "gueldre_purple_orcas": { "id": "gueldre_mask", "label": "eye mask", "open": true },
+    "dorothy_coral_peacocks": { "id": "dorothy_hat", "label": "flowered hat", "top": 45 },
+    "charlotte_blue_rose": { "id": "charlotte_helm", "label": "winged helm", "top": 40 },
+    "heath_helper": { "id": "heath_helper_hood", "label": "hood", "top": 36 },
+    "rades_midnight_sun": { "id": "rades_headwrap", "label": "wrap & patch" },
+    "old_woman": { "id": "old_woman_hood", "label": "wine hood" },
+    "torn_shawl": { "id": "market_thief_hood", "label": "stitched hood", "top": 38 },
+    "market_thief": { "id": "market_thief_hood", "label": "stitched hood", "top": 38 },
+    "jimmy_wraith": { "id": "jimmy_mask", "label": "wrapped mask" },
+    "alfred_wraith": { "id": "alfred_mask", "label": "hood & mask" },
+    "warden": { "id": "warden_mask", "label": "stone mask", "top": 39 }
+  },
+  "startingLook": {
+    "facialHair": "none",
+    "necklace": "none",
+    "headpiece": "none",
+    "skinTone": "warm",
+    "hairStyle": "swept",
+    "hairColor": "brown",
+    "eyeShape": "sharp",
+    "eyeColor": "brown",
+    "outfit": "commoner",
+    "hatColor": "default",
+    "hornColor": "default"
+  },
+  "fields": {
+    "hairStyle": {
+      "label": "Hair style",
+      "kind": "style",
+      "options": [
+        {
+          "id": "noelle",
+          "label": "Twin tails"
+        },
+        {
+          "id": "yami",
+          "label": "Rough swept back"
+        },
+        {
+          "id": "charlotte",
+          "label": "Braided bun"
+        },
+        {
+          "id": "nacht",
+          "label": "Shaggy fringe"
+        },
+        {
+          "id": "magna",
+          "label": "Swept crest"
+        },
+        {
+          "id": "luck",
+          "label": "Tousled waves"
+        },
+        {
+          "id": "mimosa",
+          "label": "Pinned curls"
+        },
+        {
+          "id": "nozel",
+          "label": "Crown and braid"
+        },
+        {
+          "id": "swept",
+          "label": "Swept"
+        },
+        {
+          "id": "tousled_crop",
+          "label": "Tousled crop"
+        },
+        {
+          "id": "sol",
+          "label": "Rumpled crop"
+        },
+        {
+          "id": "side_crop",
+          "label": "Side part"
+        },
+        {
+          "id": "close_crop",
+          "label": "Close crop"
+        },
+        {
+          "id": "seihi",
+          "label": "Short crop"
+        },
+        {
+          "id": "hamon",
+          "label": "Rounded crop"
+        },
+        {
+          "id": "heath",
+          "label": "Brushed-back crop"
+        },
+        {
+          "id": "william",
+          "label": "Brushed-up crop"
+        },
+        {
+          "id": "marx",
+          "label": "Bowl cut"
+        },
+        {
+          "id": "salim",
+          "label": "Parted"
+        },
+        {
+          "id": "market_thief",
+          "label": "Temple locks"
+        },
+        {
+          "id": "klaus",
+          "label": "Side sweep"
+        },
+        {
+          "id": "orsi",
+          "label": "Brushed back"
+        },
+        {
+          "id": "rades_zombie_tousled",
+          "label": "Upturned crop"
+        },
+        {
+          "id": "spiky",
+          "label": "Spiky"
+        },
+        {
+          "id": "julius",
+          "label": "Short spikes"
+        },
+        {
+          "id": "sekke",
+          "label": "Brushed-back spikes"
+        },
+        {
+          "id": "mars",
+          "label": "Upswept spikes"
+        },
+        {
+          "id": "leopold",
+          "label": "Spiked crop and braid"
+        },
+        {
+          "id": "gueldre",
+          "label": "Brushed crest"
+        },
+        {
+          "id": "mysterious_mage",
+          "label": "Swept fringe"
+        },
+        {
+          "id": "alecdora",
+          "label": "Hooked forelocks"
+        },
+        {
+          "id": "rades_zombie_lank",
+          "label": "Fallen fringe"
+        },
+        {
+          "id": "jack",
+          "label": "Long side part"
+        },
+        {
+          "id": "fuegoleon",
+          "label": "Swept mane"
+        },
+        {
+          "id": "rades",
+          "label": "Feathered mane"
+        },
+        {
+          "id": "kaiser",
+          "label": "Temple waves"
+        },
+        {
+          "id": "rill",
+          "label": "Messy waves"
+        },
+        {
+          "id": "lotus",
+          "label": "Untidy waves"
+        },
+        {
+          "id": "lily",
+          "label": "Short bob"
+        },
+        {
+          "id": "low_bun",
+          "label": "Low bun"
+        },
+        {
+          "id": "back_braid",
+          "label": "Back braid"
+        },
+        {
+          "id": "tied_back",
+          "label": "Tied-back tail"
+        },
+        {
+          "id": "dorothy",
+          "label": "Curled bob"
+        },
+        {
+          "id": "old_woman",
+          "label": "Parted waves"
+        },
+        {
+          "id": "red_cloak_waves",
+          "label": "Long waves"
+        },
+        {
+          "id": "vanessa",
+          "label": "Flowing waves"
+        },
+        {
+          "id": "nebra",
+          "label": "Loose waves"
+        },
+        {
+          "id": "solid",
+          "label": "Curls and braid"
+        },
+        {
+          "id": "shiren",
+          "label": "Combed-back braid"
+        },
+        {
+          "id": "drouot",
+          "label": "Elder wisps"
+        }
+      ]
+    },
+    "hairColor": {
+      "label": "Hair color",
+      "kind": "colour",
+      "options": [
+        {
+          "id": "black",
+          "label": "Black"
+        },
+        {
+          "id": "ash",
+          "label": "Ash"
+        },
+        {
+          "id": "silver",
+          "label": "Silver"
+        },
+        {
+          "id": "blonde",
+          "label": "Blonde"
+        },
+        {
+          "id": "sandy",
+          "label": "Sandy"
+        },
+        {
+          "id": "brown",
+          "label": "Brown"
+        },
+        {
+          "id": "red",
+          "label": "Red"
+        },
+        {
+          "id": "navy",
+          "label": "Navy"
+        },
+        {
+          "id": "grey",
+          "label": "Grey"
+        },
+        {
+          "id": "vermillion",
+          "label": "Vermillion"
+        },
+        {
+          "id": "ember_orange",
+          "label": "Ember orange"
+        },
+        {
+          "id": "auburn",
+          "label": "Auburn"
+        },
+        {
+          "id": "lilac",
+          "label": "Lilac"
+        },
+        {
+          "id": "aqua",
+          "label": "Aqua"
+        },
+        {
+          "id": "frost",
+          "label": "Frost"
+        },
+        {
+          "id": "pearl",
+          "label": "Pearl"
+        },
+        {
+          "id": "sage",
+          "label": "Sage"
+        },
+        {
+          "id": "champagne",
+          "label": "Champagne"
+        },
+        {
+          "id": "flaxen",
+          "label": "Flaxen"
+        },
+        {
+          "id": "magna_duotone",
+          "label": "Two-tone"
+        },
+        {
+          "id": "strawberry_gold",
+          "label": "Strawberry gold"
+        },
+        {
+          "id": "glacier_blue",
+          "label": "Glacier blue"
+        },
+        {
+          "id": "moss_green",
+          "label": "Moss green"
+        },
+        {
+          "id": "dark_blond",
+          "label": "Dark blond"
+        },
+        {
+          "id": "wheat_blond",
+          "label": "Wheat blond"
+        },
+        {
+          "id": "pale_blond",
+          "label": "Pale blond"
+        },
+        {
+          "id": "mist_blue",
+          "label": "Mist blue"
+        },
+        {
+          "id": "rose_pink",
+          "label": "Rose pink"
+        },
+        {
+          "id": "sol_charcoal",
+          "label": "Charcoal"
+        },
+        {
+          "id": "dusty_lilac",
+          "label": "Dusty lilac"
+        },
+        {
+          "id": "soot_black",
+          "label": "Soot black"
+        },
+        {
+          "id": "weathered_umber",
+          "label": "Umber"
+        }
+      ]
+    },
+    "eyeShape": {
+      "label": "Face",
+      "kind": "style",
+      "options": [
+        {
+          "id": "sharp",
+          "label": "Sharp"
+        },
+        {
+          "id": "narrow",
+          "label": "Narrow"
+        },
+        {
+          "id": "kind",
+          "label": "Kind"
+        },
+        {
+          "id": "lashed",
+          "label": "Wide lashed"
+        },
+        {
+          "id": "mimosa",
+          "label": "Soft"
+        },
+        {
+          "id": "orca_captain",
+          "label": "Calm"
+        },
+        {
+          "id": "luck",
+          "label": "Bright-eyed"
+        },
+        {
+          "id": "aqua_captain",
+          "label": "Cheerful"
+        },
+        {
+          "id": "dreaming",
+          "label": "Bright smile"
+        },
+        {
+          "id": "sol",
+          "label": "Lively"
+        },
+        {
+          "id": "old_woman",
+          "label": "Smiling elder"
+        },
+        {
+          "id": "hamon",
+          "label": "Amused"
+        },
+        {
+          "id": "vanessa",
+          "label": "Knowing smile"
+        },
+        {
+          "id": "sekke",
+          "label": "Smirk"
+        },
+        {
+          "id": "magna",
+          "label": "Grin"
+        },
+        {
+          "id": "rades",
+          "label": "Hollow grin"
+        },
+        {
+          "id": "smug",
+          "label": "Scowl"
+        },
+        {
+          "id": "silver_captain",
+          "label": "Stern"
+        },
+        {
+          "id": "rose_captain",
+          "label": "Resolute"
+        },
+        {
+          "id": "leopold",
+          "label": "Fiery"
+        },
+        {
+          "id": "alecdora",
+          "label": "Severe"
+        },
+        {
+          "id": "heath_helper",
+          "label": "Guarded"
+        },
+        {
+          "id": "mysterious_mage",
+          "label": "Watchful"
+        },
+        {
+          "id": "klaus",
+          "label": "Appraising"
+        },
+        {
+          "id": "marx",
+          "label": "Composed"
+        },
+        {
+          "id": "market_thief",
+          "label": "Sidelong"
+        },
+        {
+          "id": "salim",
+          "label": "Narrow-lidded"
+        },
+        {
+          "id": "solid",
+          "label": "Sleepy"
+        },
+        {
+          "id": "shiren",
+          "label": "Heavy-lidded"
+        },
+        {
+          "id": "lotus",
+          "label": "Drowsy"
+        },
+        {
+          "id": "serene",
+          "label": "Closed eyes"
+        },
+        {
+          "id": "nebra",
+          "label": "Arched lashes"
+        },
+        {
+          "id": "weathered",
+          "label": "Weathered"
+        },
+        {
+          "id": "seihi",
+          "label": "Elder"
+        },
+        {
+          "id": "tower_keeper",
+          "label": "Bushy brows"
+        }
+      ]
+    },
+    "eyeColor": {
+      "label": "Eye color",
+      "kind": "colour",
+      "options": [
+        {
+          "id": "rose",
+          "label": "Rose"
+        },
+        {
+          "id": "green",
+          "label": "Green"
+        },
+        {
+          "id": "jade",
+          "label": "Jade"
+        },
+        {
+          "id": "amber",
+          "label": "Amber"
+        },
+        {
+          "id": "blue",
+          "label": "Blue"
+        },
+        {
+          "id": "violet",
+          "label": "Violet"
+        },
+        {
+          "id": "brown",
+          "label": "Brown"
+        },
+        {
+          "id": "grey",
+          "label": "Grey"
+        },
+        {
+          "id": "charcoal",
+          "label": "Charcoal"
+        },
+        {
+          "id": "teal",
+          "label": "Teal"
+        },
+        {
+          "id": "hazel_gold",
+          "label": "Hazel gold"
+        },
+        {
+          "id": "mauve",
+          "label": "Mauve"
+        },
+        {
+          "id": "sage_green",
+          "label": "Sage green"
+        },
+        {
+          "id": "pale_mint",
+          "label": "Pale mint"
+        },
+        {
+          "id": "sea_green",
+          "label": "Sea green"
+        },
+        {
+          "id": "frost_blue",
+          "label": "Frost blue"
+        },
+        {
+          "id": "honey_amber",
+          "label": "Honey amber"
+        }
+      ]
+    },
+    "skinTone": {
+      "label": "Skin tone",
+      "kind": "colour",
+      "options": [
+        {
+          "id": "fair",
+          "label": "Fair"
+        },
+        {
+          "id": "light",
+          "label": "Light"
+        },
+        {
+          "id": "warm",
+          "label": "Warm"
+        },
+        {
+          "id": "tan",
+          "label": "Tan"
+        },
+        {
+          "id": "brown",
+          "label": "Brown"
+        },
+        {
+          "id": "deep",
+          "label": "Deep"
+        }
+      ]
+    },
+    "outfit": {
+      "label": "Clothing",
+      "kind": "style",
+      "options": [
+        {
+          "id": "commoner",
+          "label": "Commoner"
+        },
+        {
+          "id": "hage_field_blue",
+          "label": "Blue tunic"
+        },
+        {
+          "id": "hage_field_russet",
+          "label": "Russet vest"
+        },
+        {
+          "id": "hage_field_sage",
+          "label": "Sage wrap"
+        },
+        {
+          "id": "torn_shawl",
+          "label": "Torn shawl"
+        },
+        {
+          "id": "old_woman",
+          "label": "Dress and shawl"
+        },
+        {
+          "id": "seihi",
+          "label": "Village robe"
+        },
+        {
+          "id": "hage_madder_tunic",
+          "label": "Madder tunic"
+        },
+        {
+          "id": "hage_ochre_jerkin",
+          "label": "Ochre jerkin"
+        },
+        {
+          "id": "hage_linen_apron",
+          "label": "Linen smock"
+        },
+        {
+          "id": "hage_slate_shawl",
+          "label": "Slate dress"
+        }
+      ]
+    },
+    "hatColor": {
+      "label": "Witch hat color",
+      "kind": "colour",
+      "options": [
+        { "id": "default", "label": "Default" },
+        { "id": "plum", "label": "Plum" },
+        { "id": "midnight", "label": "Midnight blue" },
+        { "id": "forest", "label": "Forest green" },
+        { "id": "wine", "label": "Wine" },
+        { "id": "charcoal", "label": "Charcoal" },
+        { "id": "umber", "label": "Umber" },
+        { "id": "slate", "label": "Slate" },
+        { "id": "crimson", "label": "Crimson" },
+        { "id": "amethyst", "label": "Amethyst" },
+        { "id": "teal", "label": "Arcane teal" },
+        { "id": "ivory", "label": "Ivory" }
+      ]
+    },
+    "hornColor": {
+      "label": "Devil horn color",
+      "kind": "colour",
+      "options": [
+        { "id": "default", "label": "Default" },
+        { "id": "black", "label": "Obsidian" },
+        { "id": "olive", "label": "Ash olive" },
+        { "id": "crimson", "label": "Crimson" },
+        { "id": "bone", "label": "Aged bone" },
+        { "id": "ashen", "label": "Pale ash" },
+        { "id": "violet", "label": "Abyss violet" },
+        { "id": "bronze", "label": "Tarnished bronze" },
+        { "id": "jade", "label": "Cursed jade" }
+      ]
+    }
+  },
+  "tabs": [
+    {
+      "id": "hair",
+      "label": "Hair",
+      "rows": [
+        [
+          "hairStyle"
+        ],
+        [
+          "hairColor"
+        ]
+      ]
+    },
+    {
+      "id": "face",
+      "label": "Face",
+      "rows": [
+        [
+          "eyeShape"
+        ],
+        [
+          "eyeColor"
+        ],
+        [
+          "skinTone"
+        ]
+      ]
+    },
+    {
+      "id": "clothing",
+      "label": "Clothing",
+      "rows": [
+        [
+          "outfit"
+        ]
+      ]
+    },
+    {
+      "id": "race",
+      "label": "Race",
+      "rows": [
+        [
+          "hatColor"
+        ],
+        [
+          "hornColor"
+        ]
+      ]
+    }
+  ],
+  "modes": {
+    "start": {
+      "fields": [
+        "hairStyle",
+        "hairColor",
+        "eyeShape",
+        "eyeColor",
+        "skinTone",
+        "outfit",
+        "hatColor",
+        "hornColor"
+      ]
+    },
+    "edit": {
+      "fields": [
+        "hairStyle",
+        "hairColor",
+        "eyeShape",
+        "eyeColor",
+        "skinTone",
+        "outfit",
+        "hatColor",
+        "hornColor"
+      ]
+    }
+  }
+}

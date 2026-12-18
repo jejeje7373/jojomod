@@ -1,0 +1,373 @@
+{
+  "parent": "minecraft:block/block",
+  "textures": {
+    "cap": "blockclover:block/saussy_silt_tile_scap",
+    "copper": "blockclover:block/saussy_copper_patina",
+    "fascia": "blockclover:block/saussy_quoin_stone",
+    "lime": "blockclover:block/saussy_limewash",
+    "particle": "blockclover:block/saussy_silt_tile",
+    "stone": "blockclover:block/saussy_fieldstone",
+    "tile": "blockclover:block/saussy_silt_tile",
+    "timber": "blockclover:block/saussy_dark_timber"
+  },
+  "elements": [
+    {
+      "from": [
+        0,
+        1.2,
+        -1.2
+      ],
+      "to": [
+        16,
+        3.4,
+        9.2
+      ],
+      "faces": {
+        "north": {
+          "texture": "#cap",
+          "uv": [
+            0,
+            12.6,
+            16,
+            14.8
+          ]
+        },
+        "south": {
+          "texture": "#cap",
+          "uv": [
+            0,
+            12.6,
+            16,
+            14.8
+          ]
+        },
+        "east": {
+          "texture": "#tile",
+          "uv": [
+            6.8,
+            12.6,
+            16,
+            14.8
+          ]
+        },
+        "west": {
+          "texture": "#tile",
+          "uv": [
+            0,
+            12.6,
+            9.2,
+            14.8
+          ]
+        },
+        "up": {
+          "texture": "#cap",
+          "uv": [
+            0,
+            0,
+            16,
+            10
+          ]
+        },
+        "down": {
+          "texture": "#timber",
+          "uv": [
+            0,
+            6.8,
+            16,
+            16
+          ]
+        }
+      },
+      "rotation": {
+        "origin": [
+          8,
+          2.4,
+          4
+        ],
+        "axis": "x",
+        "angle": -26.565
+      }
+    },
+    {
+      "from": [
+        0,
+        1.2,
+        6.8
+      ],
+      "to": [
+        16,
+        3.4,
+        17.2
+      ],
+      "faces": {
+        "north": {
+          "texture": "#cap",
+          "uv": [
+            0,
+            12.6,
+            16,
+            14.8
+          ]
+        },
+        "south": {
+          "texture": "#cap",
+          "uv": [
+            0,
+            12.6,
+            16,
+            14.8
+          ]
+        },
+        "east": {
+          "texture": "#tile",
+          "uv": [
+            0,
+            12.6,
+            9.2,
+            14.8
+          ]
+        },
+        "west": {
+          "texture": "#tile",
+          "uv": [
+            6.8,
+            12.6,
+            16,
+            14.8
+          ]
+        },
+        "up": {
+          "texture": "#cap",
+          "uv": [
+            0,
+            0,
+            16,
+            10
+          ]
+        },
+        "down": {
+          "texture": "#timber",
+          "uv": [
+            0,
+            0,
+            16,
+            9.2
+          ]
+        }
+      },
+      "rotation": {
+        "origin": [
+          8,
+          2.4,
+          12
+        ],
+        "axis": "x",
+        "angle": 26.565
+      }
+    },
+    {
+      "from": [
+        0,
+        3,
+        5.6
+      ],
+      "to": [
+        16,
+        5.8,
+        10.4
+      ],
+      "faces": {
+        "north": {
+          "texture": "#tile",
+          "uv": [
+            0,
+            10.2,
+            16,
+            13
+          ]
+        },
+        "south": {
+          "texture": "#tile",
+          "uv": [
+            0,
+            10.2,
+            16,
+            13
+          ]
+        },
+        "east": {
+          "texture": "#tile",
+          "uv": [
+            5.6,
+            10.2,
+            10.4,
+            13
+          ]
+        },
+        "west": {
+          "texture": "#tile",
+          "uv": [
+            5.6,
+            10.2,
+            10.4,
+            13
+          ]
+        },
+        "up": {
+          "texture": "#tile",
+          "uv": [
+            0,
+            5.6,
+            16,
+            10.4
+          ]
+        },
+        "down": {
+          "texture": "#tile",
+          "uv": [
+            0,
+            5.6,
+            16,
+            10.4
+          ]
+        }
+      }
+    },
+    {
+      "from": [
+        1,
+        5.8,
+        6.2
+      ],
+      "to": [
+        6.8,
+        8.4,
+        9.8
+      ],
+      "faces": {
+        "north": {
+          "texture": "#tile",
+          "uv": [
+            9.2,
+            7.6,
+            15,
+            10.2
+          ]
+        },
+        "south": {
+          "texture": "#tile",
+          "uv": [
+            1,
+            7.6,
+            6.8,
+            10.2
+          ]
+        },
+        "east": {
+          "texture": "#tile",
+          "uv": [
+            6.2,
+            7.6,
+            9.8,
+            10.2
+          ]
+        },
+        "west": {
+          "texture": "#tile",
+          "uv": [
+            6.2,
+            7.6,
+            9.8,
+            10.2
+          ]
+        },
+        "up": {
+          "texture": "#tile",
+          "uv": [
+            1,
+            6.2,
+            6.8,
+            9.8
+          ]
+        },
+        "down": {
+          "texture": "#tile",
+          "uv": [
+            1,
+            6.2,
+            6.8,
+            9.8
+          ]
+        }
+      }
+    },
+    {
+      "from": [
+        9.2,
+        5.8,
+        6.2
+      ],
+      "to": [
+        15,
+        8.4,
+        9.8
+      ],
+      "faces": {
+        "north": {
+          "texture": "#tile",
+          "uv": [
+            1,
+            7.6,
+            6.8,
+            10.2
+          ]
+        },
+        "south": {
+          "texture": "#tile",
+          "uv": [
+            9.2,
+            7.6,
+            15,
+            10.2
+          ]
+        },
+        "east": {
+          "texture": "#tile",
+          "uv": [
+            6.2,
+            7.6,
+            9.8,
+            10.2
+          ]
+        },
+        "west": {
+          "texture": "#tile",
+          "uv": [
+            6.2,
+            7.6,
+            9.8,
+            10.2
+          ]
+        },
+        "up": {
+          "texture": "#tile",
+          "uv": [
+            9.2,
+            6.2,
+            15,
+            9.8
+          ]
+        },
+        "down": {
+          "texture": "#tile",
+          "uv": [
+            9.2,
+            6.2,
+            15,
+            9.8
+          ]
+        }
+      }
+    }
+  ]
+}

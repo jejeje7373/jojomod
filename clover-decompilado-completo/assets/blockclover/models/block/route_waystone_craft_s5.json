@@ -1,0 +1,176 @@
+{
+  "parent": "minecraft:block/block",
+  "textures": {
+    "bronze": "blockclover:block/route_copper_bronze",
+    "crystal": "blockclover:block/route_verdigris_crystal",
+    "glow": "blockclover:block/hage_lantern_glow",
+    "iron": "blockclover:block/hage_iron",
+    "lichen": "blockclover:block/pass_lichen_ashlar",
+    "mana": "blockclover:block/route_mana_mineral",
+    "pale": "blockclover:block/route_pale_carved",
+    "particle": "blockclover:block/pass_dressed_quoin",
+    "quoin": "blockclover:block/pass_dressed_quoin",
+    "wood": "blockclover:block/route_mine_timber"
+  },
+  "elements": [
+    {
+      "from": [
+        2,
+        0,
+        3.5
+      ],
+      "to": [
+        13.5,
+        6.2,
+        12.5
+      ],
+      "faces": {
+        "north": {
+          "texture": "#pale",
+          "uv": [
+            2.5,
+            9.8,
+            14,
+            16
+          ]
+        },
+        "south": {
+          "texture": "#pale",
+          "uv": [
+            2,
+            9.8,
+            13.5,
+            16
+          ]
+        },
+        "east": {
+          "texture": "#pale",
+          "uv": [
+            3.5,
+            9.8,
+            12.5,
+            16
+          ]
+        },
+        "west": {
+          "texture": "#pale",
+          "uv": [
+            3.5,
+            9.8,
+            12.5,
+            16
+          ]
+        },
+        "up": {
+          "texture": "#pale",
+          "uv": [
+            2,
+            3.5,
+            13.5,
+            12.5
+          ]
+        },
+        "down": {
+          "texture": "#pale",
+          "uv": [
+            2,
+            3.5,
+            13.5,
+            12.5
+          ]
+        }
+      },
+      "rotation": {
+        "origin": [
+          7.8,
+          3.1,
+          8
+        ],
+        "x": 12,
+        "y": 28,
+        "z": -16
+      }
+    },
+    {
+      "from": [
+        5.5,
+        1.5,
+        4
+      ],
+      "to": [
+        9.2,
+        7,
+        12
+      ],
+      "faces": {
+        "north": {
+          "texture": "#mana",
+          "uv": [
+            6.8,
+            9,
+            10.5,
+            14.5
+          ]
+        },
+        "south": {
+          "texture": "#mana",
+          "uv": [
+            5.5,
+            9,
+            9.2,
+            14.5
+          ]
+        },
+        "east": {
+          "texture": "#mana",
+          "uv": [
+            4,
+            9,
+            12,
+            14.5
+          ]
+        },
+        "west": {
+          "texture": "#mana",
+          "uv": [
+            4,
+            9,
+            12,
+            14.5
+          ]
+        },
+        "up": {
+          "texture": "#mana",
+          "uv": [
+            5.5,
+            4,
+            9.2,
+            12
+          ]
+        },
+        "down": {
+          "texture": "#mana",
+          "uv": [
+            5.5,
+            4,
+            9.2,
+            12
+          ]
+        }
+      },
+      "rotation": {
+        "origin": [
+          7.8,
+          3.1,
+          8
+        ],
+        "x": 12,
+        "y": 28,
+        "z": -16
+      },
+      "light_emission": 9,
+      "shade": false
+    }
+  ],
+  "ambientocclusion": false
+}

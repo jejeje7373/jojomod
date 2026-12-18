@@ -1,0 +1,360 @@
+{
+  "bodyRadius": 0.3,
+  "dashLead": {
+    "blocks": 0.96
+  },
+  "dashGround": {
+    "stepUp": 1,
+    "maxDrop": 3
+  },
+  "dashWarning": {
+    "lockToHit": 5
+  },
+  "dashTrack": {
+    "coneDeg": 30,
+    "maxDeg": 20,
+    "reachAdd": 1
+  },
+  "dashCrash": {
+    "shroud": 0.3
+  },
+  "dashArmour": {
+    "from": 4,
+    "to": 13
+  },
+  "walk": {
+    "speed": 0.216,
+    "sprint": 1.3
+  },
+  "fire": {
+    "sourceTicks": 160,
+    "every": 20,
+    "damage": 1
+  },
+  "burn": {
+    "maxStacks": 3,
+    "ticks": 80,
+    "every": 10,
+    "perSecond": 0.6
+  },
+  "scorch": {
+    "ticks": 60,
+    "every": 20
+  },
+  "slow": {
+    "amount": 0.45,
+    "repeat": [
+      1,
+      0.5,
+      0
+    ],
+    "reset": 240
+  },
+  "dropCooldown": 0.5,
+  "moves": {
+    "fireball": {
+      "move": "magna_exploding_fireball",
+      "mana": 8,
+      "cooldown": 90,
+      "busyTo": 30,
+      "beats": {
+        "summon": 0,
+        "open": 4,
+        "flip": 7,
+        "glow": 12,
+        "release": 14,
+        "travel": 30,
+        "impact": 34,
+        "dissipate": 52,
+        "end": 72
+      },
+      "motion": [],
+      "hit": {
+        "damage": 11,
+        "stun": 9,
+        "knock": 0.7,
+        "pathRadius": 0.38,
+        "radius": 3.5,
+        "height": 4,
+        "ticks": 8
+      },
+      "stacks": 1,
+      "scorch": [
+        [
+          0,
+          0,
+          1.95
+        ]
+      ]
+    },
+    "buckshot": {
+      "move": "magna_exploding_buckshot",
+      "mana": 14,
+      "cooldown": 220,
+      "busyTo": 30,
+      "beats": {
+        "summon": 0,
+        "open": 4,
+        "flip": 7,
+        "glow": 10,
+        "release": 12,
+        "travel": 30,
+        "impact": 39,
+        "dissipate": 68,
+        "end": 84
+      },
+      "motion": [
+        {
+          "from": 0,
+          "to": 30,
+          "tier": "walk",
+          "factor": 0.5
+        }
+      ],
+      "hit": {
+        "damage": 1.5,
+        "stun": 5,
+        "cap": 5,
+        "radius": 1.6,
+        "height": 2
+      },
+      "stacks": 1,
+      "secondStackAt": 3,
+      "spread": {
+        "per": 10,
+        "min": 0.75,
+        "max": 1.25
+      },
+      "pops": [
+        [
+          0,
+          0.1,
+          0,
+          0
+        ],
+        [
+          -1.7,
+          0.9,
+          1,
+          1
+        ],
+        [
+          1.4,
+          1.5,
+          2,
+          1
+        ],
+        [
+          2.4,
+          -0.5,
+          3,
+          1
+        ],
+        [
+          -2.6,
+          -0.8,
+          4,
+          1
+        ],
+        [
+          0.7,
+          -1.9,
+          5,
+          1
+        ],
+        [
+          -1.1,
+          -2.5,
+          6,
+          1
+        ],
+        [
+          2,
+          -2.7,
+          6,
+          1
+        ],
+        [
+          0.1,
+          2.5,
+          8,
+          1
+        ]
+      ],
+      "scorch": [
+        [
+          0,
+          0,
+          0.78
+        ]
+      ]
+    },
+    "rope": {
+      "move": "magna_flame_rope_binding",
+      "mana": 12,
+      "cooldown": 300,
+      "busyTo": 42,
+      "beats": {
+        "summon": 0,
+        "open": 4,
+        "flip": 7,
+        "glow": 12,
+        "release": 14,
+        "travel": 26,
+        "impact": 42,
+        "dissipate": 70,
+        "end": 96
+      },
+      "motion": [
+        {
+          "from": 0,
+          "to": 42,
+          "tier": "walk",
+          "factor": 0.4
+        },
+        {
+          "from": 42,
+          "to": 70,
+          "tier": "walk",
+          "factor": 0.6
+        }
+      ],
+      "hit": {
+        "damage": 4
+      },
+      "stacks": 1,
+      "catchTick": 31,
+      "catchRadius": 0.65,
+      "height": 2,
+      "slowTicks": 28,
+      "lastTug": 57,
+      "letGo": 64,
+      "snapRange": 14
+    },
+    "slam": {
+      "move": "magna_grand_slam",
+      "mana": 18,
+      "cooldown": 320,
+      "busyTo": 34,
+      "beats": {
+        "summon": 0,
+        "open": 4,
+        "flip": 7,
+        "glow": 10,
+        "release": 12,
+        "travel": 30,
+        "impact": 34,
+        "dissipate": 62,
+        "end": 80
+      },
+      "motion": [
+        {
+          "from": 12,
+          "to": 34,
+          "tier": "plant",
+          "factor": 0
+        }
+      ],
+      "armour": [
+        26,
+        34
+      ],
+      "hit": {
+        "damage": 10,
+        "flare": 1,
+        "stun": 9,
+        "knock": 4.4,
+        "knockTicks": 14,
+        "pathRadius": 0.5,
+        "radius": 1.2,
+        "length": 5.6,
+        "height": 3
+      },
+      "scorch": [
+        [
+          0,
+          0.2,
+          0.95
+        ],
+        [
+          0,
+          -0.9,
+          1.2
+        ],
+        [
+          0,
+          -1.75,
+          1.4
+        ],
+        [
+          0,
+          -2.6,
+          1.25
+        ],
+        [
+          0,
+          -3.5,
+          0.95
+        ],
+        [
+          0,
+          -4.4,
+          0.65
+        ]
+      ]
+    },
+    "cage": {
+      "move": "magna_prison_kill_buckshot",
+      "mana": 30,
+      "cooldown": 720,
+      "busyTo": 88,
+      "beats": {
+        "summon": 0,
+        "open": 4,
+        "flip": 7,
+        "glow": 10,
+        "release": 12,
+        "travel": 28,
+        "impact": 44,
+        "dissipate": 88,
+        "end": 114
+      },
+      "motion": [
+        {
+          "from": 12,
+          "to": 55,
+          "tier": "plant",
+          "factor": 0
+        },
+        {
+          "from": 55,
+          "to": 88,
+          "tier": "walk",
+          "factor": 0.3
+        }
+      ],
+      "hit": {
+        "damage": 2,
+        "strikes": [
+          52,
+          53,
+          54
+        ]
+      },
+      "stacks": 1,
+      "punch": 38,
+      "shut": 54,
+      "radius": 1.25,
+      "height": 2.5,
+      "ticks": 34,
+      "stackEvery": 20,
+      "scorch": [
+        [
+          0,
+          0,
+          1.75
+        ]
+      ]
+    }
+  }
+}

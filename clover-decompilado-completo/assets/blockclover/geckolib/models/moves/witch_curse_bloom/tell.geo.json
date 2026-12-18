@@ -1,0 +1,114 @@
+{
+ "format_version": "1.12.0",
+ "minecraft:geometry": [
+  {
+   "description": {
+    "identifier": "geometry.blockclover.witch_curse_bloom.tell",
+    "texture_width": 128,
+    "texture_height": 164,
+    "visible_bounds_width": 2,
+    "visible_bounds_height": 2,
+    "visible_bounds_offset": [
+     0,
+     0.5,
+     0
+    ]
+   },
+   "bones": [
+    {
+     "name": "tell",
+     "pivot": [
+      0,
+      0,
+      0
+     ]
+    },
+    {
+     "name": "p0",
+     "parent": "tell",
+     "pivot": [
+      0,
+      0,
+      0
+     ],
+     "cubes": [
+      {
+       "origin": [
+        -40,
+        -0.5,
+        -40
+       ],
+       "size": [
+        80,
+        1,
+        80
+       ],
+       "uv": {
+        "up": {
+         "uv": [
+          0,
+          0
+         ],
+         "uv_size": [
+          80,
+          80
+         ]
+        },
+        "down": {
+         "uv": [
+          0,
+          80
+         ],
+         "uv_size": [
+          80,
+          80
+         ]
+        },
+        "west": {
+         "uv": [
+          0,
+          160
+         ],
+         "uv_size": [
+          80,
+          1
+         ]
+        },
+        "east": {
+         "uv": [
+          0,
+          161
+         ],
+         "uv_size": [
+          80,
+          1
+         ]
+        },
+        "north": {
+         "uv": [
+          0,
+          162
+         ],
+         "uv_size": [
+          80,
+          1
+         ]
+        },
+        "south": {
+         "uv": [
+          0,
+          163
+         ],
+         "uv_size": [
+          80,
+          1
+         ]
+        }
+       }
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

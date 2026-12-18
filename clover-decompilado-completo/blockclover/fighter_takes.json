@@ -1,0 +1,481 @@
+{
+  "_doc": "`guard` (a kit) takes the guard and parry from another set. `prop` (a kit's carried props, an option's own) names props in tools/labs/character/assets/props/props.json. Authored Unreal takes for the human fighters' options (docs/systems/FIGHTERS.md 'Fighter takes'). The Fight Lab and native articulated renderer share this table. A combo option plays its native string (combat/FighterTakes) and is not listed here.",
+  "version": 1,
+  "sets": {
+    "melee": {
+      "idle": "ue_melee_s2_idle_combat",
+      "walk": {
+        "f": "ue_melee_s2_walk_combat_f_0_loop_ip",
+        "b": "ue_melee_s2_walk_combat_b_180_loop_ip",
+        "l": "ue_melee_s2_walk_combat_f_l_90_loop_ip",
+        "r": "ue_melee_s2_walk_combat_f_r_90_loop_ip"
+      },
+      "run": "ue_melee_s2_run_combat_f_0_loop_ip",
+      "guard": {
+        "start": "ue_melee_s2_block_start",
+        "hold": "ue_melee_s2_block_idle",
+        "hit": "ue_melee_s2_block_hit",
+        "end": "ue_melee_s2_block_end",
+        "walk": {
+          "f": "ue_melee_s2_walk_block_f_0_loop_ip",
+          "b": "ue_melee_s2_walk_block_b_180_loop_ip"
+        }
+      },
+      "parry": "ue_melee_s2_parry_r",
+      "hop": {
+        "back": "ue_melee_s2_dodge_back",
+        "left": "ue_melee_s2_dodge_l",
+        "right": "ue_melee_s2_dodge_r"
+      },
+      "hit": {
+        "f": "ue_melee_s2_hit_f",
+        "b": "ue_melee_s2_hit_b",
+        "l": "ue_melee_s2_hit_l",
+        "r": "ue_melee_s2_hit_r"
+      },
+      "stagger": "ue_melee_s2_hit_heavy",
+      "guardBreak": "ue_melee_s2_block_hit_break",
+      "death": "ue_melee_s2_hit_death"
+    },
+    "greatsword": {
+      "idle": "ue_great_sword_s2_idle_combat",
+      "walk": {
+        "f": "ue_great_sword_s2_walk_combat_loop_f_0",
+        "b": "ue_great_sword_s2_walk_combat_loop_b_0",
+        "l": "ue_great_sword_s2_walk_combat_loop_f_l_90",
+        "r": "ue_great_sword_s2_walk_combat_loop_f_r_90"
+      },
+      "run": "ue_great_sword_s2_run_combat_loop_f_0",
+      "guard": {
+        "start": "ue_great_sword_s2_block_start",
+        "hold": "ue_great_sword_s2_block_loop",
+        "hit": "ue_great_sword_s2_block_hit",
+        "end": "ue_great_sword_s2_block_end"
+      },
+      "parry": "ue_great_sword_s2_block_hit",
+      "hop": {
+        "back": "ue_great_sword_s2_dodge_combat_b_180",
+        "left": "ue_great_sword_s2_dodge_combat_l_90",
+        "right": "ue_great_sword_s2_dodge_combat_r_90"
+      },
+      "hit": {
+        "f": "ue_great_sword_s2_hit_combat_f",
+        "b": "ue_great_sword_s2_hit_combat_b",
+        "l": "ue_great_sword_s2_hit_combat_l",
+        "r": "ue_great_sword_s2_hit_combat_r"
+      },
+      "stagger": "ue_great_sword_s2_hit_combat_large_f",
+      "guardBreak": "ue_great_sword_s2_block_hit_break",
+      "death": "ue_great_sword_s2_hit_combat_death"
+    }
+  },
+  "kits": {
+    "bandit": {
+      "set": "melee",
+      "options": {
+        "bolt": {
+          "take": "ue_right_cast_01",
+          "hit": 11,
+          "hold": 8
+        },
+        "call": {
+          "take": "ue_npc_lets_go",
+          "hit": 17,
+          "hold": 6
+        },
+        "bolt_after": {
+          "take": "ue_right_cast_01",
+          "hit": 11,
+          "hold": 8
+        }
+      }
+    },
+    "bandit_leader": {
+      "set": "melee",
+      "options": {
+        "bolt": {
+          "take": "ue_right_cast_01",
+          "hit": 11,
+          "hold": 8
+        },
+        "bolt_after": {
+          "take": "ue_right_cast_01",
+          "hit": 11,
+          "hold": 8
+        },
+        "lash": {
+          "take": "ue_over_head_right_cast_01",
+          "hit": 9,
+          "hold": 6
+        },
+        "roar": {
+          "take": "ue_melee_s2_buff",
+          "hit": 44,
+          "hold": 30
+        }
+      }
+    },
+    "chain_bandit": {
+      "set": "melee",
+      "options": {
+        "size_up": {
+          "take": "ue_npc_get_here_1",
+          "hit": 75,
+          "hold": 0
+        },
+        "bind_yuno": {
+          "take": "ue_point_cast",
+          "hit": 11,
+          "hold": 2
+        },
+        "bind": {
+          "take": "ue_point_cast",
+          "hit": 11,
+          "hold": 2
+        },
+        "viper": {
+          "take": "ue_over_head_cast",
+          "hit": 13,
+          "hold": 9
+        },
+        "viper_after": {
+          "take": "ue_over_head_cast",
+          "hit": 13,
+          "hold": 9
+        }
+      }
+    },
+    "asta": {
+      "set": "greatsword",
+      "prop": "demon_slayer_sword"
+    },
+    "asta_ally": {
+      "set": "greatsword",
+      "prop": "demon_slayer_sword"
+    },
+    "yuno_ally": {
+      "set": "melee",
+      "options": {
+        "take_stance": {
+          "take": "ue_idle_to_right_hold",
+          "hit": 20,
+          "hold": 20
+        }
+      }
+    },
+    "road_bandit": {
+      "set": "melee",
+      "options": {
+        "bolt": {
+          "take": "ue_right_cast_01",
+          "hit": 11,
+          "hold": 8
+        },
+        "call": {
+          "take": "ue_npc_lets_go",
+          "hit": 17,
+          "hold": 6
+        },
+        "bolt_after": {
+          "take": "ue_right_cast_01",
+          "hit": 11,
+          "hold": 8
+        }
+      }
+    },
+    "road_hunter": {
+      "set": "melee",
+      "prop": [
+        "hunting_knife",
+        "knife_belt",
+        "throwing_knife",
+        "snare_cord"
+      ],
+      "options": {
+        "ambush_throw": {
+          "take": "ue_right_cast_01",
+          "hit": 11,
+          "hold": 9,
+          "prop": "throwing_knife"
+        },
+        "knife_throw": {
+          "take": "ue_right_cast_01",
+          "hit": 11,
+          "hold": 9,
+          "prop": "throwing_knife"
+        },
+        "second_throw": {
+          "take": "ue_right_cast_01",
+          "hit": 11,
+          "hold": 9,
+          "prop": "throwing_knife"
+        },
+        "snare": {
+          "take": "ue_left_cast_01",
+          "hit": 8,
+          "hold": 4,
+          "prop": "snare_cord"
+        },
+        "wipe_blade": {
+          "take": "ue_npc_check_equipment_3",
+          "hit": 60,
+          "hold": 0
+        }
+      }
+    },
+    "portal_warden": {
+      "set": "melee",
+      "prop": [
+        "round_shield",
+        "short_sword"
+      ],
+      "options": {
+        "shield_bash": {
+          "take": "ue_melee_s2_parry_r_counter",
+          "hit": 26,
+          "hold": 22
+        },
+        "shield_shove": {
+          "take": [
+            "ue_melee_s2_charge_attack_start",
+            "ue_melee_s2_charge_attack_end"
+          ],
+          "hit": 20,
+          "hold": 14
+        },
+        "shield_charge": {
+          "take": "ue_melee_s2_block_start",
+          "hit": 15,
+          "hold": 15,
+          "loop": "ue_melee_s2_walk_block_f_0_loop_ip"
+        },
+        "fall_back": {
+          "take": "ue_melee_s2_walk_block_b_180_start_ip",
+          "hit": 0,
+          "loop": "ue_melee_s2_walk_block_b_180_loop_ip"
+        }
+      }
+    },
+    "portal_sentry": {
+      "set": "greatsword",
+      "prop": "spear",
+      "options": {
+        "spear_poke": {
+          "take": "ue_great_sword_s2_combo_attack_02_01",
+          "hit": 29,
+          "hold": 6
+        },
+        "spear_sweep": {
+          "take": "ue_great_sword_s2_combo_attack_02_04",
+          "hit": 23,
+          "hold": 17
+        }
+      }
+    },
+    "temple_watchman": {
+      "set": "melee",
+      "guard": "greatsword",
+      "prop": "temple_short_sword"
+    },
+    "temple_keeper": {
+      "set": "greatsword",
+      "prop": "greatblade",
+      "options": {
+        "sweep": {
+          "take": "ue_great_sword_s2_combo_attack_04_01",
+          "hit": 18,
+          "hold": 10
+        },
+        "sweep_wide": {
+          "take": "ue_great_sword_s2_combo_attack_04_01",
+          "hit": 18,
+          "hold": 10
+        },
+        "sweep_back": {
+          "take": "ue_great_sword_s2_combo_attack_03_03",
+          "hit": 15,
+          "hold": 11
+        },
+        "cleave": {
+          "take": "ue_great_sword_s2_combo_attack_04_04",
+          "hit": 39,
+          "hold": 2
+        },
+        "rising_cut": {
+          "take": "ue_great_sword_s2_attack_up",
+          "hit": 15,
+          "hold": 12
+        },
+        "step_thrust": {
+          "take": "ue_great_sword_s2_run_attack_02",
+          "hit": 27,
+          "hold": 0
+        },
+        "mural_wakes": {
+          "take": [
+            "ue_great_sword_s2_idle_combat_to_idle",
+            "ue_great_sword_s2_idle_to_idle_combat"
+          ],
+          "hit": 120,
+          "hold": 60
+        },
+        "leaping_cleave": {
+          "take": [
+            "ue_great_sword_s2_attack_air_to_floor_01_start",
+            "ue_great_sword_s2_attack_air_to_floor_01_loop",
+            "ue_great_sword_s2_attack_air_to_floor_01_end"
+          ],
+          "hit": 59,
+          "hold": 10
+        },
+        "long_last": {
+          "take": "ue_great_sword_s2_combo_attack_01_03",
+          "hit": 17,
+          "hold": 13
+        }
+      }
+    },
+    "road_mage_fire": {
+      "set": "melee",
+      "propNote": "hedge_one_leaf grimoire (made, not drawn in the fight lab)",
+      "options": {
+        "glide": {
+          "take": "ue_hover_back",
+          "hit": 0
+        },
+        "glide_after": {
+          "take": "ue_hover_back",
+          "hit": 0
+        },
+        "bolt": {
+          "take": "ue_right_cast_01",
+          "hit": 11,
+          "hold": 8
+        }
+      }
+    },
+    "road_mage_gale": {
+      "set": "melee",
+      "propNote": "hedge_one_leaf grimoire (made, not drawn in the fight lab)",
+      "options": {
+        "glide": {
+          "take": "ue_hover_back",
+          "hit": 0
+        },
+        "glide_after": {
+          "take": "ue_hover_back",
+          "hit": 0
+        },
+        "bolt": {
+          "take": "ue_right_cast_01",
+          "hit": 11,
+          "hold": 8
+        }
+      }
+    },
+    "road_mage_water": {
+      "set": "melee",
+      "propNote": "hedge_one_leaf grimoire (made, not drawn in the fight lab)",
+      "options": {
+        "glide": {
+          "take": "ue_hover_back",
+          "hit": 0
+        },
+        "bolt": {
+          "take": "ue_right_cast_01",
+          "hit": 11,
+          "hold": 8
+        }
+      }
+    },
+    "hage_may_asta": {
+      "set": "greatsword",
+      "prop": "demon_slayer_sword"
+    },
+    "hage_trial_knight": {
+      "set": "greatsword",
+      "prop": "short_sword",
+      "options": {
+        "string_delay": {
+          "take": "ue_great_sword_s2_combo_attack_01_03",
+          "hit": 17,
+          "hold": 13
+        },
+        "string_fourth": {
+          "take": "ue_great_sword_s2_combo_attack_03_03",
+          "hit": 15,
+          "hold": 11
+        },
+        "string_thrust": {
+          "take": "ue_great_sword_s2_run_attack_02",
+          "hit": 27,
+          "hold": 0
+        },
+        "step_slash": {
+          "take": "ue_great_sword_s2_combo_attack_04_01",
+          "hit": 18,
+          "hold": 10
+        }
+      }
+    },
+    "hage_camp_ember": {
+      "set": "melee",
+      "propNote": "hedge_one_leaf grimoire (made, not drawn in the fight lab)",
+      "options": {
+        "glide": {
+          "take": "ue_hover_back",
+          "hit": 0
+        },
+        "glide_after": {
+          "take": "ue_hover_back",
+          "hit": 0
+        },
+        "bolt": {
+          "take": "ue_right_cast_01",
+          "hit": 11,
+          "hold": 8
+        }
+      }
+    },
+    "hage_camp_gale": {
+      "set": "melee",
+      "propNote": "hedge_one_leaf grimoire (made, not drawn in the fight lab)",
+      "options": {
+        "glide": {
+          "take": "ue_hover_back",
+          "hit": 0
+        },
+        "glide_after": {
+          "take": "ue_hover_back",
+          "hit": 0
+        },
+        "bolt": {
+          "take": "ue_right_cast_01",
+          "hit": 11,
+          "hold": 8
+        }
+      }
+    },
+    "hage_stronghold_boss": {
+      "set": "melee",
+      "prop": "short_sword",
+      "propNote": "Short sword + boosted hedge_one_leaf fire grimoire; ask Character Art if a bespoke charred bandit warlord coat & fire-branded blade outfit is desired.",
+      "options": {
+        "backstep": {
+          "take": "ue_hover_back",
+          "hit": 0
+        },
+        "bolt": {
+          "take": "ue_right_cast_01",
+          "hit": 11,
+          "hold": 8
+        },
+        "roar": {
+          "take": "ue_melee_s2_buff",
+          "hit": 44,
+          "hold": 30
+        }
+      }
+    }
+  }
+}

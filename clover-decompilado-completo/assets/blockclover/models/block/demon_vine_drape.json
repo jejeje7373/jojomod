@@ -1,0 +1,157 @@
+{
+  "parent": "minecraft:block/block",
+  "textures": {
+    "ivy_full": "blockclover:block/demon_ivy_full",
+    "ivy_mid": "blockclover:block/demon_ivy_mid",
+    "ivy_tips": "blockclover:block/demon_ivy_tips",
+    "particle": "blockclover:block/demon_ivy_full",
+    "root": "blockclover:block/demon_surface_root",
+    "turf": "blockclover:block/demon_moss_turf"
+  },
+  "elements": [
+    {
+      "from": [
+        0,
+        0,
+        14.9
+      ],
+      "to": [
+        16,
+        16,
+        15.2
+      ],
+      "faces": {
+        "north": {
+          "texture": "#ivy_full",
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ]
+        },
+        "south": {
+          "texture": "#ivy_full",
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ]
+        }
+      },
+      "shade": false
+    },
+    {
+      "from": [
+        -0.5,
+        -1,
+        12.8
+      ],
+      "to": [
+        16.5,
+        15.5,
+        13.1
+      ],
+      "faces": {
+        "north": {
+          "texture": "#ivy_full",
+          "uv": [
+            0,
+            0.5,
+            16,
+            16
+          ]
+        },
+        "south": {
+          "texture": "#ivy_full",
+          "uv": [
+            0,
+            0.5,
+            16,
+            16
+          ]
+        }
+      },
+      "shade": false,
+      "rotation": {
+        "origin": [
+          8,
+          8,
+          13
+        ],
+        "axis": "x",
+        "angle": -7.5
+      }
+    },
+    {
+      "from": [
+        0,
+        12.2,
+        12.2
+      ],
+      "to": [
+        16,
+        16.2,
+        16
+      ],
+      "faces": {
+        "north": {
+          "texture": "#turf",
+          "uv": [
+            0,
+            0,
+            16,
+            3.8
+          ]
+        },
+        "south": {
+          "texture": "#turf",
+          "uv": [
+            0,
+            0,
+            16,
+            3.8
+          ]
+        },
+        "east": {
+          "texture": "#turf",
+          "uv": [
+            12.2,
+            0,
+            16,
+            3.8
+          ]
+        },
+        "west": {
+          "texture": "#turf",
+          "uv": [
+            12.2,
+            0,
+            16,
+            3.8
+          ]
+        },
+        "up": {
+          "texture": "#turf",
+          "uv": [
+            0,
+            12.2,
+            16,
+            16
+          ]
+        },
+        "down": {
+          "texture": "#turf",
+          "uv": [
+            0,
+            12.2,
+            16,
+            16
+          ]
+        }
+      }
+    }
+  ],
+  "ambientocclusion": false
+}

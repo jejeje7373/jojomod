@@ -1,0 +1,151 @@
+{
+  "parent": "minecraft:block/block",
+  "textures": {
+    "copper": "blockclover:block/saussy_copper_patina",
+    "finial": "blockclover:block/saussy_gold_finial",
+    "glass": "blockclover:block/saussy_clouded_glass",
+    "particle": "blockclover:block/saussy_fieldstone",
+    "quoin": "blockclover:block/saussy_quoin_stone",
+    "stained": "blockclover:block/saussy_stained_glass",
+    "stone": "blockclover:block/saussy_fieldstone",
+    "timber": "blockclover:block/saussy_dark_timber"
+  },
+  "elements": [
+    {
+      "from": [
+        0,
+        0,
+        1
+      ],
+      "to": [
+        16,
+        16,
+        16
+      ],
+      "faces": {
+        "north": {
+          "texture": "#stone",
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ]
+        },
+        "south": {
+          "texture": "#stone",
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ]
+        },
+        "east": {
+          "texture": "#stone",
+          "uv": [
+            0,
+            0,
+            15,
+            16
+          ]
+        },
+        "west": {
+          "texture": "#stone",
+          "uv": [
+            1,
+            0,
+            16,
+            16
+          ]
+        },
+        "up": {
+          "texture": "#stone",
+          "uv": [
+            0,
+            1,
+            16,
+            16
+          ]
+        },
+        "down": {
+          "texture": "#stone",
+          "uv": [
+            0,
+            0,
+            16,
+            15
+          ]
+        }
+      }
+    },
+    {
+      "from": [
+        2.2,
+        0,
+        -0.9
+      ],
+      "to": [
+        13.8,
+        16,
+        1
+      ],
+      "faces": {
+        "north": {
+          "texture": "#quoin",
+          "uv": [
+            2.2,
+            0,
+            13.8,
+            16
+          ]
+        },
+        "south": {
+          "texture": "#quoin",
+          "uv": [
+            2.2,
+            0,
+            13.8,
+            16
+          ]
+        },
+        "east": {
+          "texture": "#quoin",
+          "uv": [
+            15,
+            0,
+            16,
+            16
+          ]
+        },
+        "west": {
+          "texture": "#quoin",
+          "uv": [
+            0,
+            0,
+            1,
+            16
+          ]
+        },
+        "up": {
+          "texture": "#quoin",
+          "uv": [
+            2.2,
+            0,
+            13.8,
+            1
+          ]
+        },
+        "down": {
+          "texture": "#quoin",
+          "uv": [
+            2.2,
+            15,
+            13.8,
+            16
+          ]
+        }
+      }
+    }
+  ]
+}

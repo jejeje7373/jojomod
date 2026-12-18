@@ -1,0 +1,89 @@
+{
+  "parent": "minecraft:block/block",
+  "textures": {
+    "ivy_dense": "blockclover:block/saussy_ivy_dense",
+    "ivy_tips": "blockclover:block/saussy_ivy_tips",
+    "leaf_a": "blockclover:block/saussy_oak_leaf",
+    "leaf_b": "blockclover:block/saussy_oak_leaf_shade",
+    "leaf_hi": "blockclover:block/saussy_oak_leaf_hi",
+    "particle": "blockclover:block/saussy_oak_leaf",
+    "wet": "blockclover:block/saussy_wet_stone"
+  },
+  "elements": [
+    {
+      "from": [
+        0,
+        0,
+        14.8
+      ],
+      "to": [
+        16,
+        16,
+        15.1
+      ],
+      "faces": {
+        "north": {
+          "texture": "#ivy_dense",
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ]
+        },
+        "south": {
+          "texture": "#ivy_dense",
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ]
+        }
+      },
+      "shade": false
+    },
+    {
+      "from": [
+        -0.4,
+        0,
+        13.2
+      ],
+      "to": [
+        16.4,
+        15.5,
+        13.5
+      ],
+      "faces": {
+        "north": {
+          "texture": "#ivy_tips",
+          "uv": [
+            0,
+            0.5,
+            16,
+            16
+          ]
+        },
+        "south": {
+          "texture": "#ivy_tips",
+          "uv": [
+            0,
+            0.5,
+            16,
+            16
+          ]
+        }
+      },
+      "rotation": {
+        "origin": [
+          8,
+          8,
+          13.3
+        ],
+        "axis": "x",
+        "angle": -6
+      },
+      "shade": false
+    }
+  ]
+}

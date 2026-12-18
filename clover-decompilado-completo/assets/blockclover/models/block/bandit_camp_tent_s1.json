@@ -1,0 +1,109 @@
+{
+  "parent": "minecraft:block/block",
+  "textures": {
+    "bark": "blockclover:block/bandit_timber_bark",
+    "burlap": "blockclover:block/parcel_burlap_cloth",
+    "crimson": "blockclover:block/bandit_canvas_crimson",
+    "particle": "blockclover:block/bandit_canvas_tan",
+    "tan": "blockclover:block/bandit_canvas_tan"
+  },
+  "elements": [
+    {
+      "from": [
+        0,
+        0,
+        0.4
+      ],
+      "to": [
+        2.6,
+        16,
+        2.4
+      ],
+      "faces": {
+        "north": {
+          "texture": "#crimson"
+        },
+        "south": {
+          "texture": "#crimson"
+        },
+        "east": {
+          "texture": "#crimson"
+        },
+        "west": {
+          "texture": "#crimson"
+        },
+        "up": {
+          "texture": "#crimson"
+        },
+        "down": {
+          "texture": "#crimson"
+        }
+      }
+    },
+    {
+      "from": [
+        13.4,
+        0,
+        0.4
+      ],
+      "to": [
+        16,
+        16,
+        2.4
+      ],
+      "faces": {
+        "north": {
+          "texture": "#crimson"
+        },
+        "south": {
+          "texture": "#crimson"
+        },
+        "east": {
+          "texture": "#crimson"
+        },
+        "west": {
+          "texture": "#crimson"
+        },
+        "up": {
+          "texture": "#crimson"
+        },
+        "down": {
+          "texture": "#crimson"
+        }
+      }
+    },
+    {
+      "from": [
+        2.2,
+        0,
+        4
+      ],
+      "to": [
+        13.8,
+        1.8,
+        15.6
+      ],
+      "faces": {
+        "north": {
+          "texture": "#burlap"
+        },
+        "south": {
+          "texture": "#burlap"
+        },
+        "east": {
+          "texture": "#burlap"
+        },
+        "west": {
+          "texture": "#burlap"
+        },
+        "up": {
+          "texture": "#burlap"
+        },
+        "down": {
+          "texture": "#burlap"
+        }
+      }
+    }
+  ],
+  "ambientocclusion": false
+}

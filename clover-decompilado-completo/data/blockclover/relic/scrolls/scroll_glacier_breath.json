@@ -1,0 +1,30 @@
+{
+  "id": "scroll_glacier_breath",
+  "name": "relic.blockclover.scroll_glacier_breath",
+  "element": "ice",
+  "tier": 1,
+  "move": "scroll_glacier_breath",
+  "take": "mv_scroll_glacier_breath",
+  "cast": { "commit": 26, "release": 26, "end": 148 },
+  "art": { "item": "blockclover:scroll_glacier_breath" },
+  "sound": "scroll/glacier_breath",
+  "source": ["event:any"],
+  "npc": true,
+  "spell": {
+    "windupTicks": 26,
+    "channelTicks": 40,
+    "reach": 8,
+    "halfAngleDeg": 25,
+    "halfPitchDeg": 20,
+    "mouthHeight": 1.5,
+    "damage": 1.5,
+    "damageEveryTicks": 5,
+    "slowPerTick": 0.03,
+    "slowMax": 0.6,
+    "slowDecayPerTick": 0.03,
+    "freezeAfterTicks": 30,
+    "freezeTicks": 20,
+    "turnRateDegPerTick": 7,
+    "frostWaterTicks": 100
+  }
+}

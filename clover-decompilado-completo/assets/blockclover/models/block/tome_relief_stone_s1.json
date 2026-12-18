@@ -1,0 +1,45 @@
+{
+  "parent": "minecraft:block/block",
+  "textures": {
+    "chains": "blockclover:block/tome_relief_chains",
+    "clover": "blockclover:block/tome_relief_clover",
+    "crag": "blockclover:block/tome_crag_ashlar",
+    "frieze": "blockclover:block/tome_relief_frieze",
+    "particle": "blockclover:block/tome_relief_clover",
+    "stone": "blockclover:block/tome_cyclopean_stone"
+  },
+  "elements": [
+    {
+      "from": [
+        0,
+        0,
+        0
+      ],
+      "to": [
+        16,
+        16,
+        16
+      ],
+      "faces": {
+        "north": {
+          "texture": "#frieze"
+        },
+        "south": {
+          "texture": "#frieze"
+        },
+        "east": {
+          "texture": "#stone"
+        },
+        "west": {
+          "texture": "#stone"
+        },
+        "up": {
+          "texture": "#stone"
+        },
+        "down": {
+          "texture": "#stone"
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,48 @@
+{
+  "format_version": "1.12.0",
+  "minecraft:geometry": [
+    {
+      "description": {
+        "identifier": "geometry.blockclover_d4_atelier_beard_kaiser",
+        "texture_width": 16,
+        "texture_height": 8,
+        "visible_bounds_width": 3,
+        "visible_bounds_height": 3.5,
+        "visible_bounds_offset": [0, 1.25, 0]
+      },
+      "bones": [
+        {
+          "name": "biped",
+          "pivot": [0, 0, 0]
+        },
+        {
+          "name": "bipedHead",
+          "parent": "biped",
+          "pivot": [0, 24, 0],
+          "cubes": [
+            {
+              "origin": [0, 25.65, -4.73],
+              "size": [1.75, 1.25, 0.75],
+              "uv": [0, 0]
+            },
+            {
+              "origin": [-1.75, 25.65, -4.73],
+              "size": [1.75, 1.25, 0.75],
+              "uv": [0, 4]
+            },
+            {
+              "origin": [1.62, 25.68, -4.46],
+              "size": [1, 0.75, 0.25],
+              "uv": [6, 0]
+            },
+            {
+              "origin": [-2.62, 25.68, -4.46],
+              "size": [1, 0.75, 0.25],
+              "uv": [6, 4]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

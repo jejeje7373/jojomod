@@ -1,0 +1,31 @@
+{
+    "items": [
+        {"id":"copper_cuff","name":"Carter's Copper Cuff","slot":"bracelet","tier":"T1","description":"Melee damage +5 percentage points.","bonuses":{"meleeDamage":0.05}},
+        {"id":"braided_cord","name":"Carter's Braided Cord","slot":"bracelet","tier":"T1","description":"Active mana regen +15%.","bonuses":{"activeRegen":0.15}},
+        {"id":"bell_bangle","name":"Carter's Bell Bangle","slot":"bracelet","tier":"T1","description":"Movement speed +6%.","bonuses":{"movementSpeed":0.06}},
+        {"id":"warden_iron_ring","name":"Warden's Iron Ring","slot":"ring","tier":"T1","description":"Max health +6%.","bonuses":{"health":0.06}},
+        {"id":"cinder_seal_ring","name":"Cinder-Seal Ring","slot":"ring","tier":"T1","description":"Fire spell hits deal 6% more damage.","magic":"fire","bonuses":{"spellDamage":0.06}},
+        {"id":"waystone_ring","name":"Waystone Ring","slot":"ring","tier":"T3","description":"Max health +3%. Waymark heals after a low-health hit.","bonuses":{"health":0.03},"perk":"waymark"},
+        {"id":"gale_waystone_ring","name":"Gale-Carved Waystone Ring","slot":"ring","tier":"T3","description":"Wind hits deal 3% more damage. Also grants Waymark.","magic":"wind","bonuses":{"spellDamage":0.03},"perk":"waymark"},
+        {"id":"mural_circlet","name":"Mural Circlet","slot":"crown","tier":"T1","description":"Above 75% health, +8 points melee and +20% active mana regen.","bonuses":{},"perk":"composure"},
+        {"id":"limestone_circlet","name":"Limestone Circlet","slot":"crown","tier":"T1","description":"Knockback resist +8 points. Rest can start after 6s.","bonuses":{"knockbackResist":0.08},"perk":"quick_rest"},
+        {"id":"inkstone_pendant","name":"Scribe's Inkstone Pendant","slot":"necklace","tier":"T1","description":"Max mana +8%. Resting regen +25%.","bonuses":{"mana":0.08,"restingRegen":0.25}},
+        {"id":"riverglass_pendant","name":"Riverglass Pendant","slot":"necklace","tier":"T1","description":"Water spell hits deal 6% more damage.","magic":"water","bonuses":{"spellDamage":0.06}},
+        {"id":"wolf_fang_cord","name":"Wolf-Fang Cord","slot":"necklace","tier":"T1","description":"After a kill, +8 points melee and +10% speed for 6s.","bonuses":{},"perk":"hunters_rush"},
+        {"id":"bridge_iron_band","name":"Bridge-Iron Band","slot":"bracelet","tier":"T1","description":"Max health +4%. Knockback resist +5 points.","bonuses":{"health":0.04,"knockbackResist":0.05}}
+    ],
+    "perks": {
+        "composure":{"family":"while_healthy","description":"Above 75% health: +8 points melee and +20% active mana regen.","healthThreshold":0.75,"bonuses":{"meleeDamage":0.08,"activeRegen":0.20}},
+        "waymark":{"family":"low_health","description":"Survive a hit below 35% health: heal 15% of max health over 3s. Cooldown 120s.","healthThreshold":0.35,"healShare":0.15,"seconds":3,"cooldown":120},
+        "quick_rest":{"family":"rest","description":"Rest after 6s out of combat. The usual stillness requirement applies.","seconds":6},
+        "hunters_rush":{"family":"after_kill","description":"For 6s after a kill: +8 points melee and +10% movement speed.","seconds":6,"bonuses":{"meleeDamage":0.08,"movementSpeed":0.10}}
+    },
+    "sources": [
+        {"id":"washout","name":"Tracks in the Washout","step":"The carter’s thanks","progression":"washout_cart","slot":"bracelet","tier":"T1","chance":1,"pool":["copper_cuff","braided_cord","bell_bangle"]},
+        {"id":"west_portal","name":"The West Portal","step":"Through the portal","progression":"west_portal","slot":"ring","tier":"T1","chance":1,"pool":["warden_iron_ring","cinder_seal_ring"]},
+        {"id":"waystone","name":"The Old Waystone","step":"Discover the waystone","progression":"road_waystone","slot":"ring","tier":"T3","chance":1,"pool":["waystone_ring","gale_waystone_ring"]},
+        {"id":"temple","name":"The Strength Within","step":"The painted blessing","progression":"muster_temple","slot":"crown","tier":"T1","chance":1,"pool":["mural_circlet","limestone_circlet"]},
+        {"id":"scribe","name":"The Scribe’s Missing Page","step":"Return the page","progression":"road_scribe_page","slot":"necklace","tier":"T1","chance":1,"pool":["inkstone_pendant","riverglass_pendant"]},
+        {"id":"daily","name":"Road daily: trinket preview","step":"Finish a daily activity","slot":"any","tier":"T1","chance":0.1,"pool":["copper_cuff","braided_cord","bell_bangle","limestone_circlet","wolf_fang_cord","bridge_iron_band"]}
+    ]
+}

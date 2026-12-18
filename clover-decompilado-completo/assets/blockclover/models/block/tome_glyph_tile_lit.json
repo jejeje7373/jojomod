@@ -1,0 +1,43 @@
+{
+  "parent": "minecraft:block/block",
+  "textures": {
+    "crag": "blockclover:block/tome_crag_ashlar",
+    "fired": "blockclover:block/tome_glyph_fired",
+    "lit": "blockclover:block/tome_glyph_lit",
+    "particle": "blockclover:block/tome_glyph_lit"
+  },
+  "elements": [
+    {
+      "from": [
+        0,
+        0,
+        0
+      ],
+      "to": [
+        16,
+        16,
+        16
+      ],
+      "faces": {
+        "north": {
+          "texture": "#crag"
+        },
+        "south": {
+          "texture": "#crag"
+        },
+        "east": {
+          "texture": "#crag"
+        },
+        "west": {
+          "texture": "#crag"
+        },
+        "up": {
+          "texture": "#lit"
+        },
+        "down": {
+          "texture": "#crag"
+        }
+      }
+    }
+  ]
+}

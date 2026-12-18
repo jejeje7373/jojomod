@@ -1,0 +1,114 @@
+{
+ "format_version": "1.12.0",
+ "minecraft:geometry": [
+  {
+   "description": {
+    "identifier": "geometry.blockclover.yuno_spirit_dive.arm",
+    "texture_width": 20,
+    "texture_height": 16,
+    "visible_bounds_width": 2,
+    "visible_bounds_height": 2,
+    "visible_bounds_offset": [
+     0,
+     0.5,
+     0
+    ]
+   },
+   "bones": [
+    {
+     "name": "arm",
+     "pivot": [
+      0,
+      0,
+      0
+     ]
+    },
+    {
+     "name": "a0",
+     "parent": "arm",
+     "pivot": [
+      0,
+      3.5,
+      0
+     ],
+     "cubes": [
+      {
+       "origin": [
+        -2.5,
+        -1,
+        -2.5
+       ],
+       "size": [
+        5,
+        9,
+        5
+       ],
+       "uv": {
+        "west": {
+         "uv": [
+          0,
+          0
+         ],
+         "uv_size": [
+          5,
+          9
+         ]
+        },
+        "east": {
+         "uv": [
+          5,
+          0
+         ],
+         "uv_size": [
+          5,
+          9
+         ]
+        },
+        "north": {
+         "uv": [
+          10,
+          0
+         ],
+         "uv_size": [
+          5,
+          9
+         ]
+        },
+        "south": {
+         "uv": [
+          15,
+          0
+         ],
+         "uv_size": [
+          5,
+          9
+         ]
+        },
+        "up": {
+         "uv": [
+          0,
+          9
+         ],
+         "uv_size": [
+          5,
+          5
+         ]
+        },
+        "down": {
+         "uv": [
+          5,
+          9
+         ],
+         "uv_size": [
+          5,
+          5
+         ]
+        }
+       }
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,145 @@
+{
+  "note": "Road fighters' combat sounds for the fight lab (js/road-sfx.js). Cues follow the Java fight's own events, never fixed ticks: windup = the frame an option starts its wind-up, release = the frame it leaves the wind-up, hit = a blow by this fighter that lands (guard = the blow was guarded), swing = each later step of a combo string, hit or miss (the option's 'swing' list, else its 'release'), so they move with any retimed animation. A layer plays one take from 'play' (rotating, never the same take twice running) or a line from the fighter's voice; 'offset' is in ticks, 'chance' 0..1. Options a kit does not list use the defaults for their kind. Casts with a Moves Lab score (road_mages bank) play that score from the cast event. Recordings: tools/sfx/road_fighters/sounds.json, credits audio/road/SOURCES.md.",
+  "voices": {
+    "man": {"effort": ["man_effort_1", "man_effort_2", "man_effort_3", "man_effort_4"], "hurt": ["man_hurt_1", "man_hurt_2", "man_hurt_3", "man_hurt_4"],
+            "death": ["man_death_1", "man_death_2"], "shout": ["man_shout_1", "man_shout_2", "man_shout_3"], "stagger": ["man_breath"]},
+    "keeper": {"rate": 0.86, "gain": 1.1, "effort": ["man_effort_1", "man_effort_3"], "hurt": ["man_hurt_3", "man_hurt_4"],
+               "death": ["man_death_2"], "shout": ["man_shout_1", "man_shout_2"], "stagger": ["man_breath"]},
+    "wolf": {"effort": ["wolf_snarl_1", "wolf_snarl_2"], "hurt": ["wolf_yelp_1", "wolf_yelp_2"], "death": ["wolf_death"], "shout": ["wolf_growl"], "stagger": ["wolf_yelp_1", "wolf_yelp_2"]},
+    "cat": {"effort": ["cat_hiss_1", "cat_hiss_2"], "hurt": ["cat_yowl"], "death": ["cat_death"], "shout": ["cat_hiss_1"], "stagger": ["cat_yowl"]}
+  },
+  "feet": {
+    "boots": {"walk": ["boot_walk_1", "boot_walk_2", "boot_walk_3", "boot_walk_4"], "run": ["boot_run_1", "boot_run_2", "boot_run_3", "boot_run_4"], "walkStride": 0.8, "runStride": 1.25, "gain": 1},
+    "heavy_boots": {"walk": ["boot_walk_1", "boot_walk_2", "boot_walk_3", "boot_walk_4"], "run": ["boot_run_1", "boot_run_2", "boot_run_3", "boot_run_4"], "walkStride": 0.85, "runStride": 1.3, "gain": 1.35, "rate": 0.88},
+    "paws": {"walk": ["paw_1", "paw_2", "paw_3"], "run": ["paw_1", "paw_2", "paw_3"], "walkStride": 0.45, "runStride": 0.7, "gain": 1}
+  },
+  "events": {
+    "hurt": [{"voice": "hurt", "gain": 0.8}],
+    "guarded": [{"play": ["arm_guard_1", "arm_guard_2"], "gain": 0.9}],
+    "stagger": [{"voice": "stagger", "gain": 0.8}, {"play": ["stagger_rattle"], "gain": 0.8}],
+    "breakout": [{"voice": "effort", "gain": 0.85}, {"play": ["dodge_1", "dodge_2"], "gain": 0.9}],
+    "death": [{"voice": "death", "gain": 0.95}, {"play": ["body_fall_1", "body_fall_2"], "gain": 0.9, "offset": 9}],
+    "parry": [{"play": ["parry"], "gain": 0.9}],
+    "guard_broken": [{"play": ["guard_break"], "gain": 1}],
+    "bind": [{"play": ["snare_snap"], "gain": 1}],
+    "warded": [{"play": ["ward_absorb"], "gain": 1}],
+    "ward_broken": [{"play": ["ward_break"], "gain": 1}]
+  },
+  "kinds": {
+    "combo": {"windup": [{"voice": "effort", "gain": 0.7, "chance": 0.45}], "release": [{"play": ["swing_1", "swing_2", "swing_3", "swing_4"], "gain": 0.85}],
+              "hit": [{"play": ["punch_1", "punch_2", "punch_3", "punch_4"], "gain": 1}]},
+    "gore": {"windup": [{"voice": "effort", "gain": 0.8, "chance": 0.6}], "release": [{"play": ["heavy_1", "heavy_2"], "gain": 0.9}],
+             "hit": [{"play": ["punch_2", "punch_3"], "gain": 1}]},
+    "charge": {"windup": [{"voice": "effort", "gain": 0.85}], "release": [{"play": ["dodge_1", "dodge_2"], "gain": 1}],
+               "hit": [{"play": ["kick_hit_1", "kick_hit_2"], "gain": 1}]},
+    "sidestep": {"release": [{"play": ["dodge_1", "dodge_2"], "gain": 0.8}, {"play": ["boot_run_1", "boot_run_3"], "gain": 0.9}]},
+    "retreat": {"release": [{"play": ["dodge_1", "dodge_2"], "gain": 0.6}]},
+    "guard": {"windup": [{"play": ["armor_rattle"], "gain": 0.6}]},
+    "shout": {"windup": [{"voice": "shout", "gain": 1}]},
+    "call": {"windup": [{"play": ["man_call"], "gain": 1}]},
+    "counter": {"release": [{"play": ["swing_1", "swing_2", "swing_3", "swing_4"], "gain": 0.9}], "hit": [{"play": ["kick_hit_1", "kick_hit_2"], "gain": 1}]},
+    "rescue": {"release": [{"play": ["blade_1", "blade_2"], "gain": 0.9}]},
+    "pounce": {"windup": [{"voice": "effort", "gain": 0.9}], "release": [{"play": ["dodge_1", "dodge_2"], "gain": 0.7, "rate": 1.15}], "hit": [{"play": ["bite_1", "bite_2"], "gain": 1}]},
+    "bite": {"windup": [{"voice": "effort", "gain": 0.75, "chance": 0.6}], "hit": [{"play": ["bite_1", "bite_2"], "gain": 1}]},
+    "feint": {"windup": [{"voice": "shout", "gain": 0.9}]}
+  },
+  "aliases": {
+    "hage_may_asta": "asta",
+    "hage_final_knight": "hage_trial_knight",
+    "hage_camp_ember": "road_mage_fire",
+    "hage_camp_gale": "road_mage_gale",
+    "hage_fence_prowler": "wolf",
+    "hage_ridge_wolf": "wolf",
+    "hage_den_bobcat": "bobcat"
+  },
+  "preparations": [
+    {"options": {"bandit": ["jab", "string", "rush_hit"], "bandit_leader": ["string", "string_long", "rush_hit"]},
+     "layers": [{"play": ["man_effort_1", "man_effort_4"], "gain": 0.8}]},
+    {"options": {"bandit": ["lunge"], "bandit_leader": ["lunge"]},
+     "layers": [{"play": ["man_effort_2", "man_effort_3"], "gain": 0.9}]},
+    {"options": {"bandit": ["counter"], "bandit_leader": ["counter"], "hage_trial_knight": ["counter"]},
+     "layers": [{"play": ["boot_walk_3", "boot_walk_4"], "gain": 1}]},
+    {"options": {"chain_bandit": ["kick"]}, "layers": [{"play": ["stagger_rattle"], "gain": 0.85}]},
+    {"options": {"asta": ["swings", "swing_one", "swings_rush", "cut"], "asta_ally": ["swings", "swing_rush"]},
+     "layers": [{"play": ["man_effort_1", "man_effort_3"], "gain": 0.85}]},
+    {"options": {"asta": ["lunge"]}, "layers": [{"play": ["boot_run_1", "boot_run_2"], "gain": 1}]},
+    {"options": {"yuno": ["push_off"]}, "layers": [{"play": ["man_effort_2"], "gain": 0.75}]}
+  ],
+  "encounterOptions": {
+    "bandit": ["call"],
+    "bandit_leader": ["roar"],
+    "chain_bandit": ["size_up", "chain_counter"],
+    "asta": ["lunge"],
+    "hage_trial_knight": ["string", "string_late", "string_after_step", "string_delay", "string_thrust", "string_fourth", "step_slash", "guard"],
+    "yuno_ally": ["take_stance"]
+  },
+  "kits": {
+    "bandit": {"voice": "man", "feet": "boots", "options": {
+      "call": {"windup": [], "release": [{"play": ["man_call"], "gain": 1}]},
+      "kick": {"hit": [{"play": ["kick_hit_1", "kick_hit_2"], "gain": 1}]}}},
+    "bandit_leader": {"voice": "man", "feet": "boots", "options": {"kick": {"hit": [{"play": ["kick_hit_1", "kick_hit_2"], "gain": 1}]}}},
+    "chain_bandit": {"voice": "man", "feet": "boots", "options": {
+      "size_up": {"windup": [{"play": ["man_breath"], "gain": 0.85}]},
+      "chain_counter": {"release": [{"play": ["stagger_rattle"], "gain": 0.9}], "parry": [{"play": ["parry"], "gain": 1}]}}},
+    "asta": {"voice": "man", "feet": "boots", "options": {
+      "lunge": {"windup": [], "release": [{"play": ["thrust_1", "thrust_2"], "gain": 1}],
+        "hit": [{"play": ["heavy_cut_1", "heavy_cut_2"], "gain": 1}]}}},
+    "hage_trial_knight": {"voice": "man", "feet": "boots", "options": {
+      "string_thrust": {"windup": [{"play": ["boot_run_1", "boot_run_2"], "gain": 1}],
+        "release": [{"play": ["thrust_1", "thrust_2"], "gain": 1}], "hit": [{"play": ["pierce_1", "pierce_2"], "gain": 1}]},
+      "step_slash": {"windup": [], "release": [{"play": ["blade_1", "blade_2", "blade_3"], "gain": 1}],
+        "hit": [{"play": ["cut_1", "cut_2", "cut_3"], "gain": 1}]}},
+      "kinds": {"combo": {"windup": [{"play": ["boot_walk_3", "boot_walk_4"], "gain": 1}],
+        "release": [{"play": ["blade_1", "blade_2", "blade_3"], "gain": 1}], "hit": [{"play": ["cut_1", "cut_2", "cut_3"], "gain": 1}]},
+      "gore": {"windup": [{"play": ["man_effort_2", "man_effort_3"], "gain": 0.9}],
+        "release": [{"play": ["heavy_1", "heavy_2"], "gain": 1}], "hit": [{"play": ["heavy_cut_1", "heavy_cut_2"], "gain": 1}]}}},
+    "yuno_ally": {"voice": "man", "feet": "boots", "options": {
+      "take_stance": {"windup": [{"play": ["man_effort_2"], "gain": 0.75}]}}},
+    "road_bandit": {"voice": "man", "feet": "boots", "options": {
+      "kick": {"windup": [{"voice": "effort", "gain": 0.8}], "release": [{"play": ["swing_1", "swing_2", "swing_3", "swing_4"], "gain": 1, "rate": 0.9}], "hit": [{"play": ["kick_hit_1", "kick_hit_2"], "gain": 1}]}}},
+    "road_hunter": {"voice": "man", "feet": "boots", "options": {
+      "ambush_throw": {"windup": [{"play": ["knife_draw"], "gain": 1}], "release": [{"play": ["knife_throw_1", "knife_throw_2"], "gain": 1}], "hit": [{"play": ["knife_hit_1", "knife_hit_2"], "gain": 1}], "guard": [{"play": ["knife_glance"], "gain": 1}]},
+      "knife_throw": {"windup": [{"play": ["knife_draw"], "gain": 1}], "release": [{"play": ["knife_throw_1", "knife_throw_2"], "gain": 1}], "hit": [{"play": ["knife_hit_1", "knife_hit_2"], "gain": 1}], "guard": [{"play": ["knife_glance"], "gain": 1}]},
+      "second_throw": {"windup": [{"play": ["knife_draw"], "gain": 0.8}], "release": [{"play": ["knife_throw_1", "knife_throw_2"], "gain": 1}], "hit": [{"play": ["knife_hit_1", "knife_hit_2"], "gain": 1}], "guard": [{"play": ["knife_glance"], "gain": 1}]},
+      "knife_flurry": {"windup": [{"voice": "effort", "gain": 0.7, "chance": 0.5}], "release": [{"play": ["blade_1", "blade_2", "blade_3"], "gain": 1}], "hit": [{"play": ["cut_1", "cut_2", "cut_3"], "gain": 1}]},
+      "kick": {"windup": [{"voice": "effort", "gain": 0.8}], "release": [{"play": ["swing_1", "swing_2", "swing_3", "swing_4"], "gain": 1, "rate": 0.9}], "hit": [{"play": ["kick_hit_1", "kick_hit_2"], "gain": 1}]},
+      "snare": {"windup": [{"play": ["snare_set"], "gain": 1}], "release": [{"play": ["snare_toss"], "gain": 1}]},
+      "wipe_blade": {"windup": [{"play": ["blade_wipe"], "gain": 1}, {"voice": "shout", "gain": 0.9, "offset": 10}]}}},
+    "portal_warden": {"voice": "man", "feet": "heavy_boots", "guarded": [{"play": ["shield_block_1", "shield_block_2", "shield_block_3"], "gain": 1}], "options": {
+      "shield_up": {"windup": [{"play": ["armor_rattle"], "gain": 1}]},
+      "shield_bash": {"windup": [{"play": ["armor_rattle"], "gain": 0.8}], "release": [{"play": ["heavy_1", "heavy_2"], "gain": 0.9}], "hit": [{"play": ["shield_bash_1", "shield_bash_2"], "gain": 1}], "guard": [{"play": ["shield_bash_1", "shield_bash_2"], "gain": 0.7}]},
+      "shield_shove": {"windup": [{"play": ["armor_rattle"], "gain": 0.8}], "release": [{"play": ["heavy_1", "heavy_2"], "gain": 0.8}], "hit": [{"play": ["shield_bash_1", "shield_bash_2"], "gain": 0.85}], "guard": [{"play": ["shield_bash_1", "shield_bash_2"], "gain": 0.6}]},
+      "shield_charge": {"windup": [{"voice": "shout", "gain": 0.9}], "release": [{"play": ["armor_rattle"], "gain": 1}, {"play": ["heavy_1", "heavy_2"], "gain": 0.8}], "hit": [{"play": ["shield_bash_1", "shield_bash_2"], "gain": 1.05}]}}},
+    "portal_sentry": {"voice": "man", "feet": "boots", "options": {
+      "lunge": {"windup": [{"voice": "effort", "gain": 0.85}], "release": [{"play": ["thrust_1", "thrust_2"], "gain": 1}], "hit": [{"play": ["pierce_1", "pierce_2"], "gain": 1}]},
+      "short_lunge": {"release": [{"play": ["thrust_1", "thrust_2"], "gain": 1}], "hit": [{"play": ["pierce_1", "pierce_2"], "gain": 1}]},
+      "spear_poke": {"release": [{"play": ["thrust_1", "thrust_2"], "gain": 0.9}], "hit": [{"play": ["pierce_1", "pierce_2"], "gain": 0.95}]},
+      "spear_sweep": {"windup": [{"voice": "effort", "gain": 0.7, "chance": 0.5}], "release": [{"play": ["heavy_1", "heavy_2"], "gain": 0.9}], "hit": [{"play": ["shaft_hit"], "gain": 1}]}}},
+    "temple_watchman": {"voice": "man", "feet": "boots", "options": {
+      "cut_string": {"release": [{"play": ["blade_1", "blade_2", "blade_3"], "gain": 1}], "hit": [{"play": ["cut_1", "cut_2", "cut_3"], "gain": 1}]},
+      "crosscut": {"release": [{"play": ["blade_1", "blade_2", "blade_3"], "gain": 1}], "hit": [{"play": ["cut_1", "cut_2", "cut_3"], "gain": 1}]},
+      "crosscut_in": {"release": [{"play": ["blade_1", "blade_2", "blade_3"], "gain": 1}], "hit": [{"play": ["cut_1", "cut_2", "cut_3"], "gain": 1}]},
+      "kick": {"windup": [{"voice": "effort", "gain": 0.8}], "release": [{"play": ["swing_1", "swing_2", "swing_3", "swing_4"], "gain": 1, "rate": 0.9}], "hit": [{"play": ["kick_hit_1", "kick_hit_2"], "gain": 1}]}}},
+    "temple_keeper": {"voice": "keeper", "feet": "heavy_boots", "options": {
+      "sweep": {"release": [{"play": ["heavy_1", "heavy_2"], "gain": 1}], "hit": [{"play": ["heavy_cut_1", "heavy_cut_2"], "gain": 1}]},
+      "sweep_wide": {"release": [{"play": ["heavy_1", "heavy_2"], "gain": 1}], "hit": [{"play": ["heavy_cut_1", "heavy_cut_2"], "gain": 1}]},
+      "sweep_back": {"release": [{"play": ["heavy_1", "heavy_2"], "gain": 1}], "hit": [{"play": ["heavy_cut_1", "heavy_cut_2"], "gain": 1}]},
+      "rising_cut": {"release": [{"play": ["blade_1", "blade_2", "blade_3"], "gain": 1, "rate": 0.85}], "hit": [{"play": ["heavy_cut_1", "heavy_cut_2"], "gain": 0.9}]},
+      "cleave": {"windup": [{"voice": "effort", "gain": 1}], "release": [{"play": ["heavy_1", "heavy_2"], "gain": 1.1, "rate": 0.9}], "hit": [{"play": ["heavy_cut_1", "heavy_cut_2"], "gain": 1.1}]},
+      "leaping_cleave": {"windup": [{"voice": "shout", "gain": 1}], "release": [{"play": ["heavy_1", "heavy_2"], "gain": 1.1, "rate": 0.88}], "hit": [{"play": ["heavy_cut_1", "heavy_cut_2"], "gain": 1.15}, {"play": ["body_fall_1", "body_fall_2"], "gain": 0.7}]},
+      "step_thrust": {"windup": [{"voice": "effort", "gain": 0.9}], "release": [{"play": ["thrust_1", "thrust_2"], "gain": 1.1, "rate": 0.85}], "hit": [{"play": ["pierce_1", "pierce_2"], "gain": 1.05}]},
+      "long_string": {"release": [{"play": ["blade_1", "blade_2", "blade_3"], "gain": 1, "rate": 0.9}], "hit": [{"play": ["heavy_cut_1", "heavy_cut_2"], "gain": 0.9}]},
+      "long_last": {"windup": [{"voice": "effort", "gain": 1}], "release": [{"play": ["heavy_1", "heavy_2"], "gain": 1.1, "rate": 0.88}], "hit": [{"play": ["heavy_cut_1", "heavy_cut_2"], "gain": 1.15}]},
+      "mural_wakes": {"windup": [{"play": ["mural_stone"], "gain": 1}, {"play": ["mural_magic"], "gain": 1, "offset": 6}, {"play": ["keeper_roar"], "gain": 1, "offset": 16}]}}},
+    "road_mage_fire": {"voice": "man", "feet": "boots", "options": {"dodge": {"release": [{"play": ["glide"], "gain": 1}]}, "glide": {"release": [{"play": ["glide"], "gain": 1}]}, "glide_after": {"release": [{"play": ["glide"], "gain": 1}]}}},
+    "road_mage_gale": {"voice": "man", "feet": "boots", "options": {"dodge": {"release": [{"play": ["glide"], "gain": 1}]}, "glide": {"release": [{"play": ["glide"], "gain": 1}]}}},
+    "road_mage_water": {"voice": "man", "feet": "boots", "options": {"dodge": {"release": [{"play": ["glide"], "gain": 1}]}, "glide": {"release": [{"play": ["glide"], "gain": 1}]}}},
+    "wolf": {"voice": "wolf", "feet": "paws", "kinds": {
+      "bite": {"windup": [{"voice": "effort", "gain": 0.75}]}}, "options": {
+      "lunge": {"windup": [{"voice": "effort", "gain": 0.8}], "release": [{"play": ["dodge_1", "dodge_2"], "gain": 0.7, "rate": 1.15}], "hit": [{"play": ["bite_1", "bite_2"], "gain": 1}]},
+      "dart_in": {"windup": [{"voice": "shout", "gain": 0.6, "chance": 0.4}]},
+      "slip_away": {"release": [{"play": ["paw_1", "paw_2", "paw_3"], "gain": 1.3}]}}},
+    "bobcat": {"voice": "cat", "feet": "paws", "kinds": {"pounce": {"hit": [{"play": ["claw_hit"], "gain": 1}, {"play": ["bite_1"], "gain": 0.6}]},
+      "bite": {"windup": [{"voice": "effort", "gain": 0.75}], "hit": [{"play": ["claw_hit"], "gain": 1}]}}, "options": {}}
+  }
+}

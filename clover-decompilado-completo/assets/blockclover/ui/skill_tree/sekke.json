@@ -1,0 +1,1000 @@
+{
+  "version": 2,
+  "book": "sekke",
+  "role": "Bronze mage. Line up enemies for piercing Mana Blast attacks or train the bite and Venom of Poison Lizard.",
+  "branches": [
+    {
+      "id": "needlework",
+      "name": "Piercing Bronze",
+      "origin": {
+        "name": "Mana Blast",
+        "pages": [
+          "sekke_mana_blast"
+        ]
+      },
+      "purpose": "Pierce aligned foes"
+    },
+    {
+      "id": "viper_craft",
+      "name": "Lurking Fangs",
+      "origin": {
+        "name": "Poison Lizard",
+        "pages": [
+          "sekke_poison_lizard"
+        ]
+      },
+      "purpose": "Bite and build Venom"
+    }
+  ],
+  "nodes": [
+    {
+      "id": "needle_eye",
+      "name": "Bronze Marksman",
+      "branch": "needlework",
+      "type": "minor",
+      "level": 1,
+      "milestone": "grimoire",
+      "requires": [],
+      "pages": [
+        "sekke_mana_blast"
+      ],
+      "exclusive": null,
+      "summary": "The first enemy pierced by Mana Blast takes 1 extra HP if at least 6 blocks from the release palm.",
+      "effects": [
+        {
+          "hook": "sekke_needle_eye",
+          "params": {
+            "range_blocks": 6,
+            "bonus_hp": 1
+          },
+          "rule": "The first enemy pierced by Mana Blast takes 1 extra HP if at least 6 blocks from the release palm.",
+          "paramDisplay": {
+            "range_blocks": {
+              "label": "Firing distance",
+              "visible": true,
+              "unit": "blocks"
+            },
+            "bonus_hp": {
+              "label": "First hit bonus",
+              "visible": true,
+              "unit": "hp"
+            }
+          }
+        }
+      ],
+      "playerSummary": "Mana Blast deals 1 more damage to the first enemy it pierces if they are at least 6 blocks away.",
+      "modifies": "sekke_mana_blast",
+      "compare": [
+        {
+          "label": "Distant hit",
+          "before": 9,
+          "after": 10,
+          "unit": "hp",
+          "better": "up"
+        }
+      ]
+    },
+    {
+      "id": "turned_cuff",
+      "name": "Burnished Guard",
+      "branch": "needlework",
+      "type": "minor",
+      "level": 1,
+      "milestone": "grimoire",
+      "requires": [],
+      "pages": [
+        "sekke_mana_blast"
+      ],
+      "exclusive": null,
+      "summary": "An unblocked Blast braces the firing forearm for 60 ticks. Remove up to 1 HP from the next frontal direct hit after guard. Refresh once per cast.",
+      "effects": [
+        {
+          "hook": "sekke_turned_cuff",
+          "params": {
+            "window_ticks": 60,
+            "reduce_hp": 1
+          },
+          "rule": "An unblocked Blast braces the firing forearm for 60 ticks. Remove up to 1 HP from the next frontal direct hit after guard. Refresh once per cast.",
+          "paramDisplay": {
+            "window_ticks": {
+              "label": "Time protected",
+              "visible": true,
+              "unit": "ticks"
+            },
+            "reduce_hp": {
+              "label": "Damage blocked",
+              "visible": true,
+              "unit": "hp"
+            }
+          }
+        }
+      ],
+      "playerSummary": "After an unblocked Mana Blast hit, the next direct attack from the front deals 1 less damage to you. Lasts 3 seconds."
+    },
+    {
+      "id": "split_hem",
+      "name": "Skewer the Line",
+      "branch": "needlework",
+      "type": "modifier",
+      "level": 2,
+      "milestone": "grimoire",
+      "requires": [],
+      "pages": [
+        "sekke_mana_blast"
+      ],
+      "exclusive": null,
+      "summary": "Add 1.15 HP to the second distinct enemy pierced by a Blast. Sort by first needle contact, then entity ID.",
+      "effects": [
+        {
+          "hook": "sekke_split_hem",
+          "params": {
+            "second_bonus_hp": 1.15
+          },
+          "rule": "Add 1.15 HP to the second distinct enemy pierced by a Blast. Sort by first needle contact, then entity ID.",
+          "paramDisplay": {
+            "second_bonus_hp": {
+              "label": "Second hit bonus",
+              "visible": true,
+              "unit": "hp"
+            }
+          }
+        }
+      ],
+      "playerSummary": "Mana Blast deals 1.15 more damage to the second enemy it pierces.",
+      "modifies": "sekke_mana_blast",
+      "compare": [
+        {
+          "label": "Second hit",
+          "before": 9,
+          "after": 10.15,
+          "unit": "hp",
+          "better": "up"
+        }
+      ]
+    },
+    {
+      "id": "brass_soles",
+      "name": "Flashy Footwork",
+      "branch": "needlework",
+      "type": "minor",
+      "level": 2,
+      "milestone": "grimoire",
+      "requires": [],
+      "pages": [
+        "sekke_mana_blast"
+      ],
+      "exclusive": null,
+      "summary": "Release Mana Blast to walk sideways 35% faster for 30 ticks. Sprint and dodge keep their own movement.",
+      "effects": [
+        {
+          "hook": "sekke_brass_soles",
+          "params": {
+            "boost_pct": 35,
+            "duration_ticks": 30
+          },
+          "rule": "Release Mana Blast to walk sideways 35% faster for 30 ticks. Sprint and dodge keep their own movement.",
+          "paramDisplay": {
+            "boost_pct": {
+              "label": "Sidestep speed",
+              "visible": true,
+              "unit": "pct"
+            },
+            "duration_ticks": {
+              "label": "Duration",
+              "visible": true,
+              "unit": "ticks"
+            }
+          }
+        }
+      ],
+      "playerSummary": "Sidestep 35% faster for 1.5 seconds after firing Mana Blast.",
+      "compare": [
+        {
+          "label": "Sidestep speed",
+          "before": 100,
+          "after": 135,
+          "unit": "pct",
+          "better": "up"
+        }
+      ],
+      "modifies": "sekke_mana_blast"
+    },
+    {
+      "id": "true_bore",
+      "name": "Far Flying Needles",
+      "branch": "needlework",
+      "type": "modifier",
+      "level": 3,
+      "milestone": "grimoire",
+      "requires": [
+        "needle_eye"
+      ],
+      "pages": [
+        "sekke_mana_blast"
+      ],
+      "exclusive": null,
+      "summary": "Extend every Blast needle and its warning by 1.5 blocks. Solid cover stops both at first contact.",
+      "effects": [
+        {
+          "hook": "sekke_true_bore",
+          "params": {
+            "add_blocks": 1.5
+          },
+          "rule": "Extend every Blast needle and its warning by 1.5 blocks. Solid cover stops both at first contact.",
+          "paramDisplay": {
+            "add_blocks": {
+              "label": "Extra range",
+              "visible": true,
+              "unit": "blocks"
+            }
+          }
+        }
+      ],
+      "playerSummary": "Mana Blast travels 1.5 blocks farther, up to 11.5 blocks.",
+      "modifies": "sekke_mana_blast",
+      "compare": [
+        {
+          "label": "Mana Blast range",
+          "before": 10,
+          "after": 11.5,
+          "unit": "blocks",
+          "better": "up"
+        }
+      ]
+    },
+    {
+      "id": "bronze_retort",
+      "name": "Bronze Retort",
+      "branch": "needlework",
+      "type": "notable",
+      "level": 3,
+      "milestone": "grimoire",
+      "requires": [
+        "turned_cuff"
+      ],
+      "pages": [
+        "sekke_mana_blast"
+      ],
+      "exclusive": null,
+      "summary": "When Burnished Guard is spent on a frontal hit, the first enemy pierced by Sekke's next Blast released within 80 ticks takes 2 extra HP. One charge; a miss spends it.",
+      "effects": [
+        {
+          "hook": "sekke_bronze_retort",
+          "params": {
+            "bonus_hp": 2,
+            "window_ticks": 80
+          },
+          "rule": "When Burnished Guard is spent on a frontal hit, the first enemy pierced by Sekke's next Blast released within 80 ticks takes 2 extra HP. One charge; a miss spends it.",
+          "paramDisplay": {
+            "bonus_hp": {
+              "label": "Retort bonus",
+              "visible": true,
+              "unit": "hp"
+            },
+            "window_ticks": {
+              "label": "Window",
+              "visible": true,
+              "unit": "ticks"
+            }
+          }
+        }
+      ],
+      "playerSummary": "After Burnished Guard blocks damage, your next Mana Blast deals 2 more damage to the first enemy hit. Fire within 4 seconds. A miss uses the bonus.",
+      "modifies": "sekke_mana_blast",
+      "compare": [
+        {
+          "label": "Blast after an absorbed hit",
+          "before": 9,
+          "after": 11,
+          "unit": "hp",
+          "better": "up"
+        }
+      ]
+    },
+    {
+      "id": "nick_the_scales",
+      "name": "Envenomed Needles",
+      "branch": "needlework",
+      "type": "modifier",
+      "level": 4,
+      "milestone": "first_lesson",
+      "requires": [],
+      "pages": [
+        "sekke_mana_blast",
+        "sekke_poison_lizard"
+      ],
+      "exclusive": null,
+      "summary": "A landed Lizard bite primes one Blast hit on the same envenomed victim for 1.35 extra HP. Another bite refreshes the single charge.",
+      "effects": [
+        {
+          "hook": "sekke_nick_the_scales",
+          "params": {
+            "bonus_hp": 1.35,
+            "charges_per_bite": 1
+          },
+          "rule": "A landed Lizard bite primes one Blast hit on the same envenomed victim for 1.35 extra HP. Another bite refreshes the single charge.",
+          "paramDisplay": {
+            "bonus_hp": {
+              "label": "Extra damage",
+              "visible": true,
+              "unit": "hp"
+            },
+            "charges_per_bite": {
+              "label": "Blast charges",
+              "visible": true,
+              "unit": "count"
+            }
+          }
+        }
+      ],
+      "playerSummary": "After Poison Lizard bites an enemy, your next Mana Blast hit on that enemy deals 1.35 more damage. Another bite refreshes the bonus.",
+      "modifies": "sekke_mana_blast",
+      "compare": [
+        {
+          "label": "Blast after a bite",
+          "before": 9,
+          "after": 10.35,
+          "unit": "hp",
+          "better": "up"
+        }
+      ]
+    },
+    {
+      "id": "low_crawl",
+      "name": "Stalking Steps",
+      "branch": "viper_craft",
+      "type": "modifier",
+      "level": 4,
+      "milestone": "first_lesson",
+      "requires": [],
+      "pages": [
+        "sekke_poison_lizard"
+      ],
+      "exclusive": null,
+      "summary": "Walk at full walking speed during the Lizard windup. Sprint and jump stay off. Preserve its launch, bite timing and sprint rules.",
+      "effects": [
+        {
+          "hook": "sekke_low_crawl",
+          "params": {
+            "walk_pct": 100
+          },
+          "rule": "Walk at full walking speed during the Lizard windup. Sprint and jump stay off. Preserve its launch, bite timing and sprint rules.",
+          "paramDisplay": {
+            "walk_pct": {
+              "label": "Walk speed while casting",
+              "visible": true,
+              "unit": "pct"
+            }
+          }
+        }
+      ],
+      "playerSummary": "Walk at 100% speed while casting Poison Lizard, up from 70%.",
+      "modifies": "sekke_poison_lizard",
+      "compare": [
+        {
+          "label": "Walk speed while casting",
+          "before": 70,
+          "after": 100,
+          "unit": "pct",
+          "better": "up"
+        }
+      ]
+    },
+    {
+      "id": "thread_the_gap",
+      "name": "Twofold Reward",
+      "branch": "needlework",
+      "type": "notable",
+      "level": 5,
+      "milestone": "oath",
+      "requires": [
+        "split_hem"
+      ],
+      "pages": [
+        "sekke_mana_blast"
+      ],
+      "exclusive": null,
+      "summary": "Piercing at least two hostiles returns 1 of Blast's 7 mana once after the last hit. A miss or friendly gives no refund.",
+      "effects": [
+        {
+          "hook": "sekke_thread_the_gap",
+          "params": {
+            "targets": 2,
+            "refund_mana": 1
+          },
+          "rule": "Piercing at least two hostiles returns 1 of Blast's 7 mana once after the last hit. A miss or friendly gives no refund.",
+          "paramDisplay": {
+            "targets": {
+              "label": "Enemies needed",
+              "visible": true,
+              "unit": "count"
+            },
+            "refund_mana": {
+              "label": "Mana returned",
+              "visible": true,
+              "unit": "mana"
+            }
+          }
+        }
+      ],
+      "playerSummary": "Recover 1 mana if one Mana Blast pierces at least 2 enemies. Once per cast.",
+      "modifies": "sekke_mana_blast",
+      "compare": [
+        {
+          "label": "Cost after hitting 2 enemies",
+          "before": 7,
+          "after": 6,
+          "unit": "mana",
+          "better": "down"
+        }
+      ]
+    },
+    {
+      "id": "heel_of_the_glove",
+      "name": "Sapping Bite",
+      "branch": "viper_craft",
+      "type": "notable",
+      "level": 5,
+      "milestone": "oath",
+      "requires": [],
+      "pages": [
+        "sekke_poison_lizard"
+      ],
+      "exclusive": null,
+      "summary": "An unblocked bite lets Sekke absorb up to 1.5 HP from that foe's next direct hit within 80 ticks, after ordinary mitigation.",
+      "effects": [
+        {
+          "hook": "sekke_heel_of_the_glove",
+          "params": {
+            "window_ticks": 80,
+            "reduce_hp": 1.5
+          },
+          "rule": "An unblocked bite lets Sekke absorb up to 1.5 HP from that foe's next direct hit within 80 ticks, after ordinary mitigation.",
+          "paramDisplay": {
+            "window_ticks": {
+              "label": "Time protected",
+              "visible": true,
+              "unit": "ticks"
+            },
+            "reduce_hp": {
+              "label": "Damage blocked",
+              "visible": true,
+              "unit": "hp"
+            }
+          }
+        }
+      ],
+      "playerSummary": "After Poison Lizard bites an enemy, their next direct hit on you within 4 seconds deals 1.5 less damage."
+    },
+    {
+      "id": "endless_needles",
+      "name": "Endless Needles",
+      "branch": "needlework",
+      "type": "minor",
+      "level": 6,
+      "milestone": "oath",
+      "requires": [],
+      "pages": [
+        "sekke_mana_blast"
+      ],
+      "exclusive": null,
+      "summary": "When a Mana Blast needle defeats a hostile, Blast's cooldown ends at once. Once per 200 ticks. Spar yields, summons and helper entities never count.",
+      "effects": [
+        {
+          "hook": "sekke_endless_needles",
+          "params": {
+            "lockout_ticks": 200
+          },
+          "rule": "When a Mana Blast needle defeats a hostile, Blast's cooldown ends at once. Once per 200 ticks. Spar yields, summons and helper entities never count.",
+          "paramDisplay": {
+            "lockout_ticks": {
+              "label": "Recharge",
+              "visible": true,
+              "unit": "ticks"
+            }
+          }
+        }
+      ],
+      "playerSummary": "Mana Blast recharges instantly when it kills an enemy, once every 10 seconds. Sparring wins and summons do not count.",
+      "modifies": "sekke_mana_blast",
+      "compare": [
+        {
+          "label": "Cooldown after a kill",
+          "before": 4,
+          "after": 0,
+          "unit": "s",
+          "better": "down"
+        }
+      ]
+    },
+    {
+      "id": "split_tongue",
+      "name": "Tireless Lizard",
+      "branch": "viper_craft",
+      "type": "modifier",
+      "level": 6,
+      "milestone": "oath",
+      "requires": [],
+      "pages": [
+        "sekke_poison_lizard"
+      ],
+      "exclusive": null,
+      "summary": "Add 1.5 blocks of supported ground travel before Lizard takeoff. Draw its full path and keep its leap direction locked at takeoff.",
+      "effects": [
+        {
+          "hook": "sekke_split_tongue",
+          "params": {
+            "add_blocks": 1.5
+          },
+          "rule": "Add 1.5 blocks of supported ground travel before Lizard takeoff. Draw its full path and keep its leap direction locked at takeoff.",
+          "paramDisplay": {
+            "add_blocks": {
+              "label": "Extra ground travel",
+              "visible": true,
+              "unit": "blocks"
+            }
+          }
+        }
+      ],
+      "playerSummary": "Poison Lizard runs 1.5 blocks farther along the ground before it leaps.",
+      "modifies": "sekke_poison_lizard",
+      "compare": [
+        {
+          "label": "Extra running distance",
+          "before": 0,
+          "after": 1.5,
+          "unit": "blocks",
+          "better": "up"
+        }
+      ]
+    },
+    {
+      "id": "spreading_needles",
+      "name": "Spreading Needles",
+      "branch": "needlework",
+      "type": "modifier",
+      "level": 7,
+      "milestone": "oath",
+      "requires": [],
+      "pages": [
+        "sekke_mana_blast"
+      ],
+      "exclusive": null,
+      "summary": "Blast's needle lane widens to 140%: its hit half width grows from 0.65 to 0.91 blocks along the whole path, and the needle stream widens to match. Damage, range and pierce cap stay. The warning shows the true wider lane to targets and onlookers, never the caster.",
+      "effects": [
+        {
+          "hook": "sekke_spreading_needles",
+          "params": {
+            "spread_pct": 140
+          },
+          "rule": "Blast's needle lane widens to 140%: its hit half width grows from 0.65 to 0.91 blocks along the whole path, and the needle stream widens to match. Damage, range and pierce cap stay. The warning shows the true wider lane to targets and onlookers, never the caster.",
+          "paramDisplay": {
+            "spread_pct": {
+              "label": "Mana Blast width",
+              "visible": true,
+              "unit": "pct"
+            }
+          }
+        }
+      ],
+      "playerSummary": "Mana Blast hits an area 40% wider along its entire path.",
+      "modifies": "sekke_mana_blast",
+      "compare": [
+        {
+          "label": "Mana Blast width",
+          "before": 100,
+          "after": 140,
+          "unit": "pct",
+          "better": "up"
+        }
+      ]
+    },
+    {
+      "id": "venom_surge",
+      "name": "Venom Surge",
+      "branch": "viper_craft",
+      "type": "notable",
+      "level": 7,
+      "milestone": "oath",
+      "requires": [],
+      "pages": [
+        "sekke_poison_lizard"
+      ],
+      "exclusive": null,
+      "summary": "An unblocked Lizard bite on a target already holding 2 of this Sekke's Venom deals 3 extra HP. The bite still refreshes both stacks and adds none. Pulse clock unchanged.",
+      "effects": [
+        {
+          "hook": "sekke_venom_surge",
+          "params": {
+            "bonus_hp": 3,
+            "stacks": 2
+          },
+          "rule": "An unblocked Lizard bite on a target already holding 2 of this Sekke's Venom deals 3 extra HP. The bite still refreshes both stacks and adds none. Pulse clock unchanged.",
+          "paramDisplay": {
+            "bonus_hp": {
+              "label": "Surge bonus",
+              "visible": true,
+              "unit": "hp"
+            },
+            "stacks": {
+              "label": "Venom needed",
+              "visible": true,
+              "unit": "count"
+            }
+          }
+        }
+      ],
+      "playerSummary": "Poison Lizard bites deal 3 more damage to enemies already carrying 2 doses of your Venom.",
+      "modifies": "sekke_poison_lizard",
+      "compare": [
+        {
+          "label": "Bite at full Venom",
+          "before": 3,
+          "after": 6,
+          "unit": "hp",
+          "better": "up"
+        }
+      ]
+    },
+    {
+      "id": "three_rivets",
+      "name": "Triple Impalement",
+      "branch": "needlework",
+      "type": "notable",
+      "level": 8,
+      "milestone": "july",
+      "requires": [
+        "split_hem"
+      ],
+      "pages": [
+        "sekke_mana_blast"
+      ],
+      "exclusive": null,
+      "summary": "Add 2 HP to the third distinct target pierced by Blast. A reduced target cap can deny the shot.",
+      "effects": [
+        {
+          "hook": "sekke_three_rivets",
+          "params": {
+            "target_count": 3,
+            "bonus_hp": 2
+          },
+          "rule": "Add 2 HP to the third distinct target pierced by Blast. A reduced target cap can deny the shot.",
+          "paramDisplay": {
+            "target_count": {
+              "label": "Enemies needed",
+              "visible": true,
+              "unit": "count"
+            },
+            "bonus_hp": {
+              "label": "Third hit bonus",
+              "visible": true,
+              "unit": "hp"
+            }
+          }
+        }
+      ],
+      "playerSummary": "Mana Blast deals 2 more damage to the third enemy it pierces.",
+      "modifies": "sekke_mana_blast",
+      "compare": [
+        {
+          "label": "Third hit",
+          "before": 9,
+          "after": 11,
+          "unit": "hp",
+          "better": "up"
+        }
+      ]
+    },
+    {
+      "id": "quick_scales",
+      "name": "Feeding Venom",
+      "branch": "viper_craft",
+      "type": "modifier",
+      "level": 8,
+      "milestone": "july",
+      "requires": [],
+      "pages": [
+        "sekke_poison_lizard"
+      ],
+      "exclusive": null,
+      "summary": "A bite refreshing two existing Venom stacks returns 2 of the Lizard's 10 mana once. Preserve the poison pulse clock.",
+      "effects": [
+        {
+          "hook": "sekke_quick_scales",
+          "params": {
+            "refund_mana": 2,
+            "stacks": 2
+          },
+          "rule": "A bite refreshing two existing Venom stacks returns 2 of the Lizard's 10 mana once. Preserve the poison pulse clock.",
+          "paramDisplay": {
+            "refund_mana": {
+              "label": "Mana returned",
+              "visible": true,
+              "unit": "mana"
+            },
+            "stacks": {
+              "label": "Venom needed",
+              "visible": true,
+              "unit": "count"
+            }
+          }
+        }
+      ],
+      "playerSummary": "Recover 2 mana when Poison Lizard bites an enemy already carrying 2 doses of your Venom.",
+      "modifies": "sekke_poison_lizard",
+      "compare": [
+        {
+          "label": "Bite cost at 2 Venom",
+          "before": 10,
+          "after": 8,
+          "unit": "mana",
+          "better": "down"
+        }
+      ]
+    },
+    {
+      "id": "brass_recoil",
+      "name": "Recoil Retreat",
+      "branch": "needlework",
+      "type": "modifier",
+      "level": 9,
+      "milestone": "july",
+      "requires": [
+        "brass_soles"
+      ],
+      "pages": [
+        "sekke_mana_blast"
+      ],
+      "exclusive": null,
+      "summary": "Releasing Blast while walking backward adds 0.8 block of recoil over recovery. Require supported ground and free space throughout.",
+      "effects": [
+        {
+          "hook": "sekke_brass_recoil",
+          "params": {
+            "distance_blocks": 0.8
+          },
+          "rule": "Releasing Blast while walking backward adds 0.8 block of recoil over recovery. Require supported ground and free space throughout.",
+          "paramDisplay": {
+            "distance_blocks": {
+              "label": "Extra retreat",
+              "visible": true,
+              "unit": "blocks"
+            }
+          }
+        }
+      ],
+      "playerSummary": "Fire Mana Blast while walking backward on solid ground to step back an extra 0.8 blocks. You need room behind you.",
+      "modifies": "sekke_mana_blast",
+      "compare": [
+        {
+          "label": "Backstep",
+          "before": 0,
+          "after": 0.8,
+          "unit": "blocks",
+          "better": "up"
+        }
+      ]
+    },
+    {
+      "id": "patient_fang",
+      "name": "Deep Set Venom",
+      "branch": "viper_craft",
+      "type": "modifier",
+      "level": 9,
+      "milestone": "july",
+      "requires": [
+        "quick_scales"
+      ],
+      "pages": [
+        "sekke_poison_lizard"
+      ],
+      "exclusive": null,
+      "summary": "A clean target's first single Venom stack lasts 60 extra ticks. A later bite refreshes to the normal duration without restarting the pulse clock.",
+      "effects": [
+        {
+          "hook": "sekke_patient_fang",
+          "params": {
+            "extension_ticks": 60,
+            "stacks": 1
+          },
+          "rule": "A clean target's first single Venom stack lasts 60 extra ticks. A later bite refreshes to the normal duration without restarting the pulse clock.",
+          "paramDisplay": {
+            "extension_ticks": {
+              "label": "Extra Venom time",
+              "visible": true,
+              "unit": "ticks"
+            },
+            "stacks": {
+              "label": "Starting stacks",
+              "visible": true,
+              "unit": "count"
+            }
+          }
+        }
+      ],
+      "playerSummary": "Poison Lizard's first bite on an enemy without Venom poisons them for 15 seconds. Further bites refresh the poison for the usual 12 seconds.",
+      "modifies": "sekke_poison_lizard",
+      "compare": [
+        {
+          "label": "First poison duration",
+          "before": 12,
+          "after": 15,
+          "unit": "s",
+          "better": "up"
+        }
+      ]
+    },
+    {
+      "id": "hairline_point",
+      "name": "Decisive Pierce",
+      "branch": "needlework",
+      "type": "keystone",
+      "level": 10,
+      "milestone": "july",
+      "requires": [
+        "split_hem"
+      ],
+      "pages": [
+        "sekke_mana_blast"
+      ],
+      "exclusive": "final_leaf",
+      "summary": "The first unguarded enemy takes 2.75 extra HP. Blast now stops after two enemies, spending its entire third pierce.",
+      "effects": [
+        {
+          "hook": "sekke_hairline_point",
+          "params": {
+            "first_bonus_hp": 2.75,
+            "max_targets": 2
+          },
+          "rule": "The first unguarded enemy takes 2.75 extra HP. Blast now stops after two enemies, spending its entire third pierce.",
+          "paramDisplay": {
+            "first_bonus_hp": {
+              "label": "First hit bonus",
+              "visible": true,
+              "unit": "hp"
+            },
+            "max_targets": {
+              "label": "Enemies pierced",
+              "visible": true,
+              "unit": "count"
+            }
+          }
+        }
+      ],
+      "playerSummary": "Mana Blast deals 2.75 more damage to the first enemy who fails to block it. The shot stops after piercing 2 enemies.",
+      "modifies": "sekke_mana_blast",
+      "compare": [
+        {
+          "label": "First hit",
+          "before": 9,
+          "after": 11.75,
+          "unit": "hp",
+          "better": "up"
+        },
+        {
+          "label": "Enemies pierced",
+          "before": 3,
+          "after": 2,
+          "unit": "count",
+          "better": "up"
+        }
+      ]
+    },
+    {
+      "id": "shedding_brass",
+      "name": "Slip the Snare",
+      "branch": "viper_craft",
+      "type": "keystone",
+      "level": 10,
+      "milestone": "july",
+      "requires": [
+        "heel_of_the_glove"
+      ],
+      "pages": [
+        "sekke_poison_lizard"
+      ],
+      "exclusive": "final_leaf",
+      "summary": "A landed bite removes 35% of Sekke's remaining ordinary movement slow, rounded to the nearest tick. Every landed bite loses 1 HP of direct damage. Bind, immunity and Venom keep their own clocks.",
+      "effects": [
+        {
+          "hook": "sekke_shedding_brass",
+          "params": {
+            "damage_cost_hp": 1,
+            "min_ticks": 0,
+            "cut_pct": 35
+          },
+          "rule": "A landed bite removes 35% of Sekke's remaining ordinary movement slow, rounded to the nearest tick. Every landed bite loses 1 HP of direct damage. Bind, immunity and Venom keep their own clocks.",
+          "paramDisplay": {
+            "damage_cost_hp": {
+              "label": "Bite damage lost",
+              "visible": true,
+              "unit": "hp"
+            },
+            "min_ticks": {
+              "label": "Minimum slow time",
+              "visible": false,
+              "unit": "ticks"
+            },
+            "cut_pct": {
+              "label": "Remaining slow removed",
+              "visible": true,
+              "unit": "pct"
+            }
+          }
+        }
+      ],
+      "playerSummary": "Poison Lizard's bite cuts the time you stay slowed by 35%, but deals 1 less damage. Binds and stuns last as long as usual.",
+      "modifies": "sekke_poison_lizard",
+      "compare": [
+        {
+          "label": "Slow time left",
+          "before": 100,
+          "after": 65,
+          "unit": "pct",
+          "better": "down"
+        },
+        {
+          "label": "Bite damage",
+          "before": 3,
+          "after": 2,
+          "unit": "hp",
+          "better": "up"
+        }
+      ]
+    }
+  ],
+  "builds": [
+    {
+      "name": "Bronze Sharpshooter",
+      "order": [
+        "needle_eye",
+        "split_hem",
+        "true_bore",
+        "nick_the_scales",
+        "thread_the_gap",
+        "endless_needles",
+        "brass_soles",
+        "low_crawl",
+        "brass_recoil",
+        "hairline_point"
+      ]
+    },
+    {
+      "name": "Venomous Survivor",
+      "order": [
+        "turned_cuff",
+        "brass_soles",
+        "bronze_retort",
+        "low_crawl",
+        "heel_of_the_glove",
+        "split_tongue",
+        "venom_surge",
+        "quick_scales",
+        "patient_fang",
+        "shedding_brass"
+      ]
+    }
+  ],
+  "retired": [
+    {
+      "id": "heel_turn",
+      "name": "Unyielding Bronze",
+      "replacedBy": "bronze_retort"
+    },
+    {
+      "id": "dry_needles",
+      "name": "Nothing Wasted",
+      "replacedBy": "endless_needles"
+    },
+    {
+      "id": "sighting_bead",
+      "name": "Singled Out",
+      "replacedBy": "spreading_needles"
+    },
+    {
+      "id": "little_watchman",
+      "name": "Scent of Prey",
+      "replacedBy": "venom_surge"
+    }
+  ]
+}

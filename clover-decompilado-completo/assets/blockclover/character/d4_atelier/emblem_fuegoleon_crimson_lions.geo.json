@@ -1,0 +1,79 @@
+{
+  "format_version": "1.12.0",
+  "minecraft:geometry": [
+    {
+      "description": {
+        "identifier": "geometry.blockclover_d4_atelier_emblem_fuegoleon_crimson_lions",
+        "texture_width": 10,
+        "texture_height": 6,
+        "visible_bounds_width": 3,
+        "visible_bounds_height": 3.5,
+        "visible_bounds_offset": [0, 1.25, 0]
+      },
+      "bones": [
+        {
+          "name": "biped",
+          "pivot": [0, 0, 0]
+        },
+        {
+          "name": "bipedBody",
+          "parent": "biped",
+          "pivot": [0, 24, 0]
+        },
+        {
+          "name": "fuegoleonCoatBack",
+          "parent": "bipedBody",
+          "pivot": [0, 24, 0],
+          "cubes": [
+            {
+              "origin": [-2.125, 15.25, 3.095],
+              "size": [4.25, 5, 0],
+              "pivot": [0, 23.12, 2.68],
+              "rotation": [3, 0, 0],
+              "uv": {
+                "south": {
+                  "uv": [0.25, 0.25],
+                  "uv_size": [4.25, 5]
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "bipedRightLeg",
+          "parent": "biped",
+          "pivot": [-2, 12, 0],
+          "cubes": [
+            {
+              "origin": [-4.35, 4.415, -2.51],
+              "size": [4.6, 2.25, 0],
+              "uv": {
+                "north": {
+                  "uv": [5, 0.25],
+                  "uv_size": [4.6, 2.25]
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "bipedLeftLeg",
+          "parent": "biped",
+          "pivot": [2, 12, 0],
+          "cubes": [
+            {
+              "origin": [-0.305, 4.36, -2.565],
+              "size": [4.71, 2.36, 0],
+              "uv": {
+                "north": {
+                  "uv": [5, 0.25],
+                  "uv_size": [4.6, 2.25]
+                }
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

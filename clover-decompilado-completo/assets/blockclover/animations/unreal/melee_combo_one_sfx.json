@@ -1,0 +1,237 @@
+{
+  "fps": 60,
+  "sounds": {
+    "brawl_swing": {
+      "asset": "Basic Brawl swing",
+      "event": "moves/brawl_swing",
+      "url": "/assets/sounds/moves/brawl_swing.ogg",
+      "duration": 0.68525,
+      "peak": 0.028991,
+      "attack": 0,
+      "release": 0,
+      "gain": 0.76
+    },
+    "brawl_kick_hit": {
+      "asset": "Basic Brawl kick contact",
+      "event": "moves/brawl_kick_hit",
+      "url": "/assets/sounds/moves/brawl_kick_hit.ogg",
+      "duration": 0.805625,
+      "peak": 0,
+      "attack": 0,
+      "release": 0,
+      "gain": 0.9
+    },
+    "melee_punch_snap": {
+      "asset": "SW_Punch_4-1",
+      "event": "moves/melee_punch_snap",
+      "url": "/assets/sounds/moves/melee_punch_snap.ogg",
+      "duration": 0.16,
+      "peak": 0,
+      "attack": 0,
+      "release": 0,
+      "gain": 0.88
+    },
+    "melee_punch_body": {
+      "asset": "SW_Punch_1-1",
+      "event": "moves/melee_punch_body",
+      "url": "/assets/sounds/moves/melee_punch_body.ogg",
+      "duration": 0.25,
+      "peak": 0,
+      "attack": 0,
+      "release": 0,
+      "gain": 1.0
+    },
+    "melee_punch_heavy": {
+      "asset": "SW_Punch_3-5",
+      "event": "moves/melee_punch_heavy",
+      "url": "/assets/sounds/moves/melee_punch_heavy.ogg",
+      "duration": 0.32,
+      "peak": 0,
+      "attack": 0,
+      "release": 0,
+      "gain": 1.0
+    },
+    "melee_air_short": {
+      "asset": "SW_Whoosh_2-1",
+      "event": "moves/melee_air_short",
+      "url": "/assets/sounds/moves/melee_air_short.ogg",
+      "duration": 0.135011,
+      "peak": 0.029717,
+      "attack": 0,
+      "release": 0,
+      "gain": 0.46
+    },
+    "melee_air_sweep": {
+      "asset": "SW_Whoosh_9-3",
+      "event": "moves/melee_air_sweep",
+      "url": "/assets/sounds/moves/melee_air_sweep.ogg",
+      "duration": 0.225011,
+      "peak": 0.073912,
+      "attack": 0,
+      "release": 0,
+      "gain": 0.66
+    }
+  },
+  "strikes": [
+    {
+      "number": 1,
+      "startFrame": 0,
+      "contactFrame": 14,
+      "whooshes": [
+        {
+          "frame": 11,
+          "sound": "brawl_swing"
+        }
+      ],
+      "hit": "melee_punch_snap",
+      "contacts": [
+        {
+          "limb": "right_fist",
+          "frame": 14
+        }
+      ]
+    },
+    {
+      "number": 2,
+      "startFrame": 18,
+      "contactFrame": 37,
+      "whooshes": [
+        {
+          "frame": 35,
+          "sound": "melee_air_short"
+        }
+      ],
+      "hit": "melee_punch_body",
+      "contacts": [
+        {
+          "limb": "right_fist",
+          "frame": 29
+        },
+        {
+          "limb": "left_fist",
+          "frame": 32
+        },
+        {
+          "limb": "right_fist",
+          "frame": 37
+        }
+      ]
+    },
+    {
+      "number": 3,
+      "startFrame": 42,
+      "contactFrame": 76,
+      "whooshes": [
+        {
+          "frame": 73,
+          "sound": "melee_air_sweep"
+        }
+      ],
+      "hit": "brawl_kick_hit",
+      "contacts": [
+        {
+          "limb": "left_fist",
+          "frame": 48
+        },
+        {
+          "limb": "left_fist",
+          "frame": 56
+        },
+        {
+          "limb": "right_fist",
+          "frame": 58
+        },
+        {
+          "limb": "left_foot",
+          "frame": 76
+        }
+      ]
+    },
+    {
+      "number": 4,
+      "startFrame": 76,
+      "contactFrame": 120,
+      "whooshes": [
+        {
+          "frame": 118,
+          "sound": "melee_air_sweep"
+        }
+      ],
+      "hit": "melee_punch_heavy",
+      "contacts": [
+        {
+          "limb": "right_fist",
+          "frame": 120
+        }
+      ]
+    }
+  ],
+  "clips": {
+    "ue_melee_s1_combo_01_all": {
+      "startFrame": 0,
+      "strikes": [
+        1,
+        2,
+        3,
+        4
+      ]
+    },
+    "ue_melee_s1_combo_01_1": {
+      "startFrame": 0,
+      "strikes": [
+        1
+      ]
+    },
+    "ue_melee_s1_combo_01_2": {
+      "startFrame": 18,
+      "strikes": [
+        2
+      ]
+    },
+    "ue_melee_s1_combo_01_3": {
+      "startFrame": 42,
+      "strikes": [
+        3
+      ]
+    },
+    "ue_melee_s1_combo_01_4": {
+      "startFrame": 76,
+      "strikes": [
+        4
+      ]
+    },
+    "ue_melee_s2_combo_01_all": {
+      "startFrame": 0,
+      "strikes": [
+        1,
+        2,
+        3,
+        4
+      ]
+    },
+    "ue_melee_s2_combo_01_1": {
+      "startFrame": 0,
+      "strikes": [
+        1
+      ]
+    },
+    "ue_melee_s2_combo_01_2": {
+      "startFrame": 18,
+      "strikes": [
+        2
+      ]
+    },
+    "ue_melee_s2_combo_01_3": {
+      "startFrame": 42,
+      "strikes": [
+        3
+      ]
+    },
+    "ue_melee_s2_combo_01_4": {
+      "startFrame": 76,
+      "strikes": [
+        4
+      ]
+    }
+  }
+}

@@ -1,0 +1,175 @@
+{
+  "parent": "minecraft:block/block",
+  "textures": {
+    "ivy_full": "blockclover:block/demon_ivy_full",
+    "ivy_mid": "blockclover:block/demon_ivy_mid",
+    "ivy_tips": "blockclover:block/demon_ivy_tips",
+    "particle": "blockclover:block/demon_ivy_full",
+    "root": "blockclover:block/demon_surface_root",
+    "turf": "blockclover:block/demon_moss_turf"
+  },
+  "elements": [
+    {
+      "from": [
+        0,
+        0,
+        7.85
+      ],
+      "to": [
+        16,
+        16,
+        8.15
+      ],
+      "faces": {
+        "north": {
+          "texture": "#ivy_full",
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ]
+        },
+        "south": {
+          "texture": "#ivy_full",
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ]
+        }
+      },
+      "shade": false,
+      "rotation": {
+        "origin": [
+          8,
+          8,
+          8
+        ],
+        "axis": "y",
+        "angle": 38
+      }
+    },
+    {
+      "from": [
+        0,
+        0,
+        7.85
+      ],
+      "to": [
+        16,
+        16,
+        8.15
+      ],
+      "faces": {
+        "north": {
+          "texture": "#ivy_mid",
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ]
+        },
+        "south": {
+          "texture": "#ivy_mid",
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ]
+        }
+      },
+      "shade": false,
+      "rotation": {
+        "origin": [
+          8,
+          8,
+          8
+        ],
+        "axis": "y",
+        "angle": -48
+      }
+    },
+    {
+      "from": [
+        6.4,
+        6,
+        6.4
+      ],
+      "to": [
+        9.6,
+        16,
+        9.6
+      ],
+      "faces": {
+        "north": {
+          "texture": "#root",
+          "uv": [
+            6.4,
+            0,
+            9.6,
+            10
+          ]
+        },
+        "south": {
+          "texture": "#root",
+          "uv": [
+            6.4,
+            0,
+            9.6,
+            10
+          ]
+        },
+        "east": {
+          "texture": "#root",
+          "uv": [
+            6.4,
+            0,
+            9.6,
+            10
+          ]
+        },
+        "west": {
+          "texture": "#root",
+          "uv": [
+            6.4,
+            0,
+            9.6,
+            10
+          ]
+        },
+        "up": {
+          "texture": "#root",
+          "uv": [
+            6.4,
+            6.4,
+            9.6,
+            9.6
+          ]
+        },
+        "down": {
+          "texture": "#root",
+          "uv": [
+            6.4,
+            6.4,
+            9.6,
+            9.6
+          ]
+        }
+      },
+      "rotation": {
+        "origin": [
+          8,
+          11,
+          8
+        ],
+        "axis": "z",
+        "angle": 7.5
+      }
+    }
+  ],
+  "ambientocclusion": false
+}

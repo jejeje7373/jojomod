@@ -1,0 +1,81 @@
+{
+  "parent": "minecraft:block/block",
+  "textures": {
+    "beak": "blockclover:block/eagles_banded_marble",
+    "bright": "blockclover:block/eagles_court_ashlar",
+    "metal": "blockclover:block/eagles_chased_silver",
+    "particle": "blockclover:block/eagles_banded_marble",
+    "shadow": "blockclover:block/eagles_blue_slate",
+    "stone": "blockclover:block/eagles_banded_marble"
+  },
+  "elements": [
+    {
+      "from": [
+        0,
+        0,
+        10.3
+      ],
+      "to": [
+        16,
+        16,
+        10.9
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": "#shadow"
+        },
+        "south": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": "#shadow"
+        },
+        "west": {
+          "uv": [
+            0,
+            0,
+            0.6,
+            16
+          ],
+          "texture": "#shadow"
+        },
+        "east": {
+          "uv": [
+            0,
+            0,
+            0.6,
+            16
+          ],
+          "texture": "#shadow"
+        },
+        "up": {
+          "uv": [
+            0,
+            0,
+            16,
+            0.6
+          ],
+          "texture": "#shadow"
+        },
+        "down": {
+          "uv": [
+            0,
+            0,
+            16,
+            0.6
+          ],
+          "texture": "#shadow"
+        }
+      }
+    }
+  ]
+}

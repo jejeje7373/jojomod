@@ -1,0 +1,167 @@
+{
+ "about": "Written by node tools/gui-lab/export_relics.mjs from tools/gui-lab/js/relics-fixtures.js. Do not edit by hand. Words are lang lines (relic.blockclover.<id>, .does, .suits, .word.2/3; blockclover.relic.source.<source with : as .>).",
+ "rules": {
+  "scrollSlotCooldownSeconds": 30,
+  "maxTier": 3,
+  "scrollStack": 8
+ },
+ "tomes": [
+  {
+   "id": "tome_reversal",
+   "tint": "reversal",
+   "cooldown": 75,
+   "cooldownNote": "relic.blockclover.tome_reversal.cooldown_note",
+   "fits": [
+    "sekke",
+    "luck",
+    "magna",
+    "noelle"
+   ],
+   "note": {
+    "asta": "relic.blockclover.tome_reversal.weak.asta",
+    "asta_sword": "relic.blockclover.tome_reversal.weak.asta"
+   },
+   "source": "dungeon:vault_three_vows"
+  },
+  {
+   "id": "tome_confinement",
+   "tint": "confinement",
+   "cooldown": 90,
+   "cooldownNote": null,
+   "fits": [
+    "asta",
+    "asta_sword",
+    "mars",
+    "heath",
+    "revchi"
+   ],
+   "note": {},
+   "source": "dungeon:vault_three_vows"
+  },
+  {
+   "id": "tome_binding",
+   "tint": "binding",
+   "cooldown": 100,
+   "cooldownNote": null,
+   "fits": [
+    "yuno",
+    "mimosa",
+    "lotus",
+    "noelle",
+    "magna"
+   ],
+   "note": {},
+   "source": "dungeon:vault_three_vows"
+  }
+ ],
+ "scrolls": [
+  {
+   "id": "scroll_crimson_meteor",
+   "element": "fire",
+   "role": "attack",
+   "source": "hideout:hideout_cinder_kiln"
+  },
+  {
+   "id": "scroll_glacier_breath",
+   "element": "ice",
+   "role": "control",
+   "source": "event:any"
+  },
+  {
+   "id": "scroll_great_tree_sanctuary",
+   "element": "plant",
+   "role": "support",
+   "source": "event:event_cornered_farmhand"
+  },
+  {
+   "id": "scroll_judgment_pillars",
+   "element": "light",
+   "role": "attack",
+   "source": "crate:mission"
+  },
+  {
+   "id": "scroll_sky_spear_thunderfall",
+   "element": "lightning",
+   "role": "attack",
+   "source": "event:any"
+  },
+  {
+   "id": "scroll_skyward_gale",
+   "element": "wind",
+   "role": "movement",
+   "source": "event:any"
+  },
+  {
+   "id": "scroll_abyssal_whirlpool",
+   "element": "water",
+   "role": "control",
+   "source": "event:any"
+  },
+  {
+   "id": "scroll_veil_of_night",
+   "element": "dark",
+   "role": "defence",
+   "source": "crate:mission"
+  },
+  {
+   "id": "scroll_crimson_bloodthorn",
+   "element": "blood",
+   "role": "attack",
+   "source": "crate:mission"
+  },
+  {
+   "id": "scroll_steel_bulwark",
+   "element": "steel",
+   "role": "defence",
+   "source": "event:any"
+  },
+  {
+   "id": "scroll_desert_coffin",
+   "element": "sand",
+   "role": "control",
+   "source": "crate:mission"
+  },
+  {
+   "id": "scroll_ember_ash_storm",
+   "element": "ash",
+   "role": "attack",
+   "source": "hideout:hideout_cinder_kiln"
+  },
+  {
+   "id": "scroll_falling_bell",
+   "element": "bronze",
+   "role": "attack",
+   "source": "hideout:hideout_hollow_belfry"
+  },
+  {
+   "id": "scroll_murmuration",
+   "element": "beast",
+   "role": "defence",
+   "source": "hideout:hideout_hollow_belfry"
+  },
+  {
+   "id": "scroll_mirror_masquerade",
+   "element": "mirror",
+   "role": "trickery",
+   "source": "crate:mission"
+  },
+  {
+   "id": "scroll_earthshaker_spires",
+   "element": "earth",
+   "role": "attack",
+   "source": "event:event_cart_looters"
+  },
+  {
+   "id": "scroll_lullaby_of_dreams",
+   "element": "dream",
+   "role": "control",
+   "source": "crate:mission"
+  },
+  {
+   "id": "scroll_requiem_of_echoes",
+   "element": "sound",
+   "role": "attack",
+   "source": "hideout:hideout_hollow_belfry"
+  }
+ ]
+}

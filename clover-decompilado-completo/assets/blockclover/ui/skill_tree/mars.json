@@ -1,0 +1,1024 @@
+{
+  "version": 2,
+  "book": "mars",
+  "role": "Harpe draws enemy attention. Nemean Armor lets Mars absorb attacks aimed at allies behind him.",
+  "branches": [
+    {
+      "id": "crystal_blade",
+      "name": "Crystal Blades",
+      "origin": {
+        "name": "Harpe",
+        "pages": [
+          "mars_harpe"
+        ]
+      },
+      "purpose": "Land successive blades"
+    },
+    {
+      "id": "living_bulwark",
+      "name": "Diamond Bulwark",
+      "origin": {
+        "name": "Mineral Grimoire",
+        "pages": []
+      },
+      "purpose": "Shield a nearby ally"
+    }
+  ],
+  "nodes": [
+    {
+      "id": "set_the_edge",
+      "name": "Fivefold Impact",
+      "branch": "crystal_blade",
+      "type": "minor",
+      "level": 1,
+      "milestone": "grimoire",
+      "requires": [],
+      "pages": [
+        "mars_harpe"
+      ],
+      "exclusive": null,
+      "summary": "If at least five Harpe blades hit one hostile, add 0.55 direct damage to the fifth such contact once per volley.",
+      "effects": [
+        {
+          "hook": "mars_set_the_edge",
+          "params": {
+            "bonus_hp": 0.55
+          },
+          "rule": "If at least five Harpe blades hit one hostile, add 0.55 direct damage to the fifth such contact once per volley.",
+          "paramDisplay": {
+            "bonus_hp": {
+              "label": "Fifth blade bonus",
+              "visible": true,
+              "unit": "hp"
+            }
+          }
+        }
+      ],
+      "playerSummary": "Hit one enemy with 5 Harpe blades in a single volley to deal 0.55 more damage on the fifth hit.",
+      "modifies": "mars_harpe",
+      "compare": [
+        {
+          "label": "Five landed blades",
+          "before": 5,
+          "after": 5.55,
+          "unit": "hp",
+          "better": "up"
+        }
+      ]
+    },
+    {
+      "id": "stone_heel",
+      "name": "Faceted Guard",
+      "branch": "living_bulwark",
+      "type": "minor",
+      "level": 1,
+      "milestone": "grimoire",
+      "requires": [],
+      "pages": [
+        "mars_harpe"
+      ],
+      "exclusive": null,
+      "summary": "After Harpe's first unblocked contact, remove 1.5 HP from the residual of the first manually guarded direct hit. One charge per volley, expiring with the last Facet.",
+      "effects": [
+        {
+          "hook": "mars_stone_heel",
+          "params": {
+            "reduce_hp": 1.5
+          },
+          "rule": "After Harpe's first unblocked contact, remove 1.5 HP from the residual of the first manually guarded direct hit. One charge per volley, expiring with the last Facet.",
+          "paramDisplay": {
+            "reduce_hp": {
+              "label": "Damage blocked",
+              "visible": true,
+              "unit": "hp"
+            }
+          }
+        }
+      ],
+      "playerSummary": "After an unblocked Harpe hit, your next guard blocks 1.5 more damage. Once per volley. Use it before your last Facet fades.",
+      "compare": [
+        {
+          "label": "Damage blocked",
+          "before": 0,
+          "after": 1.5,
+          "unit": "hp",
+          "better": "up"
+        }
+      ],
+      "modifies": "mars_harpe"
+    },
+    {
+      "id": "ceaseless_blades",
+      "name": "Ceaseless Blades",
+      "branch": "crystal_blade",
+      "type": "modifier",
+      "level": 2,
+      "milestone": "grimoire",
+      "requires": [],
+      "pages": [
+        "mars_harpe"
+      ],
+      "exclusive": null,
+      "summary": "If at least 5 blades of one Harpe volley damage hostiles (any mix of targets), subtract 20 ticks from Harpe's cooldown once per volley, after the last blade resolves.",
+      "effects": [
+        {
+          "hook": "mars_ceaseless_blades",
+          "params": {
+            "blades": 5,
+            "cooldown_cut_ticks": 20
+          },
+          "rule": "If at least 5 blades of one Harpe volley damage hostiles (any mix of targets), subtract 20 ticks from Harpe's cooldown once per volley, after the last blade resolves.",
+          "paramDisplay": {
+            "blades": {
+              "label": "Blades needed",
+              "visible": true,
+              "unit": "count"
+            },
+            "cooldown_cut_ticks": {
+              "label": "Cooldown cut",
+              "visible": true,
+              "unit": "ticks"
+            }
+          }
+        }
+      ],
+      "playerSummary": "Harpe recharges 1 second sooner if at least 5 blades in one volley damage enemies. They can hit different enemies.",
+      "modifies": "mars_harpe",
+      "compare": [
+        {
+          "label": "Cooldown after 5 hits",
+          "before": 100,
+          "after": 80,
+          "unit": "ticks",
+          "better": "down"
+        }
+      ]
+    },
+    {
+      "id": "diamond_skin",
+      "name": "Diamond Skin",
+      "branch": "living_bulwark",
+      "type": "minor",
+      "level": 2,
+      "milestone": "grimoire",
+      "requires": [
+        "stone_heel"
+      ],
+      "pages": [
+        "mars_harpe"
+      ],
+      "exclusive": null,
+      "summary": "While Mars holds at least 2 Facets, reduce each hostile direct hit that reaches his health by 20%, applied after Nemean absorption and guard. Damage over time and ground hazards are unaffected.",
+      "effects": [
+        {
+          "hook": "mars_diamond_skin",
+          "params": {
+            "facets": 2,
+            "reduce_pct": 20
+          },
+          "rule": "While Mars holds at least 2 Facets, reduce each hostile direct hit that reaches his health by 20%, applied after Nemean absorption and guard. Damage over time and ground hazards are unaffected.",
+          "paramDisplay": {
+            "facets": {
+              "label": "Facets needed",
+              "visible": true,
+              "unit": "count"
+            },
+            "reduce_pct": {
+              "label": "Damage reduction",
+              "visible": true,
+              "unit": "pct"
+            }
+          }
+        }
+      ],
+      "playerSummary": "With at least 2 Facets, take 20% less damage from direct hits after armor and guard.",
+      "compare": [
+        {
+          "label": "Direct hit taken",
+          "before": 100,
+          "after": 80,
+          "unit": "pct",
+          "better": "down"
+        }
+      ],
+      "modifies": "mars_harpe"
+    },
+    {
+      "id": "tall_cut",
+      "name": "Reaching Crystal",
+      "branch": "crystal_blade",
+      "type": "modifier",
+      "level": 3,
+      "milestone": "grimoire",
+      "requires": [],
+      "pages": [
+        "mars_harpe"
+      ],
+      "exclusive": null,
+      "summary": "Extend Harpe's aim range and the real blade flight by 1.75 blocks. Defender rings follow the same target point and terrain still catches blades.",
+      "effects": [
+        {
+          "hook": "mars_tall_cut",
+          "params": {
+            "range_add_blocks": 1.75
+          },
+          "rule": "Extend Harpe's aim range and the real blade flight by 1.75 blocks. Defender rings follow the same target point and terrain still catches blades.",
+          "paramDisplay": {
+            "range_add_blocks": {
+              "label": "Added blade range",
+              "visible": true,
+              "unit": "blocks"
+            }
+          }
+        }
+      ],
+      "playerSummary": "Aim Harpe up to 13.75 blocks away. Its blades fly 1.75 blocks farther.",
+      "modifies": "mars_harpe",
+      "compare": [
+        {
+          "label": "Blade range",
+          "before": 12,
+          "after": 13.75,
+          "unit": "blocks",
+          "better": "up"
+        }
+      ]
+    },
+    {
+      "id": "overflowing_crystal",
+      "name": "Overflowing Crystal",
+      "branch": "living_bulwark",
+      "type": "notable",
+      "level": 3,
+      "milestone": "grimoire",
+      "requires": [
+        "stone_heel"
+      ],
+      "pages": [
+        "mars_harpe"
+      ],
+      "exclusive": null,
+      "summary": "When Mars would earn a Facet while already holding 3, restore 3 mana instead. Same earning rules as a Facet (Harpe once per volley, Nemean at most twice per suit).",
+      "effects": [
+        {
+          "hook": "mars_overflowing_crystal",
+          "params": {
+            "refund_mana": 3
+          },
+          "rule": "When Mars would earn a Facet while already holding 3, restore 3 mana instead. Same earning rules as a Facet (Harpe once per volley, Nemean at most twice per suit).",
+          "paramDisplay": {
+            "refund_mana": {
+              "label": "Mana per extra Facet",
+              "visible": true,
+              "unit": "mana"
+            }
+          }
+        }
+      ],
+      "playerSummary": "If you already have 3 Facets, each extra Facet restores 3 mana.",
+      "compare": [
+        {
+          "label": "Harpe cost with 3 Facets",
+          "before": 7,
+          "after": 4,
+          "unit": "mana",
+          "better": "down"
+        }
+      ],
+      "modifies": "mars_harpe"
+    },
+    {
+      "id": "crystal_provocation",
+      "name": "Crystal Provocation",
+      "branch": "crystal_blade",
+      "type": "notable",
+      "level": 4,
+      "milestone": "first_lesson",
+      "requires": [],
+      "pages": [
+        "mars_harpe"
+      ],
+      "exclusive": null,
+      "summary": "The first hostile struck by 3 or more blades of one volley is provoked for 60 ticks. An NPC targets Mars (bosses 30 ticks; encounter retarget protection still applies). A player deals 30% less damage to anyone but Mars. Once per volley; no movement or cast lock.",
+      "effects": [
+        {
+          "hook": "mars_crystal_provocation",
+          "params": {
+            "blades": 3,
+            "duration_ticks": 60,
+            "boss_ticks": 30,
+            "pvp_reduce_pct": 30
+          },
+          "rule": "The first hostile struck by 3 or more blades of one volley is provoked for 60 ticks. An NPC targets Mars (bosses 30 ticks; encounter retarget protection still applies). A player deals 30% less damage to anyone but Mars. Once per volley; no movement or cast lock.",
+          "paramDisplay": {
+            "blades": {
+              "label": "Blades needed",
+              "visible": true,
+              "unit": "count"
+            },
+            "duration_ticks": {
+              "label": "Provoked for",
+              "visible": true,
+              "unit": "ticks"
+            },
+            "boss_ticks": {
+              "label": "Boss provoked for",
+              "visible": true,
+              "unit": "ticks"
+            },
+            "pvp_reduce_pct": {
+              "label": "Player damage cut to others",
+              "visible": true,
+              "unit": "pct"
+            }
+          }
+        }
+      ],
+      "playerSummary": "The first enemy hit by 3 Harpe blades targets you for 3 seconds. Bosses target you for 1.5 seconds. Players deal 30% less to others for 3 seconds instead.",
+      "compare": [
+        {
+          "label": "Time enemies target you",
+          "before": 0,
+          "after": 60,
+          "unit": "ticks",
+          "better": "up"
+        },
+        {
+          "label": "Damage reduction for others",
+          "before": 0,
+          "after": 30,
+          "unit": "pct",
+          "better": "up"
+        }
+      ],
+      "modifies": "mars_harpe"
+    },
+    {
+      "id": "fitted_plates",
+      "name": "Layered Crystal",
+      "branch": "living_bulwark",
+      "type": "modifier",
+      "level": 4,
+      "milestone": "first_lesson",
+      "requires": [],
+      "pages": [
+        "mars_nemean_armor"
+      ],
+      "exclusive": null,
+      "summary": "Add 3 HP to a fresh Nemean suit's integrity. Frontal absorption fractions and the Facet limit per suit stay the same.",
+      "effects": [
+        {
+          "hook": "mars_fitted_plates",
+          "params": {
+            "integrity_hp": 3
+          },
+          "rule": "Add 3 HP to a fresh Nemean suit's integrity. Frontal absorption fractions and the Facet limit per suit stay the same.",
+          "paramDisplay": {
+            "integrity_hp": {
+              "label": "Extra integrity",
+              "visible": true,
+              "unit": "hp"
+            }
+          }
+        }
+      ],
+      "playerSummary": "Nemean Armor absorbs 3 more damage before it breaks, up from 18 to 21.",
+      "modifies": "mars_nemean_armor",
+      "compare": [
+        {
+          "label": "Damage armor can absorb",
+          "before": 18,
+          "after": 21,
+          "unit": "hp",
+          "better": "up"
+        }
+      ]
+    },
+    {
+      "id": "cracked_point",
+      "name": "Armored Assault",
+      "branch": "crystal_blade",
+      "type": "modifier",
+      "level": 5,
+      "milestone": "oath",
+      "requires": [],
+      "pages": [
+        "mars_harpe",
+        "mars_nemean_armor"
+      ],
+      "exclusive": null,
+      "summary": "If the owner is wearing a live Nemean suit on the first Harpe blade launch, its first unblocked blade gains 1.15 direct damage once in that volley.",
+      "effects": [
+        {
+          "hook": "mars_cracked_point",
+          "params": {
+            "bonus_hp": 1.15
+          },
+          "rule": "If the owner is wearing a live Nemean suit on the first Harpe blade launch, its first unblocked blade gains 1.15 direct damage once in that volley.",
+          "paramDisplay": {
+            "bonus_hp": {
+              "label": "First blade bonus",
+              "visible": true,
+              "unit": "hp"
+            }
+          }
+        }
+      ],
+      "playerSummary": "Cast Harpe in Nemean Armor to deal 1.15 more damage with the first unblocked blade in the volley.",
+      "modifies": "mars_harpe",
+      "compare": [
+        {
+          "label": "First unblocked blade in armor",
+          "before": 10,
+          "after": 11.15,
+          "unit": "hp",
+          "better": "up"
+        }
+      ]
+    },
+    {
+      "id": "shoulder_to_shoulder",
+      "name": "Shield the Flanks",
+      "branch": "living_bulwark",
+      "type": "modifier",
+      "level": 5,
+      "milestone": "oath",
+      "requires": [
+        "fitted_plates"
+      ],
+      "pages": [
+        "mars_nemean_armor"
+      ],
+      "exclusive": null,
+      "summary": "Broaden Nemean's ally cover lane by 0.6 blocks on each side. Trace the source, Mars and the ally against the wider visible plate shoulders.",
+      "effects": [
+        {
+          "hook": "mars_shoulder_to_shoulder",
+          "params": {
+            "cover_add_blocks": 0.6
+          },
+          "rule": "Broaden Nemean's ally cover lane by 0.6 blocks on each side. Trace the source, Mars and the ally against the wider visible plate shoulders.",
+          "paramDisplay": {
+            "cover_add_blocks": {
+              "label": "Extra side cover",
+              "visible": true,
+              "unit": "blocks"
+            }
+          }
+        }
+      ],
+      "playerSummary": "Nemean Armor can protect allies up to 1.5 blocks to either side behind you, up from 0.9 blocks.",
+      "modifies": "mars_nemean_armor",
+      "compare": [
+        {
+          "label": "Cover each side",
+          "before": 0.9,
+          "after": 1.5,
+          "unit": "blocks",
+          "better": "up"
+        }
+      ]
+    },
+    {
+      "id": "split_the_seam",
+      "name": "Mending Harvest",
+      "branch": "crystal_blade",
+      "type": "modifier",
+      "level": 6,
+      "milestone": "oath",
+      "requires": [
+        "tall_cut"
+      ],
+      "pages": [
+        "mars_harpe"
+      ],
+      "exclusive": null,
+      "summary": "When one Harpe volley hits at least 2 different hostiles (a guarded contact is not a hit), then as the volley ends: a live Nemean Armor suit on Mars regains 3 integrity, never above its fresh maximum; without one, the 3 integrity is banked, and the next Nemean Armor that forms within 200 ticks forms with 3 more integrity. Once per cast.",
+      "effects": [
+        {
+          "hook": "mars_split_the_seam",
+          "params": {
+            "targets": 2,
+            "mend_integrity": 3,
+            "window_ticks": 200
+          },
+          "rule": "When one Harpe volley hits at least 2 different hostiles (a guarded contact is not a hit), then as the volley ends: a live Nemean Armor suit on Mars regains 3 integrity, never above its fresh maximum; without one, the 3 integrity is banked, and the next Nemean Armor that forms within 200 ticks forms with 3 more integrity. Once per cast.",
+          "paramDisplay": {
+            "targets": {
+              "label": "Enemies needed",
+              "visible": true,
+              "unit": "count"
+            },
+            "mend_integrity": {
+              "label": "Armor mended",
+              "visible": true,
+              "unit": "hp"
+            },
+            "window_ticks": {
+              "label": "Banked for",
+              "visible": true,
+              "unit": "ticks"
+            }
+          }
+        }
+      ],
+      "playerSummary": "Hit 2 enemies with one Harpe volley to repair 3 points of Nemean Armor. If unarmored, gain 3 extra points on your next suit within 10 seconds.",
+      "modifies": "mars_harpe",
+      "compare": [
+        {
+          "label": "Armor repaired",
+          "before": 0,
+          "after": 3,
+          "unit": "hp",
+          "better": "up"
+        },
+        {
+          "label": "Extra armor on next cast",
+          "before": 0,
+          "after": 3,
+          "unit": "hp",
+          "better": "up"
+        }
+      ]
+    },
+    {
+      "id": "sure_footing",
+      "name": "Armored March",
+      "branch": "living_bulwark",
+      "type": "modifier",
+      "level": 6,
+      "milestone": "oath",
+      "requires": [
+        "fitted_plates"
+      ],
+      "pages": [
+        "mars_nemean_armor"
+      ],
+      "exclusive": null,
+      "summary": "Walk at 100% of ordinary speed through Nemean formation (no sprint or jump). Integrity begins only when the plates close.",
+      "effects": [
+        {
+          "hook": "mars_sure_footing",
+          "params": {
+            "walk_pct": 100
+          },
+          "rule": "Walk at 100% of ordinary speed through Nemean formation (no sprint or jump). Integrity begins only when the plates close.",
+          "paramDisplay": {
+            "walk_pct": {
+              "label": "Walk while forming",
+              "visible": true,
+              "unit": "pct"
+            }
+          }
+        }
+      ],
+      "playerSummary": "Walk at 100% speed while Nemean Armor forms, up from 60%.",
+      "modifies": "mars_nemean_armor",
+      "compare": [
+        {
+          "label": "Walk while forming",
+          "before": 60,
+          "after": 100,
+          "unit": "pct",
+          "better": "up"
+        }
+      ]
+    },
+    {
+      "id": "return_stroke",
+      "name": "Hardened Fist",
+      "branch": "crystal_blade",
+      "type": "notable",
+      "level": 7,
+      "milestone": "oath",
+      "requires": [
+        "cracked_point"
+      ],
+      "pages": [
+        "mars_harpe"
+      ],
+      "exclusive": null,
+      "summary": "If Harpe's first damaging blade earns a Facet, the owner's next unblocked melee inside 40 ticks gains 0.85 direct damage. At most one charge.",
+      "effects": [
+        {
+          "hook": "mars_return_stroke",
+          "params": {
+            "duration_ticks": 40,
+            "bonus_hp": 0.85
+          },
+          "rule": "If Harpe's first damaging blade earns a Facet, the owner's next unblocked melee inside 40 ticks gains 0.85 direct damage. At most one charge.",
+          "paramDisplay": {
+            "duration_ticks": {
+              "label": "Time to land a melee hit",
+              "visible": true,
+              "unit": "ticks"
+            },
+            "bonus_hp": {
+              "label": "Extra melee damage",
+              "visible": true,
+              "unit": "hp"
+            }
+          }
+        }
+      ],
+      "playerSummary": "After Harpe gives you a Facet, your next unblocked melee hit within 2 seconds deals 0.85 more damage."
+    },
+    {
+      "id": "second_rank",
+      "name": "Guard the Rear",
+      "branch": "living_bulwark",
+      "type": "modifier",
+      "level": 7,
+      "milestone": "oath",
+      "requires": [
+        "shoulder_to_shoulder"
+      ],
+      "pages": [
+        "mars_nemean_armor"
+      ],
+      "exclusive": null,
+      "summary": "Extend Nemean's ally cover range by 0.65 blocks. Show the true cover line. An attacker behind the plates still bypasses them.",
+      "effects": [
+        {
+          "hook": "mars_second_rank",
+          "params": {
+            "range_add_blocks": 0.65
+          },
+          "rule": "Extend Nemean's ally cover range by 0.65 blocks. Show the true cover line. An attacker behind the plates still bypasses them.",
+          "paramDisplay": {
+            "range_add_blocks": {
+              "label": "Added cover range",
+              "visible": true,
+              "unit": "blocks"
+            }
+          }
+        }
+      ],
+      "playerSummary": "Nemean Armor protects allies up to 3.65 blocks behind you, 0.65 blocks farther than before.",
+      "modifies": "mars_nemean_armor",
+      "compare": [
+        {
+          "label": "Cover range",
+          "before": 3,
+          "after": 3.65,
+          "unit": "blocks",
+          "better": "up"
+        }
+      ]
+    },
+    {
+      "id": "sweeping_challenge",
+      "name": "Sweeping Challenge",
+      "branch": "crystal_blade",
+      "type": "minor",
+      "level": 8,
+      "milestone": "july",
+      "requires": [
+        "crystal_provocation"
+      ],
+      "pages": [
+        "mars_harpe"
+      ],
+      "exclusive": null,
+      "summary": "Crystal Provocation also provokes up to 2 more hostiles struck by 3 or more blades of the same volley, nearest to Mars first, with the same durations and limits.",
+      "effects": [
+        {
+          "hook": "mars_sweeping_challenge",
+          "params": {
+            "extra_targets": 2
+          },
+          "rule": "Crystal Provocation also provokes up to 2 more hostiles struck by 3 or more blades of the same volley, nearest to Mars first, with the same durations and limits.",
+          "paramDisplay": {
+            "extra_targets": {
+              "label": "Extra enemies provoked",
+              "visible": true,
+              "unit": "count"
+            }
+          }
+        }
+      ],
+      "playerSummary": "Harpe can provoke up to 3 enemies per volley. Each must take at least 3 blade hits. The 2 extra targets are the closest ones to you.",
+      "compare": [
+        {
+          "label": "Enemies provoked",
+          "before": 1,
+          "after": 3,
+          "unit": "count",
+          "better": "up"
+        }
+      ],
+      "modifies": "mars_harpe"
+    },
+    {
+      "id": "spiked_plates",
+      "name": "Spiked Plates",
+      "branch": "living_bulwark",
+      "type": "notable",
+      "level": 8,
+      "milestone": "july",
+      "requires": [
+        "fitted_plates"
+      ],
+      "pages": [
+        "mars_nemean_armor"
+      ],
+      "exclusive": null,
+      "summary": "When Nemean absorbs part of a hostile melee hit (on Mars or a covered ally), deal 1.5 damage to the attacker, once per incoming attack. Projectiles and spells are excluded. The reflected hit cannot trigger other procs.",
+      "effects": [
+        {
+          "hook": "mars_spiked_plates",
+          "params": {
+            "reflect_hp": 1.5
+          },
+          "rule": "When Nemean absorbs part of a hostile melee hit (on Mars or a covered ally), deal 1.5 damage to the attacker, once per incoming attack. Projectiles and spells are excluded. The reflected hit cannot trigger other procs.",
+          "paramDisplay": {
+            "reflect_hp": {
+              "label": "Damage to the attacker",
+              "visible": true,
+              "unit": "hp"
+            }
+          }
+        }
+      ],
+      "playerSummary": "Nemean Armor deals 1.5 damage to each melee attacker when it absorbs a hit for you or an ally. Once per attack.",
+      "compare": [
+        {
+          "label": "Damage back per absorbed melee hit",
+          "before": 0,
+          "after": 1.5,
+          "unit": "hp",
+          "better": "up"
+        }
+      ],
+      "modifies": "mars_nemean_armor"
+    },
+    {
+      "id": "thin_blades",
+      "name": "Tracking Shards",
+      "branch": "crystal_blade",
+      "type": "modifier",
+      "level": 9,
+      "milestone": "july",
+      "requires": [
+        "tall_cut"
+      ],
+      "pages": [
+        "mars_harpe"
+      ],
+      "exclusive": null,
+      "summary": "Add 2.5 degrees per tick to Harpe's steering ceiling between launches. Blades already flying follow their original paths.",
+      "effects": [
+        {
+          "hook": "mars_thin_blades",
+          "params": {
+            "turn_add_deg_per_tick": 2.5
+          },
+          "rule": "Add 2.5 degrees per tick to Harpe's steering ceiling between launches. Blades already flying follow their original paths.",
+          "paramDisplay": {
+            "turn_add_deg_per_tick": {
+              "label": "Extra turn per tick",
+              "visible": false,
+              "unit": "ticks"
+            }
+          }
+        }
+      ],
+      "playerSummary": "Turn Harpe up to 290 degrees per second between launches, up from 240. Blades in flight stay on course.",
+      "modifies": "mars_harpe",
+      "compare": [
+        {
+          "label": "Turn speed per second",
+          "before": 240,
+          "after": 290,
+          "unit": "deg",
+          "better": "up"
+        }
+      ]
+    },
+    {
+      "id": "crystal_debt",
+      "name": "Duty Repaid",
+      "branch": "living_bulwark",
+      "type": "notable",
+      "level": 9,
+      "milestone": "july",
+      "requires": [
+        "second_rank"
+      ],
+      "pages": [
+        "mars_nemean_armor"
+      ],
+      "exclusive": null,
+      "summary": "Once per suit, after Nemean absorbs at least 6 damage specifically for a teammate, refund 2 mana. Check real integrity spent.",
+      "effects": [
+        {
+          "hook": "mars_crystal_debt",
+          "params": {
+            "refund_mana": 2,
+            "absorbed_hp": 6
+          },
+          "rule": "Once per suit, after Nemean absorbs at least 6 damage specifically for a teammate, refund 2 mana. Check real integrity spent.",
+          "paramDisplay": {
+            "refund_mana": {
+              "label": "Mana returned",
+              "visible": true,
+              "unit": "mana"
+            },
+            "absorbed_hp": {
+              "label": "Ally damage covered",
+              "visible": true,
+              "unit": "hp"
+            }
+          }
+        }
+      ],
+      "playerSummary": "Recover 2 mana once Nemean Armor absorbs 6 damage for allies. Once per suit.",
+      "modifies": "mars_nemean_armor",
+      "compare": [
+        {
+          "label": "Armor cost after helping allies",
+          "before": 12,
+          "after": 10,
+          "unit": "mana",
+          "better": "down"
+        }
+      ]
+    },
+    {
+      "id": "chisel_edge",
+      "name": "Eightfold Ruin",
+      "branch": "crystal_blade",
+      "type": "keystone",
+      "level": 10,
+      "milestone": "july",
+      "requires": [
+        "set_the_edge"
+      ],
+      "pages": [
+        "mars_harpe"
+      ],
+      "exclusive": "final_leaf",
+      "summary": "Subtract 4 degrees per tick from Harpe's steering. Landing eight blades on the same hostile adds 2.6 damage to that eighth blade once per volley.",
+      "effects": [
+        {
+          "hook": "mars_chisel_edge",
+          "params": {
+            "turn_cost_deg_per_tick": 4,
+            "bonus_hp": 2.6
+          },
+          "rule": "Subtract 4 degrees per tick from Harpe's steering. Landing eight blades on the same hostile adds 2.6 damage to that eighth blade once per volley.",
+          "paramDisplay": {
+            "turn_cost_deg_per_tick": {
+              "label": "Turn lost per tick",
+              "visible": false,
+              "unit": "ticks"
+            },
+            "bonus_hp": {
+              "label": "Eighth blade bonus",
+              "visible": true,
+              "unit": "hp"
+            }
+          }
+        }
+      ],
+      "playerSummary": "The eighth Harpe blade to hit one enemy in a volley deals 2.6 more damage, but you turn 80 fewer degrees per second while aiming.",
+      "modifies": "mars_harpe",
+      "compare": [
+        {
+          "label": "First eight blades",
+          "before": 8.55,
+          "after": 11.15,
+          "unit": "hp",
+          "better": "up"
+        },
+        {
+          "label": "Turn speed per second",
+          "before": 240,
+          "after": 160,
+          "unit": "deg",
+          "better": "up"
+        }
+      ]
+    },
+    {
+      "id": "sheltering_shoulder",
+      "name": "Living Shield",
+      "branch": "living_bulwark",
+      "type": "keystone",
+      "level": 10,
+      "milestone": "july",
+      "requires": [
+        "second_rank"
+      ],
+      "pages": [
+        "mars_nemean_armor"
+      ],
+      "exclusive": "final_leaf",
+      "summary": "While Nemean faces the attacker, increase ally absorption from 50% to 65% and reduce self absorption from 65% to 52%. Both spend the same suit integrity.",
+      "effects": [
+        {
+          "hook": "mars_sheltering_shoulder",
+          "params": {
+            "self_cost_pct_points": 13,
+            "ally_add_pct_points": 15
+          },
+          "rule": "While Nemean faces the attacker, increase ally absorption from 50% to 65% and reduce self absorption from 65% to 52%. Both spend the same suit integrity.",
+          "paramDisplay": {
+            "self_cost_pct_points": {
+              "label": "Self cover lost",
+              "visible": true,
+              "unit": "pct"
+            },
+            "ally_add_pct_points": {
+              "label": "Extra ally cover",
+              "visible": true,
+              "unit": "pct"
+            }
+          }
+        }
+      ],
+      "playerSummary": "Nemean Armor absorbs 65% of damage to covered allies, up from 50%, and 52% of damage to you, down from 65%. Face the attacker to protect both.",
+      "modifies": "mars_nemean_armor",
+      "compare": [
+        {
+          "label": "Damage blocked for you",
+          "before": 65,
+          "after": 52,
+          "unit": "pct",
+          "better": "up"
+        },
+        {
+          "label": "Damage blocked for allies",
+          "before": 50,
+          "after": 65,
+          "unit": "pct",
+          "better": "up"
+        }
+      ]
+    }
+  ],
+  "builds": [
+    {
+      "name": "Blade Vanguard",
+      "order": [
+        "set_the_edge",
+        "ceaseless_blades",
+        "tall_cut",
+        "crystal_provocation",
+        "cracked_point",
+        "split_the_seam",
+        "return_stroke",
+        "sweeping_challenge",
+        "thin_blades",
+        "chisel_edge"
+      ]
+    },
+    {
+      "name": "Allied Bulwark",
+      "order": [
+        "stone_heel",
+        "diamond_skin",
+        "overflowing_crystal",
+        "fitted_plates",
+        "shoulder_to_shoulder",
+        "sure_footing",
+        "second_rank",
+        "spiked_plates",
+        "crystal_debt",
+        "sheltering_shoulder"
+      ]
+    }
+  ],
+  "retired": [
+    {
+      "id": "chip_trail",
+      "name": "Crystal Trail",
+      "replacedBy": "ceaseless_blades"
+    },
+    {
+      "id": "broad_base",
+      "name": "Immovable Stance",
+      "replacedBy": "diamond_skin"
+    },
+    {
+      "id": "carry_the_weight",
+      "name": "Enduring Facets",
+      "replacedBy": "overflowing_crystal"
+    },
+    {
+      "id": "diamond_salute",
+      "name": "Diamond Challenge",
+      "replacedBy": "crystal_provocation"
+    },
+    {
+      "id": "quarry_sense",
+      "name": "Read Their Aim",
+      "replacedBy": "sweeping_challenge"
+    },
+    {
+      "id": "shard_counterweight",
+      "name": "Bedrock Armor",
+      "replacedBy": "spiked_plates"
+    }
+  ]
+}

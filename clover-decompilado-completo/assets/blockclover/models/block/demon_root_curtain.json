@@ -1,0 +1,92 @@
+{
+  "parent": "minecraft:block/block",
+  "textures": {
+    "particle": "blockclover:block/demon_root_strands",
+    "strands": "blockclover:block/demon_root_strands",
+    "tips": "blockclover:block/demon_root_tips",
+    "wisps": "blockclover:block/demon_root_wisps"
+  },
+  "elements": [
+    {
+      "from": [
+        0,
+        0,
+        7.83
+      ],
+      "to": [
+        16,
+        16,
+        8.17
+      ],
+      "faces": {
+        "north": {
+          "texture": "#strands",
+          "uv": [
+            16,
+            0,
+            0,
+            16
+          ]
+        },
+        "south": {
+          "texture": "#strands",
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ]
+        }
+      },
+      "rotation": {
+        "origin": [
+          8,
+          8,
+          8
+        ],
+        "y": 38
+      }
+    },
+    {
+      "from": [
+        0,
+        0,
+        7.83
+      ],
+      "to": [
+        16,
+        16,
+        8.17
+      ],
+      "faces": {
+        "north": {
+          "texture": "#strands",
+          "uv": [
+            16,
+            0,
+            0,
+            16
+          ]
+        },
+        "south": {
+          "texture": "#strands",
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ]
+        }
+      },
+      "rotation": {
+        "origin": [
+          8,
+          8,
+          8
+        ],
+        "y": -49
+      }
+    }
+  ],
+  "ambientocclusion": false
+}

@@ -1,0 +1,160 @@
+{
+  "parent": "minecraft:block/block",
+  "textures": {
+    "cornice": "blockclover:block/capital_sunlit_cornice",
+    "gold": "blockclover:block/capital_gilded_gold",
+    "lancet": "blockclover:block/capital_lancet_glass",
+    "particle": "blockclover:block/capital_pearl_ashlar",
+    "pearl": "blockclover:block/capital_pearl_ashlar",
+    "rose_glass": "blockclover:block/capital_rose_glass",
+    "tracery": "blockclover:block/capital_tracery_stone"
+  },
+  "elements": [
+    {
+      "from": [
+        0,
+        11.5,
+        0
+      ],
+      "to": [
+        16,
+        16,
+        16
+      ],
+      "faces": {
+        "north": {
+          "texture": "#pearl"
+        },
+        "south": {
+          "texture": "#pearl"
+        },
+        "east": {
+          "texture": "#pearl"
+        },
+        "west": {
+          "texture": "#pearl"
+        },
+        "up": {
+          "texture": "#pearl"
+        },
+        "down": {
+          "texture": "#pearl"
+        }
+      }
+    },
+    {
+      "from": [
+        -2,
+        10.5,
+        -0.7
+      ],
+      "to": [
+        8,
+        14.2,
+        16.7
+      ],
+      "faces": {
+        "north": {
+          "texture": "#tracery"
+        },
+        "south": {
+          "texture": "#tracery"
+        },
+        "east": {
+          "texture": "#tracery"
+        },
+        "west": {
+          "texture": "#tracery"
+        },
+        "up": {
+          "texture": "#tracery"
+        },
+        "down": {
+          "texture": "#tracery"
+        }
+      },
+      "rotation": {
+        "origin": [
+          8,
+          14.2,
+          8
+        ],
+        "axis": "z",
+        "angle": 45
+      }
+    },
+    {
+      "from": [
+        8,
+        10.5,
+        -0.62
+      ],
+      "to": [
+        18,
+        14.2,
+        16.62
+      ],
+      "faces": {
+        "north": {
+          "texture": "#tracery"
+        },
+        "south": {
+          "texture": "#tracery"
+        },
+        "east": {
+          "texture": "#tracery"
+        },
+        "west": {
+          "texture": "#tracery"
+        },
+        "up": {
+          "texture": "#tracery"
+        },
+        "down": {
+          "texture": "#tracery"
+        }
+      },
+      "rotation": {
+        "origin": [
+          8,
+          14.2,
+          8
+        ],
+        "axis": "z",
+        "angle": -45
+      }
+    },
+    {
+      "from": [
+        6,
+        11.8,
+        -1.2
+      ],
+      "to": [
+        10,
+        16.2,
+        17.2
+      ],
+      "faces": {
+        "north": {
+          "texture": "#gold"
+        },
+        "south": {
+          "texture": "#gold"
+        },
+        "east": {
+          "texture": "#gold"
+        },
+        "west": {
+          "texture": "#gold"
+        },
+        "up": {
+          "texture": "#gold"
+        },
+        "down": {
+          "texture": "#gold"
+        }
+      }
+    }
+  ]
+}

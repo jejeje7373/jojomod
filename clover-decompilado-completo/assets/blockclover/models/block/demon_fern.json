@@ -1,0 +1,90 @@
+{
+  "parent": "minecraft:block/block",
+  "textures": {
+    "frond": "blockclover:block/demon_fern",
+    "particle": "blockclover:block/demon_fern"
+  },
+  "elements": [
+    {
+      "from": [
+        0,
+        0,
+        7.83
+      ],
+      "to": [
+        16,
+        16,
+        8.17
+      ],
+      "faces": {
+        "north": {
+          "texture": "#frond",
+          "uv": [
+            16,
+            0,
+            0,
+            16
+          ]
+        },
+        "south": {
+          "texture": "#frond",
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ]
+        }
+      },
+      "rotation": {
+        "origin": [
+          8,
+          8,
+          8
+        ],
+        "y": 45
+      }
+    },
+    {
+      "from": [
+        0,
+        0,
+        7.83
+      ],
+      "to": [
+        16,
+        16,
+        8.17
+      ],
+      "faces": {
+        "north": {
+          "texture": "#frond",
+          "uv": [
+            16,
+            0,
+            0,
+            16
+          ]
+        },
+        "south": {
+          "texture": "#frond",
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ]
+        }
+      },
+      "rotation": {
+        "origin": [
+          8,
+          8,
+          8
+        ],
+        "y": -45
+      }
+    }
+  ],
+  "ambientocclusion": false
+}

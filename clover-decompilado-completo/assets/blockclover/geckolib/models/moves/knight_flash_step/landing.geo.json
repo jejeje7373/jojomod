@@ -1,0 +1,114 @@
+{
+ "format_version": "1.12.0",
+ "minecraft:geometry": [
+  {
+   "description": {
+    "identifier": "geometry.blockclover.knight_flash_step.landing",
+    "texture_width": 80,
+    "texture_height": 100,
+    "visible_bounds_width": 2,
+    "visible_bounds_height": 2,
+    "visible_bounds_offset": [
+     0,
+     0.5,
+     0
+    ]
+   },
+   "bones": [
+    {
+     "name": "landing",
+     "pivot": [
+      0,
+      0,
+      0
+     ]
+    },
+    {
+     "name": "p0",
+     "parent": "landing",
+     "pivot": [
+      0,
+      0,
+      0
+     ],
+     "cubes": [
+      {
+       "origin": [
+        -24,
+        -0.5,
+        -24
+       ],
+       "size": [
+        48,
+        1,
+        48
+       ],
+       "uv": {
+        "up": {
+         "uv": [
+          0,
+          0
+         ],
+         "uv_size": [
+          48,
+          48
+         ]
+        },
+        "down": {
+         "uv": [
+          0,
+          48
+         ],
+         "uv_size": [
+          48,
+          48
+         ]
+        },
+        "west": {
+         "uv": [
+          0,
+          96
+         ],
+         "uv_size": [
+          48,
+          1
+         ]
+        },
+        "east": {
+         "uv": [
+          0,
+          97
+         ],
+         "uv_size": [
+          48,
+          1
+         ]
+        },
+        "north": {
+         "uv": [
+          0,
+          98
+         ],
+         "uv_size": [
+          48,
+          1
+         ]
+        },
+        "south": {
+         "uv": [
+          0,
+          99
+         ],
+         "uv_size": [
+          48,
+          1
+         ]
+        }
+       }
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,25 @@
+{
+  "_note": "Grimoire roles (docs/design/wave-2026-12-10b/grimoire-roles.md): one per rollable book, read by the game (GrimoireRoles) and the GUI labs. name = the Black Clover name, role = the plain role id, line = one sentence. Player text goes through lang keys blockclover.grimoire.role.<book>.name / .line and blockclover.grimoire.role_kind.<role>. Colours come from the book's own element colour.",
+  "version": 1,
+  "roles": {
+    "melee": { "label": "Melee fighter", "emblem": "melee" },
+    "ranged": { "label": "Ranged attacker", "emblem": "ranged" },
+    "healer": { "label": "Healer", "emblem": "healer" },
+    "control": { "label": "Control", "emblem": "control" },
+    "support": { "label": "Support", "emblem": "support" },
+    "defender": { "label": "Defender", "emblem": "defender" }
+  },
+  "books": {
+    "asta": { "name": "Anti Magic Knight", "role": "melee", "line": "Fights up close with an anti magic sword that cuts through spells." },
+    "luck": { "name": "Reinforcement Mage", "role": "melee", "line": "Lightning reinforcement drives fast close finishers and dodge counters." },
+    "yuno": { "name": "Wind Spirit Mage", "role": "ranged", "line": "Wind spells strike from range and can lift allies into the fight." },
+    "magna": { "name": "Fire Magic Knight", "role": "ranged", "line": "Fireballs hold an area and Buckshot lands repeated hits from range." },
+    "sekke": { "name": "Bronze Creation Mage", "role": "ranged", "line": "Bronze Mana Blasts pierce lines of foes while the Poison Lizard bites." },
+    "mimosa": { "name": "Healing Mage", "role": "healer", "line": "Plant healing keeps an injured ally standing and pollen weakens foes." },
+    "lotus": { "name": "Smoke Weakening Mage", "role": "control", "line": "Smoke Garden keeps foes in its pulses and Cross Prison holds a target." },
+    "revchi": { "name": "Restraining Mage", "role": "control", "line": "Chains bind a second foe, drain its mana and punish bleeding enemies." },
+    "heath": { "name": "Ice Barrier Mage", "role": "support", "line": "Ice frosts foes and coats allies in rime that soaks a hit." },
+    "noelle": { "name": "Water Spirit Mage", "role": "support", "line": "Water Shield and Waterball protect allies between direct hits." },
+    "mars": { "name": "Shining General", "role": "defender", "line": "Harpe draws enemies in and the armour takes the hits meant for allies." }
+  }
+}

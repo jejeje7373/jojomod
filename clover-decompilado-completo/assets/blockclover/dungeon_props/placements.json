@@ -1,0 +1,435 @@
+{
+ "props": {
+  "keeper_statue_reversal": {
+   "lod1From": 40
+  },
+  "keeper_statue_confinement": {
+   "lod1From": 40
+  },
+  "keeper_statue_binding": {
+   "lod1From": 40
+  },
+  "vault_chain_hung": {
+   "lod1From": 40
+  },
+  "vault_chain_snapped": {
+   "lod1From": 40
+  },
+  "vault_tome_lectern_reversal": {
+   "lod1From": 40,
+   "anchors": {
+    "tome_anchor": [
+     0,
+     2.1038,
+     -0.125
+    ]
+   }
+  },
+  "vault_tome_lectern_confinement": {
+   "lod1From": 40,
+   "anchors": {
+    "tome_anchor": [
+     0,
+     2.1038,
+     -0.125
+    ]
+   }
+  },
+  "vault_tome_lectern_binding": {
+   "lod1From": 40,
+   "anchors": {
+    "tome_anchor": [
+     0,
+     2.1038,
+     -0.125
+    ]
+   }
+  },
+  "belfry_great_bell": {
+   "lod1From": 40
+  },
+  "belfry_mid_bell_w": {
+   "lod1From": 40
+  },
+  "belfry_mid_bell_e": {
+   "lod1From": 40
+  },
+  "belfry_gear_large": {
+   "lod1From": 40
+  },
+  "belfry_gear_small": {
+   "lod1From": 40
+  },
+  "belfry_wheel_7": {
+   "lod1From": 40
+  },
+  "belfry_wheel_5": {
+   "lod1From": 40
+  },
+  "belfry_pinion_3": {
+   "lod1From": 40
+  },
+  "vault_cistern_roots": {
+   "lod1From": 40
+  }
+ },
+ "places": {
+  "vault_three_vows": {
+   "build": "prelude_tome_barrow",
+   "props": [
+    {
+     "id": "keeper_statue_reversal",
+     "prop": "keeper_statue_reversal",
+     "pos": [
+      -26.5,
+      98,
+      -281.5
+     ],
+     "rot": [
+      0,
+      0,
+      0
+     ]
+    },
+    {
+     "id": "keeper_statue_confinement",
+     "prop": "keeper_statue_confinement",
+     "pos": [
+      -19.5,
+      98,
+      -280.5
+     ],
+     "rot": [
+      0,
+      0,
+      0
+     ]
+    },
+    {
+     "id": "keeper_statue_binding",
+     "prop": "keeper_statue_binding",
+     "pos": [
+      -12.5,
+      98,
+      -281.5
+     ],
+     "rot": [
+      0,
+      0,
+      0
+     ]
+    },
+    {
+     "id": "vault_cistern_roots",
+     "prop": "vault_cistern_roots",
+     "pos": [
+      -28.5,
+      85,
+      -335.5
+     ],
+     "rot": [
+      0,
+      0,
+      0
+     ]
+    },
+    {
+     "id": "vault_chain_hung@33,44",
+     "prop": "vault_chain_hung",
+     "pos": [
+      -28.5,
+      75.375,
+      -345.5
+     ],
+     "rot": [
+      0,
+      0,
+      0
+     ]
+    },
+    {
+     "id": "vault_chain_snapped@51,43",
+     "prop": "vault_chain_snapped",
+     "pos": [
+      -10.5,
+      83.25,
+      -346.5
+     ],
+     "rot": [
+      0,
+      -90,
+      0
+     ]
+    },
+    {
+     "id": "vault_chain_hung@50,39",
+     "prop": "vault_chain_hung",
+     "pos": [
+      -11.5,
+      73.375,
+      -350.5
+     ],
+     "rot": [
+      0,
+      90,
+      0
+     ]
+    },
+    {
+     "id": "vault_tome_lectern_reversal",
+     "prop": "vault_tome_lectern_reversal",
+     "pos": [
+      -25.5,
+      77,
+      -375.5
+     ],
+     "rot": [
+      0,
+      0,
+      0
+     ],
+     "tome": "tome_reversal"
+    },
+    {
+     "id": "vault_tome_lectern_confinement",
+     "prop": "vault_tome_lectern_confinement",
+     "pos": [
+      -19.5,
+      77,
+      -374.5
+     ],
+     "rot": [
+      0,
+      0,
+      0
+     ],
+     "tome": "tome_confinement"
+    },
+    {
+     "id": "vault_tome_lectern_binding",
+     "prop": "vault_tome_lectern_binding",
+     "pos": [
+      -13.5,
+      77,
+      -375.5
+     ],
+     "rot": [
+      0,
+      0,
+      0
+     ],
+     "tome": "tome_binding"
+    }
+   ],
+   "clear": [
+    {
+     "box": [
+      -32,
+      87,
+      -340,
+      -26,
+      99,
+      -333
+     ],
+     "match": "dark_oak_fence|demon_root_curtain|hanging_roots"
+    },
+    {
+     "box": [
+      -33,
+      69,
+      -355,
+      -7,
+      99,
+      -343
+     ],
+     "match": "tome_giant_chain"
+    },
+    {
+     "box": [
+      -27,
+      77,
+      -377,
+      -25,
+      78,
+      -376
+     ],
+     "match": "tome_altar_pedestal|tome_relief_stone|tome_crag_ashlar"
+    },
+    {
+     "box": [
+      -21,
+      77,
+      -376,
+      -19,
+      78,
+      -375
+     ],
+     "match": "tome_altar_pedestal|tome_relief_stone|tome_crag_ashlar"
+    },
+    {
+     "box": [
+      -15,
+      77,
+      -377,
+      -13,
+      78,
+      -376
+     ],
+     "match": "tome_altar_pedestal|tome_relief_stone|tome_crag_ashlar"
+    }
+   ]
+  },
+  "hideout_hollow_belfry": {
+   "build": "prelude_hideout_reliquary",
+   "props": [
+    {
+     "id": "belfry_great_bell",
+     "prop": "belfry_great_bell",
+     "pos": [
+      -231.5,
+      135,
+      -243.5
+     ],
+     "rot": [
+      0,
+      0,
+      0
+     ]
+    },
+    {
+     "id": "belfry_mid_bell_w",
+     "prop": "belfry_mid_bell_w",
+     "pos": [
+      -236.5,
+      117,
+      -240.5
+     ],
+     "rot": [
+      0,
+      0,
+      0
+     ]
+    },
+    {
+     "id": "belfry_mid_bell_e",
+     "prop": "belfry_mid_bell_e",
+     "pos": [
+      -226.5,
+      117,
+      -240.5
+     ],
+     "rot": [
+      0,
+      0,
+      0
+     ]
+    },
+    {
+     "id": "belfry_gear_large",
+     "prop": "belfry_gear_large",
+     "pos": [
+      -222.5,
+      130.625,
+      -238.5
+     ],
+     "rot": [
+      0,
+      -90,
+      0
+     ]
+    },
+    {
+     "id": "belfry_gear_small",
+     "prop": "belfry_gear_small",
+     "pos": [
+      -222.5,
+      133.0825,
+      -238.5
+     ],
+     "rot": [
+      0,
+      -90,
+      0
+     ]
+    },
+    {
+     "id": "belfry_wheel_7",
+     "prop": "belfry_wheel_7",
+     "pos": [
+      -239.5,
+      101,
+      -243.5
+     ],
+     "rot": [
+      0,
+      90,
+      0
+     ]
+    },
+    {
+     "id": "belfry_wheel_5",
+     "prop": "belfry_wheel_5",
+     "pos": [
+      -223.5,
+      100,
+      -238.5
+     ],
+     "rot": [
+      0,
+      -90,
+      0
+     ]
+    },
+    {
+     "id": "belfry_pinion_3",
+     "prop": "belfry_pinion_3",
+     "pos": [
+      -223.5,
+      103,
+      -241.5
+     ],
+     "rot": [
+      0,
+      -90,
+      0
+     ]
+    }
+   ],
+   "clear": [
+    {
+     "box": [
+      -235,
+      135,
+      -247,
+      -229,
+      140,
+      -241
+     ],
+     "match": "aged_bronze|tome_chain|clockwork_gear|gate_gold"
+    },
+    {
+     "box": [
+      -238,
+      117,
+      -242,
+      -236,
+      120,
+      -240
+     ],
+     "match": "aged_bronze|tome_chain|clockwork_gear|gate_gold"
+    },
+    {
+     "box": [
+      -228,
+      117,
+      -242,
+      -226,
+      120,
+      -240
+     ],
+     "match": "aged_bronze|tome_chain|clockwork_gear|gate_gold"
+    }
+   ]
+  }
+ }
+}

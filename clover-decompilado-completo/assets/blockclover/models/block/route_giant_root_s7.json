@@ -1,0 +1,319 @@
+{
+  "parent": "minecraft:block/block",
+  "textures": {
+    "bark": "blockclover:block/route_gnarled_bark",
+    "bronze": "blockclover:block/route_copper_bronze",
+    "crystal": "blockclover:block/route_verdigris_crystal",
+    "particle": "blockclover:block/route_gnarled_bark",
+    "vein": "blockclover:block/route_copper_vein"
+  },
+  "elements": [
+    {
+      "from": [
+        4.5,
+        0,
+        4.5
+      ],
+      "to": [
+        11.5,
+        15.5,
+        11.5
+      ],
+      "faces": {
+        "north": {
+          "texture": "#crystal",
+          "uv": [
+            4.5,
+            0.5,
+            11.5,
+            16
+          ]
+        },
+        "south": {
+          "texture": "#crystal",
+          "uv": [
+            4.5,
+            0.5,
+            11.5,
+            16
+          ]
+        },
+        "east": {
+          "texture": "#crystal",
+          "uv": [
+            4.5,
+            0.5,
+            11.5,
+            16
+          ]
+        },
+        "west": {
+          "texture": "#crystal",
+          "uv": [
+            4.5,
+            0.5,
+            11.5,
+            16
+          ]
+        },
+        "up": {
+          "texture": "#crystal",
+          "uv": [
+            4.5,
+            4.5,
+            11.5,
+            11.5
+          ]
+        },
+        "down": {
+          "texture": "#crystal",
+          "uv": [
+            4.5,
+            4.5,
+            11.5,
+            11.5
+          ]
+        }
+      },
+      "rotation": {
+        "origin": [
+          8,
+          7.5,
+          8
+        ],
+        "x": 12,
+        "y": 22,
+        "z": -10
+      },
+      "light_emission": 10,
+      "shade": false
+    },
+    {
+      "from": [
+        1.2,
+        0,
+        6
+      ],
+      "to": [
+        7.2,
+        11.2,
+        12
+      ],
+      "faces": {
+        "north": {
+          "texture": "#bronze",
+          "uv": [
+            8.8,
+            4.8,
+            14.8,
+            16
+          ]
+        },
+        "south": {
+          "texture": "#bronze",
+          "uv": [
+            1.2,
+            4.8,
+            7.2,
+            16
+          ]
+        },
+        "east": {
+          "texture": "#bronze",
+          "uv": [
+            4,
+            4.8,
+            10,
+            16
+          ]
+        },
+        "west": {
+          "texture": "#bronze",
+          "uv": [
+            6,
+            4.8,
+            12,
+            16
+          ]
+        },
+        "up": {
+          "texture": "#bronze",
+          "uv": [
+            1.2,
+            6,
+            7.2,
+            12
+          ]
+        },
+        "down": {
+          "texture": "#bronze",
+          "uv": [
+            1.2,
+            4,
+            7.2,
+            10
+          ]
+        }
+      },
+      "rotation": {
+        "origin": [
+          4.2,
+          5.5,
+          9
+        ],
+        "x": -18,
+        "y": -15,
+        "z": 24
+      }
+    },
+    {
+      "from": [
+        8.8,
+        0,
+        2.2
+      ],
+      "to": [
+        14.5,
+        9.5,
+        8.2
+      ],
+      "faces": {
+        "north": {
+          "texture": "#crystal",
+          "uv": [
+            1.5,
+            6.5,
+            7.2,
+            16
+          ]
+        },
+        "south": {
+          "texture": "#crystal",
+          "uv": [
+            8.8,
+            6.5,
+            14.5,
+            16
+          ]
+        },
+        "east": {
+          "texture": "#crystal",
+          "uv": [
+            7.8,
+            6.5,
+            13.8,
+            16
+          ]
+        },
+        "west": {
+          "texture": "#crystal",
+          "uv": [
+            2.2,
+            6.5,
+            8.2,
+            16
+          ]
+        },
+        "up": {
+          "texture": "#crystal",
+          "uv": [
+            8.8,
+            2.2,
+            14.5,
+            8.2
+          ]
+        },
+        "down": {
+          "texture": "#crystal",
+          "uv": [
+            8.8,
+            7.8,
+            14.5,
+            13.8
+          ]
+        }
+      },
+      "rotation": {
+        "origin": [
+          11.6,
+          4.8,
+          5.2
+        ],
+        "x": 22,
+        "y": 35,
+        "z": -18
+      },
+      "light_emission": 9,
+      "shade": false
+    },
+    {
+      "from": [
+        2,
+        0,
+        2
+      ],
+      "to": [
+        14,
+        3.5,
+        14
+      ],
+      "faces": {
+        "north": {
+          "texture": "#vein",
+          "uv": [
+            2,
+            12.5,
+            14,
+            16
+          ]
+        },
+        "south": {
+          "texture": "#vein",
+          "uv": [
+            2,
+            12.5,
+            14,
+            16
+          ]
+        },
+        "east": {
+          "texture": "#vein",
+          "uv": [
+            2,
+            12.5,
+            14,
+            16
+          ]
+        },
+        "west": {
+          "texture": "#vein",
+          "uv": [
+            2,
+            12.5,
+            14,
+            16
+          ]
+        },
+        "up": {
+          "texture": "#vein",
+          "uv": [
+            2,
+            2,
+            14,
+            14
+          ]
+        },
+        "down": {
+          "texture": "#vein",
+          "uv": [
+            2,
+            2,
+            14,
+            14
+          ]
+        }
+      }
+    }
+  ],
+  "ambientocclusion": false
+}

@@ -1,0 +1,22 @@
+{
+  "stages": [
+    {
+      "id": "hage",
+      "areas": [{"west": -1152, "north": -768, "east": 768, "south": 768}],
+      "quests": ["prelude/"],
+      "notice": "blockclover.release.road"
+    },
+    {
+      "id": "road",
+      "areas": [{"west": 768, "north": -768, "east": 2784, "south": 768}],
+      "quests": ["journey/"],
+      "notice": "blockclover.release.kikka"
+    },
+    {
+      "id": "kikka",
+      "areas": [{"west": 2784, "north": -768, "east": 3392, "south": 768}],
+      "quests": ["journey/kikka_gate"],
+      "notice": "blockclover.release.frontier"
+    }
+  ]
+}

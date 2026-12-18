@@ -1,0 +1,38 @@
+{
+  "format_version": "1.12.0",
+  "minecraft:geometry": [
+    {
+      "description": {
+        "identifier": "geometry.blockclover_d4_atelier_emblem_vanessa_black_bulls",
+        "texture_width": 5,
+        "texture_height": 4,
+        "visible_bounds_width": 3,
+        "visible_bounds_height": 3.5,
+        "visible_bounds_offset": [0, 1.25, 0]
+      },
+      "bones": [
+        {
+          "name": "biped",
+          "pivot": [0, 0, 0]
+        },
+        {
+          "name": "bipedLeftArm",
+          "parent": "biped",
+          "pivot": [5, 22, 0],
+          "cubes": [
+            {
+              "origin": [4.94808, 19.17, -2.76],
+              "size": [2.50385, 3.1, 0],
+              "uv": {
+                "north": {
+                  "uv": [0.25, 0.25],
+                  "uv_size": [2.625, 3.25]
+                }
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,119 @@
+{
+  "parent": "minecraft:block/block",
+  "textures": {
+    "particle": "blockclover:block/kikka_arena_dressed_stone",
+    "return": "blockclover:block/kikka_arch_soffit_return",
+    "t0": "blockclover:block/kikka_arch_ground_diagonal_0",
+    "t1": "blockclover:block/kikka_arch_ground_diagonal_1",
+    "t10": "blockclover:block/kikka_arch_ground_diagonal_10",
+    "t11": "blockclover:block/kikka_arch_ground_diagonal_11",
+    "t12": "blockclover:block/kikka_arch_ground_diagonal_12",
+    "t13": "blockclover:block/kikka_arch_ground_diagonal_13",
+    "t14": "blockclover:block/kikka_arch_ground_diagonal_14",
+    "t15": "blockclover:block/kikka_arch_ground_diagonal_15",
+    "t16": "blockclover:block/kikka_arch_ground_diagonal_16",
+    "t17": "blockclover:block/kikka_arch_ground_diagonal_17",
+    "t18": "blockclover:block/kikka_arch_ground_diagonal_18",
+    "t2": "blockclover:block/kikka_arch_ground_diagonal_2",
+    "t3": "blockclover:block/kikka_arch_ground_diagonal_3",
+    "t4": "blockclover:block/kikka_arch_ground_diagonal_4",
+    "t5": "blockclover:block/kikka_arch_ground_diagonal_5",
+    "t6": "blockclover:block/kikka_arch_ground_diagonal_6",
+    "t7": "blockclover:block/kikka_arch_ground_diagonal_7",
+    "t8": "blockclover:block/kikka_arch_ground_diagonal_8",
+    "t9": "blockclover:block/kikka_arch_ground_diagonal_9"
+  },
+  "elements": [
+    {
+      "from": [
+        8,
+        0,
+        0
+      ],
+      "to": [
+        10,
+        16,
+        16
+      ],
+      "faces": {
+        "up": {
+          "texture": "#particle"
+        },
+        "down": {
+          "texture": "#particle"
+        },
+        "north": {
+          "texture": "#t2",
+          "uv": [
+            10,
+            0,
+            8,
+            16
+          ]
+        },
+        "south": {
+          "texture": "#t2",
+          "uv": [
+            8,
+            0,
+            10,
+            16
+          ]
+        },
+        "west": {
+          "texture": "#return"
+        }
+      }
+    },
+    {
+      "from": [
+        10,
+        0,
+        -1.25
+      ],
+      "to": [
+        16,
+        16,
+        17.25
+      ],
+      "faces": {
+        "up": {
+          "texture": "#particle"
+        },
+        "down": {
+          "texture": "#particle"
+        },
+        "north": {
+          "texture": "#t2",
+          "uv": [
+            16,
+            0,
+            10,
+            16
+          ]
+        },
+        "south": {
+          "texture": "#t2",
+          "uv": [
+            10,
+            0,
+            16,
+            16
+          ]
+        },
+        "west": {
+          "texture": "#return"
+        },
+        "east": {
+          "texture": "#t2",
+          "uv": [
+            15.5,
+            0,
+            15.5,
+            16
+          ]
+        }
+      }
+    }
+  ]
+}
