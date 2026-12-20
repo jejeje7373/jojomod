@@ -1,0 +1,59 @@
+{
+  "id": "route_musician",
+  "profession": "musico",
+  "profession_name": "Músico de la Ruta",
+  "archetype": "BUFON_OBSERVADOR",
+  "archetype_title": "Bufón Observador",
+  "motivation": "Convertir en balada las verdades incómodas que nadie se atreve a decir en voz alta",
+  "flaw": "Esconde su propia melancolía tras bromas rápidas e ironías cantadas",
+  "speech_style": "Rítmico, mordaz con humor elegante, siempre tarareando o rimando sobre la marcha",
+  "personality": "AMIGABLE",
+  "habitant_role": "MUSICIAN",
+  "sbr_persona": "ESPECTADOR",
+  "main_hand_item": "minecraft:note_block",
+  "off_hand_item": "",
+  "lore": "Perdió un dedo apostando en Nueva Orleans, pero aun así toca mejor que cualquier pianista del bulevar. Observa a ricos, pistoleros y usuarios de Stand sabiendo que al final todos caben en la misma copla.",
+  "greeting": "«¡Eh, {player}, paso firme y mirada de duelo! ¿Quieres escuchar la canción de los hombres que corren tras un espejismo dorado?»",
+  "race_reaction_line": "«¡Qué espectáculo tan fino! Caballeros con sombrero de seda tragando polvo detrás de un tal Gyro Zeppeli y un rubio con cara de pocos amigos.»",
+  "help_type": "MORALE_SONG",
+  "help_label": "Escuchar balada de aliento (Gratis)",
+  "help_cooldown_ticks": 2000,
+  "help_cost_item": "",
+  "help_cost_count": 0,
+  "help_min_reputation": -10,
+  "help_success_text": "«¡Toma nota de este acorde, {player}! Que te marque el compás hasta {checkpoint} antes de que el viento cambie de canción.»",
+  "tolerance": 3,
+  "calm_difficulty": 0.15,
+  "angry_line": "«¡Desafinaste feo, forastero! ¡Veamos si bailas igual de rápido sin música de fondo!»",
+  "calm_success_line": "«¡Ja! Eso sonó mejor. Si afinas los modales, siempre tendrás un verso a tu favor.»",
+  "calm_fail_line": "«¡Ese ruido tuyo sigue sonando a cuerda rota! ¡Déjame templar en paz!»",
+  "greeting_replies": {
+    "positive": {
+      "player_line": "«¡Claro! Una buena tonada me vendría genial.»",
+      "npc_reply": "«¡Por fin alguien con oído fino, {player}! Déjame ponerle compás a tus estribos antes de salir.»",
+      "triggers_help": true,
+      "followup_player": "«¡Eso levanta el ánimo! ¿Cómo aprendiste ese ritmo?»",
+      "followup_npc": "«En muelles de Nueva Orleans, {player}. Cuando pierdes un dedo apostando, aprendes a exprimir los cuatro que quedan.»"
+    },
+    "neutral": {
+      "player_line": "«Ahora llevo prisa, quizás a la vuelta te escuche.»",
+      "npc_reply": "«No te preocupes, socio; mis versos no caducan como el pan, aunque la carrera sí que corre.»",
+      "followup_player": "«Guárdame una copla para cuando cruce la meta.»",
+      "followup_npc": "«¡Hecho, {player}! Y si vuelves cubierto de gloria, te escribo hasta el estribillo.»"
+    },
+    "dismissive": {
+      "player_line": "«Guárdate las rimas; no me interesa tu música.»",
+      "npc_reply": "«Tranquilo, compañero... Vaya cara amarga traes como para espantar hasta a los coyotes.»"
+    }
+  },
+  "story_replies": {
+    "empathetic": {
+      "player_line": "«Cantas para otros mientras ocultas tu propia pena.»",
+      "npc_reply": "«¡Ja, me leíste entre acordes, {player}! Una canción alegre pesa menos que decir la verdad en seco.»"
+    },
+    "curious": {
+      "player_line": "«¿Qué verdades escondes en tus baladas sobre la SBR?»",
+      "npc_reply": "«Que detrás de tanto sombrero elegante hay más pólvora y pactos oscuros que deportividad, {player}.»"
+    }
+  }
+}

@@ -1,5 +1,6 @@
 package com.jojo.mod.client.spin;
 
+import com.jojo.mod.client.cinematic.RaceCinematicClientState;
 import com.jojo.mod.spin.SpinHorsePhysics;
 import com.jojo.mod.spin.SpinMountedRiderPoseMath;
 import java.util.UUID;
@@ -41,12 +42,30 @@ public final class SpinHorseClientController {
          }
 
          Minecraft minecraft = Minecraft.getInstance();
-         boolean acceptsInput = minecraft.screen == null;
-         float forward = acceptsInput ? player.input.forwardImpulse : 0.0F;
-         float strafe = acceptsInput ? player.input.leftImpulse : 0.0F;
-         boolean sprint = acceptsInput && minecraft.options.keySprint.isDown();
+         RaceCinematicClientState.ActiveView view = RaceCinematicClientState.getActiveView();
+         boolean act2Cinematic = view != null && view.sceneId() == 8 && player.getId() == view.entityId0();
+         float forward;
+         float strafe;
+         boolean sprint;
+         int stamina = SpinClientData.getHorseStamina();
+         if (act2Cinematic) {
+            Vec3 travel = view.anchorB();
+            if (travel != null && travel.horizontalDistanceSqr() > 1.0E-5) {
+               steeringYaw = (float)(Mth.atan2(-travel.x, travel.z) * 57.2957763671875);
+            }
+            forward = horse.horizontalCollision ? 0.0F : 1.0F;
+            strafe = 0.0F;
+            sprint = !horse.horizontalCollision;
+            stamina = 1000;
+         } else {
+            boolean acceptsInput = minecraft.screen == null;
+            forward = acceptsInput ? player.input.forwardImpulse : 0.0F;
+            strafe = acceptsInput ? player.input.leftImpulse : 0.0F;
+            sprint = acceptsInput && minecraft.options.keySprint.isDown();
+         }
+
          SpinHorsePhysics.StepResult step = SpinHorsePhysics.step(
-            Float.isFinite(steeringYaw) ? steeringYaw : horse.getYRot(), signedSpeed, forward, strafe, sprint, SpinClientData.getHorseStamina()
+            Float.isFinite(steeringYaw) ? steeringYaw : horse.getYRot(), signedSpeed, forward, strafe, sprint, stamina
          );
          steeringYaw = step.yaw();
          signedSpeed = horse.horizontalCollision ? SpinHorsePhysics.collisionBrake(step.signedSpeed()) : step.signedSpeed();

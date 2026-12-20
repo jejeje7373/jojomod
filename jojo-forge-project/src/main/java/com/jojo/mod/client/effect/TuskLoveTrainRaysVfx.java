@@ -85,7 +85,7 @@ public final class TuskLoveTrainRaysVfx {
          while (var1.hasNext()) {
             TuskLoveTrainRaysVfx.ActiveRaySequence var2 = (TuskLoveTrainRaysVfx.ActiveRaySequence)var1.next();
             var2.elapsedTicks++;
-            if (var2.elapsedTicks > 800 || var2.elapsedTicks >= var2.durationTicks) {
+            if (var2.elapsedTicks > 1200 || var2.elapsedTicks >= var2.durationTicks) {
                var1.remove();
             }
          }
@@ -94,6 +94,7 @@ public final class TuskLoveTrainRaysVfx {
 
    public static void clearAll() {
       TuskLoveTrainPhotonVfx.onClearAll();
+      TimeStopShatterPhotonVfx.clearAll();
       ACTIVE.clear();
    }
 
@@ -109,6 +110,7 @@ public final class TuskLoveTrainRaysVfx {
 
    @SubscribeEvent
    public static void onLogout(LoggingOut var0) {
+      TimeStopShatterPhotonVfx.clearAll();
       ACTIVE.clear();
    }
 
@@ -139,7 +141,8 @@ public final class TuskLoveTrainRaysVfx {
                   GuiGraphics var7 = var0.getGuiGraphics();
                   Entity victimEntity = var1.level.getEntity(var2.victimId);
                   String victimName = victimEntity != null ? victimEntity.getDisplayName().getString() : null;
-                  TuskTimeStopHitClientSupport.renderAnimeOverlayHud(var7, var5, var6, var4, victimName);
+                  boolean allowTimeStopShatter = TuskAct4VHitClientState.isTimeStopEnemyIntroVictim(victimEntity);
+                  TuskTimeStopHitClientSupport.renderAnimeOverlayHud(var7, var5, var6, var4, victimName, allowTimeStopShatter);
                   var4 = mapAgeToRaysVfxTick(var4);
                   float var8 = 0.0F;
                   if (var4 <= 66.0F) {
@@ -192,12 +195,14 @@ public final class TuskLoveTrainRaysVfx {
                RenderType var11 = RenderType.lightning();
                VertexConsumer var12 = var9.getBuffer(var10);
                boolean var13 = false;
+               TuskAct4VHitClientState.CinematicView localView = TuskAct4VHitClientState.getLocalCinematicView(var5);
+               boolean suppressPreIntroRays = localView != null && localView.age() < (float)TuskCombatHandler.ACT4_V_HIT_PLAYER_INTRO_START_TICK;
                if (!ACTIVE.isEmpty()) {
                   for (TuskLoveTrainRaysVfx.ActiveRaySequence var15 : ACTIVE.values()) {
                      var15.resolveAnchor(var2, var5);
                      if (var15.anchorPos != null && var4.distanceToSqr(var15.anchorPos) <= 9216.0) {
                         float var16 = (float)var15.elapsedTicks + var5;
-                        if (var16 >= 0.0F && var16 <= (float)(TuskCombatHandler.ACT4_V_HIT_END_TICK + 15)) {
+                        if (var16 >= (float)TuskCombatHandler.ACT4_V_HIT_PLAYER_INTRO_START_TICK && var16 <= (float)(TuskCombatHandler.ACT4_V_HIT_END_TICK + 15)) {
                            var16 = mapAgeToRaysVfxTick(var16);
                            renderCurtainPass(var8, var12, var15.anchorPos, var15.forward, var15.right, var16, true);
                            renderSkyColumns(var8, var12, var15.anchorPos, var15.forward, var15.right, var16, true);
@@ -207,7 +212,7 @@ public final class TuskLoveTrainRaysVfx {
                   }
                }
 
-               if (ClientTimeStopState.isActive()) {
+               if (!suppressPreIntroRays && ClientTimeStopState.isActive()) {
                   var13 |= renderPreEntryHoleRays(var2, var4, var5, var8, var12, true);
                }
 
@@ -222,24 +227,36 @@ public final class TuskLoveTrainRaysVfx {
                      if (var17.anchorPos != null && var4.distanceToSqr(var17.anchorPos) <= 9216.0) {
                         float rawAge = (float)var17.elapsedTicks + var5;
                         if (rawAge >= 0.0F && rawAge <= (float)(TuskCombatHandler.ACT4_V_HIT_END_TICK + 15)) {
-                           if (rawAge <= 56.0F) {
-                              renderPrologueGoldenNailAndHoleVfx(var8, var19, var2, var17, var5, rawAge);
-                           }
+                           if (rawAge < (float)TuskCombatHandler.ACT4_V_HIT_PLAYER_INTRO_START_TICK) {
+                              renderEnemyTimeStopIntroVfx(var8, var19, var2, var17, rawAge);
+                              var20 = true;
+                           } else {
+                              if (var17.timeStopShatterTriggered && !var17.timeStopShatterStopped) {
+                                 Minecraft localMc = Minecraft.getInstance();
+                                 if (localMc.player != null && (localMc.player.getId() == var17.ownerId || localMc.player.getId() == var17.victimId)) {
+                                    TimeStopShatterPhotonVfx.stopCameraWeb();
+                                 }
+                                 var17.timeStopShatterStopped = true;
+                              }
+                              if (rawAge <= (float)(TuskCombatHandler.ACT4_V_HIT_EMERGENCE_START_TICK + 8)) {
+                                 renderPrologueGoldenNailAndHoleVfx(var8, var19, var2, var17, var5, rawAge);
+                              }
 
-                           float var18 = mapAgeToRaysVfxTick(rawAge);
-                           renderCurtainPass(var8, var19, var17.anchorPos, var17.forward, var17.right, var18, false);
-                           renderSkyColumns(var8, var19, var17.anchorPos, var17.forward, var17.right, var18, false);
-                           renderRisingStreaksAndMotes(var8, var19, var17.anchorPos, var17.forward, var17.right, var18);
-                           renderGroundSpinSigil(var8, var19, var17.anchorPos, var17.forward, var17.right, var18);
-                           renderHandSpinGrippersAndLightning(var8, var19, var17.anchorPos, var17.forward, var17.right, var18);
-                           renderOpeningShockwaveAndShards(var8, var19, var17.anchorPos, var17.forward, var17.right, var18);
-                           var20 = true;
+                              float var18 = mapAgeToRaysVfxTick(rawAge);
+                              renderCurtainPass(var8, var19, var17.anchorPos, var17.forward, var17.right, var18, false);
+                              renderSkyColumns(var8, var19, var17.anchorPos, var17.forward, var17.right, var18, false);
+                              renderRisingStreaksAndMotes(var8, var19, var17.anchorPos, var17.forward, var17.right, var18);
+                              renderGroundSpinSigil(var8, var19, var17.anchorPos, var17.forward, var17.right, var18);
+                              renderHandSpinGrippersAndLightning(var8, var19, var17.anchorPos, var17.forward, var17.right, var18);
+                              renderOpeningShockwaveAndShards(var8, var19, var17.anchorPos, var17.forward, var17.right, var18);
+                              var20 = true;
+                           }
                         }
                      }
                   }
                }
 
-               if (ClientTimeStopState.isActive()) {
+               if (!suppressPreIntroRays && ClientTimeStopState.isActive()) {
                   var20 |= renderPreEntryHoleRays(var2, var4, var5, var8, var19, false);
                }
 
@@ -1159,6 +1176,9 @@ public final class TuskLoveTrainRaysVfx {
       float fireTick = (float)TuskCombatHandler.ACT4_V_HIT_INTRO_FIRE_TICK;
       float impactTick = (float)TuskCombatHandler.ACT4_V_HIT_INTRO_NAIL_IMPACT_TICK;
 
+      // 0. Atmospheric wind-blown streaks & glowing moonlight/cyan-gold motes sweeping past Johnny during his dramatic close-up
+      renderPlayerCloseupWindAndMoonlightVfx(pose, consumer, owner, holePos, forward, partialTick, rawAge);
+
       // 1. 3D Faceted Golden Nail + Spinning Gyro Rings (Charging at fingertip 0..18, Flying 18..36.5)
       if (rawAge <= impactTick + 1.0F) {
          Vec3 nailPos = computePrologueNailPos(startPos, holePos, forward, rawAge);
@@ -1173,7 +1193,9 @@ public final class TuskLoveTrainRaysVfx {
          Vec3 nailRight = dir.cross(upRef).normalize();
          Vec3 nailUp = nailRight.cross(dir).normalize();
 
-         float chargeScale = rawAge < fireTick ? 0.55F + 0.45F * smoothStep(rawAge / 10.0F) : 1.0F;
+         float playerIntroStart = (float)TuskCombatHandler.ACT4_V_HIT_PLAYER_INTRO_START_TICK;
+         float playerLocalAge = Math.max(0.0F, rawAge - playerIntroStart);
+         float chargeScale = rawAge < fireTick ? 0.55F + 0.45F * smoothStep(playerLocalAge / 28.0F) : 1.0F;
          float length = (rawAge < fireTick ? 0.25F : 0.36F) * chargeScale;
          float halfRadius = (rawAge < fireTick ? 0.044F : 0.056F) * chargeScale;
          float spinAngle = rawAge * (rawAge < fireTick ? 0.52F : 1.25F);
@@ -1192,7 +1214,7 @@ public final class TuskLoveTrainRaysVfx {
 
          // Charging Golden Spiral Arcs at the pointing finger
          if (rawAge < fireTick + 4.0F) {
-            float muzzleAlpha = rawAge < fireTick ? smoothStep(rawAge / 6.0F) * 0.85F : (1.0F - smoothStep((rawAge - fireTick) / 4.0F)) * 0.95F;
+            float muzzleAlpha = rawAge < fireTick ? smoothStep(playerLocalAge / 6.0F) * 0.85F : (1.0F - smoothStep((rawAge - fireTick) / 4.0F)) * 0.95F;
             drawHorizontalRing(pose, consumer, startPos, nailRight, nailUp, 0.14F + (rawAge >= fireTick ? (rawAge - fireTick) * 0.12F : 0.0F), 0.024F, 20, rawAge * 0.45F, 1.0F, 0.95F, 0.55F, muzzleAlpha);
          }
       }
@@ -1259,10 +1281,11 @@ public final class TuskLoveTrainRaysVfx {
          }
       }
 
-      // 4. Ground Hole Opening & Tusk Rising Golden Vortex (36..56)
-      if (rawAge >= impactTick && rawAge <= 56.0F) {
-         float holeT = clamp((rawAge - impactTick) / 20.0F, 0.0F, 1.0F);
-         float holeEnv = smoothStep(clamp((rawAge - impactTick) / 3.0F, 0.0F, 1.0F)) * (1.0F - smoothStep(clamp((rawAge - 48.0F) / 8.0F, 0.0F, 1.0F)));
+      // 4. Ground Hole Opening & Tusk Rising Golden Vortex (64..84)
+      float emergenceTick = (float)TuskCombatHandler.ACT4_V_HIT_EMERGENCE_START_TICK;
+      if (rawAge >= impactTick && rawAge <= emergenceTick + 8.0F) {
+         float holeT = clamp((rawAge - impactTick) / Math.max(1.0F, emergenceTick - impactTick + 8.0F), 0.0F, 1.0F);
+         float holeEnv = smoothStep(clamp((rawAge - impactTick) / 3.0F, 0.0F, 1.0F)) * (1.0F - smoothStep(clamp((rawAge - emergenceTick) / 8.0F, 0.0F, 1.0F)));
          if (holeEnv > 0.01F) {
             Vec3 groundBase = holePos.add(0.0, 0.05, 0.0);
             drawHorizontalRing(pose, consumer, groundBase, right, forward, 0.35F + 1.75F * holeT, 0.085F * (1.0F - 0.3F * holeT), 28, rawAge * 0.16F, 1.0F, 0.88F, 0.24F, holeEnv * 0.88F);
@@ -1280,6 +1303,102 @@ public final class TuskLoveTrainRaysVfx {
                   1.0F, 0.98F, 0.72F, 0.0F, 1.0F, 0.98F, 0.72F, 0.0F
                );
             }
+         }
+      }
+   }
+
+   private static void renderPlayerCloseupWindAndMoonlightVfx(
+      Matrix4f pose, VertexConsumer consumer, LivingEntity owner, Vec3 holePos, Vec3 forward, float partialTick, float rawAge
+   ) {
+      float startTick = (float)TuskCombatHandler.ACT4_V_HIT_PLAYER_INTRO_START_TICK;
+      float fireTick = (float)TuskCombatHandler.ACT4_V_HIT_INTRO_FIRE_TICK;
+      if (owner == null || rawAge < startTick || rawAge > fireTick + 6.0F) {
+         return;
+      }
+
+      float p = Mth.clamp(partialTick, 0.0F, 1.0F);
+      Vec3 ownerPos = new Vec3(
+         Mth.lerp((double)p, owner.xOld, owner.getX()),
+         Mth.lerp((double)p, owner.yOld, owner.getY()),
+         Mth.lerp((double)p, owner.zOld, owner.getZ())
+      );
+      Vec3 barrierPos = computePrologueBarrierTarget(holePos, forward);
+      Vec3 aimHoriz = horizontalUnit(barrierPos.subtract(ownerPos), forward);
+      Vec3 windDir = new Vec3(aimHoriz.z, 0.0, -aimHoriz.x);
+      Vec3 up = new Vec3(0.0, 1.0, 0.0);
+
+      float fadeIn = smoothStep(clamp((rawAge - startTick) / 14.0F, 0.0F, 1.0F));
+      float fadeOut = 1.0F - smoothStep(clamp((rawAge - (fireTick - 4.0F)) / 10.0F, 0.0F, 1.0F));
+      float masterAlpha = fadeIn * fadeOut;
+      if (masterAlpha <= 0.015F) {
+         return;
+      }
+
+      Vec3 headCenter = ownerPos.add(0.0, 0.96, 0.0);
+
+      // 14 flowing curved 3D wind ribbons sweeping past Johnny's shoulders and face
+      for (int i = 0; i < 14; i++) {
+         float lanePhase = ((rawAge * (0.042F + 0.008F * (float)(i % 3)) + (float)i * 0.21F) % 1.0F);
+         double travel = (lanePhase - 0.5) * 3.4;
+         double forwardOff = ((i % 5) - 2) * 0.26 + Math.sin((double)(i * 3.1F)) * 0.14;
+         double yOff = -0.34 + (double)((i * 7) % 11) * 0.088;
+         double ribbonLen = 0.65 + (double)(i % 3) * 0.28;
+         float halfThick = 0.011F + (float)(i % 2) * 0.005F;
+         float env = (float)Math.sin((double)lanePhase * Math.PI) * masterAlpha;
+         if (env > 0.01F) {
+            boolean cyanTint = i % 2 == 0;
+            float r = cyanTint ? 0.42F : 0.86F;
+            float g = cyanTint ? 0.92F : 0.94F;
+            float b = 1.0F;
+            Vec3 prev = null;
+            for (int s = 0; s <= 4; s++) {
+               float st = (float)s / 4.0F;
+               double d = travel - (double)(1.0F - st) * ribbonLen;
+               double waveY = Math.sin(d * 2.4 + (double)rawAge * 0.25 + (double)i) * 0.055;
+               double waveZ = Math.cos(d * 1.9 + (double)i * 1.7) * 0.045;
+               Vec3 cur = headCenter
+                  .add(windDir.scale(d))
+                  .add(aimHoriz.scale(forwardOff + waveZ))
+                  .add(0.0, yOff + waveY, 0.0);
+               if (prev != null) {
+                  float segAlpha = env * (0.16F + 0.36F * (1.0F - Math.abs(st - 0.5F) * 1.4F));
+                  Vec3 thickVec = up.scale((double)halfThick);
+                  quadDoubleSided(
+                     pose, consumer,
+                     prev.subtract(thickVec), cur.subtract(thickVec),
+                     cur.add(thickVec), prev.add(thickVec),
+                     r, g, b, segAlpha
+                  );
+               }
+               prev = cur;
+            }
+         }
+      }
+
+      // 26 drifting wind-blown glowing motes / sparks (moonlight silver, neon cyan, subtle gold dust)
+      for (int i = 0; i < 26; i++) {
+         float phase = ((rawAge * (0.032F + 0.007F * (float)(i % 4)) + (float)i * 0.137F) % 1.0F);
+         double travel = (phase - 0.5) * 3.8;
+         double forwardOff = ((i % 7) - 3) * 0.24 + Math.cos((double)(i * 2.3F)) * 0.12;
+         double yOff = -0.45 + (double)((i * 9) % 13) * 0.085 + (double)phase * 0.16;
+         float env = (float)Math.sin((double)phase * Math.PI) * masterAlpha;
+         if (env > 0.01F) {
+            Vec3 pCenter = headCenter
+               .add(windDir.scale(travel))
+               .add(aimHoriz.scale(forwardOff))
+               .add(0.0, yOff + Math.sin((double)rawAge * 0.22 + (double)i) * 0.04, 0.0);
+            float len = 0.038F + (float)(i % 3) * 0.016F;
+            float wid = 0.012F + (float)(i % 2) * 0.005F;
+            boolean goldMote = i % 5 == 0;
+            float r = goldMote ? 1.0F : (i % 2 == 0 ? 0.45F : 0.90F);
+            float g = goldMote ? 0.92F : (i % 2 == 0 ? 0.94F : 0.97F);
+            float b = goldMote ? 0.36F : 1.0F;
+            float moteA = env * (goldMote ? 0.78F : 0.68F);
+            Vec3 p0 = pCenter.subtract(windDir.scale((double)len));
+            Vec3 p1 = pCenter.add(up.scale((double)wid));
+            Vec3 p2 = pCenter.add(windDir.scale((double)len));
+            Vec3 p3 = pCenter.subtract(up.scale((double)wid));
+            quadDoubleSided(pose, consumer, p0, p1, p2, p3, r, g, b, moteA);
          }
       }
    }
@@ -1310,12 +1429,270 @@ public final class TuskLoveTrainRaysVfx {
       }
    }
 
+   private static void renderEnemyTimeStopIntroVfx(
+      Matrix4f pose, VertexConsumer consumer, ClientLevel level, TuskLoveTrainRaysVfx.ActiveRaySequence seq, float rawAge
+   ) {
+      Entity victim = level.getEntity(seq.victimId);
+      if (!TuskAct4VHitClientState.isTimeStopEnemyIntroVictim(victim)) {
+         return;
+      }
+
+      float duration = Math.max(1.0F, (float)TuskCombatHandler.ACT4_V_HIT_PLAYER_INTRO_START_TICK);
+      float snapTick = (float)TuskCombatHandler.ACT4_V_HIT_ENEMY_SNAP_TICK;
+      float shatterStart = (float)TuskCombatHandler.ACT4_V_HIT_ENEMY_SHATTER_TICK;
+      if (rawAge < snapTick - 0.1F) {
+         return;
+      }
+
+      Vec3 center = (victim != null ? victim.position() : seq.victimPos).add(0.0, 1.08, 0.0);
+      Vec3 right = seq.right;
+      Vec3 forward = seq.forward;
+      Vec3 up = new Vec3(0.0, 1.0, 0.0);
+      float sinceSnap = Math.max(0.0F, rawAge - snapTick);
+
+      // 1. Massive Spherical Time-Stop Shockwave Dome erupting outward on the arm snap (20..48)
+      if (rawAge < shatterStart + 3.0F) {
+         float domeFade = rawAge < shatterStart
+            ? smoothStep(clamp(sinceSnap / 2.5F, 0.0F, 1.0F))
+            : 1.0F - smoothStep(clamp((rawAge - shatterStart) / 3.0F, 0.0F, 1.0F));
+         float expandT = smoothStep(clamp(sinceSnap / 13.5F, 0.0F, 1.0F));
+         float domeRadius = Mth.lerp(expandT, 0.42F, 7.60F);
+
+         if (domeFade > 0.01F) {
+            // Explosive chromatic/golden wavefront shell during initial eruption (20..29)
+            if (sinceSnap <= 9.0F) {
+               float waveP = clamp(sinceSnap / 9.0F, 0.0F, 1.0F);
+               float waveEnv = smoothStep(clamp(waveP / 0.20F, 0.0F, 1.0F)) * (1.0F - smoothStep(clamp((waveP - 0.25F) / 0.75F, 0.0F, 1.0F)));
+               float waveRadius = Mth.lerp(waveP, 0.45F, 8.80F);
+               drawHorizontalRing(pose, consumer, center, right, forward, waveRadius, 0.24F * (1.0F - 0.4F * waveP), 36, sinceSnap * 0.14F, 1.0F, 0.90F, 0.34F, waveEnv * 0.90F);
+               drawVerticalSpinRing(pose, consumer, center, right, up, waveRadius * 0.96F, 0.20F * (1.0F - 0.4F * waveP), 32, -sinceSnap * 0.16F, 0.56F, 0.92F, 1.0F, waveEnv * 0.72F);
+               drawVerticalSpinRing(pose, consumer, center, forward, up, waveRadius * 0.92F, 0.18F * (1.0F - 0.4F * waveP), 32, sinceSnap * 0.12F, 1.0F, 0.82F, 0.22F, waveEnv * 0.68F);
+            }
+
+            // Spherical dome latitude rings & meridian arcs holding the stopped dome perimeter
+            float domeAlpha = domeFade * (sinceSnap < 10.0F ? 0.62F : 0.36F);
+            for (int lat = -2; lat <= 2; lat++) {
+               float phi = (float)lat * 0.46F;
+               float ringR = domeRadius * Mth.cos(phi);
+               float ringY = domeRadius * Mth.sin(phi);
+               float thick = lat == 0 ? 0.085F : 0.048F;
+               drawHorizontalRing(pose, consumer, center.add(0.0, (double)ringY, 0.0), right, forward, ringR, thick, 32, (float)lat * 0.35F, 1.0F, lat == 0 ? 0.88F : 0.80F, lat == 0 ? 0.32F : 0.22F, domeAlpha);
+            }
+            for (int lon = 0; lon < 4; lon++) {
+               double ang = (double)lon * (Math.PI / 4.0);
+               Vec3 axis = right.scale(Math.cos(ang)).add(forward.scale(Math.sin(ang)));
+               drawVerticalSpinRing(pose, consumer, center, axis, up, domeRadius, 0.046F, 32, 0.0F, 1.0F, 0.84F, 0.26F, domeAlpha * 0.78F);
+            }
+         }
+      }
+
+      // 2. Three Glowing Golden Clock-Gear Ripples expanding & locking still in frozen time (20..48)
+      if (rawAge < shatterStart + 2.0F) {
+         float gearT = smoothStep(clamp(sinceSnap / 15.0F, 0.0F, 1.0F));
+         float gearEnv = smoothStep(clamp(sinceSnap / 3.0F, 0.0F, 1.0F))
+            * (rawAge < shatterStart ? 1.0F : 1.0F - smoothStep(clamp((rawAge - shatterStart) / 2.0F, 0.0F, 1.0F)));
+         // Smoothly decelerate rotation to zero as time locks frozen by tick 34
+         float lockedSpin = Mth.lerp(gearT, 0.0F, 1.45F);
+         if (gearEnv > 0.01F) {
+            drawGoldenClockGearRing(pose, consumer, center.add(0.0, -0.58, 0.0), right, forward, Mth.lerp(gearT, 0.55F, 4.95F), 0.14F, 24, 0.24F, lockedSpin, 1.0F, 0.86F, 0.24F, gearEnv * 0.84F);
+            drawGoldenClockGearRing(pose, consumer, center.subtract(forward.scale(0.35)), right, up, Mth.lerp(gearT, 0.42F, 3.85F), 0.11F, 18, 0.20F, -lockedSpin * 0.85F, 1.0F, 0.93F, 0.48F, gearEnv * 0.78F);
+            Vec3 tiltA = right.scale(0.866).add(up.scale(0.50));
+            Vec3 tiltB = forward.scale(0.92).add(up.scale(-0.38)).normalize();
+            drawGoldenClockGearRing(pose, consumer, center, tiltA, tiltB, Mth.lerp(gearT, 0.30F, 2.55F), 0.08F, 16, 0.15F, lockedSpin * 1.15F, 1.0F, 0.76F, 0.18F, gearEnv * 0.74F);
+         }
+      }
+
+      // 3. Frozen Mid-Air Particles (burst 20..26, lock completely stationary 26..48, scatter outward on shatter 48..74)
+      float freezeT = 1.0F - (float)Math.pow(1.0 - (double)clamp(sinceSnap / 8.0F, 0.0F, 1.0F), 3.0);
+      float resumeScatter = rawAge >= shatterStart ? smoothStep(clamp((rawAge - shatterStart) / 14.0F, 0.0F, 1.0F)) : 0.0F;
+      float particleEnv = smoothStep(clamp(sinceSnap / 2.0F, 0.0F, 1.0F))
+         * (1.0F - smoothStep(clamp((rawAge - (shatterStart + 10.0F)) / 10.0F, 0.0F, 1.0F)));
+      if (particleEnv > 0.01F) {
+         for (int i = 0; i < 42; i++) {
+            double phi = (double)((i * 137) % 360) * (Math.PI / 180.0);
+            double elev = ((double)((i * 29) % 19) / 18.0 - 0.35) * 1.35;
+            double maxDist = 1.35 + (double)((i * 17) % 13) * 0.26;
+            double dist = maxDist * (0.28 + 0.72 * (double)freezeT + 1.85 * (double)resumeScatter);
+            Vec3 pPos = center
+               .add(right.scale(Math.cos(phi) * Math.cos(elev) * dist))
+               .add(forward.scale(Math.sin(phi) * Math.cos(elev) * dist))
+               .add(0.0, Math.sin(elev) * dist + 0.18 * (double)freezeT, 0.0);
+            float size = 0.036F + (float)(i % 3) * 0.016F;
+            boolean goldMote = (i % 3) != 0;
+            float r = goldMote ? 1.0F : 0.78F;
+            float g = goldMote ? 0.90F : 0.96F;
+            float b = goldMote ? 0.32F : 1.0F;
+            drawDiamond(pose, consumer, pPos, right, forward, size, size * 1.45F, r, g, b, particleEnv * (goldMote ? 0.88F : 0.76F));
+         }
+      }
+
+      // 4. 3D World-Space Golden Fractured Glass Shatter Dome & Tumbling Shards Around DIO (48..74)
+      if (rawAge >= shatterStart) {
+         if (!seq.timeStopShatterTriggered) {
+            seq.timeStopShatterTriggered = true;
+            TimeStopShatterPhotonVfx.trigger(level, center, false);
+         }
+
+         float shatterSpan = Math.max(1.0F, duration - shatterStart);
+         float st = clamp((rawAge - shatterStart) / shatterSpan, 0.0F, 1.0F);
+         float sEnv = smoothStep(clamp(st / 0.14F, 0.0F, 1.0F)) * (1.0F - smoothStep(clamp((st - 0.36F) / 0.64F, 0.0F, 1.0F)));
+         if (sEnv > 0.01F) {
+            // Dual 3D expanding golden-white shockwave rings around DIO
+            drawHorizontalRing(pose, consumer, center, right, forward, 0.55F + 5.10F * st, 0.14F * (1.0F - 0.45F * st), 36, rawAge * 0.30F, 1.0F, 0.84F, 0.24F, sEnv * 0.88F);
+            drawVerticalSpinRing(pose, consumer, center, right, up, 0.45F + 4.40F * st, 0.11F * (1.0F - 0.45F * st), 32, rawAge * 0.34F, 1.0F, 0.82F, 0.24F, sEnv * 0.92F);
+            drawVerticalSpinRing(pose, consumer, center, forward, up, 0.25F + 3.15F * st, 0.06F * (1.0F - 0.35F * st), 26, -rawAge * 0.40F, 1.0F, 0.98F, 0.76F, sEnv * 0.95F);
+
+            // 16 multi-segment 3D spherical dome crack arcs + tangential web links wrapping around DIO in world space
+            float domeCrackR = 1.85F + 0.95F * smoothStep(st);
+            int arcs = 16;
+            Vec3[][] arcNodes = new Vec3[arcs][4];
+            for (int i = 0; i < arcs; i++) {
+               double baseTheta = (double)i * (Math.PI * 2.0 / (double)arcs) + (i % 2 == 0 ? 0.12 : -0.12);
+               double phi0 = -0.32 + (double)(i % 3 - 1) * 0.24;
+               double dPhi = (0.34 + (double)((i * 5) % 4) * 0.10) * (i % 2 == 0 ? 1.0 : -1.0);
+               for (int step = 0; step < 4; step++) {
+                  double tStep = (double)step / 3.0;
+                  double theta = baseTheta + Math.sin((double)(i * 7 + step * 11)) * 0.22;
+                  double phi = Math.max(-1.05, Math.min(1.20, phi0 + dPhi * tStep));
+                  double r = (double)domeCrackR + (double)step * 0.14;
+                  arcNodes[i][step] = center
+                     .add(right.scale(Math.cos(theta) * Math.cos(phi) * r))
+                     .add(forward.scale(Math.sin(theta) * Math.cos(phi) * r))
+                     .add(0.0, Math.sin(phi) * r, 0.0);
+               }
+
+               for (int step = 0; step < 3; step++) {
+                  Vec3 a = arcNodes[i][step];
+                  Vec3 b = arcNodes[i][step + 1];
+                  Vec3 segDir = b.subtract(a);
+                  Vec3 radial = a.subtract(center);
+                  Vec3 side = radial.cross(segDir);
+                  side = (side.lengthSqr() > 1.0E-6 ? side.normalize() : up).scale(0.036 - (double)step * 0.006);
+                  float segA = sEnv * (1.0F - 0.16F * (float)step);
+                  quadDoubleSidedGradient(
+                     pose, consumer, a.subtract(side), a.add(side), b.add(side.scale(0.65)), b.subtract(side.scale(0.65)),
+                     1.0F, 0.80F, 0.22F, segA * 0.90F, 1.0F, 0.80F, 0.22F, segA * 0.90F,
+                     1.0F, 0.98F, 0.80F, segA * 0.96F, 1.0F, 0.98F, 0.80F, segA * 0.96F
+                  );
+               }
+            }
+
+            // Tangential spider-web cross-cracks across the 3D dome surface
+            for (int i = 0; i < arcs; i++) {
+               int next = (i + 1) % arcs;
+               for (int ring = 1; ring <= 2; ring++) {
+                  Vec3 a = arcNodes[i][ring];
+                  Vec3 b = arcNodes[next][ring];
+                  Vec3 segDir = b.subtract(a);
+                  Vec3 radial = a.subtract(center);
+                  Vec3 side = radial.cross(segDir);
+                  side = (side.lengthSqr() > 1.0E-6 ? side.normalize() : up).scale(0.020);
+                  float webA = sEnv * 0.72F;
+                  quadDoubleSided(
+                     pose, consumer,
+                     a.subtract(side), a.add(side),
+                     b.add(side), b.subtract(side),
+                     1.0F, 0.88F, 0.36F, webA
+                  );
+               }
+            }
+
+            // 36 3D tumbling faceted glass shards detaching & flying outward from the fractured dome around DIO
+            float shardExp = smoothStep(clamp(st / 0.85F, 0.0F, 1.0F));
+            for (int i = 0; i < 36; i++) {
+               double theta = (double)i * (Math.PI * 2.0 / 36.0) + (double)((i % 5) - 2) * 0.08;
+               double phi = -0.45 + (double)((i * 7) % 11) / 10.0 * 1.15;
+               double r = 1.85 + (3.35 + (double)(i % 4) * 0.45) * (double)shardExp;
+               Vec3 sCenter = center
+                  .add(right.scale(Math.cos(theta) * Math.cos(phi) * r))
+                  .add(forward.scale(Math.sin(theta) * Math.cos(phi) * r))
+                  .add(0.0, Math.sin(phi) * r, 0.0);
+               double spin = (double)(rawAge * (i % 2 == 0 ? 0.28F : -0.28F) + (float)i * 0.9F);
+               Vec3 sU = right.scale(Math.cos(spin)).add(up.scale(Math.sin(spin))).normalize();
+               Vec3 sV = forward.scale(Math.cos(spin * 0.7)).add(right.scale(-Math.sin(spin * 0.7))).normalize();
+               float sz = (0.14F + (float)(i % 3) * 0.055F) * (1.0F - 0.35F * st);
+               float shardA = sEnv * (0.86F - 0.30F * st);
+               Vec3 p0 = sCenter.add(sU.scale((double)sz * 1.35));
+               Vec3 p1 = sCenter.add(sV.scale((double)sz * 0.62)).add(sU.scale((double)sz * 0.22));
+               Vec3 p2 = sCenter.subtract(sU.scale((double)sz * 0.88));
+               Vec3 p3 = sCenter.subtract(sV.scale((double)sz * 0.56)).subtract(sU.scale((double)sz * 0.18));
+               quadDoubleSidedGradient(
+                  pose, consumer, p0, p1, p2, p3,
+                  1.0F, 0.96F, 0.74F, shardA,
+                  1.0F, 0.84F, 0.24F, shardA * 0.90F,
+                  1.0F, 0.76F, 0.18F, shardA * 0.82F,
+                  1.0F, 0.92F, 0.50F, shardA * 0.92F
+               );
+            }
+         }
+      }
+   }
+
+   private static void drawGoldenClockGearRing(
+      Matrix4f pose,
+      VertexConsumer consumer,
+      Vec3 center,
+      Vec3 axisA,
+      Vec3 axisB,
+      float radius,
+      float bandWidth,
+      int toothCount,
+      float toothHeight,
+      float spinAngle,
+      float r,
+      float g,
+      float b,
+      float alpha
+   ) {
+      if (alpha <= 0.008F || radius <= bandWidth * 0.6F) {
+         return;
+      }
+
+      // Main luminous gear rim + delicate inner clock ring
+      int segs = Math.max(24, toothCount * 2);
+      drawHorizontalRing(pose, consumer, center, axisA, axisB, radius, bandWidth, segs, spinAngle, r, g, b, alpha);
+      drawHorizontalRing(pose, consumer, center, axisA, axisB, radius * 0.68F, bandWidth * 0.48F, segs, -spinAngle * 0.5F, 1.0F, 0.96F, 0.68F, alpha * 0.65F);
+
+      // Protruding square/trapezoidal clock gear teeth around the perimeter
+      float rBase = radius + bandWidth * 0.42F;
+      float rTip = rBase + toothHeight;
+      double stepAngle = (Math.PI * 2.0) / (double)Math.max(4, toothCount);
+      double toothArc = stepAngle * 0.42;
+      double tipArc = stepAngle * 0.28;
+      for (int i = 0; i < toothCount; i++) {
+         double centerAng = (double)spinAngle + (double)i * stepAngle;
+         Vec3 b0 = axisA.scale(Math.cos(centerAng - toothArc)).add(axisB.scale(Math.sin(centerAng - toothArc)));
+         Vec3 b1 = axisA.scale(Math.cos(centerAng + toothArc)).add(axisB.scale(Math.sin(centerAng + toothArc)));
+         Vec3 t0 = axisA.scale(Math.cos(centerAng - tipArc)).add(axisB.scale(Math.sin(centerAng - tipArc)));
+         Vec3 t1 = axisA.scale(Math.cos(centerAng + tipArc)).add(axisB.scale(Math.sin(centerAng + tipArc)));
+         quadDoubleSided(
+            pose, consumer,
+            center.add(b0.scale((double)rBase)),
+            center.add(t0.scale((double)rTip)),
+            center.add(t1.scale((double)rTip)),
+            center.add(b1.scale((double)rBase)),
+            r, g, b, alpha * 0.92F
+         );
+      }
+
+      // Four major Roman-clock cardinal spokes connecting inner ring to outer gear rim
+      for (int k = 0; k < 4; k++) {
+         double ang = (double)spinAngle + (double)k * (Math.PI * 0.5);
+         Vec3 dir = axisA.scale(Math.cos(ang)).add(axisB.scale(Math.sin(ang)));
+         Vec3 perp = axisA.scale(-Math.sin(ang)).add(axisB.scale(Math.cos(ang))).scale((double)(bandWidth * 0.34F));
+         Vec3 s0 = center.add(dir.scale((double)(radius * 0.68F)));
+         Vec3 s1 = center.add(dir.scale((double)(radius - bandWidth * 0.45F)));
+         quadDoubleSided(pose, consumer, s0.subtract(perp), s0.add(perp), s1.add(perp), s1.subtract(perp), 1.0F, 0.94F, 0.52F, alpha * 0.58F);
+      }
+   }
+
    public static float mapAgeToRaysVfxTick(float var0) {
-      if (var0 <= 0.0F) {
+      if (var0 < (float)TuskCombatHandler.ACT4_V_HIT_PLAYER_INTRO_START_TICK) {
          return 0.0F;
       } else if (var0 < (float)TuskCombatHandler.ACT4_V_HIT_EMERGENCE_START_TICK) {
-         float fadeIn = Math.min(14.0F, var0 * 2.2F);
-         float pulse = var0 > 6.5F ? 1.8F * (float)Math.sin((double)var0 * 0.28) : 0.0F;
+         float playerLocalAge = var0 - (float)TuskCombatHandler.ACT4_V_HIT_PLAYER_INTRO_START_TICK;
+         float fadeIn = Math.min(14.0F, playerLocalAge * 2.2F);
+         float pulse = playerLocalAge > 6.5F ? 1.8F * (float)Math.sin((double)playerLocalAge * 0.28) : 0.0F;
          return fadeIn + pulse;
       } else {
          float seqAge = var0 - (float)TuskCombatHandler.ACT4_V_HIT_EMERGENCE_START_TICK;
@@ -1343,6 +1720,8 @@ public final class TuskLoveTrainRaysVfx {
       final float victimLockYaw;
       int elapsedTicks;
       boolean holeResolved;
+      boolean timeStopShatterTriggered;
+      boolean timeStopShatterStopped;
       Vec3 anchorPos;
       Vec3 victimPos;
       Vec3 forward;

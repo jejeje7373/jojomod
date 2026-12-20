@@ -1,5 +1,6 @@
 package com.jojo.mod.client.hud;
 
+import com.jojo.mod.client.cinematic.RaceCinematicClientState;
 import com.jojo.mod.client.event.RoadRollerClientMovement;
 import com.jojo.mod.client.stand.TheWorldClientData;
 import java.util.Locale;
@@ -26,7 +27,7 @@ public final class TheWorldTimeStopOverlay {
    public static void onRenderGui(Pre event) {
       Minecraft minecraft = Minecraft.getInstance();
       if (minecraft.player != null && !minecraft.options.hideGui) {
-         if (RoadRollerClientMovement.isLocalSequenceActive()) {
+         if (RoadRollerClientMovement.isLocalSequenceActive() || RaceCinematicClientState.isActive()) {
             clearOverlayMessage(minecraft);
          } else {
             Float seconds = null;

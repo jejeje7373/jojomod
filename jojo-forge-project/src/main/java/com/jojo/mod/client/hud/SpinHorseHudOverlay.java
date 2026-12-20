@@ -1,5 +1,6 @@
 package com.jojo.mod.client.hud;
 
+import com.jojo.mod.client.cinematic.RaceCinematicClientState;
 import com.jojo.mod.client.spin.SpinClientData;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphics;
@@ -38,6 +39,9 @@ public final class SpinHorseHudOverlay {
 
    @SubscribeEvent
    public static void onRenderGui(Post event) {
+      if (RaceCinematicClientState.isActive()) {
+         return;
+      }
       Minecraft minecraft = Minecraft.getInstance();
       if (ThirdPersonHudProjection.isAvailable(minecraft) && SpinClientData.isSpinUser()) {
          boolean ridingHorse = minecraft.player.getVehicle() instanceof Horse;
@@ -133,7 +137,11 @@ public final class SpinHorseHudOverlay {
 
    private static float getSpinVisibility(Minecraft minecraft, boolean spinUnlocked, int gauge, float partialTick) {
       if (spinUnlocked && minecraft.level != null && minecraft.player != null) {
+         boolean mountedGoldenUnlocked = minecraft.player.getVehicle() instanceof Horse
+            && SpinClientData.hasObservedSunflower()
+            && SpinClientData.hasObservedNautilus();
          boolean chargingOrPrepared = gauge > 0
+            || mountedGoldenUnlocked
             || SpinClientData.isGoldenRectangleCharging()
             || SpinClientData.isNaturalMountedSpinCharging()
             || SpinClientData.isCompleteGoldenRotationActive();

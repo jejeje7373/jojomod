@@ -1,0 +1,682 @@
+{
+  "character": "fuko",
+  "root": "root",
+  "archetype": "SANADORA_IDEALISTA",
+  "motivation": "Preservar la vida en medio de una carrera cruel y demostrar que Gold Experience puede sanar más de lo que destruye",
+  "flaw": "Se responsabiliza demasiado por el sufrimiento ajeno y confía incluso cuando debería sospechar",
+  "speech_style": "Cálida, empática y firme cuando defiende a inocentes, con pausas reflexivas ante la crueldad",
+  "unlockedLoreFlags": [
+    "fuko_historia_inicial",
+    "fuko_etapa_1_completada",
+    "fuko_cp_campfire_brote"
+  ],
+  "speaker": {
+    "display_name": "Fuko",
+    "voice_sound": "minecraft:block.note_block.chime",
+    "base_pitch": 1.38,
+    "pitch_variance": 0.10,
+    "volume": 0.22,
+    "typewriter_speed": 1.85,
+    "portrait_texture": ""
+  },
+  "entry_triggers": [
+    {
+      "node": "fuko_cp_quest_intro",
+      "conditions": [
+        { "type": "checkpoint_reached", "checkpoint": "campfire_wild_west" },
+        { "type": "quest_state", "quest": "fuko_cp_campfire_semillas", "state": "NOT_STARTED" },
+        { "type": "not_has_flag", "flag": "fuko_cp_campfire_declined" }
+      ]
+    },
+    {
+      "node": "fuko_lore_etapa_1",
+      "conditions": [
+        { "type": "has_flag", "flag": "fuko_historia_inicial" },
+        { "type": "not_has_flag", "flag": "fuko_etapa_1_completada" },
+        { "type": "min_reputation", "value": 15 }
+      ]
+    }
+  ],
+  "nodes": {
+    "root": {
+      "text": "«El viento cambió hace diez minutos. Viene tibio desde el cañón… eso significa que antes del amanecer las huellas se van a borrar. ¿Piensas dormir aquí o solo pasabas a mirar?»",
+      "options": [
+        {
+          "id": "fuko_reply_rest",
+          "label": "«Pienso descansar un poco. ¿Conoces bien esta ruta?»",
+          "style": "friendly",
+          "reputation": 4,
+          "once_per_session": true,
+          "next": "fuko_reply_rest_node"
+        },
+        {
+          "id": "fuko_reply_stay",
+          "label": "«Hablas como si no pensaras quedarte en la aldea.»",
+          "style": "normal",
+          "reputation": 2,
+          "once_per_session": true,
+          "next": "fuko_reply_stay_node"
+        },
+        {
+          "id": "fuko_reply_horizon",
+          "label": "«¿Qué es lo que tanto miras hacia el horizonte?»",
+          "style": "normal",
+          "reputation": 2,
+          "once_per_session": true,
+          "next": "fuko_reply_horizon_node"
+        },
+        {
+          "id": "fuko_more_topics",
+          "label": "• Preguntar otra cosa...",
+          "style": "quest",
+          "next": "more_topics"
+        },
+        {
+          "id": "__close__",
+          "label": "Despedirse",
+          "style": "close"
+        }
+      ]
+    },
+    "fuko_reply_rest_node": {
+      "text": "«Conozco el polvo. Los pueblos cambian de nombre, los carteles se caen, la gente miente… pero el terreno nunca engaña. Si sigues el borde rojo en vez del camino ancho, te ahorras media hora y un par de emboscadas.»",
+      "options": [
+        {
+          "id": "fuko_rest_topics",
+          "label": "• Preguntar otra cosa...",
+          "style": "normal",
+          "next": "more_topics"
+        },
+        {
+          "id": "__close__",
+          "label": "Despedirse",
+          "style": "close"
+        }
+      ]
+    },
+    "fuko_reply_stay_node": {
+      "text": "«Los techos pesan demasiado. Cuando uno se acostumbra a una cama, empieza a escuchar cosas que prefiere olvidar. Mejor seguir moviéndose mientras los pies respondan.»",
+      "options": [
+        {
+          "id": "fuko_stay_topics",
+          "label": "• Preguntar otra cosa...",
+          "style": "normal",
+          "next": "more_topics"
+        },
+        {
+          "id": "__close__",
+          "label": "Despedirse",
+          "style": "close"
+        }
+      ]
+    },
+    "fuko_reply_horizon_node": {
+      "text": "«Luz. A veces el sol pega raro en la arena y uno jura ver a alguien que ya no está. No le hagas caso.»",
+      "options": [
+        {
+          "id": "fuko_horizon_topics",
+          "label": "• Preguntar otra cosa...",
+          "style": "normal",
+          "next": "more_topics"
+        },
+        {
+          "id": "__close__",
+          "label": "Despedirse",
+          "style": "close"
+        }
+      ]
+    },
+    "fuko_chat_life": {
+      "text": "«Me alegra escuchar eso, {player}. Mientras haya alguien dispuesto a sanar en vez de destruir, vale la pena seguir.»",
+      "options": [
+        {
+          "id": "fuko_life_follow2",
+          "label": "«Cuidaremos también a nuestra gente en la aldea.»",
+          "style": "friendly",
+          "reputation": 3,
+          "once_per_session": true,
+          "next": "more_topics",
+          "actions": [
+            { "type": "redirect", "node": "more_topics", "text": "«¡Gracias, {player}! ¿En qué puedo ayudarte o acompañarte ahora?»" }
+          ]
+        },
+        {
+          "id": "fuko_life_topics",
+          "label": "Preguntar otra cosa...",
+          "style": "normal",
+          "next": "more_topics"
+        },
+        {
+          "id": "__close__",
+          "label": "Despedirse",
+          "style": "close"
+        }
+      ]
+    },
+    "fuko_chat_route": {
+      "text": "«Sufren mucho con la prisa de los jinetes, {player}. Pero un poco de agua y descanso junto a un brote verde los reanima.»",
+      "options": [
+        {
+          "id": "fuko_route_follow2",
+          "label": "«Tendré presente cuidar bien mi montura.»",
+          "style": "normal",
+          "reputation": 2,
+          "once_per_session": true,
+          "next": "more_topics",
+          "actions": [
+            { "type": "redirect", "node": "more_topics", "text": "«Eso habla muy bien de ti, {player}. ¿Quieres revisar tus encargos o charlar?»" }
+          ]
+        },
+        {
+          "id": "fuko_route_topics",
+          "label": "Preguntar otra cosa...",
+          "style": "normal",
+          "next": "more_topics"
+        },
+        {
+          "id": "__close__",
+          "label": "Despedirse",
+          "style": "close"
+        }
+      ]
+    },
+    "more_topics": {
+      "text": "«Aquí estoy, {player}. ¿Sobre qué más quieres hablar?»",
+      "inject_builtin": ["fuko_root_gameplay"],
+      "options": [
+        {
+          "id": "fuko_cp_campfire_hook_start",
+          "label": "«Sobre las marcas cerca de las piedras altas...»",
+          "style": "friendly",
+          "next": "fuko_cp_quest_intro",
+          "conditions": [
+            { "type": "checkpoint_reached", "checkpoint": "campfire_wild_west" },
+            { "type": "quest_state", "quest": "fuko_cp_campfire_semillas", "state": "NOT_STARTED" }
+          ]
+        },
+        {
+          "id": "fuko_cp_campfire_hook_active",
+          "label": "«Sobre las semillas para reanimar esta tierra...»",
+          "style": "friendly",
+          "next": "fuko_cp_quest_active",
+          "conditions": [
+            { "type": "checkpoint_reached", "checkpoint": "campfire_wild_west" },
+            { "type": "quest_state", "quest": "fuko_cp_campfire_semillas", "state": "ACTIVE" }
+          ]
+        },
+        {
+          "id": "fuko_quests_menu",
+          "label": "Misiones, Curación y Cadáver Santo",
+          "style": "quest",
+          "next": "fuko_quests"
+        },
+        {
+          "id": "fuko_talk_menu",
+          "label": "Conversar sobre Gold Experience y la ruta",
+          "style": "normal",
+          "next": "fuko_talk"
+        },
+        {
+          "id": "fuko_lore_menu_s0",
+          "label": "Preguntarle por qué no duerme bajo techo",
+          "style": "friendly",
+          "next": "fuko_lore_stage_0",
+          "conditions": [
+            { "type": "max_lore_stage", "value": 0 }
+          ]
+        },
+        {
+          "id": "fuko_lore_menu_s1",
+          "label": "Preguntarle qué lee en el horizonte",
+          "style": "friendly",
+          "next": "fuko_lore_stage_1",
+          "conditions": [
+            { "type": "min_lore_stage", "value": 1 },
+            { "type": "max_lore_stage", "value": 1 },
+            { "type": "min_conversations", "value": 2 }
+          ]
+        },
+        {
+          "id": "fuko_lore_menu_s2",
+          "label": "Preguntar cuándo cambió su forma de viajar",
+          "style": "friendly",
+          "next": "fuko_lore_origen",
+          "conditions": [
+            { "type": "min_lore_stage", "value": 2 },
+            { "type": "max_lore_stage", "value": 2 },
+            { "type": "min_reputation", "value": 15 }
+          ]
+        },
+        {
+          "id": "fuko_lore_menu_s3",
+          "label": "Conversar con calma sobre el camino",
+          "style": "friendly",
+          "next": "fuko_lore_stage_3",
+          "conditions": [
+            { "type": "min_lore_stage", "value": 3 }
+          ]
+        },
+        {
+          "id": "fuko_personality_menu",
+          "label": "Charlar sobre valores y esperanza (Alegría)",
+          "style": "friendly",
+          "next": "fuko_personality"
+        },
+        {
+          "id": "fuko_emergency_heal",
+          "label": "Recibir primeros auxilios de Gold Experience ({health})",
+          "style": "friendly",
+          "once_per_session": true,
+          "next": "more_topics",
+          "conditions": [
+            { "type": "player_low_health", "max_ratio": 0.55 },
+            { "type": "min_reputation", "value": -10 }
+          ],
+          "actions": [
+            {
+              "type": "heal_player",
+              "amount": 8.0,
+              "food": 4,
+              "saturation": 0.4,
+              "reputation": 4,
+              "message": "«¡No puedes seguir con esas heridas, {player}! Gold Experience restaurará parte de tu energía vital.»"
+            }
+          ]
+        },
+        {
+          "id": "fuko_heal_horse",
+          "label": "Pedirle que revise la salud de tu caballo",
+          "style": "friendly",
+          "once_per_session": true,
+          "next": "more_topics",
+          "conditions": [{ "type": "player_riding_horse" }],
+          "actions": [
+            {
+              "type": "heal_horse",
+              "amount": 10.0,
+              "reputation": 3,
+              "message": "«Tu caballo tiene un corazón valiente, {player}. Gold Experience le devolvió fuerzas para galopar.»"
+            }
+          ]
+        },
+        {
+          "id": "fuko_provoke",
+          "label": "Decir que cuidar vidas en la carrera es estúpido",
+          "style": "danger",
+          "reputation": -15,
+          "once_per_session": true,
+          "next": "fuko_hurt"
+        },
+        {
+          "id": "__close__",
+          "label": "Despedirse",
+          "style": "close"
+        }
+      ]
+    },
+    "fuko_lore_stage_0": {
+      "text": "«No me gusta quedarme dos noches en la misma cama. Cuando todo está quieto empiezo a escuchar pasos que ya no existen… mejor leer el viento y seguir andando.»",
+      "options": [
+        {
+          "id": "fuko_s0_a",
+          "label": "«Siempre encuentras el borde más seguro.»",
+          "style": "friendly",
+          "reputation": 4,
+          "once_per_session": true,
+          "next": "more_topics",
+          "actions": [
+            { "type": "advance_lore_stage", "stage": 1 },
+            { "type": "redirect", "node": "more_topics", "text": "«El terreno nunca miente si aprendes a mirarlo antes de que caiga la luz.»" }
+          ]
+        },
+        {
+          "id": "fuko_s0_b",
+          "label": "«El camino también cansa a cualquiera.»",
+          "style": "normal",
+          "reputation": 2,
+          "once_per_session": true,
+          "next": "more_topics",
+          "actions": [
+            { "type": "redirect", "node": "more_topics", "text": "«Cansa más quedarse quieta esperando algo que no va a volver, {player}.»" }
+          ]
+        },
+        {
+          "id": "__close__",
+          "label": "Despedirse",
+          "style": "close"
+        }
+      ]
+    },
+    "fuko_lore_stage_1": {
+      "text": "«A veces el reflejo del sol en la arena me hace jurar que veo una silueta conocida adelante… pero bueno, solo es luz mala. No hace falta hablar de fantasmas hoy.»",
+      "options": [
+        {
+          "id": "fuko_s1_a",
+          "label": "«¿Buscas a alguien por esta ruta?»",
+          "style": "friendly",
+          "reputation": 5,
+          "once_per_session": true,
+          "next": "more_topics",
+          "actions": [
+            { "type": "advance_lore_stage", "stage": 2 },
+            { "type": "redirect", "node": "more_topics", "text": "«Busco que el viento no borre todo lo que importa, {player}. Quizá luego te lo cuente bien.»" }
+          ]
+        },
+        {
+          "id": "fuko_s1_b",
+          "label": "«Entendido, no te molesto con eso.»",
+          "style": "normal",
+          "reputation": 2,
+          "once_per_session": true,
+          "next": "more_topics",
+          "actions": [
+            { "type": "redirect", "node": "more_topics", "text": "«Gracias por respetar el silencio, {player}.»" }
+          ]
+        },
+        {
+          "id": "__close__",
+          "label": "Despedirse",
+          "style": "close"
+        }
+      ]
+    },
+    "fuko_lore_origen": {
+      "text": "«Hace años no llegué a tiempo a un paso del cañón; cuando alcancé la fogata solo quedaba ceniza fría y una sola semilla verde bajo la bota de un caballo. Ahí despertó Gold Experience. Desde entonces sigo cada rastro para que nadie se quede atrás sin que alguien mire.»",
+      "speed": 1.65,
+      "on_enter": [
+        { "type": "set_flag", "flag": "fuko_historia_inicial" },
+        { "type": "advance_lore_stage", "stage": 3 }
+      ],
+      "options": [
+        {
+          "id": "fuko_lore_promise",
+          "label": "«Mientras vayamos juntos, no caminarás sola.»",
+          "style": "friendly",
+          "reputation": 8,
+          "once_per_session": true,
+          "next": "root",
+          "actions": [
+            { "type": "redirect", "node": "root", "text": "«Gracias, {player}. Saber que compartes ese cuidado me da muchísima paz.»" }
+          ]
+        },
+        {
+          "id": "back_root",
+          "label": "Volver al menú principal",
+          "style": "normal",
+          "next": "root"
+        },
+        {
+          "id": "__close__",
+          "label": "Despedirse",
+          "style": "close"
+        }
+      ]
+    },
+    "fuko_lore_stage_3": {
+      "text": "«Contigo no siento esa prisa por levantar el campamento antes del alba, {player}. Me cuesta echar raíces en cualquier lugar, pero contigo el camino se siente un hogar posible.»",
+      "options": [
+        {
+          "id": "fuko_s3_a",
+          "label": "«Siempre que vuelvas, aquí estaré.»",
+          "style": "friendly",
+          "reputation": 4,
+          "once_per_session": true,
+          "next": "more_topics",
+          "actions": [
+            { "type": "redirect", "node": "more_topics", "text": "«Y yo sabré leer las huellas para encontrarte, {player}.»" }
+          ]
+        },
+        {
+          "id": "back_root",
+          "label": "Volver al menú principal",
+          "style": "normal",
+          "next": "root"
+        },
+        {
+          "id": "__close__",
+          "label": "Despedirse",
+          "style": "close"
+        }
+      ]
+    },
+    "fuko_lore_etapa_1": {
+      "text": "«{player}, desde aquella charla siento que la energía vital de este pueblo está más fuerte. Toma este Té Herbal que preparé con Gold Experience como señal de confianza.»",
+      "on_enter": [
+        { "type": "set_flag", "flag": "fuko_etapa_1_completada" },
+        { "type": "give_item", "item": "jojo:herbal_tea", "count": 1 },
+        { "type": "modify_reputation", "delta": 6 }
+      ],
+      "options": [
+        {
+          "id": "fuko_etapa1_continue",
+          "label": "Agradecerle y seguir conversando",
+          "style": "friendly",
+          "next": "root"
+        },
+        {
+          "id": "__close__",
+          "label": "Guardar el té y despedirse",
+          "style": "close"
+        }
+      ]
+    },
+    "fuko_quests": {
+      "dynamic_text": "fuko_quests_text",
+      "inject_builtin": ["fuko_quests_options"],
+      "options": [
+        {
+          "id": "back_root",
+          "label": "Volver al menú principal",
+          "style": "normal",
+          "next": "root"
+        },
+        {
+          "id": "__close__",
+          "label": "Despedirse",
+          "style": "close"
+        }
+      ]
+    },
+    "fuko_talk": {
+      "text": "«Steven Steel parecía muy tenso antes de partir, {player}. Entre los participantes hay tanto héroes como cazadores ocultos...»",
+      "options": [
+        {
+          "id": "fuko_protect_promise",
+          "label": "Prometer cuidar de los caballos y habitantes en la ruta",
+          "style": "friendly",
+          "reputation": 8,
+          "once_per_session": true,
+          "next": "root",
+          "actions": [
+            { "type": "redirect", "node": "root", "text": "«¡Sabía que podía confiar en tu corazón, {player}! Gold Experience y yo te respaldaremos.»" }
+          ]
+        },
+        {
+          "id": "fuko_silas_warn",
+          "label": "Preguntarle qué opina de Silas Vance y Yefri",
+          "style": "normal",
+          "next": "fuko_talk",
+          "actions": [
+            { "type": "message", "text": "«Yefri es impulsivo pero tiene buen fondo cuando no bebe cerveza. En cambio Silas... siento algo frío detrás de su sonrisa, ten cuidado.»" }
+          ]
+        },
+        {
+          "id": "fuko_steven_purpose",
+          "label": "Preguntar qué busca Steven Steel con esta carrera",
+          "style": "normal",
+          "once_per_session": true,
+          "next": "fuko_talk",
+          "actions": [
+            { "type": "modify_reputation", "delta": 3 },
+            { "type": "message", "text": "«Steven Steel habla de un premio glorioso, {player}, pero sospecho que la ruta atraviesa lugares elegidos por algo mucho más antiguo que una simple competencia.»" }
+          ]
+        },
+        {
+          "id": "fuko_desert_support",
+          "label": "Asegurarle que se cubrirán las espaldas en el desierto",
+          "style": "friendly",
+          "once_per_session": true,
+          "next": "fuko_talk",
+          "actions": [
+            { "type": "modify_reputation", "delta": 5 },
+            { "type": "message", "text": "«Gracias, {player}. Con alguien tan decidido a mi lado, ni las tormentas ni los cazadores podrán detenernos.»" }
+          ]
+        },
+        {
+          "id": "back_root",
+          "label": "Volver al inicio",
+          "style": "normal",
+          "next": "root"
+        },
+        {
+          "id": "__close__",
+          "label": "Despedirse",
+          "style": "close"
+        }
+      ]
+    },
+    "fuko_personality": {
+      "dynamic_text": "fuko_personality_text",
+      "inject_builtin": ["fuko_personality_options"],
+      "options": [
+        {
+          "id": "back_root",
+          "label": "Volver al menú principal",
+          "style": "normal",
+          "next": "root"
+        }
+      ]
+    },
+    "fuko_hurt": {
+      "text": "«¿De verdad piensas así, {player}? Ningún premio merece pisar la vida de otros...»",
+      "options": [
+        {
+          "id": "fuko_apologize",
+          "label": "Rectificar y pedir disculpas sinceramente",
+          "style": "friendly",
+          "reputation": 7,
+          "once_per_session": true,
+          "next": "root",
+          "actions": [
+            { "type": "redirect", "node": "root", "text": "«Me alegra oír eso... espero que el camino no endurezca tu corazón.»" }
+          ]
+        },
+        {
+          "id": "fuko_cold_end",
+          "label": "Reiterar que solo importa ganar cueste lo que cueste",
+          "style": "danger",
+          "reputation": -15,
+          "actions": [
+            { "type": "close", "bubble": "«No quiero seguir escuchando eso, {player}. Vuelve cuando cambies de actitud.»" }
+          ]
+        },
+        {
+          "id": "__close__",
+          "label": "Alejarse",
+          "style": "close"
+        }
+      ]
+    },
+    "fuko_cp_quest_intro": {
+      "text": "«Qué raro encontrarte justo aquí. Hace un rato vi marcas frescas saliendo del sendero principal… no eran de caballo normal. Alguien estuvo merodeando las piedras altas antes de que llegaran los corredores. Voy a revisar el rastro, pero con dos pares de ojos es menos probable caer en una trampa. ¿Vienes o prefieres el camino seguro?»",
+      "options": [
+        {
+          "id": "fuko_cp_accept",
+          "label": "«Voy contigo. ¿Qué estamos buscando exactamente?»",
+          "style": "friendly",
+          "reputation": 4,
+          "next": "fuko_cp_quest_accepted",
+          "actions": [
+            { "type": "start_quest", "quest": "fuko_cp_campfire_semillas" },
+            { "type": "remove_flag", "flag": "fuko_cp_campfire_declined" }
+          ]
+        },
+        {
+          "id": "fuko_cp_later",
+          "label": "«Prefiero no desviarme de la etapa.»",
+          "style": "normal",
+          "next": "fuko_cp_quest_declined",
+          "actions": [
+            { "type": "set_flag", "flag": "fuko_cp_campfire_declined" }
+          ]
+        },
+        {
+          "id": "__close__",
+          "label": "Despedirse",
+          "style": "close"
+        }
+      ]
+    },
+    "fuko_cp_quest_accepted": {
+      "text": "«Cualquier cosa que no pertenezca al desierto. Metal, tela, una señal mal escondida. Camina ligero y no toques nada antes de mirarlo dos veces.»",
+      "options": [
+        {
+          "id": "fuko_cp_acc_topics",
+          "label": "• Preguntar otra cosa...",
+          "style": "normal",
+          "next": "more_topics"
+        },
+        {
+          "id": "__close__",
+          "label": "Despedirse",
+          "style": "close"
+        }
+      ]
+    },
+    "fuko_cp_quest_declined": {
+      "text": "«Es lo más sensato. Yo tampoco me fiaría de alguien que siempre señala fuera del mapa. Si escuchas algo extraño allá arriba, no subas sin prepararte.»",
+      "options": [
+        {
+          "id": "fuko_cp_dec_topics",
+          "label": "• Preguntar otra cosa...",
+          "style": "normal",
+          "next": "more_topics"
+        },
+        {
+          "id": "__close__",
+          "label": "Despedirse",
+          "style": "close"
+        }
+      ]
+    },
+    "fuko_cp_quest_active": {
+      "text": "«¿Pudiste conseguir 3 Semillas de Trigo y 2 de Polvo de Hueso para reanimar este suelo, {player}?»",
+      "options": [
+        {
+          "id": "fuko_cp_deliver",
+          "label": "«Sí, traje las semillas y el polvo de hueso.»",
+          "style": "friendly",
+          "conditions": [
+            { "type": "has_item", "item": "minecraft:wheat_seeds", "count": 3 },
+            { "type": "has_item", "item": "minecraft:bone_meal", "count": 2 }
+          ],
+          "next": "root",
+          "actions": [
+            { "type": "consume_item", "item": "minecraft:wheat_seeds", "count": 3 },
+            { "type": "consume_item", "item": "minecraft:bone_meal", "count": 2 },
+            { "type": "complete_quest", "quest": "fuko_cp_campfire_semillas" },
+            { "type": "set_flag", "flag": "fuko_cp_campfire_brote" },
+            { "type": "give_item", "item": "minecraft:golden_apple", "count": 1 },
+            { "type": "give_item", "item": "minecraft:emerald", "count": 4 },
+            { "type": "modify_reputation", "delta": 12 },
+            { "type": "redirect", "node": "root", "text": "«¡Mira cómo vuelve a respirar la tierra, {player}! Guarda esta Manzana Dorada y 4 Esmeraldas como agradecimiento de corazón.»" }
+          ]
+        },
+        {
+          "id": "fuko_cp_not_yet",
+          "label": "«Aún me falta conseguir algo de eso.»",
+          "style": "normal",
+          "next": "root",
+          "actions": [
+            { "type": "redirect", "node": "root", "text": "«No hay prisa, {player}. La tierra sabrá esperar con paciencia.»" }
+          ]
+        },
+        {
+          "id": "__close__",
+          "label": "Despedirse",
+          "style": "close"
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,59 @@
+{
+  "id": "street_bettor",
+  "profession": "apostador",
+  "profession_name": "Apostador Callejero",
+  "archetype": "PICARO_TRICKSTER",
+  "archetype_title": "Pícaro Trickster",
+  "motivation": "Burlarse de los poderosos apostando en las esquinas y sabiendo quién hará trampa primero",
+  "flaw": "Adicción al riesgo y lengua demasiado suelta cuando gana dos manos seguidas",
+  "speech_style": "Picaresco, irreverente, guiñando verdades a medias entre risas y chasquidos",
+  "personality": "NEUTRAL",
+  "habitant_role": "TRAVELER",
+  "sbr_persona": "APOSTADOR",
+  "main_hand_item": "minecraft:emerald",
+  "off_hand_item": "minecraft:gold_nugget",
+  "lore": "Fue expulsado de tres barcos fluviales del Misisipi por contar cartas demasiado bien. Dice que la Steel Ball Run es solo la mesa de póker más larga del mundo y que él ya vio las marcas de la baraja.",
+  "greeting": "«¿Olor a pólvora y suerte nueva? Ven acá, {player}. Una moneda habla más claro que diez sermones del sheriff.»",
+  "race_reaction_line": "«¿Los favoritos en ruta a {checkpoint}? Todos miran a los famosos, pero en esta carrera gana quien sabe cuándo esconder el as.»",
+  "help_type": "BET_LUCK_PAYOUT",
+  "help_label": "Probar suerte con información y apuesta (1 Esmeralda)",
+  "help_cooldown_ticks": 2200,
+  "help_cost_item": "minecraft:emerald",
+  "help_cost_count": 1,
+  "help_min_reputation": 0,
+  "help_success_text": "«¡Rodaron los dados de la etapa, {player}! Mira lo que cayó de este lado del sombrero.»",
+  "tolerance": 2,
+  "calm_difficulty": 0.50,
+  "angry_line": "«¡¿Me cantas farol en mi propia acera?! ¡Vamos a cobrar en nudillos al contado!»",
+  "calm_success_line": "«¡Ja! Me gusta quien sabe doblar la apuesta sin llorar. Quedamos en tablas.»",
+  "calm_fail_line": "«¡No intentes timar a un pícaro con disculpas marcadas!»",
+  "greeting_replies": {
+    "positive": {
+      "player_line": "«Me gusta tu descaro; leamos esta partida.»",
+      "npc_reply": "«¡Ja! Por fin alguien que no tiembla con el ruido de los dados, {player}. Acércate.»",
+      "triggers_help": false,
+      "followup_player": "«¿Quién lleva la baraja marcada en esta etapa?»",
+      "followup_npc": "«Mucha gente mira a Diego Brando, {player}, pero ojo con quien sonríe demasiado quieto en la línea.»"
+    },
+    "neutral": {
+      "player_line": "«¿Y qué dicen tus apuestas de lo que pasa aquí?»",
+      "npc_reply": "«Que el polvo tapa muchas trampas, {player}. Aquí nadie corre solo por una copa de plata.»",
+      "followup_player": "«Interesante; tendré en cuenta tus cuotas.»",
+      "followup_npc": "«Cuando quieras tentar a la suerte con una esmeralda, chasquea los dedos junto a mí.»"
+    },
+    "dismissive": {
+      "player_line": "«Cuida esa moneda, no vaya a notarse tu trampa.»",
+      "npc_reply": "«Ojo con acusar sin pruebas, socio; en esta calle las bromas pesadas salen caras.»"
+    }
+  },
+  "story_replies": {
+    "empathetic": {
+      "player_line": "«Contar cartas en tres barcos requiere buen temple.»",
+      "npc_reply": "«Y buenas piernas para saltar al muelle antes del disparo, {player}. ¡Qué noches aquellas!»"
+    },
+    "curious": {
+      "player_line": "«¿No temes hablar de más cuando ganas dos manos?»",
+      "npc_reply": "«Ese es mi vicio, socio: cuando sube la racha me cuesta callarme hasta lo que no debo saber.»"
+    }
+  }
+}

@@ -4,6 +4,7 @@ import com.jojo.mod.client.camera.CombatShoulderCamera;
 import com.jojo.mod.client.camera.TuskAct4VHitCutsceneCamera;
 import com.jojo.mod.client.camera.VampireBloodsuckingCutsceneCamera;
 import com.jojo.mod.client.camera.VampireWeakUltimateCutsceneCamera;
+import com.jojo.mod.client.cinematic.RaceCinematicClientState;
 import com.jojo.mod.client.event.RoadRollerClientMovement;
 import com.mojang.blaze3d.systems.RenderSystem;
 import net.minecraft.client.Minecraft;
@@ -31,6 +32,7 @@ public final class VampireCombatCrosshairOverlay {
       Minecraft minecraft = Minecraft.getInstance();
       if (minecraft.player != null && minecraft.level != null && !minecraft.options.hideGui) {
          if (CombatShoulderCamera.shouldUseShoulderCamera(minecraft)
+            && !RaceCinematicClientState.isActive()
             && !RoadRollerClientMovement.isLocalSequenceActive()
             && !VampireBloodsuckingCutsceneCamera.isActive()
             && !VampireWeakUltimateCutsceneCamera.isActive()

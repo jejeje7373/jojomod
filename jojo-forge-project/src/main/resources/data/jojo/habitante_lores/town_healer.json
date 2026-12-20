@@ -1,0 +1,59 @@
+{
+  "id": "town_healer",
+  "profession": "curandero",
+  "profession_name": "Curandero del Pueblo",
+  "archetype": "SANADOR_ABNEGADO",
+  "archetype_title": "Sanador Abnegado",
+  "motivation": "Cerrar heridas ajenas para compensar vidas que no pudo salvar en la guerra civil",
+  "flaw": "Se exige demasiado hasta olvidar su propio agotamiento y callar su dolor",
+  "speech_style": "Suave, clínico pero compasivo, atento a cada gesto y cicatriz del interlocutor",
+  "personality": "AMIGABLE",
+  "habitant_role": "HERBALIST",
+  "sbr_persona": "ESPECTADOR",
+  "main_hand_item": "minecraft:potion",
+  "off_hand_item": "minecraft:poppy",
+  "lore": "Sus manos tiemblan levemente cuando recuerda los hospitales de campaña de hace décadas, pero al sostener vendajes y cataplasmas recuperan una precisión asombrosa.",
+  "greeting": "«No hace falta que disimules esa cojera, {player}. Pasa, siéntate junto al mortero; he visto heridas peores bajo banderas más tristes.»",
+  "race_reaction_line": "«Traen fiebre de oro en las venas y huesos molidos en los estribos. Alguien tiene que remendar lo que deja atrás la Steel Ball Run.»",
+  "help_type": "HEAL_AND_CLEANSE",
+  "help_label": "Limpiar heridas y purgar venenos (Gratis)",
+  "help_cooldown_ticks": 2400,
+  "help_cost_item": "",
+  "help_cost_count": 0,
+  "help_min_reputation": -10,
+  "help_success_text": "«Listo, {player}. Saqué el veneno y cerré lo peor del corte; no vuelvas a tentar a la muerte en balde.»",
+  "tolerance": 3,
+  "calm_difficulty": 0.10,
+  "angry_line": "«¡Curé asesinos y desertores, pero no permitiré que nadie profane este refugio con violencia!»",
+  "calm_success_line": "«De acuerdo, respira despacio... El pulso se te ha serenado. Puedes quedarte si guardas respeto.»",
+  "calm_fail_line": "«¡Sigues febril de rabia! ¡No pondré mis vendas al alcance de tu puño!»",
+  "greeting_replies": {
+    "positive": {
+      "player_line": "«Gracias por tu calma; acepto revisar mis heridas.»",
+      "npc_reply": "«Las cicatrices enseñan paciencia, {player}. Me alivia atender a alguien que no trae violencia.»",
+      "triggers_help": true,
+      "followup_player": "«¿Y tú descansas alguna vez entre tantos heridos?»",
+      "followup_npc": "«Cuando pase la tormenta de jinetes quizá lo haga, {player}. Mientras tanto, cuida tu pulso en la ruta.»"
+    },
+    "neutral": {
+      "player_line": "«Solo traigo el cansancio del viaje, por suerte.»",
+      "npc_reply": "«Me alegra oírlo, {player}. Desde que empezó la carrera casi todos entran por esa puerta sangrando.»",
+      "followup_player": "«Tendré cuidado con los cazadores y las caídas.»",
+      "followup_npc": "«No ignores ni un rasguño en el desierto, {player}; allí el veneno trabaja rápido.»"
+    },
+    "dismissive": {
+      "player_line": "«No necesito lástima ni ungüentos; aguanto mis golpes.»",
+      "npc_reply": "«El orgullo nunca detuvo una hemorragia, {player}. Guarda tus fuerzas para no acabar en mi camilla.»"
+    }
+  },
+  "story_replies": {
+    "empathetic": {
+      "player_line": "«Ya hiciste más que suficiente por quienes sufrieron antes.»",
+      "npc_reply": "«Esas manos aún tiemblan por las noches, {player}... pero al menos hoy logran cerrar heridas en vez de abrirlas.»"
+    },
+    "curious": {
+      "player_line": "«¿Has visto lesiones causadas por poderes de Stand?»",
+      "npc_reply": "«Cortes imposibles sin hoja ni pólvora, {player}. No todo enemigo en esta carrera dispara balas comunes.»"
+    }
+  }
+}

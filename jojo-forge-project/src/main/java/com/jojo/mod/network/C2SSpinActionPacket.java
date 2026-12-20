@@ -1,17 +1,22 @@
 package com.jojo.mod.network;
 
+import com.jojo.mod.cinematic.RaceCinematicManager;
 import com.jojo.mod.entity.projectile.SteelBallProjectile;
 import com.jojo.mod.mob.StandMobSupport;
 import com.jojo.mod.registry.ModItems;
 import com.jojo.mod.spin.SpinAnimationNames;
 import com.jojo.mod.spin.SpinBalance;
 import com.jojo.mod.spin.SpinData;
+import com.jojo.mod.spin.SpinHorseController;
 import com.jojo.mod.spin.SpinManager;
 import com.jojo.mod.spin.SpinRuntime;
+import com.jojo.mod.stand.StandManager;
+import com.jojo.mod.stand.StandType;
 import com.jojo.mod.stand.entity.AbstractStandEntity;
 import com.jojo.mod.stand.tusk.TuskData;
 import com.jojo.mod.stand.tusk.TuskRuntime;
 import com.jojo.mod.stand.tusk.TuskTimeStopNailBarrageSupport;
+import net.minecraft.ChatFormatting;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.UUID;
@@ -197,10 +202,30 @@ public final class C2SSpinActionPacket {
                   }
                }
             } else {
-               int chargeTicks = state.consumePreparedCharge();
-               SpinBalance.ChargeBand band = SpinBalance.chargeBand(chargeTicks);
                SpinManager.PreparedSpin preparedSpin = SpinManager.preparedSpin(player);
                boolean goldenRectangle = preparedSpin.goldenRectangleComplete();
+               if (goldenRectangle
+                  && player.getVehicle() instanceof Horse mountedHorse
+                  && mountedHorse.getControllingPassenger() == player
+                  && StandManager.getStandType(player).orElse(null) == StandType.TUSK
+                  && TuskData.getUnlockedAct(player) < 2
+                  && !RaceCinematicManager.isInCinematic(player)) {
+                  boolean horseMoving = mountedHorse.getDeltaMovement().horizontalDistanceSqr() > 0.0012
+                     || Math.abs(state.getSmoothedHorseSpeed()) > 0.04
+                     || SpinHorseController.isNaturalSpinSprintActive(player);
+                  boolean cluesReady = SpinData.hasCompletedLesson(player, 4)
+                     || SpinData.getCompletedLessons(player) >= 2 && SpinData.hasObservedSunflower(player) && SpinData.hasObservedNautilus(player);
+                  if (cluesReady && horseMoving) {
+                     if (!SpinData.hasCompletedLesson(player, 4)) {
+                        SpinManager.completeLesson(player, 4);
+                     }
+                     RaceCinematicManager.startTuskAct2EvolutionCinematic(player, false);
+                     return;
+                  }
+               }
+
+               int chargeTicks = state.consumePreparedCharge();
+               SpinBalance.ChargeBand band = SpinBalance.chargeBand(chargeTicks);
                boolean completeGoldenRotation = preparedSpin.completeGoldenRotation();
                boolean precision = state.isPrecisionMode();
                float var10000;

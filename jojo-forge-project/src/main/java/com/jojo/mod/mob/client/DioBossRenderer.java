@@ -12,6 +12,7 @@ public class DioBossRenderer extends HumanoidMobRenderer<DioBossEntity, PlayerMo
 
    public DioBossRenderer(Context var1) {
       super(var1, new PlayerModel(var1.bakeLayer(ModelLayers.PLAYER), false), 0.5F);
+      this.addLayer(new DioCutsceneEyeLayer(this));
    }
 
    public ResourceLocation getTextureLocation(DioBossEntity var1) {

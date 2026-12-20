@@ -1,0 +1,59 @@
+{
+  "id": "canyon_miner",
+  "profession": "minero",
+  "profession_name": "Minero del Cañón",
+  "archetype": "OBRERO_ESTOICO",
+  "archetype_title": "Obrero Estoico",
+  "motivation": "Sacar suficiente mineral del subsuelo para pagar la tierra y no deberle nada a nadie",
+  "flaw": "Resignación sombría que lo vuelve brusco cuando alguien menosprecia el trabajo duro",
+  "speech_style": "Sobrio, cansado pero digno, con frases cortas forjadas en el silencio de las galerías",
+  "personality": "NEUTRAL",
+  "habitant_role": "BLACKSMITH",
+  "sbr_persona": "ESPECTADOR",
+  "main_hand_item": "minecraft:iron_pickaxe",
+  "off_hand_item": "minecraft:coal",
+  "lore": "Pasa diez horas bajo la roca roja antes de que empiece el alboroto de los jinetes arriba. Sabe escuchar el crujido de una viga antes de un derrumbe y distingue la falsa bravura al instante.",
+  "greeting": "«Aquí abajo todos sangramos del mismo color, {player}. Si buscas carbón o hierro limpio, habla claro.»",
+  "race_reaction_line": "«Arriba aplauden la velocidad; abajo seguimos picando la misma piedra dura para que tengan herraduras y rieles.»",
+  "help_type": "MINER_ORE",
+  "help_label": "Intercambiar carbón y hierro de galería (1 Esmeralda)",
+  "help_cooldown_ticks": 2400,
+  "help_cost_item": "minecraft:emerald",
+  "help_cost_count": 1,
+  "help_min_reputation": 0,
+  "help_success_text": "«Peso cabal y sin escoria, {player}. Que este hierro te sirva mejor que las promesas de la carrera.»",
+  "tolerance": 2,
+  "calm_difficulty": 0.50,
+  "angry_line": "«¡Muchos callos llevo en las manos para aguantar burlas de señorito! ¡Ven aquí!»",
+  "calm_success_line": "«Hmph... está bien. La piedra aguanta golpes, y yo también sé parar a tiempo.»",
+  "calm_fail_line": "«¡Cuando la veta se rompe no hay quien la pegue con palabras bonitas!»",
+  "greeting_replies": {
+    "positive": {
+      "player_line": "«Respeto a quien saca hierro de la roca sin queja.»",
+      "npc_reply": "«Se agradece mirar manos con callos sin desprecio, {player}. Dime qué buscas.»",
+      "triggers_help": false,
+      "followup_player": "«¿Están muy duras las galerías esta semana?»",
+      "followup_npc": "«Pura piedra roja y calor seco, {player}, pero algo de carbón limpio siempre rinde al final del turno.»"
+    },
+    "neutral": {
+      "player_line": "«Seré directo: solo pasaba a ver cómo va la mina.»",
+      "npc_reply": "«Tranquilo por suerte, sin derrumbes esta luna, {player}. Aunque arriba tiemble el suelo con tantos cascos.»",
+      "followup_player": "«Que la veta te pague bien el esfuerzo, amigo.»",
+      "followup_npc": "«Igual a ti en la ruta, corredor. No cargues de más si subes cuestas.»"
+    },
+    "dismissive": {
+      "player_line": "«Con esa cara no sorprende que vivas bajo tierra.»",
+      "npc_reply": "«Allá abajo al menos la roca no suelta insolencias gratis, {player}. Mide tu lengua.»"
+    }
+  },
+  "story_replies": {
+    "empathetic": {
+      "player_line": "«Cada herradura que pisa la ruta sale de tu sudor.»",
+      "npc_reply": "«Exacto, {player}. Sin pico ni lámpara abajo, arriba no habría carrera que aplaudir.»"
+    },
+    "curious": {
+      "player_line": "«¿Has oído ruidos raros bajo las grietas del cañón?»",
+      "npc_reply": "«A veces vibra la piedra como si girara algo muy hondo, {player}... Será el viento en los túneles viejos.»"
+    }
+  }
+}

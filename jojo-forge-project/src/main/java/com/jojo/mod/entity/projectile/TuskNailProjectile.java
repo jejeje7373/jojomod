@@ -4,10 +4,14 @@ import com.jojo.mod.combat.CombatTargetRules;
 import com.jojo.mod.entity.TuskRotationHoleEntity;
 import com.jojo.mod.registry.ModEntities;
 import com.jojo.mod.registry.ModItems;
+import com.jojo.mod.spin.SpinData;
 import com.jojo.mod.stand.entity.AbstractStandEntity;
 import com.jojo.mod.stand.tusk.TuskCombatHandler;
 import com.jojo.mod.stand.tusk.TuskDamageSources;
+import com.jojo.mod.stand.tusk.TuskData;
 import com.jojo.mod.stand.tusk.TuskSoundManager;
+import net.minecraft.ChatFormatting;
+import net.minecraft.network.chat.Component;
 import java.util.Comparator;
 import java.util.Optional;
 import java.util.UUID;
@@ -63,6 +67,10 @@ public final class TuskNailProjectile extends ThrowableItemProjectile {
    private static final EntityDataAccessor<Long> VISUAL_ORIGIN_X_BITS = SynchedEntityData.defineId(TuskNailProjectile.class, EntityDataSerializers.LONG);
    private static final EntityDataAccessor<Long> VISUAL_ORIGIN_Y_BITS = SynchedEntityData.defineId(TuskNailProjectile.class, EntityDataSerializers.LONG);
    private static final EntityDataAccessor<Long> VISUAL_ORIGIN_Z_BITS = SynchedEntityData.defineId(TuskNailProjectile.class, EntityDataSerializers.LONG);
+   private static final EntityDataAccessor<Float> LAUNCH_DIR_X = SynchedEntityData.defineId(TuskNailProjectile.class, EntityDataSerializers.FLOAT);
+   private static final EntityDataAccessor<Float> LAUNCH_DIR_Y = SynchedEntityData.defineId(TuskNailProjectile.class, EntityDataSerializers.FLOAT);
+   private static final EntityDataAccessor<Float> LAUNCH_DIR_Z = SynchedEntityData.defineId(TuskNailProjectile.class, EntityDataSerializers.FLOAT);
+   private static final EntityDataAccessor<Float> LAUNCH_SPEED = SynchedEntityData.defineId(TuskNailProjectile.class, EntityDataSerializers.FLOAT);
 
    public TuskNailProjectile(EntityType<? extends TuskNailProjectile> type, Level level) {
       super(type, level);
@@ -85,6 +93,39 @@ public final class TuskNailProjectile extends ThrowableItemProjectile {
       this.entityData.define(VISUAL_ORIGIN_X_BITS, Double.doubleToRawLongBits(0.0));
       this.entityData.define(VISUAL_ORIGIN_Y_BITS, Double.doubleToRawLongBits(0.0));
       this.entityData.define(VISUAL_ORIGIN_Z_BITS, Double.doubleToRawLongBits(0.0));
+      this.entityData.define(LAUNCH_DIR_X, 0.0F);
+      this.entityData.define(LAUNCH_DIR_Y, 0.0F);
+      this.entityData.define(LAUNCH_DIR_Z, 0.0F);
+      this.entityData.define(LAUNCH_SPEED, 0.0F);
+   }
+
+   @Override
+   public void shoot(double x, double y, double z, float velocity, float inaccuracy) {
+      super.shoot(x, y, z, velocity, inaccuracy);
+      Vec3 motion = this.getDeltaMovement();
+      double len = motion.length();
+      if (len > 1.0E-6) {
+         this.entityData.set(LAUNCH_DIR_X, (float)(motion.x / len));
+         this.entityData.set(LAUNCH_DIR_Y, (float)(motion.y / len));
+         this.entityData.set(LAUNCH_DIR_Z, (float)(motion.z / len));
+         this.entityData.set(LAUNCH_SPEED, (float)len);
+      }
+   }
+
+   @Override
+   public void lerpMotion(double x, double y, double z) {
+      if (this.level().isClientSide() && (Integer)this.entityData.get(VISUAL_STYLE) == 1 && (Integer)this.entityData.get(MODE) != 2) {
+         float speed = (Float)this.entityData.get(LAUNCH_SPEED);
+         if (speed > 0.01F) {
+            super.lerpMotion(
+               (double)(Float)this.entityData.get(LAUNCH_DIR_X) * (double)speed,
+               (double)(Float)this.entityData.get(LAUNCH_DIR_Y) * (double)speed,
+               (double)(Float)this.entityData.get(LAUNCH_DIR_Z) * (double)speed
+            );
+            return;
+         }
+      }
+      super.lerpMotion(x, y, z);
    }
 
    public void configure(int act, int mode, float damage) {
@@ -183,6 +224,16 @@ public final class TuskNailProjectile extends ThrowableItemProjectile {
    }
 
    public void tick() {
+      if (this.level().isClientSide() && (Integer)this.entityData.get(VISUAL_STYLE) == 1 && (Integer)this.entityData.get(MODE) != 2) {
+         float speed = (Float)this.entityData.get(LAUNCH_SPEED);
+         if (speed > 0.01F) {
+            this.setDeltaMovement(
+               (double)(Float)this.entityData.get(LAUNCH_DIR_X) * (double)speed,
+               (double)(Float)this.entityData.get(LAUNCH_DIR_Y) * (double)speed,
+               (double)(Float)this.entityData.get(LAUNCH_DIR_Z) * (double)speed
+            );
+         }
+      }
       if (!this.level().isClientSide() && ((Integer)this.entityData.get(MODE) == 2 || this.guidedTargetUuid != null)) {
          LivingEntity closest = this.resolveLockedGuidedTarget();
          boolean lockedGuidance = closest != null;
@@ -211,7 +262,8 @@ public final class TuskNailProjectile extends ThrowableItemProjectile {
             this.setDeltaMovement(this.getDeltaMovement().normalize().scale(9.0));
          }
 
-         if (!this.level().isClientSide() && this.tickCount > 100) {
+         int maxTicks = (Integer)this.entityData.get(VISUAL_STYLE) == 1 ? 24 : 100;
+         if (!this.level().isClientSide() && this.tickCount > maxTicks) {
             this.discard();
          }
       }
@@ -378,11 +430,31 @@ public final class TuskNailProjectile extends ThrowableItemProjectile {
             boolean evolutionWormholeStarted = false;
             if (act == 2
                && this.isAct2ZEvolutionTrigger()
+               && TuskData.getUnlockedAct(owner) < 3
                && result.getDirection().getStepY() > 0
                && owner.isCrouching()
-               && owner.getHealth() <= owner.getMaxHealth() * 0.3F
                && owner.distanceToSqr(result.getLocation()) <= 16.0) {
-               evolutionWormholeStarted = TuskCombatHandler.beginAct3Evolution(owner, result.getLocation(), this.isFiringRight());
+               if (!SpinData.hasCompletedLesson(owner, 4)) {
+                  owner.displayClientMessage(
+                     Component.literal("¡Completa primero el Pass Condition de la Lección 4 en Gyro's Lesson Note!")
+                        .withStyle(ChatFormatting.GOLD),
+                     true
+                  );
+               } else if (owner.getHealth() > owner.getMaxHealth() * 0.3F) {
+                  owner.displayClientMessage(
+                     Component.literal("¡Pass Condition de Tusk ACT 3: necesitas 30% de vida o menos para dispararte a ti mismo!")
+                        .withStyle(ChatFormatting.LIGHT_PURPLE),
+                     true
+                  );
+               } else if (owner.isPassenger() || !owner.onGround()) {
+                  owner.displayClientMessage(
+                     Component.literal("¡Pass Condition de Tusk ACT 3: baja del caballo y pisa suelo firme!")
+                        .withStyle(ChatFormatting.LIGHT_PURPLE),
+                     true
+                  );
+               } else {
+                  evolutionWormholeStarted = TuskCombatHandler.beginAct3Evolution(owner, result.getLocation(), this.isFiringRight());
+               }
             }
 
             if (act >= 2 && !evolutionWormholeStarted) {

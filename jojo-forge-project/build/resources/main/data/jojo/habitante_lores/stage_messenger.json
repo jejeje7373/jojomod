@@ -1,0 +1,59 @@
+{
+  "id": "stage_messenger",
+  "profession": "mensajero",
+  "profession_name": "Mensajero de Etapa",
+  "archetype": "IDEALISTA",
+  "archetype_title": "Idealista",
+  "motivation": "Creer que la Steel Ball Run unirá la frontera y que su registro hará justicia a cada corredor",
+  "flaw": "Candidez excesiva; confía en promesas grandilocuentes sin ver intereses ocultos",
+  "speech_style": "Entusiasta, rápido al hablar, lleno de fechas, millas y fe inquebrantable en la hazaña",
+  "personality": "AMIGABLE",
+  "habitant_role": "TRAVELER",
+  "sbr_persona": "ESPECTADOR",
+  "main_hand_item": "minecraft:compass",
+  "off_hand_item": "minecraft:paper",
+  "lore": "Cabalgó tres días seguidos solo para entregar a tiempo los sellos de la primera etapa. Lleva la cartera repleta de cartas para madres y esposas que esperan noticias desde la costa este.",
+  "greeting": "«¡Justo a tiempo, {player}! ¿No sientes que hoy estamos presenciando una página entera de la historia americana?»",
+  "race_reaction_line": "«¡Cuando {race_leader} cruza a galope hacia {checkpoint}, hasta las piedras del cañón parecen aplaudir! ¡Todo sacrificio en la ruta vale la pena!»",
+  "help_type": "RACE_SCOUT_REPORT",
+  "help_label": "Solicitar parte oficial de la etapa (Gratis)",
+  "help_cooldown_ticks": 1600,
+  "help_cost_item": "",
+  "help_cost_count": 0,
+  "help_min_reputation": -10,
+  "help_success_text": "«¡Aquí tienes los tiempos medidos y el paso más limpio del valle, {player}! ¡Haz historia en este tramo!»",
+  "tolerance": 2,
+  "calm_difficulty": 0.22,
+  "angry_line": "«¡Ni siquiera en nombre de la carrera voy a tolerar que pisotees el correo oficial!»",
+  "calm_success_line": "«¡Menos mal! Sabía que en el fondo un corredor de la SBR tenía honor.»",
+  "calm_fail_line": "«¡Me rompiste el ánimo y casi me rasgas los sobres! ¡Sigue tu camino!»",
+  "greeting_replies": {
+    "positive": {
+      "player_line": "«¡Sí! Vale la pena cabalgar para hacer historia.»",
+      "npc_reply": "«¡Sabía que lo entenderías al instante, {player}! Toma mi parte del camino para que cruces antes.»",
+      "triggers_help": true,
+      "followup_player": "«Admiro tu entusiasmo recorriendo leguas con cartas.»",
+      "followup_npc": "«¡Cada sobre lleva el orgullo de una familia entera, {player}! ¡Corre como si el viento llevara tu nombre!»"
+    },
+    "neutral": {
+      "player_line": "«Es impresionante, ¿confías en la organización?»",
+      "npc_reply": "«¡Por supuesto, {player}! Cruzar todo un continente bajo una misma bandera no lo intenta cualquiera.»",
+      "followup_player": "«Espero que cumplan todo lo que prometen en meta.»",
+      "followup_npc": "«¡Lo harán, ya verás! Mientras tanto, sigo sellando marcas para que nadie quede olvidado.»"
+    },
+    "dismissive": {
+      "player_line": "«Historia o no, todos corren solo por ambición.»",
+      "npc_reply": "«Quizá muchos vengan solo por oro, {player}, pero esa frialdad tuya no inspira a nadie en el camino.»"
+    }
+  },
+  "story_replies": {
+    "empathetic": {
+      "player_line": "«Esas familias agradecen más tus cartas que el premio.»",
+      "npc_reply": "«¡Gracias, {player}! Saber que alguien lee cada sello con lágrimas de alivio paga cualquier cansancio.»"
+    },
+    "curious": {
+      "player_line": "«¿Nunca dudaste de qué busca Steven Steel realmente?»",
+      "npc_reply": "«A veces oigo murmullos raros en la caravana, {player}... pero prefiero creer en la grandeza de la ruta.»"
+    }
+  }
+}

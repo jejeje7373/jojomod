@@ -1,0 +1,59 @@
+{
+  "id": "retired_blacksmith",
+  "profession": "herrero_jubilado",
+  "profession_name": "Herrero Jubilado",
+  "archetype": "MENTOR_CANSADO",
+  "archetype_title": "Mentor Cansado",
+  "motivation": "Transmitir respeto por el oficio bien hecho antes de que sus manos se rindan del todo",
+  "flaw": "Terquedad orgullosa; desprecia la prisa moderna y a quienes buscan atajos sin sudor",
+  "speech_style": "Seco, grave, lacónico, con voz rasposa de fragua y carbón",
+  "personality": "NEUTRAL",
+  "habitant_role": "BLACKSMITH",
+  "sbr_persona": "ESPECTADOR",
+  "main_hand_item": "minecraft:iron_pickaxe",
+  "off_hand_item": "minecraft:iron_ingot",
+  "lore": "Templó las espuelas del primer regimiento fronterizo y vio morir a dos aprendices por usar hierro barato. Ya no regala el fuego de su yunque: solo atiende a quien demuestra respeto por su equipo.",
+  "greeting": "«Quítate el polvo y enséñame el filo, {player}. Una herramienta descuidada dice más de su dueño que diez discursos.»",
+  "race_reaction_line": "«Corren como locos por premios de papel, pero bastaría una herradura mal clavada para dejarlos a pie en medio del cañón.»",
+  "help_type": "REPAIR_MAINHAND",
+  "help_label": "Templar arma o herramienta dañada (1 Esmeralda)",
+  "help_cooldown_ticks": 2400,
+  "help_cost_item": "minecraft:emerald",
+  "help_cost_count": 1,
+  "help_min_reputation": 0,
+  "help_success_text": "«Ahí lo tienes. Acero limpio, sin rebabas ni excusas. Cuídalo como si te fuera la vida en ello.»",
+  "tolerance": 2,
+  "calm_difficulty": 0.45,
+  "angry_line": "«¡¿Crees que las canas me volvieron blando?! ¡Vas a probar el peso de treinta años de martillo!»",
+  "calm_success_line": "«Hmph. Sabes tragar orgullo a tiempo. No es poco en estos tiempos.»",
+  "calm_fail_line": "«¡El hierro frío no se endereza con disculpas tibias! ¡Aléjate de mi yunque!»",
+  "greeting_replies": {
+    "positive": {
+      "player_line": "«Tienes razón, maestro; el acero merece respeto.»",
+      "npc_reply": "«Hmph... Hacía tiempo que no oía decir eso sin prisa en la voz, {player}. Acércate a la fragua.»",
+      "triggers_help": false,
+      "followup_player": "«¿Qué consejo das antes de entrar al cañón rojo?»",
+      "followup_npc": "«No confíes en hojas baratas ni clavos flojos, {player}. El acero fiel te salva cuando falla la suerte.»"
+    },
+    "neutral": {
+      "player_line": "«Llevo buen equipo, pero agradezco el ojo experto.»",
+      "npc_reply": "«Al menos sabes mirar tu propia hoja antes de que se parta, {player}. Ya es más que muchos.»",
+      "followup_player": "«Si algo se mella, volveré con una esmeralda.»",
+      "followup_npc": "«Aquí estaré mientras queden brasas y pulso firme para el martillo.»"
+    },
+    "dismissive": {
+      "player_line": "«Mucho sermón para alguien que ya dejó el yunque.»",
+      "npc_reply": "«Cuidado con la lengua, muchacho; este brazo viejo todavía parte hierro frío si hace falta.»"
+    }
+  },
+  "story_replies": {
+    "empathetic": {
+      "player_line": "«Tus aprendices recordarían cuánto honras su oficio.»",
+      "npc_reply": "«Por ellos no perdono chapuzas con hierro barato, {player}. La fragua exige verdad.»"
+    },
+    "curious": {
+      "player_line": "«¿Qué arma rara te pidieron templar para la SBR?»",
+      "npc_reply": "«Esferas de acero girando con un temple imposible, {player}. Ese italiano sabe cosas que no enseñan en los libros.»"
+    }
+  }
+}

@@ -1,0 +1,59 @@
+{
+  "id": "grumpy_rancher",
+  "profession": "ranchero_malhumorado",
+  "profession_name": "Ranchero Malhumorado",
+  "archetype": "DESENCANTADO_TERCO",
+  "archetype_title": "Desencantado Terco",
+  "motivation": "Defender sus cercas y su cosecha frente al atropello de la carrera y los forasteros",
+  "flaw": "Rencor empecinado; culpa de cada desgracia del valle al desfile de corredores",
+  "speech_style": "Gruñón, quejumbroso, golpeando las palabras como quien clava estacas en tierra seca",
+  "personality": "ANTIPATICO",
+  "habitant_role": "RANCHER",
+  "sbr_persona": "ESPECTADOR",
+  "main_hand_item": "minecraft:wheat",
+  "off_hand_item": "minecraft:lead",
+  "lore": "Vio cómo una estampida de jinetes aplastó su mejor siembra hace dos temporadas sin que nadie pagara una moneda. Desde entonces mira todo galope ajeno con el ceño fruncido y la horca a mano.",
+  "greeting": "«¡Fuera del lindero, {player}! Si vienes a pisotear el pasto como los demás señoritos de la carrera, da media vuelta.»",
+  "race_reaction_line": "«¡Mucho aplauso y mucha bandera hacia {checkpoint}, pero nadie recoge la basura ni arregla las cercas que rompen al pasar!»",
+  "help_type": "HORSE_FEED_PACK",
+  "help_label": "Conseguir ración especial de corral (Rep >= 20)",
+  "help_cooldown_ticks": 2600,
+  "help_cost_item": "",
+  "help_cost_count": 0,
+  "help_min_reputation": 20,
+  "help_success_text": "«Bah... al menos no trataste a mi tierra como estiércol, {player}. Llévate estas zanahorias doradas para tu caballo.»",
+  "tolerance": 1,
+  "calm_difficulty": 0.70,
+  "angry_line": "«¡¿Encima te ríes de un hombre que trabaja la tierra?! ¡Te voy a sacar a patadas del corral!»",
+  "calm_success_line": "«Grr... está bien, quédate fuera del heno y no habrá más problemas.»",
+  "calm_fail_line": "«¡Demasiado tarde para venir mansito después de pisotearme el ánimo!»",
+  "greeting_replies": {
+    "positive": {
+      "player_line": "«No pisaré tu pasto; sé lo que cuesta cuidarlo.»",
+      "npc_reply": "«Hmph... Vaya, al menos sabes dónde empieza la tierra ajena, {player}. Algo es algo.»",
+      "triggers_help": false,
+      "followup_player": "«¿Tanto daño te dejaron las carreras anteriores?»",
+      "followup_npc": "«Cosechas enteras bajo cien cascos, {player}, y ni un céntimo de disculpa.»"
+    },
+    "neutral": {
+      "player_line": "«Respeto tu lindero, vecino. Solo iba de paso.»",
+      "npc_reply": "«Mientras no metas caballos en el heno ni tires la cerca, {player}, habla rápido.»",
+      "followup_player": "«Anoto el aviso; mantendré mi montura en el camino.»",
+      "followup_npc": "«Más te vale. Aquí el pasto cuesta más sudor que tus trofeos de lata.»"
+    },
+    "dismissive": {
+      "player_line": "«Tanto grito por cuatro matojos de heno seco.»",
+      "npc_reply": "«¡A ti te falta haber doblado el lomo bajo el sol para hablar así de mi corral, {player}!»"
+    }
+  },
+  "story_replies": {
+    "empathetic": {
+      "player_line": "«Es injusto perder dos siembras sin compensación.»",
+      "npc_reply": "«Grr... Por fin alguien con dos dedos de frente, {player}. Todos aplauden pero nadie repara cercas.»"
+    },
+    "curious": {
+      "player_line": "«¿Y cómo logras producir tan buen grano en este clima?»",
+      "npc_reply": "«A base de madrugar y no fiarme de promesas ajenas, {player}. El riego no espera a nadie.»"
+    }
+  }
+}

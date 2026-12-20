@@ -1,6 +1,8 @@
 package com.jojo.mod.client.effect;
 
 import com.jojo.mod.client.render.UniversalLivingEntityRenderOverride;
+import com.jojo.mod.client.stand.ClientTimeStopState;
+import com.jojo.mod.client.stand.TuskAct4VTimeStopClientData;
 import com.jojo.mod.mob.StandMobSupport;
 import com.jojo.mod.network.S2CTuskAct4VHitSequencePacket;
 import com.jojo.mod.stand.entity.AbstractStandEntity;
@@ -38,6 +40,11 @@ import org.joml.Quaternionf;
    value = {Dist.CLIENT}
 )
 public final class TuskAct4VHitClientState {
+   public static final int ENEMY_INTRO_TICKS = TuskCombatHandler.ACT4_V_HIT_ENEMY_INTRO_TICKS;
+   public static final int ENEMY_SNAP_TICK = TuskCombatHandler.ACT4_V_HIT_ENEMY_SNAP_TICK;
+   public static final int ENEMY_SHATTER_TICK = TuskCombatHandler.ACT4_V_HIT_ENEMY_SHATTER_TICK;
+   public static final int PLAYER_INTRO_START_TICK = TuskCombatHandler.ACT4_V_HIT_PLAYER_INTRO_START_TICK;
+   public static final int PLAYER_CLOSEUP_ARRIVE_TICK = TuskCombatHandler.ACT4_V_HIT_PLAYER_CLOSEUP_ARRIVE_TICK;
    public static final int INTRO_FIRE_TICK = TuskCombatHandler.ACT4_V_HIT_INTRO_FIRE_TICK;
    public static final int INTRO_NAIL_IMPACT_TICK = TuskCombatHandler.ACT4_V_HIT_INTRO_NAIL_IMPACT_TICK;
    public static final int EMERGENCE_START_TICK = TuskCombatHandler.ACT4_V_HIT_EMERGENCE_START_TICK;
@@ -65,6 +72,7 @@ public final class TuskAct4VHitClientState {
       if (packet != null) {
          if (packet.durationTicks() > 0 && packet.victimId() >= 0) {
             TuskLoveTrainPhotonVfx.clearActiveGoldenShots();
+            TuskAct1ShotClientEffects.clear();
             Minecraft minecraft = Minecraft.getInstance();
             long clientStartGameTime = minecraft.level == null ? packet.startGameTime() : minecraft.level.getGameTime();
             ACTIVE.put(
@@ -218,6 +226,24 @@ public final class TuskAct4VHitClientState {
       } else {
          TuskAct4VHitClientState.Sequence sequence = ACTIVE.get(player.getId());
          return sequence != null && age(sequence, 0.0F) < (float)END_TICK;
+      }
+   }
+
+   public static boolean shouldBoostCutsceneActorLight(LivingEntity entity) {
+      if (entity == null) {
+         return false;
+      } else if (entity instanceof Player player && TuskAct4VTimeStopClientData.isOwner(player.getUUID())) {
+         return true;
+      } else {
+         int entityId = entity.getId();
+
+         for (TuskAct4VHitClientState.Sequence sequence : ACTIVE.values()) {
+            if ((sequence.ownerId == entityId || sequence.victimId == entityId) && age(sequence, 0.0F) < (float)END_TICK) {
+               return true;
+            }
+         }
+
+         return false;
       }
    }
 
@@ -463,7 +489,7 @@ public final class TuskAct4VHitClientState {
                      return true;
                   }
 
-                  if (isVictimStand(var0, var4.victimId) && !(var5 < 0.0F) && var5 < (float)END_TICK) {
+                  if (isVictimStand(var0, var4.victimId) && var5 >= (float)PLAYER_INTRO_START_TICK && var5 < (float)END_TICK) {
                      return true;
                   }
                }
@@ -585,7 +611,7 @@ public final class TuskAct4VHitClientState {
          for (TuskAct4VHitClientState.Sequence var4 : ACTIVE.values()) {
             if (isVictimStand(var0, var4.victimId)) {
                float var5 = age(var4, var1);
-               if (!(var5 < 0.0F) && !(var5 >= (float)END_TICK)) {
+               if (var5 >= (float)PLAYER_INTRO_START_TICK && var5 < (float)END_TICK) {
                   return true;
                }
             }
@@ -614,6 +640,80 @@ public final class TuskAct4VHitClientState {
    }
 
    private static record BodyShake(float yaw, float pitch, float roll) {
+   }
+
+   public static TuskAct4VHitClientState.IntroEnemyPose getEnemyIntroPose(LivingEntity entity, float partialTick) {
+      if (entity == null) {
+         return null;
+      } else {
+         for (TuskAct4VHitClientState.Sequence sequence : ACTIVE.values()) {
+            if (sequence.victimId == entity.getId()) {
+               float age = age(sequence, partialTick);
+               if (age >= 0.0F && age < (float)ENEMY_INTRO_TICKS) {
+                  return new TuskAct4VHitClientState.IntroEnemyPose(age, entity instanceof com.jojo.mod.mob.DioBossEntity);
+               }
+            }
+         }
+
+         return null;
+      }
+   }
+
+   public static boolean isTimeStopEnemyIntroVictim(Entity victim) {
+      return victim instanceof com.jojo.mod.mob.DioBossEntity
+         || ClientTimeStopState.isActive()
+         || TheWorldTimeStopVfx.hasActiveEffect();
+   }
+
+   public static boolean isInEnemyTimeStopIntro(float partialTick) {
+      return getEnemyTimeStopShaderState(partialTick) != null;
+   }
+
+   public static TuskAct4VHitClientState.EnemyTimeStopShaderState getEnemyTimeStopShaderState(float partialTick) {
+      Minecraft minecraft = Minecraft.getInstance();
+      if (minecraft.level != null && minecraft.player != null) {
+         int localId = minecraft.player.getId();
+
+         for (TuskAct4VHitClientState.Sequence sequence : ACTIVE.values()) {
+            if (sequence.ownerId == localId || sequence.victimId == localId) {
+               float age = age(sequence, partialTick);
+               float snapTick = (float)ENEMY_SNAP_TICK;
+               float shatterStart = (float)ENEMY_SHATTER_TICK;
+               float colorRestoreEnd = (float)ENEMY_INTRO_TICKS - 2.5F;
+               if (age >= snapTick - 0.15F && age < colorRestoreEnd) {
+                  Entity victim = minecraft.level.getEntity(sequence.victimId);
+                  if (isTimeStopEnemyIntroVictim(victim)) {
+                     float sinceSnap = Math.max(0.0F, age - snapTick);
+                     float activation = Mth.clamp(sinceSnap / 20.0F, 0.0F, 1.0F);
+                     float hold = smoothStep(Mth.clamp((sinceSnap - 14.0F) / 4.0F, 0.0F, 1.0F));
+                     float release;
+                     float grayStrength;
+                     if (age < shatterStart) {
+                        release = 0.0F;
+                        grayStrength = 0.94F;
+                     } else if (age < shatterStart + 5.0F) {
+                        float crack1 = smoothStep(Mth.clamp((age - shatterStart) / 5.0F, 0.0F, 1.0F));
+                        release = crack1 * 0.55F;
+                        grayStrength = Mth.lerp(crack1, 0.94F, 0.42F);
+                     } else {
+                        float crack2 = smoothStep(Mth.clamp((age - (shatterStart + 5.0F)) / Math.max(1.0F, colorRestoreEnd - (shatterStart + 5.0F)), 0.0F, 1.0F));
+                        release = 0.55F + crack2 * 0.45F;
+                        grayStrength = Mth.lerp(crack2, 0.42F, 0.0F);
+                     }
+                     return new TuskAct4VHitClientState.EnemyTimeStopShaderState(age, activation, hold, release, grayStrength);
+                  }
+               }
+            }
+         }
+      }
+
+      return null;
+   }
+
+   public static record EnemyTimeStopShaderState(float age, float activation, float hold, float release, float grayStrength) {
+   }
+
+   public static record IntroEnemyPose(float age, boolean dioTimeStop) {
    }
 
    public static record IntroOwnerPose(Vec3 ownerPos, Vec3 targetPos, float aimYawDeg, float aimPitchRad, float age) {

@@ -1,0 +1,59 @@
+{
+  "id": "skeptic_watchman",
+  "profession": "vigilante_esceptico",
+  "profession_name": "Vigilante Escéptico",
+  "archetype": "CENTINELA_PARANOICO",
+  "archetype_title": "Centinela Paranoico",
+  "motivation": "Detectar a tiempo a los asesinos y usuarios de Stand que se infiltran entre los espectadores",
+  "flaw": "Hipervigilancia obsesiva; ve conspiraciones incluso en viajeros inocentes",
+  "speech_style": "Tenso, susurrante y alerta, escaneando esquinas y sombras antes de responder",
+  "personality": "ANTIPATICO",
+  "habitant_role": "GUARD",
+  "sbr_persona": "ESPECTADOR",
+  "main_hand_item": "minecraft:lantern",
+  "off_hand_item": "minecraft:iron_sword",
+  "lore": "Sobrevivió a una emboscada nocturna donde nadie oyó un disparo y las sombras se movieron solas. Desde aquella noche duerme a intervalos de una hora y anota quién cruza bajo cada farola.",
+  "greeting": "«No hagas movimientos bruscos cerca de la luz, {player}. Llevo contando tus pasos desde la esquina del saloon.»",
+  "race_reaction_line": "«La carrera atrae cosas que no aparecen en los periódicos. Cuando anochece rumbo a {checkpoint}, hasta los silencios vigilan.»",
+  "help_type": "NIGHT_WATCH_BUFF",
+  "help_label": "Pedir equipo de ronda nocturna (Rep >= 20)",
+  "help_cooldown_ticks": 2800,
+  "help_cost_item": "",
+  "help_cost_count": 0,
+  "help_min_reputation": 20,
+  "help_success_text": "«Bien... comprobé que no escondes juego sucio. Toma antorchas y agudiza la vista en la oscuridad.»",
+  "tolerance": 1,
+  "calm_difficulty": 0.75,
+  "angry_line": "«¡Lo sabía! ¡Sabía que eras otro problema esperando oscuridad! ¡En guardia!»",
+  "calm_success_line": "«Está bien... mantente bajo los faroles donde pueda verte y suspenderé el arresto.»",
+  "calm_fail_line": "«¡Demasiado tarde para jurar inocencia en mitad de mi ronda!»",
+  "greeting_replies": {
+    "positive": {
+      "player_line": "«Sin trucos; agradezco que vigiles de noche.»",
+      "npc_reply": "«Hm. Al menos caminas donde da la luz y no buscas la sombra, {player}. Eso anoto a tu favor.»",
+      "triggers_help": false,
+      "followup_player": "«¿Has visto infiltrados rondando el perímetro?»",
+      "followup_npc": "«Siluetas quietas mirando el saloon a medianoche. No caminan como ganaderos ni como jinetes comunes.»"
+    },
+    "neutral": {
+      "player_line": "«Solo estoy de paso. ¿Algo fuera de lo normal?»",
+      "npc_reply": "«Todo está fuera de lo normal desde que llegaron tantos desconocidos con mirada fría, {player}.»",
+      "followup_player": "«Seguiré bajo la luz de los faroles entonces.»",
+      "followup_npc": "«Hazlo. Quien se esconde en los callejones de noche rara vez trae buenas intenciones.»"
+    },
+    "dismissive": {
+      "player_line": "«Ves conspiraciones hasta en tu propia sombra.»",
+      "npc_reply": "«Ese tono burlón es justo lo que usan los infiltrados antes de sacar el cuchillo, {player}.»"
+    }
+  },
+  "story_replies": {
+    "empathetic": {
+      "player_line": "«Dormir una hora seguida desgasta a cualquiera.»",
+      "npc_reply": "«Si cierro los ojos más tiempo, {player}, vuelvo a ver las sombras moviéndose solas aquella noche.»"
+    },
+    "curious": {
+      "player_line": "«¿Esas sombras de la emboscada eran un Stand?»",
+      "npc_reply": "«Baja la voz... Ninguna bala corta sin ruido ni deja huellas invisibles en la arena, {player}.»"
+    }
+  }
+}

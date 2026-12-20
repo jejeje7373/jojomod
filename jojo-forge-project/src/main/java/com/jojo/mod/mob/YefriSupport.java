@@ -1,5 +1,6 @@
 package com.jojo.mod.mob;
 
+import com.jojo.mod.quest.NpcDialogueServerHandler;
 import com.jojo.mod.registry.ModItems;
 import com.jojo.mod.stand.entity.AbstractStandEntity;
 import java.util.List;
@@ -108,6 +109,14 @@ public final class YefriSupport {
          if (var1 != null && var1.isAlive() && JUtils.getStand(var0) == null) {
             JCraft.summon(var0.level(), var0);
          }
+      } else if (!com.jojo.mod.cinematic.RaceCinematicManager.isCinematicActor(var0) && var0.allyUuid != null && var0.allyFollowing) {
+         Player ally = var0.level().getPlayerByUUID(var0.allyUuid);
+         if (ally != null && ally.isAlive()) {
+            LivingEntity threat = ally.getLastHurtByMob();
+            if (threat != null && threat.isAlive() && isValidViolentTarget(var0, threat) && var0.distanceToSqr(threat) <= 400.0) {
+               var0.setTarget(threat);
+            }
+         }
       }
    }
 
@@ -123,8 +132,8 @@ public final class YefriSupport {
 
             return InteractionResult.sidedSuccess(var0.level().isClientSide());
          } else {
-            if (!var0.level().isClientSide() && !var0.isViolent()) {
-               var1.sendSystemMessage(Component.literal("Yefri: Todo tranquilo... aunque con una cerveza se me pasa la sed.").withStyle(ChatFormatting.YELLOW));
+            if (!var0.level().isClientSide() && !var0.isViolent() && var1 instanceof net.minecraft.server.level.ServerPlayer sp) {
+               NpcDialogueServerHandler.openYefriDialogue(sp, var0);
             }
 
             return InteractionResult.sidedSuccess(var0.level().isClientSide());

@@ -1,0 +1,59 @@
+{
+  "id": "cynical_apothecary",
+  "profession": "boticario_cinico",
+  "profession_name": "Boticario Cínico",
+  "archetype": "ALQUIMISTA_SARCASTICO",
+  "archetype_title": "Alquimista Sarcástico",
+  "motivation": "Perfeccionar tónicos extremos sin soportar la estupidez de los turistas ni los fanfarrones",
+  "flaw": "Desdén intelectual; se burla de la ignorancia ajena hasta cerrar cualquier puerta",
+  "speech_style": "Mordaz, irónico, elegante en el insulto y seco al recetar",
+  "personality": "ANTIPATICO",
+  "habitant_role": "HERBALIST",
+  "sbr_persona": "ESPECTADOR",
+  "main_hand_item": "minecraft:potion",
+  "off_hand_item": "minecraft:sugar",
+  "lore": "Estudió farmacia en el este antes de ser expulsado por experimentar con extractos del desierto demasiado potentes para estómagos delicados. Trata a los jinetes como sujetos de prueba ruidosos.",
+  "greeting": "«¿Otro milagro embotellado para ganar sin talento, {player}? Habla breve, que mis destilados no esperan a los necios.»",
+  "race_reaction_line": "«Fascinante: pagan fortunas por correr hasta {checkpoint} y luego suplican tónicos gratuitos cuando el sol les fríe el seso.»",
+  "help_type": "APOTHECARY_TONIC",
+  "help_label": "Solicitar tónico fortificante amargo (Rep >= 25)",
+  "help_cooldown_ticks": 3000,
+  "help_cost_item": "",
+  "help_cost_count": 0,
+  "help_min_reputation": 25,
+  "help_success_text": "«Trágatelo sin lloriquear, {player}. Sabe a hiel y cobre, pero te dejará los músculos como hierro templado.»",
+  "tolerance": 1,
+  "calm_difficulty": 0.80,
+  "angry_line": "«¡Qué fascinante estupidez! ¡Veamos qué tal tolera tu cráneo un tratamiento de choque!»",
+  "calm_success_line": "«Tsk... Sorprendente: incluso alguien como tú puede aprender modales básicos.»",
+  "calm_fail_line": "«¡No desperdicio reactivos ni paciencia con especímenes irremediables!»",
+  "greeting_replies": {
+    "positive": {
+      "player_line": "«No busco milagros; respeto la ciencia real.»",
+      "npc_reply": "«Oh, qué rara excepción en esta calle polvorienta, {player}. Quizá no seas un caso perdido.»",
+      "triggers_help": false,
+      "followup_player": "«¿Qué extractos aguantan mejor este calor?»",
+      "followup_npc": "«Destilados amargos de raíz seca y sales minerales, {player}. Nada de azúcar para turistas.»"
+    },
+    "neutral": {
+      "player_line": "«Seré breve. ¿Cómo ves a los jinetes de hoy?»",
+      "npc_reply": "«Ruidosos, deshidratados y convencidos de ser inmortales hasta el primer calambre, {player}.»",
+      "followup_player": "«Curiosa forma de resumir la Steel Ball Run.»",
+      "followup_npc": "«La biología no lee periódicos ni cree en premios de cincuenta millones, corredor.»"
+    },
+    "dismissive": {
+      "player_line": "«Con esa arrogancia no extraña tu expulsión.»",
+      "npc_reply": "«Cuidado, sujeto de pruebas; tengo dosis exactas para curar la insolencia crónica, {player}.»"
+    }
+  },
+  "story_replies": {
+    "empathetic": {
+      "player_line": "«El desierto exige remedios fuertes, no fórmulas tibias.»",
+      "npc_reply": "«¡Por fin alguien con cerebro! En el este preferían ver morir pacientes antes que arriesgar un frasco.»"
+    },
+    "curious": {
+      "player_line": "«¿Probaste algún tónico sobre el efecto de un Stand?»",
+      "npc_reply": "«Fascinante pregunta, {player}... Aunque dudo que mis sales puedan embotellar un fenómeno psíquico.»"
+    }
+  }
+}

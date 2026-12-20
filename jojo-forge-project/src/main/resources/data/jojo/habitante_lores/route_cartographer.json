@@ -1,0 +1,59 @@
+{
+  "id": "route_cartographer",
+  "profession": "cartografo",
+  "profession_name": "Cartógrafo de Ruta",
+  "archetype": "ERUDITO_OBSESIVO",
+  "archetype_title": "Erudito Obsesivo",
+  "motivation": "Cartografiar hasta la última grieta anómala entre el desierto y la Palma del Diablo",
+  "flaw": "Obsesión fría; trata paisajes y tragedias humanas como simples coordenadas geométricas",
+  "speech_style": "Preciso, técnico, enumerando rumbos, cotas y distancias como quien recita un tratado",
+  "personality": "NEUTRAL",
+  "habitant_role": "TRAVELER",
+  "sbr_persona": "ESPECTADOR",
+  "main_hand_item": "minecraft:map",
+  "off_hand_item": "minecraft:compass",
+  "lore": "Duerme con el compás entre los dedos tras descubrir que ciertos cañones cambian de sombra a una hora imposible. Cada trazo suyo vale oro para no perderse donde fallan los mapas impresos.",
+  "greeting": "«No pises la tinta fresca, {player}. Si buscas rumbo exacto y no supersticiones de cantina, hablemos de cifras.»",
+  "race_reaction_line": "«La mayoría calcula mal la deriva de las dunas rumbo a {checkpoint}. Un error de cuatro grados equivale a perder medio día.»",
+  "help_type": "CARTOGRAPHER_NAV",
+  "help_label": "Adquirir carta de rumbo y brújula (1 Esmeralda)",
+  "help_cooldown_ticks": 2800,
+  "help_cost_item": "minecraft:emerald",
+  "help_cost_count": 1,
+  "help_min_reputation": 0,
+  "help_success_text": "«Coordenadas verificadas al norte magnético, {player}. Sigue el trazo rojo y no mires atrás si el viento gira.»",
+  "tolerance": 2,
+  "calm_difficulty": 0.40,
+  "angry_line": "«¡Manchaste meses de levantamiento topográfico! ¡Voy a calibrarte la mandíbula a mano!»",
+  "calm_success_line": "«Bien. Rectificación anotada. Mantén tus botas fuera de mi mesa de dibujo.»",
+  "calm_fail_line": "«¡Tus cálculos de cortesía siguen dando error negativo!»",
+  "greeting_replies": {
+    "positive": {
+      "player_line": "«Por fin alguien que confía en medidas reales.»",
+      "npc_reply": "«Exacto, {player}. La geometría del terreno jamás miente, al contrario que los charlatanes.»",
+      "triggers_help": false,
+      "followup_player": "«¿Qué anomalías marcaste en estos cañones?»",
+      "followup_npc": "«Sombras que tuercen seis grados entre el alba y el mediodía hacia {checkpoint}. Toma nota.»"
+    },
+    "neutral": {
+      "player_line": "«Cuidado con la tinta. ¿Tan traicionero es el paso?»",
+      "npc_reply": "«Tres quebradas idénticas a simple vista, {player}. Sin ángulo de referencia acabas dando vueltas.»",
+      "followup_player": "«Gracias; revisaré mi brújula al salir de la aldea.»",
+      "followup_npc": "«Si necesitas una carta calibrada al norte magnético, sabes cuánto cuesta.»"
+    },
+    "dismissive": {
+      "player_line": "«Tus rayas en papel no sirven contra el viento.»",
+      "npc_reply": "«Precisamente por el viento existen las referencias angulares, {player}. Piérdete bajo tu riesgo.»"
+    }
+  },
+  "story_replies": {
+    "empathetic": {
+      "player_line": "«Debe agotar cargar con tantos cálculos en soledad.»",
+      "npc_reply": "«El compás no descansa, {player}... si duermo sin comprobar cotas siento que el mapa se mueve solo.»"
+    },
+    "curious": {
+      "player_line": "«¿Adónde apuntan esas grietas anómalas que hallaste?»",
+      "npc_reply": "«Todas convergen en la Palma del Diablo, {player}. Como si alguien hubiera doblado la geometría del valle.»"
+    }
+  }
+}

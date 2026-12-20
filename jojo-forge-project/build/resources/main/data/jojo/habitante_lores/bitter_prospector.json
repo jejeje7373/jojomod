@@ -1,0 +1,59 @@
+{
+  "id": "bitter_prospector",
+  "profession": "buscador_amargado",
+  "profession_name": "Buscador de Oro Amargado",
+  "archetype": "AMARGADO_SOLITARIO",
+  "archetype_title": "Amargado Solitario",
+  "motivation": "Encontrar por fin la veta que justifique treinta años perdidos en quebradas vacías",
+  "flaw": "Paranoia avara; sospecha que cualquiera que le sonríe quiere robarle su alforja",
+  "speech_style": "Receloso, entrecortado, mascullando entre dientes mientras vigila los bolsillos ajenos",
+  "personality": "ANTIPATICO",
+  "habitant_role": "BLACKSMITH",
+  "sbr_persona": "ESPECTADOR",
+  "main_hand_item": "minecraft:golden_pickaxe",
+  "off_hand_item": "minecraft:raw_gold",
+  "lore": "Enterró su juventud entre piedras amarillas que resultaron ser pirita. La fiebre del oro lo dejó solo, hablando con las mulas y midiendo a cada viajero como un posible ladrón.",
+  "greeting": "«¡Un paso atrás y quietas las manos, {player}! Aquí no hay nada que brillar salvo tu propia sombra.»",
+  "race_reaction_line": "«Cincuenta millones dicen... ¡Ja! Cuando el oro parece fácil, siempre hay alguien más listo cavando tu tumba antes de {checkpoint}.»",
+  "help_type": "PROSPECTOR_GOLD",
+  "help_label": "Fundir 1 Esmeralda por 3 Lingotes de Oro (Rep >= 25)",
+  "help_cooldown_ticks": 3000,
+  "help_cost_item": "minecraft:emerald",
+  "help_cost_count": 1,
+  "help_min_reputation": 25,
+  "help_success_text": "«Hmph... Solo porque cumpliste tu palabra sin meter la mano en mi saco. Toma tres lingotes limpios y lárgate.»",
+  "tolerance": 1,
+  "calm_difficulty": 0.78,
+  "angry_line": "«¡¿Me llamas viejo chiflado?! ¡A ver si aguantas el golpe de quien parte cuarzo todo el día!»",
+  "calm_success_line": "«Grr... mantén distancia de mi alforja y te dejaré respirar tranquilo.»",
+  "calm_fail_line": "«¡No engañas a un viejo gambusino con saliva dulce!»",
+  "greeting_replies": {
+    "positive": {
+      "player_line": "«Tranquilo, no quiero tu oro; solo saludo.»",
+      "npc_reply": "«Hmph... Suenas menos falso que los demás buitres del camino, {player}. Dime rápido qué quieres.»",
+      "triggers_help": false,
+      "followup_player": "«¿Alguna veta buena lejos de los curiosos?»",
+      "followup_npc": "«¡Ni loco canto mis quebradas gratis, {player}! Pero si pagas justo, podemos hablar de lingotes.»"
+    },
+    "neutral": {
+      "player_line": "«Mantengo distancia. ¿Viste algo distinto afuera?»",
+      "npc_reply": "«Solo polvo, pirita falsa y vagos buscando hacerse ricos sin picar piedra, {player}.»",
+      "followup_player": "«Suerte entonces encontrando la veta de verdad.»",
+      "followup_npc": "«No me desees suerte; la suerte es para tontos que juegan cartas, no para el pico.»"
+    },
+    "dismissive": {
+      "player_line": "«Tanta paranoia por cuidar piedras vacías, viejo.»",
+      "npc_reply": "«¡Mira quién habla! ¡Un crío con ojos largos mirando mi saco! ¡Largo de aquí, {player}!»"
+    }
+  },
+  "story_replies": {
+    "empathetic": {
+      "player_line": "«Treinta años bajo el sol pesan más que la pirita.»",
+      "npc_reply": "«Grr... Al menos sabes distinguir entre sudor y brillo barato, {player}. Casi nadie lo entiende.»"
+    },
+    "curious": {
+      "player_line": "«¿Y todavía crees hallar oro en este desierto rojo?»",
+      "npc_reply": "«¡Cuando la aguja del pico choca con metal real lo sientes hasta en los dientes, muchacho!»"
+    }
+  }
+}

@@ -429,11 +429,12 @@ public final class TuskTimeStopNailBarrageSupport {
    }
 
    public static void onSequenceTick(ServerPlayer var0, TuskStandEntity var1, LivingEntity var2, int var3) {
-      if (var3 == 12) {
+      int emergenceBase = TuskCombatHandler.ACT4_V_HIT_EMERGENCE_START_TICK;
+      if (var3 == emergenceBase + 12) {
          TuskSoundManager.playSummonOnly(var0, 4);
       }
 
-      if (var3 == 28 && var0 != null) {
+      if (var3 == emergenceBase + 28 && var0 != null) {
          Vec3 var4 = var1 != null ? var1.position() : var0.position();
          TuskSoundManager.playWormholeOpen(var0, var4);
       }
@@ -448,23 +449,18 @@ public final class TuskTimeStopNailBarrageSupport {
          var0.serverLevel().playSound(null, shockPos.x, shockPos.y, shockPos.z, net.minecraft.sounds.SoundEvents.TRIDENT_RETURN, net.minecraft.sounds.SoundSource.HOSTILE, 0.42F, 1.65F);
       }
 
-      if (var3 == 90) {
-         if (var0 != null) {
-            Vec3 var5 = var2 != null ? var2.position().add(0.0, 1.1, 0.0) : (var1 != null ? var1.position() : var0.position());
-            TuskSoundManager.playWormholeOpen(var0, var5);
-            TuskSoundManager.playNailHit(var0, var5);
-         }
-
-         if (var0 != null) {
-            ModNetwork.sendPlayerAnimationToTracking(var0, "tusk_act4_shoot");
-         }
+      if (var3 == TuskCombatHandler.ACT4_V_HIT_BARRAGE_START_TICK && var0 != null) {
+         Vec3 var5 = var2 != null ? var2.position().add(0.0, 1.1, 0.0) : (var1 != null ? var1.position() : var0.position());
+         TuskSoundManager.playWormholeOpen(var0, var5);
+         TuskSoundManager.playNailHit(var0, var5);
+         ModNetwork.sendPlayerAnimationToTracking(var0, "tusk_act4_shoot");
       }
 
-      if (var3 == 269 && var0 != null) {
+      if (var3 == TuskCombatHandler.ACT4_V_HIT_PLAYER_CAMERA_TICK && var0 != null) {
          ModNetwork.sendPlayerAnimationToTracking(var0, "tusk_act_4_last");
       }
 
-      if (var3 == 449 && var0 != null) {
+      if (var3 == TuskCombatHandler.ACT4_V_HIT_PLAYER_CAMERA_TICK + 180 && var0 != null) {
          ShaderActivationPacket.sendMandomRewind(var0, 4, new Vector3f(-1.0F, 1.0F, 1.0F));
       }
    }

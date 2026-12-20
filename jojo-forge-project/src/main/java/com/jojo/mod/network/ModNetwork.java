@@ -1,5 +1,7 @@
 package com.jojo.mod.network;
 
+import com.jojo.mod.dialogue.network.C2SDialogueActionPacket;
+import com.jojo.mod.dialogue.network.S2COpenDialoguePacket;
 import com.jojo.mod.spin.SpinData;
 import com.jojo.mod.spin.SpinHorseController;
 import com.jojo.mod.spin.SpinRuntime;
@@ -33,8 +35,8 @@ import net.minecraftforge.network.PacketDistributor.TargetPoint;
 import net.minecraftforge.network.simple.SimpleChannel;
 
 public final class ModNetwork {
-   private static final String PROTOCOL_VERSION = "36";
-   public static final SimpleChannel CHANNEL = NetworkRegistry.newSimpleChannel(new ResourceLocation("jojo", "main"), () -> "36", "36"::equals, "36"::equals);
+   private static final String PROTOCOL_VERSION = "42";
+   public static final SimpleChannel CHANNEL = NetworkRegistry.newSimpleChannel(new ResourceLocation("jojo", "main"), () -> "42", "42"::equals, "42"::equals);
    private static int packetId = 0;
 
    private ModNetwork() {
@@ -347,6 +349,14 @@ public final class ModNetwork {
       );
       CHANNEL.registerMessage(
          nextId(),
+         S2CRaceFinaleStartPacket.class,
+         S2CRaceFinaleStartPacket::encode,
+         S2CRaceFinaleStartPacket::decode,
+         S2CRaceFinaleStartPacket::handle,
+         Optional.of(NetworkDirection.PLAY_TO_CLIENT)
+      );
+      CHANNEL.registerMessage(
+         nextId(),
          S2CVampireFreezerHandEffectPacket.class,
          S2CVampireFreezerHandEffectPacket::encode,
          S2CVampireFreezerHandEffectPacket::decode,
@@ -408,6 +418,46 @@ public final class ModNetwork {
          S2CRaceCinematicPacket::decode,
          S2CRaceCinematicPacket::handle,
          Optional.of(NetworkDirection.PLAY_TO_CLIENT)
+      );
+      CHANNEL.registerMessage(
+         nextId(),
+         S2CNpcSpeechPacket.class,
+         S2CNpcSpeechPacket::encode,
+         S2CNpcSpeechPacket::decode,
+         S2CNpcSpeechPacket::handle,
+         Optional.of(NetworkDirection.PLAY_TO_CLIENT)
+      );
+      CHANNEL.registerMessage(
+         nextId(),
+         S2COpenNpcDialoguePacket.class,
+         S2COpenNpcDialoguePacket::encode,
+         S2COpenNpcDialoguePacket::decode,
+         S2COpenNpcDialoguePacket::handle,
+         Optional.of(NetworkDirection.PLAY_TO_CLIENT)
+      );
+      CHANNEL.registerMessage(
+         nextId(),
+         C2SNpcDialogueChoicePacket.class,
+         C2SNpcDialogueChoicePacket::encode,
+         C2SNpcDialogueChoicePacket::decode,
+         C2SNpcDialogueChoicePacket::handle,
+         Optional.of(NetworkDirection.PLAY_TO_SERVER)
+      );
+      CHANNEL.registerMessage(
+         nextId(),
+         S2COpenDialoguePacket.class,
+         S2COpenDialoguePacket::encode,
+         S2COpenDialoguePacket::decode,
+         S2COpenDialoguePacket::handle,
+         Optional.of(NetworkDirection.PLAY_TO_CLIENT)
+      );
+      CHANNEL.registerMessage(
+         nextId(),
+         C2SDialogueActionPacket.class,
+         C2SDialogueActionPacket::encode,
+         C2SDialogueActionPacket::decode,
+         C2SDialogueActionPacket::handle,
+         Optional.of(NetworkDirection.PLAY_TO_SERVER)
       );
    }
 
@@ -473,13 +523,15 @@ public final class ModNetwork {
 
    public static void sendOpenSpinLessonBook(ServerPlayer player) {
       if (player != null) {
+         int unlockedTuskAct = StandManager.getStandType(player).orElse(null) == StandType.TUSK ? TuskData.getUnlockedAct(player) : 0;
          CHANNEL.send(
             PacketDistributor.PLAYER.with(() -> player),
             new S2COpenSpinLessonBookPacket(
                SpinData.getCompletedLessons(player),
                SpinData.isCorpseLeftArmBound(player),
                SpinData.hasObservedSunflower(player),
-               SpinData.hasObservedNautilus(player)
+               SpinData.hasObservedNautilus(player),
+               unlockedTuskAct
             )
          );
       }
@@ -748,9 +800,16 @@ public final class ModNetwork {
    }
 
    public static void sendTuskAct1ShotVfxToTracking(Entity player, Vec3 origin, Vec3 target, boolean bluePalette, float originSphereScale) {
+      sendTuskAct1ShotVfxToTracking(player, origin, target, bluePalette, originSphereScale, true);
+   }
+
+   public static void sendTuskAct1ShotVfxToTracking(
+      Entity player, Vec3 origin, Vec3 target, boolean bluePalette, float originSphereScale, boolean firingRight
+   ) {
       if (player != null && origin != null && target != null) {
          CHANNEL.send(
-            PacketDistributor.TRACKING_ENTITY_AND_SELF.with(() -> player), new S2CTuskAct1ShotVfxPacket(origin, target, bluePalette, originSphereScale)
+            PacketDistributor.TRACKING_ENTITY_AND_SELF.with(() -> player),
+            new S2CTuskAct1ShotVfxPacket(origin, target, bluePalette, originSphereScale, player.getId(), firingRight)
          );
       }
    }
@@ -1031,6 +1090,34 @@ public final class ModNetwork {
    public static void sendRaceCinematicStop(ServerPlayer player) {
       if (player != null) {
          CHANNEL.send(PacketDistributor.PLAYER.with(() -> player), S2CRaceCinematicPacket.stop());
+      }
+   }
+
+   public static void sendNpcSpeech(Entity speaker, String speakerLabel, String text, int durationTicks) {
+      if (speaker != null && speaker.level() instanceof ServerLevel serverLevel) {
+         S2CNpcSpeechPacket packet = new S2CNpcSpeechPacket(speaker.getId(), speakerLabel, text, durationTicks);
+         CHANNEL.send(
+            PacketDistributor.NEAR.with(TargetPoint.p(speaker.getX(), speaker.getY(), speaker.getZ(), 28.0, serverLevel.dimension())),
+            packet
+         );
+      }
+   }
+
+   public static void sendOpenNpcDialogue(ServerPlayer player, S2COpenNpcDialoguePacket packet) {
+      if (player != null && packet != null) {
+         CHANNEL.send(PacketDistributor.PLAYER.with(() -> player), packet);
+      }
+   }
+
+   public static void sendOpenDialogue(ServerPlayer player, S2COpenDialoguePacket packet) {
+      if (player != null && packet != null) {
+         CHANNEL.send(PacketDistributor.PLAYER.with(() -> player), packet);
+      }
+   }
+
+   public static void sendRaceFinale(ServerPlayer player, S2CRaceFinaleStartPacket packet) {
+      if (player != null && packet != null) {
+         CHANNEL.send(PacketDistributor.PLAYER.with(() -> player), packet);
       }
    }
 

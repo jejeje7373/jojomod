@@ -29,6 +29,8 @@ public final class TuskAnimationNames {
    public static final String ACT3_X_DONE = "tusk_act3_x_done";
    public static final String ACT3_X_SHOOT_RIGHT = "tusk_act3_x_shoot_right";
    public static final String ACT3_X_SHOOT_LEFT = "tusk_act3_x_shoot_left";
+   public static final String ACT3_EVO_RIGHT = "tusk_act3_evo_right";
+   public static final String ACT3_EVO_LEFT = "tusk_act3_evo_left";
    private static final Set<String> MOVEMENT = Set.of("tusk_idle", "tusk_walk_w", "tusk_walk_a", "tusk_walk_s", "tusk_walk_d");
 
    private TuskAnimationNames() {
@@ -83,7 +85,13 @@ public final class TuskAnimationNames {
          || "tusk_act3_x_doing".equals(animationName)
          || "tusk_act3_x_done".equals(animationName)
          || "tusk_act3_x_shoot_right".equals(animationName)
-         || "tusk_act3_x_shoot_left".equals(animationName);
+         || "tusk_act3_x_shoot_left".equals(animationName)
+         || ACT3_EVO_RIGHT.equals(animationName)
+         || ACT3_EVO_LEFT.equals(animationName);
+   }
+
+   public static String act3Evo(boolean rightArm) {
+      return rightArm ? ACT3_EVO_RIGHT : ACT3_EVO_LEFT;
    }
 
    public static String act3Ready(boolean rightArm) {

@@ -1,5 +1,6 @@
 package com.jojo.mod.client.hud;
 
+import com.jojo.mod.client.cinematic.RaceCinematicClientState;
 import com.jojo.mod.client.spin.SpinClientData;
 import com.jojo.mod.client.stand.StandClientState;
 import com.jojo.mod.client.stand.TheWorldClientData;
@@ -54,6 +55,9 @@ public final class VampireHudOverlay {
       priority = EventPriority.LOWEST
    )
    public static void onRenderGuiPost(Post event) {
+      if (RaceCinematicClientState.isActive()) {
+         return;
+      }
       Minecraft minecraft = Minecraft.getInstance();
       if (minecraft.player != null && minecraft.level != null && !minecraft.options.hideGui) {
          float partialTick = event.getPartialTick();

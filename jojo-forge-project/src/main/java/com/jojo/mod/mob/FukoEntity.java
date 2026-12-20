@@ -1,5 +1,8 @@
 package com.jojo.mod.mob;
 
+import com.jojo.mod.entity.ai.AbstractSmartNpcEntity;
+import com.jojo.mod.entity.ai.NpcIdentity;
+import com.jojo.mod.entity.ai.SmartNpcBrainFactory;
 import com.jojo.mod.entity.projectile.TuskNailProjectile;
 import com.jojo.mod.registry.ModEntities;
 import com.jojo.mod.registry.ModItems;
@@ -33,23 +36,22 @@ import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.entity.Mob;
 import net.minecraft.world.entity.MobSpawnType;
 import net.minecraft.world.entity.PathfinderMob;
 import net.minecraft.world.entity.SpawnGroupData;
-import net.minecraft.world.entity.ai.goal.FloatGoal;
-import net.minecraft.world.entity.ai.goal.LookAtPlayerGoal;
-import net.minecraft.world.entity.ai.goal.MeleeAttackGoal;
-import net.minecraft.world.entity.ai.goal.RandomLookAroundGoal;
-import net.minecraft.world.entity.ai.goal.WaterAvoidingRandomStrollGoal;
-import net.minecraft.world.entity.ai.goal.target.HurtByTargetGoal;
-import net.minecraft.world.entity.ai.goal.target.NearestAttackableTargetGoal;
-import net.minecraft.world.entity.monster.Monster;
+import net.minecraft.world.entity.ai.Brain;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.level.ItemLike;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.ServerLevelAccessor;
+import net.tslat.smartbrainlib.api.SmartBrainOwner;
+import net.tslat.smartbrainlib.api.core.BrainActivityGroup;
+import net.tslat.smartbrainlib.api.core.SmartBrainProvider;
+import net.tslat.smartbrainlib.api.core.sensor.ExtendedSensor;
+import net.tslat.smartbrainlib.util.BrainUtils;
 
-public class FukoEntity extends PathfinderMob {
+public class FukoEntity extends AbstractSmartNpcEntity implements SmartBrainOwner<FukoEntity> {
    public static final int SKIN_COUNT = 6;
    public static final int STAND_THE_WORLD = 0;
    public static final int STAND_TUSK = 1;
@@ -88,22 +90,102 @@ public class FukoEntity extends PathfinderMob {
       this.entityData.define(TUSK_ACT, 1);
    }
 
+   @Override
    protected void registerGoals() {
-      this.goalSelector.addGoal(0, new FloatGoal(this));
-      this.goalSelector.addGoal(1, new MeleeAttackGoal(this, 1.15, true));
-      this.goalSelector.addGoal(3, new WaterAvoidingRandomStrollGoal(this, 0.85));
-      this.goalSelector.addGoal(4, new LookAtPlayerGoal(this, Player.class, 8.0F));
-      this.goalSelector.addGoal(5, new RandomLookAroundGoal(this));
-      this.targetSelector.addGoal(1, new HurtByTargetGoal(this, new Class[]{FukoEntity.class}));
-      this.targetSelector.addGoal(2, new NearestAttackableTargetGoal(this, Player.class, 10, true, false, var1 -> false));
-      this.targetSelector.addGoal(2, new NearestAttackableTargetGoal(this, DioBossEntity.class, true));
-      this.targetSelector
-         .addGoal(
-            3,
-            new NearestAttackableTargetGoal(
-               this, Monster.class, 10, true, false, var0 -> !(var0 instanceof AbstractStandEntity) && !(var0 instanceof StandEntity)
-            )
-         );
+      // AI is managed by SmartBrainLib (BrainActivityGroup + ExtendedSensor + ExtendedBehaviour).
+   }
+
+   @Override
+   protected Brain.Provider<?> brainProvider() {
+      return new SmartBrainProvider<>(this);
+   }
+
+   @Override
+   public List<? extends ExtendedSensor<? extends FukoEntity>> getSensors() {
+      return SmartNpcBrainFactory.createDefaultSensors();
+   }
+
+   @Override
+   public BrainActivityGroup<? extends FukoEntity> getCoreTasks() {
+      return SmartNpcBrainFactory.createCoreTasks();
+   }
+
+   @Override
+   public BrainActivityGroup<? extends FukoEntity> getIdleTasks() {
+      return SmartNpcBrainFactory.createIdleTasks(this::isValidSmartTarget, FukoEntity::isSmartAlly, 0.85F);
+   }
+
+   @Override
+   public BrainActivityGroup<? extends FukoEntity> getFightTasks() {
+      return SmartNpcBrainFactory.createFightTasks(FukoEntity::shouldInvalidateSmartTarget, 1.15F);
+   }
+
+   @Override
+   public NpcIdentity getNpcIdentity() {
+      return NpcIdentity.FUKO;
+   }
+
+   @Override
+   public String getNpcSpeakerName() {
+      return "Fuko";
+   }
+
+   @Override
+   public boolean isBusyWithCompanion() {
+      return this.allyUuid != null && this.allyFollowing;
+   }
+
+   @Override
+   public boolean hurt(DamageSource source, float amount) {
+      boolean ok = super.hurt(source, amount);
+      if (ok && !this.level().isClientSide() && !this.isCinematicFrozen()) {
+         if (source.getEntity() instanceof Player p && !p.isCreative() && !p.isSpectator()) {
+            this.modifyReputation(p.getUUID(), -25);
+         }
+      }
+      return ok;
+   }
+
+   private boolean isValidSmartTarget(LivingEntity target) {
+      if (!FukoSupport.isValidEnemyTarget(this, target) || this.distanceToSqr(target) > 576.0) {
+         return false;
+      }
+      if (target instanceof DioBossEntity) {
+         return true;
+      }
+      if (target instanceof Mob m && FukoSupport.isProactiveEnemy(this, m)) {
+         return true;
+      }
+      LivingEntity lastAttacker = BrainUtils.getLastAttacker(this);
+      if (lastAttacker == target || this.getLastHurtByMob() == target) {
+         return true;
+      }
+      if (this.allyUuid != null) {
+         Player ally = this.level().getPlayerByUUID(this.allyUuid);
+         if (ally != null && ally.isAlive()) {
+            return ally.getLastHurtByMob() == target
+               || ally.getLastHurtMob() == target
+               || (target instanceof Mob mob && mob.getTarget() == ally);
+         }
+      }
+      return false;
+   }
+
+   private static boolean isSmartAlly(FukoEntity self, LivingEntity other) {
+      if (other == null) {
+         return false;
+      }
+      if (other instanceof YefriEntity y && !y.isViolent()) {
+         return true;
+      }
+      return !FukoSupport.isValidEnemyTarget(self, other);
+   }
+
+   private static boolean shouldInvalidateSmartTarget(FukoEntity self, LivingEntity target) {
+      if (target == null || !target.isAlive() || self.isCinematicFrozen() || !FukoSupport.isValidEnemyTarget(self, target)) {
+         return true;
+      }
+      return self.distanceToSqr(target) > 1024.0;
    }
 
    public void setSbrHunter(boolean var1) {
@@ -227,7 +309,12 @@ public class FukoEntity extends PathfinderMob {
 
    protected void customServerAiStep() {
       super.customServerAiStep();
+      this.tickSharedSmartTimers();
       FukoSupport.tickAllyAi(this);
+      if (!this.isCinematicFrozen()) {
+         this.tickBrain(this);
+         this.syncBrainAttackTarget();
+      }
       if (!this.standAssigned) {
          this.assignRandomStand();
       }

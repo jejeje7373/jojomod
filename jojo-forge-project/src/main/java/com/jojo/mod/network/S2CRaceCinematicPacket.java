@@ -10,7 +10,7 @@ import net.minecraftforge.network.NetworkEvent.Context;
 
 /**
  * Paquete S2C para iniciar o detener en el cliente las cinemáticas nativas
- * de la carrera (Escena 1: Emboscada en Aldea; Escena 2: Aparición en Hoguera).
+ * de la carrera Steel Ball Run y evoluciones de Tusk.
  */
 public record S2CRaceCinematicPacket(
    boolean active,
@@ -27,7 +27,12 @@ public record S2CRaceCinematicPacket(
    double anchorCZ,
    int entityId0,
    int entityId1,
-   int entityId2
+   int entityId2,
+   int entityId3,
+   int entityId4,
+   int entityId5,
+   int entityId6,
+   int extraFlags
 ) {
    public static S2CRaceCinematicPacket start(
       byte sceneId,
@@ -38,6 +43,38 @@ public record S2CRaceCinematicPacket(
       int entityId0,
       int entityId1,
       int entityId2
+   ) {
+      return start(sceneId, durationTicks, anchorA, anchorB, anchorC, entityId0, entityId1, entityId2, -1, -1, -1, -1, 0);
+   }
+
+   public static S2CRaceCinematicPacket start(
+      byte sceneId,
+      int durationTicks,
+      Vec3 anchorA,
+      Vec3 anchorB,
+      Vec3 anchorC,
+      int entityId0,
+      int entityId1,
+      int entityId2,
+      int entityId3
+   ) {
+      return start(sceneId, durationTicks, anchorA, anchorB, anchorC, entityId0, entityId1, entityId2, entityId3, -1, -1, -1, 0);
+   }
+
+   public static S2CRaceCinematicPacket start(
+      byte sceneId,
+      int durationTicks,
+      Vec3 anchorA,
+      Vec3 anchorB,
+      Vec3 anchorC,
+      int entityId0,
+      int entityId1,
+      int entityId2,
+      int entityId3,
+      int entityId4,
+      int entityId5,
+      int entityId6,
+      int extraFlags
    ) {
       Vec3 a = anchorA != null ? anchorA : Vec3.ZERO;
       Vec3 b = anchorB != null ? anchorB : Vec3.ZERO;
@@ -57,12 +94,17 @@ public record S2CRaceCinematicPacket(
          c.z,
          entityId0,
          entityId1,
-         entityId2
+         entityId2,
+         entityId3,
+         entityId4,
+         entityId5,
+         entityId6,
+         extraFlags
       );
    }
 
    public static S2CRaceCinematicPacket stop() {
-      return new S2CRaceCinematicPacket(false, (byte)0, 0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, -1, -1, -1);
+      return new S2CRaceCinematicPacket(false, (byte)0, 0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, -1, -1, -1, -1, -1, -1, -1, 0);
    }
 
    public Vec3 anchorA() {
@@ -94,6 +136,11 @@ public record S2CRaceCinematicPacket(
          buffer.writeInt(packet.entityId0());
          buffer.writeInt(packet.entityId1());
          buffer.writeInt(packet.entityId2());
+         buffer.writeInt(packet.entityId3());
+         buffer.writeInt(packet.entityId4());
+         buffer.writeInt(packet.entityId5());
+         buffer.writeInt(packet.entityId6());
+         buffer.writeInt(packet.extraFlags());
       }
    }
 
@@ -117,6 +164,11 @@ public record S2CRaceCinematicPacket(
          buffer.readDouble(),
          buffer.readDouble(),
          buffer.readDouble(),
+         buffer.readInt(),
+         buffer.readInt(),
+         buffer.readInt(),
+         buffer.readInt(),
+         buffer.readInt(),
          buffer.readInt(),
          buffer.readInt(),
          buffer.readInt()

@@ -1,5 +1,8 @@
 package com.jojo.mod.mob;
 
+import com.jojo.mod.cinematic.RaceCinematicManager;
+import com.jojo.mod.quest.CompanionAffinityManager;
+import com.jojo.mod.quest.SbrCorpseMysteryManager;
 import com.jojo.mod.registry.ModItems;
 import com.jojo.mod.spin.SpinData;
 import com.jojo.mod.spin.SpinManager;
@@ -39,6 +42,7 @@ import net.minecraft.world.entity.ai.attributes.Attributes;
 import net.minecraft.world.entity.animal.horse.AbstractHorse;
 import net.minecraft.world.entity.animal.horse.Horse;
 import net.minecraft.world.entity.player.Inventory;
+import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.entity.projectile.AbstractArrow;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
@@ -53,6 +57,7 @@ import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.levelgen.Heightmap.Types;
 import net.minecraft.world.level.levelgen.structure.Structure;
 import net.minecraft.world.phys.AABB;
+import net.minecraft.world.phys.Vec3;
 import net.minecraftforge.common.extensions.IForgeEntity;
 import net.minecraftforge.event.TickEvent.Phase;
 import net.minecraftforge.event.TickEvent.ServerTickEvent;
@@ -84,6 +89,9 @@ public final class SbrRaceManager {
    private static final String KEY_DIO_BOSS_SPAWNED = "dio_boss_spawned";
    private static final String KEY_DIO_BOSS_DEFEATED = "dio_boss_defeated";
    private static final String KEY_DIO_BOSS_UUID = "dio_boss_uuid";
+   private static final TagKey<Structure> SBR_ROUTE_VILLAGES = TagKey.create(
+      Registries.STRUCTURE, new ResourceLocation("jojo", "sbr_route_villages")
+   );
    private static final TagKey<Structure> SBR_STAGE1_GREEN_VILLAGES = TagKey.create(
       Registries.STRUCTURE, new ResourceLocation("wild_west_structure", "sbr_stage1_green_villages")
    );
@@ -107,6 +115,10 @@ public final class SbrRaceManager {
       }
 
       return var1.getCompound("jojo_sbr");
+   }
+
+   public static boolean isPlayerEnrolled(ServerPlayer player) {
+      return player != null && getSbrData(player).getBoolean("enrolled");
    }
 
    public static ItemStack createSbrTicket() {
@@ -244,33 +256,67 @@ public final class SbrRaceManager {
       } else {
          ServerLevel var3 = var0.serverLevel();
          BlockPos var4 = var1.blockPosition();
-         openStartingGates(var3, var4);
          BlockPos var5 = findGreenVillage(var3, var4);
          BlockPos var6 = findWildWestCamp(var3, var5);
          BlockPos var7 = findPuntaDelDiablo(var3, var6);
          BlockPos var8 = findStage1Finish(var3, var6, var7);
-         var2.putBoolean("racing", true);
-         var2.putInt("cp_index", 0);
-         var2.putBoolean("village_arrived", false);
-         var2.putInt("hunter_cd", 300);
-         var2.putBoolean("dio_boss_spawned", false);
-         var2.putBoolean("dio_boss_defeated", false);
-         var2.remove("dio_boss_uuid");
-         writeBlockPos(var2, "start_pos", var4);
-         writeBlockPos(var2, "cp0", var5);
-         writeBlockPos(var2, "cp1", var6);
-         writeBlockPos(var2, "cp2", var7);
-         writeBlockPos(var2, "cp3", var8);
-         var3.playSound(null, var1.getX(), var1.getY(), var1.getZ(), SoundEvents.PLAYER_LEVELUP, SoundSource.PLAYERS, 1.4F, 0.9F);
-         var0.sendSystemMessage(Component.literal("Steven Steel: ¡3... 2... 1... COMIENZA LA STEEL BALL RUN — STAGE 1!").withStyle(ChatFormatting.GOLD));
-         var0.sendSystemMessage(
-            Component.literal(
-                  "Ruta Stage 1: [1] Aldea con Vegetación (Descansa en una cama) -> [2] Campfire Wild West -> [3] Punta del Diablo -> [4] Meta Stage 1."
-               )
-               .withStyle(ChatFormatting.AQUA)
-         );
-         updateBossBar(var0, var2);
+         prepareStage1Race(var2, var4, var5, var6, var7, var8);
+         if (!RaceCinematicManager.isInCinematic(var0)) {
+            RaceCinematicManager.startRaceStartCinematic(var0, var1, var4, var5);
+         } else {
+            openStartingGates(var3, var4);
+            activateStage1Race(var0);
+         }
       }
+   }
+
+   private static void prepareStage1Race(CompoundTag var2, BlockPos var4, BlockPos var5, BlockPos var6, BlockPos var7, BlockPos var8) {
+      var2.putBoolean("racing", false);
+      var2.putInt("cp_index", 0);
+      var2.putBoolean("village_arrived", false);
+      var2.putInt("hunter_cd", 300);
+      var2.putBoolean("dio_boss_spawned", false);
+      var2.putBoolean("dio_boss_defeated", false);
+      var2.remove("dio_boss_uuid");
+      var2.putInt("race_ticks", 0);
+      var2.putInt("leader_slot", 0);
+      var2.putBoolean("finish_cinematic_played", false);
+      writeBlockPos(var2, "start_pos", var4);
+      writeBlockPos(var2, "cp0", var5);
+      writeBlockPos(var2, "cp1", var6);
+      writeBlockPos(var2, "cp2", var7);
+      writeBlockPos(var2, "cp3", var8);
+   }
+
+   public static void activateStage1Race(ServerPlayer var0) {
+      if (var0 == null) {
+         return;
+      }
+      CompoundTag var2 = getSbrData(var0);
+      if (var2.getBoolean("racing")) {
+         return;
+      }
+      ServerLevel var3 = var0.serverLevel();
+      BlockPos startPos = readBlockPos(var2, "start_pos");
+      if (startPos == null) {
+         startPos = var0.blockPosition();
+         BlockPos var5 = findGreenVillage(var3, startPos);
+         BlockPos var6 = findWildWestCamp(var3, var5);
+         BlockPos var7 = findPuntaDelDiablo(var3, var6);
+         BlockPos var8 = findStage1Finish(var3, var6, var7);
+         prepareStage1Race(var2, startPos, var5, var6, var7, var8);
+      }
+      openStartingGates(var3, startPos);
+      var2.putBoolean("racing", true);
+      var3.playSound(null, var0.getX(), var0.getY(), var0.getZ(), SoundEvents.PLAYER_LEVELUP, SoundSource.PLAYERS, 1.4F, 0.9F);
+      var0.sendSystemMessage(Component.literal("Steven Steel: ¡3... 2... 1... COMIENZA LA STEEL BALL RUN — STAGE 1!").withStyle(ChatFormatting.GOLD));
+      var0.sendSystemMessage(
+         Component.literal(
+               "Ruta Stage 1: [1] Aldea con Vegetación (Descansa en una cama) -> [2] Campfire Wild West -> [3] Punta del Diablo -> [4] Meta Stage 1."
+            )
+            .withStyle(ChatFormatting.AQUA)
+      );
+      updateBossBar(var0, var2);
    }
 
    @SubscribeEvent
@@ -289,12 +335,15 @@ public final class SbrRaceManager {
                      var1.setHealth(var1.getMaxHealth());
                      var1.getFoodData().eat(20, 1.0F);
                      var3.putInt("cp_index", 1);
+                     var3.putBoolean("cp_reached_aldea", true);
                      ServerLevel var9 = var1.serverLevel();
                      var9.playSound(null, var1.getX(), var1.getY(), var1.getZ(), SoundEvents.PLAYER_LEVELUP, SoundSource.PLAYERS, 1.2F, 1.1F);
                      var1.sendSystemMessage(
                         Component.literal("¡Descansaste en la aldea y recuperaste energías! Siguiente destino: Campfire Wild West.")
                            .withStyle(ChatFormatting.GOLD)
                      );
+                     SbrCorpseMysteryManager.onCheckpointReached(var1, 1);
+                     CompanionAffinityManager.tickCompanionRaceCommentary(var1, 1, var3.getInt("leader_slot") == 0 ? 1 : 2, true);
                      updateBossBar(var1, var3);
                   }
                }
@@ -303,7 +352,7 @@ public final class SbrRaceManager {
       }
    }
 
-   private static void openStartingGates(ServerLevel var0, BlockPos var1) {
+   public static void openStartingGates(ServerLevel var0, BlockPos var1) {
       for (int var2 = -12; var2 <= 12; var2++) {
          for (int var3 = -2; var3 <= 5; var3++) {
             for (int var4 = -12; var4 <= 12; var4++) {
@@ -318,6 +367,10 @@ public final class SbrRaceManager {
    }
 
    private static BlockPos findGreenVillage(ServerLevel var0, BlockPos var1) {
+      BlockPos routeVillage = var0.findNearestMapStructure(SBR_ROUTE_VILLAGES, var1, 100, false);
+      if (routeVillage != null && routeVillage.distSqr(var1) >= 10000.0) {
+         return surfaceAt(var0, routeVillage.getX(), routeVillage.getZ());
+      }
       BlockPos var2 = var0.findNearestMapStructure(SBR_STAGE1_GREEN_VILLAGES, var1, 80, false);
       if (var2 != null && var2.distSqr(var1) >= 10000.0) {
          return surfaceAt(var0, var2.getX(), var2.getZ());
@@ -385,7 +438,7 @@ public final class SbrRaceManager {
       }
    }
 
-   private static void placeFinishLineMarker(ServerLevel var0, BlockPos var1) {
+   public static void placeFinishLineMarker(ServerLevel var0, BlockPos var1) {
       if (var0.isLoaded(var1)) {
          for (int var2 = -3; var2 <= 3; var2++) {
             var0.setBlockAndUpdate(var1.offset(var2, -1, 0), (Math.abs(var2) % 2 == 0 ? Blocks.PURPLE_SHULKER_BOX : Blocks.CYAN_GLAZED_TERRACOTTA).defaultBlockState());
@@ -436,17 +489,32 @@ public final class SbrRaceManager {
          double var5 = (double)var4.getX() + 0.5 - var0.getX();
          double var7 = (double)var4.getZ() + 0.5 - var0.getZ();
          double var9 = Math.sqrt(var5 * var5 + var7 * var7);
+
+         int raceTicks = var1.getInt("race_ticks") + 10;
+         var1.putInt("race_ticks", raceTicks);
+         double cpFrac = Math.min(0.95, Math.max(0.0, 1.0 - var9 / 450.0));
+         double playerProgress = Math.min(1.0, (var3 + cpFrac) / 4.0);
+         double rivalProgress = Math.min(0.96, (double)raceTicks / 5600.0);
+         int leaderSlot = playerProgress >= rivalProgress ? 0 : (((raceTicks / 400) % 2 == 0) ? 2 : 1);
+         var1.putInt("leader_slot", leaderSlot);
+         int playerRank = leaderSlot == 0 ? 1 : 2;
+
          updateBossBar(var0, var1);
          spawnDirectionGuide(var2, var0, var5, var7, var9);
+         CompanionAffinityManager.tickCompanionRaceCommentary(var0, var3, playerRank, false);
+
          if (var3 == 0) {
-            if (var9 <= 64.0 && !var1.getBoolean("village_arrived")) {
+            if (var9 <= 68.0 && !var1.getBoolean("village_arrived")) {
                var1.putBoolean("village_arrived", true);
-               var0.sendSystemMessage(
-                  Component.literal("¡Llegaste a la Aldea con Vegetación! Busca una cama y haz clic derecho para descansar y continuar hacia el Campfire.")
-                     .withStyle(ChatFormatting.AQUA)
-               );
+               var1.putBoolean("cp_reached_aldea", true);
+               RaceCinematicManager.startVillageArrivalCinematic(var0, var4);
             }
          } else if (var3 >= 3) {
+            if (var9 <= 90.0 && !var1.getBoolean("finish_cinematic_played") && !RaceCinematicManager.isInCinematic(var0)) {
+               var1.putBoolean("finish_cinematic_played", true);
+               RaceCinematicManager.startRaceFinishCinematic(var0, var4, leaderSlot, false);
+               return;
+            }
             if (var1.getBoolean("dio_boss_spawned") && !var1.getBoolean("dio_boss_defeated")) {
                if (var1.hasUUID("dio_boss_uuid")) {
                   Entity trackedDio = var2.getEntity(var1.getUUID("dio_boss_uuid"));
@@ -473,6 +541,11 @@ public final class SbrRaceManager {
          } else if (var9 <= 26.0) {
             int var11 = var3 + 1;
             var1.putInt("cp_index", var11);
+            if (var3 == 1) {
+               var1.putBoolean("cp_reached_campfire", true);
+            } else if (var3 == 2) {
+               var1.putBoolean("cp_reached_punta", true);
+            }
             BlockPos var12 = readBlockPos(var1, keyForIndex(var11));
             if (var11 == 3 && var12 != null) {
                placeFinishLineMarker(var2, var12);
@@ -483,6 +556,8 @@ public final class SbrRaceManager {
                Component.literal("¡Punto alcanzado: " + checkpointLabel(var3) + "! Siguiente destino: " + checkpointLabel(var11) + ".")
                   .withStyle(ChatFormatting.GOLD)
             );
+            SbrCorpseMysteryManager.onCheckpointReached(var0, var11);
+            CompanionAffinityManager.tickCompanionRaceCommentary(var0, var11, playerRank, true);
             updateBossBar(var0, var1);
          }
 
@@ -554,6 +629,10 @@ public final class SbrRaceManager {
    private static void completeStage1Race(ServerLevel var0, ServerPlayer var1, CompoundTag var2) {
       var2.putBoolean("racing", false);
       var2.putBoolean("stage1_done", true);
+      var2.putBoolean("cp_reached_aldea", true);
+      var2.putBoolean("cp_reached_campfire", true);
+      var2.putBoolean("cp_reached_punta", true);
+      var2.putBoolean("cp_reached_meta", true);
       removeBossBar(var1);
       var0.playSound(null, var1.getX(), var1.getY(), var1.getZ(), SoundEvents.UI_TOAST_CHALLENGE_COMPLETE, SoundSource.PLAYERS, 1.4F, 1.0F);
       var1.sendSystemMessage(
@@ -564,6 +643,56 @@ public final class SbrRaceManager {
       ItemStack var3 = new ItemStack(Items.EMERALD, 16);
       if (!var1.getInventory().add(var3)) {
          var1.drop(var3, false);
+      }
+      if (SbrCorpseMysteryManager.getStage(var1) >= 6) {
+         SbrCorpseMysteryManager.revealTrueIdentity(var1, true);
+      }
+   }
+
+   public static void completeStage1FromFinale(ServerPlayer player, int winnerSlot) {
+      if (player == null) {
+         return;
+      }
+      CompoundTag data = getSbrData(player);
+      ServerLevel level = player.serverLevel();
+      if (!data.getBoolean("stage1_done")) {
+         data.putBoolean("racing", false);
+         data.putBoolean("stage1_done", true);
+         data.putBoolean("dio_boss_defeated", true);
+         data.putBoolean("cp_reached_aldea", true);
+         data.putBoolean("cp_reached_campfire", true);
+         data.putBoolean("cp_reached_punta", true);
+         data.putBoolean("cp_reached_meta", true);
+         removeBossBar(player);
+         level.playSound(null, player.getX(), player.getY(), player.getZ(), SoundEvents.UI_TOAST_CHALLENGE_COMPLETE, SoundSource.PLAYERS, 1.4F, 1.0F);
+         if (winnerSlot == 0) {
+            player.sendSystemMessage(
+               Component.literal("★ ¡CAMPEÓN DE LA STAGE 1! Superaste a todos en el tramo final y cruzaste la Meta en 1° lugar.")
+                  .withStyle(ChatFormatting.GOLD)
+            );
+            player.giveExperiencePoints(350);
+            ItemStack em = new ItemStack(Items.EMERALD, 24);
+            if (!player.getInventory().add(em)) {
+               player.drop(em, false);
+            }
+            ItemStack tea = new ItemStack(ModItems.HERBAL_TEA.get(), 1);
+            if (!player.getInventory().add(tea)) {
+               player.drop(tea, false);
+            }
+         } else {
+            player.sendSystemMessage(
+               Component.literal("★ ¡STAGE 1 COMPLETADA! Gran llegada en el tramo final de la Steel Ball Run.")
+                  .withStyle(ChatFormatting.AQUA)
+            );
+            player.giveExperiencePoints(220);
+            ItemStack em = new ItemStack(Items.EMERALD, 14);
+            if (!player.getInventory().add(em)) {
+               player.drop(em, false);
+            }
+         }
+         if (SbrCorpseMysteryManager.getStage(player) >= 6) {
+            SbrCorpseMysteryManager.revealTrueIdentity(player, true);
+         }
       }
    }
 
@@ -616,7 +745,8 @@ public final class SbrRaceManager {
          var5.setName(Component.literal("SBR Stage 1 [4/4]: ¡Jefe Final DIO en la Meta! (" + var4 + "m)"));
          var5.setProgress(1.0F);
       } else {
-         var5.setName(Component.literal("SBR Stage 1 [" + (var2 + 1) + "/4]: " + checkpointLabel(var2) + " (" + var4 + "m)"));
+         String rankTag = var1.getInt("leader_slot") == 0 ? " [#1]" : " [#2]";
+         var5.setName(Component.literal("SBR Stage 1 [" + (var2 + 1) + "/4]" + rankTag + ": " + checkpointLabel(var2) + " (" + var4 + "m)"));
          var5.setProgress(Math.min(1.0F, ((float)var2 + 0.25F) / 4.0F));
       }
    }
@@ -717,6 +847,7 @@ public final class SbrRaceManager {
          && !(var1 instanceof StevenSteelEntity)
          && !(var1 instanceof SbrRegistrarEntity)
          && !(var1 instanceof SbrStableMasterEntity)
+         && !(var1 instanceof HabitantEntity hab && !hab.isBetrayed())
          && !(var1 instanceof AbstractStandEntity)
          && !(var1 instanceof StandEntity)) {
          Entity var2 = var0.getSource().getDirectEntity();
@@ -852,5 +983,206 @@ public final class SbrRaceManager {
       }
 
       return false;
+   }
+
+   public static boolean isPlayerRacing(Player player) {
+      return player instanceof ServerPlayer sp && getSbrData(sp).getBoolean("racing");
+   }
+
+   public static boolean isPlayerRaceLeader(Player player) {
+      if (player instanceof ServerPlayer sp) {
+         CompoundTag data = getSbrData(sp);
+         return data.getBoolean("racing") && data.getInt("leader_slot") == 0;
+      }
+      return false;
+   }
+
+   public static int getPlayerCheckpointIndex(Player player) {
+      if (player instanceof ServerPlayer sp) {
+         CompoundTag data = getSbrData(sp);
+         return data.getBoolean("racing") ? data.getInt("cp_index") : -1;
+      }
+      return -1;
+   }
+
+   public static boolean isAnyRaceActiveNearby(ServerLevel level, Vec3 pos, double radius) {
+      if (level == null || pos == null) {
+         return false;
+      }
+      double rSq = radius * radius;
+      for (ServerPlayer sp : level.players()) {
+         if (sp.isAlive() && isPlayerRacing(sp) && sp.position().distanceToSqr(pos) <= rSq) {
+            return true;
+         }
+      }
+      return false;
+   }
+
+   public static String getActiveRaceLeaderNameNearby(ServerLevel level, Vec3 pos, double radius) {
+      if (level == null || pos == null) {
+         return "";
+      }
+      double rSq = radius * radius;
+      for (ServerPlayer sp : level.players()) {
+         if (sp.isAlive() && isPlayerRacing(sp) && sp.position().distanceToSqr(pos) <= rSq) {
+            return getRaceLeaderDisplayName(sp);
+         }
+      }
+      return "";
+   }
+
+   public static String getRaceLeaderDisplayName(ServerPlayer player) {
+      if (player == null) {
+         return "";
+      }
+      ServerPlayer racer = isPlayerRacing(player) ? player : null;
+      if (racer == null) {
+         for (ServerPlayer sp : player.serverLevel().players()) {
+            if (sp.isAlive() && isPlayerRacing(sp)) {
+               racer = sp;
+               break;
+            }
+         }
+      }
+      if (racer == null) {
+         return "";
+      }
+      int slot = getSbrData(racer).getInt("leader_slot");
+      if (slot == 0) {
+         return racer.getName().getString();
+      }
+      return slot == 1 ? "Gyro Zeppeli" : "Diego Brando";
+   }
+
+   public static String getPlayerCheckpointName(ServerPlayer player) {
+      if (!isPlayerRacing(player)) {
+         return "";
+      }
+      return checkpointLabel(getSbrData(player).getInt("cp_index"));
+   }
+
+   public static String getNextCheckpointReport(ServerPlayer player) {
+      if (player == null) {
+         return "La ruta principal de la Steel Ball Run sigue abierta.";
+      }
+      if (isPlayerRacing(player)) {
+         CompoundTag data = getSbrData(player);
+         int cp = data.getInt("cp_index");
+         BlockPos target = readBlockPos(data, keyForIndex(cp));
+         String label = checkpointLabel(cp);
+         String leader = getRaceLeaderDisplayName(player);
+         String leaderText = leader.isEmpty() ? "" : " Líder actual: " + leader + ".";
+         if (target != null) {
+            double dx = (double)target.getX() + 0.5 - player.getX();
+            double dz = (double)target.getZ() + 0.5 - player.getZ();
+            int dist = (int)Math.round(Math.sqrt(dx * dx + dz * dz));
+            String dir = cardinalDirection(dx, dz);
+            return "Siguiente punto (" + (cp + 1) + "/4): " + label + " a " + dist + "m hacia el " + dir + "." + leaderText;
+         }
+         return "Tu siguiente tramo es " + label + "." + leaderText;
+      }
+      String nearbyLeader = getActiveRaceLeaderNameNearby(player.serverLevel(), player.position(), 512.0);
+      if (!nearbyLeader.isEmpty()) {
+         return "La Stage 1 está activa por esta zona; " + nearbyLeader + " encabeza la carrera ahora mismo.";
+      }
+      return "Aún no estás en carrera; inscríbete con el Oficial SBR y habla con Steven Steel para abrir la Stage 1.";
+   }
+
+   private static String cardinalDirection(double dx, double dz) {
+      double angle = Math.toDegrees(Math.atan2(dz, dx));
+      if (angle < 0.0) {
+         angle += 360.0;
+      }
+      if (angle >= 337.5 || angle < 22.5) {
+         return "Este";
+      } else if (angle < 67.5) {
+         return "Sureste";
+      } else if (angle < 112.5) {
+         return "Sur";
+      } else if (angle < 157.5) {
+         return "Suroeste";
+      } else if (angle < 202.5) {
+         return "Oeste";
+      } else if (angle < 247.5) {
+         return "Noroeste";
+      } else if (angle < 292.5) {
+         return "Norte";
+      }
+      return "Noreste";
+   }
+
+   /**
+    * Server-side check for whether the player has reached (or unlocked) a named Steel Ball Run checkpoint.
+    */
+   public static boolean hasReachedCheckpoint(ServerPlayer player, String checkpointId) {
+      if (player == null || checkpointId == null || checkpointId.isBlank()) {
+         return false;
+      }
+      CompoundTag data = getSbrData(player);
+      boolean stage1Done = data.getBoolean("stage1_done");
+      int cp = data.getInt("cp_index");
+      boolean racing = data.getBoolean("racing");
+      String norm = checkpointId.trim().toLowerCase(java.util.Locale.ROOT);
+      return switch (norm) {
+         case "stage_1_aldea", "aldea", "checkpoint_1", "cp0", "0" ->
+            stage1Done
+               || data.getBoolean("cp_reached_aldea")
+               || data.getBoolean("village_arrived")
+               || (racing && cp >= 1)
+               || isWithinCheckpoint(player, data, "cp0", 72.0);
+         case "stage_1_aldea_rest", "aldea_descanso" ->
+            stage1Done || (racing && cp >= 1) || data.getInt("cp_index") >= 1;
+         case "campfire_wild_west", "campfire", "checkpoint_2", "cp1", "1" ->
+            stage1Done
+               || data.getBoolean("cp_reached_campfire")
+               || (racing && cp >= 2)
+               || isWithinCheckpoint(player, data, "cp1", 72.0);
+         case "punta_del_diablo", "devils_palm", "checkpoint_3", "cp2", "2" ->
+            stage1Done
+               || data.getBoolean("cp_reached_punta")
+               || (racing && cp >= 3)
+               || isWithinCheckpoint(player, data, "cp2", 72.0);
+         case "meta_stage_1", "stage1_finish", "checkpoint_4", "cp3", "3" ->
+            stage1Done
+               || data.getBoolean("cp_reached_meta")
+               || (racing && cp >= 3 && data.getBoolean("finish_cinematic_played"))
+               || isWithinCheckpoint(player, data, "cp3", 72.0);
+         default -> false;
+      };
+   }
+
+   /**
+    * Server-side check for whether the player is physically within radius of the named checkpoint.
+    */
+   public static boolean isAtCheckpoint(ServerPlayer player, String checkpointId) {
+      if (player == null || checkpointId == null || checkpointId.isBlank()) {
+         return false;
+      }
+      CompoundTag data = getSbrData(player);
+      String norm = checkpointId.trim().toLowerCase(java.util.Locale.ROOT);
+      return switch (norm) {
+         case "stage_1_aldea", "aldea", "checkpoint_1", "cp0", "0" ->
+            isWithinCheckpoint(player, data, "cp0", 72.0) || (data.getBoolean("village_arrived") && data.getInt("cp_index") == 0);
+         case "campfire_wild_west", "campfire", "checkpoint_2", "cp1", "1" ->
+            isWithinCheckpoint(player, data, "cp1", 72.0);
+         case "punta_del_diablo", "devils_palm", "checkpoint_3", "cp2", "2" ->
+            isWithinCheckpoint(player, data, "cp2", 72.0);
+         case "meta_stage_1", "stage1_finish", "checkpoint_4", "cp3", "3" ->
+            isWithinCheckpoint(player, data, "cp3", 72.0);
+         default -> false;
+      };
+   }
+
+   private static boolean isWithinCheckpoint(ServerPlayer player, CompoundTag data, String cpKey, double radius) {
+      if (!data.getBoolean("racing")) {
+         return false;
+      }
+      BlockPos pos = readBlockPos(data, cpKey);
+      if (pos == null) {
+         return false;
+      }
+      double dx = (double)pos.getX() + 0.5 - player.getX();
+      double dz = (double)pos.getZ() + 0.5 - player.getZ();
+      return dx * dx + dz * dz <= radius * radius;
    }
 }

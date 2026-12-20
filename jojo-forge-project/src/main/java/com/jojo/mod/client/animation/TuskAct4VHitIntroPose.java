@@ -36,7 +36,8 @@ public final class TuskAct4VHitIntroPose {
       } else {
          TuskAct4VHitClientState.IntroOwnerPose pose = TuskAct4VHitClientState.getIntroOwnerPose(entity, partialTick);
          if (pose == null) {
-            return TuskAct4VHitIntroPose.Snapshot.EMPTY;
+            TuskAct4VHitClientState.IntroEnemyPose enemyPose = TuskAct4VHitClientState.getEnemyIntroPose(entity, partialTick);
+            return enemyPose == null ? TuskAct4VHitIntroPose.Snapshot.EMPTY : applyEnemyTimeStopPose(model, enemyPose);
          } else {
             float weight = resolvePoseWeight(pose.age());
             if (weight <= 0.001F) {
@@ -82,9 +83,18 @@ public final class TuskAct4VHitIntroPose {
                TuskAct4VHitIntroPose.EulerAngles rightAngles = solveArmRotation(rightDir, -0.18F);
                TuskAct4VHitIntroPose.EulerAngles leftAngles = solveArmRotation(leftDir, 0.42F);
 
-               model.head.xRot = lerpAngleRadians(weight, model.head.xRot, Mth.clamp(pose.aimPitchRad() * 0.72F + recoilPitchRad * 0.15F, -0.75F, 0.75F));
-               model.head.yRot = lerpAngleRadians(weight, model.head.yRot, relYawRad);
-               model.head.zRot = lerpAngleRadians(weight, model.head.zRot, 0.0F);
+               float fireTick = (float)TuskAct4VHitClientState.INTRO_FIRE_TICK;
+               float liftToFire = age < fireTick - 14.0F
+                  ? 0.0F
+                  : smoothStep(Mth.clamp((age - (fireTick - 14.0F)) / 14.0F, 0.0F, 1.0F));
+               float closeUpWeight = age < fireTick ? 1.0F - liftToFire : 0.0F;
+               float normalHeadPitch = Mth.clamp(pose.aimPitchRad() * 0.72F + recoilPitchRad * 0.15F, -0.75F, 0.75F);
+               float targetHeadPitch = Mth.lerp(closeUpWeight, normalHeadPitch, 0.36F);
+               float targetHeadYaw = relYawRad + 0.07F * closeUpWeight;
+               float targetHeadRoll = -0.075F * closeUpWeight;
+               model.head.xRot = lerpAngleRadians(weight, model.head.xRot, targetHeadPitch);
+               model.head.yRot = lerpAngleRadians(weight, model.head.yRot, targetHeadYaw);
+               model.head.zRot = lerpAngleRadians(weight, model.head.zRot, targetHeadRoll);
                model.hat.xRot = model.head.xRot;
                model.hat.yRot = model.head.yRot;
                model.hat.zRot = model.head.zRot;
@@ -112,6 +122,66 @@ public final class TuskAct4VHitIntroPose {
             }
          }
       }
+   }
+
+   private static TuskAct4VHitIntroPose.Snapshot applyEnemyTimeStopPose(HumanoidModel<?> model, TuskAct4VHitClientState.IntroEnemyPose enemyPose) {
+      List<TuskAct4VHitIntroPose.PartSnapshot> parts = new ArrayList<>(10);
+      capture(parts, model.head);
+      capture(parts, model.hat);
+      capture(parts, model.body);
+      capture(parts, model.rightArm);
+      capture(parts, model.leftArm);
+      if (model instanceof PlayerModel<?> playerModel) {
+         capture(parts, playerModel.jacket);
+         capture(parts, playerModel.rightSleeve);
+         capture(parts, playerModel.leftSleeve);
+      }
+
+      float age = enemyPose.age();
+      float snapTick = (float)TuskAct4VHitClientState.ENEMY_SNAP_TICK;
+      float shatterTick = (float)TuskAct4VHitClientState.ENEMY_SHATTER_TICK;
+      float raisePrep = smoothStep(Mth.clamp(age / 8.0F, 0.0F, 1.0F));
+      float snapRaw = Mth.clamp((age - (snapTick - 5.0F)) / 5.0F, 0.0F, 1.0F);
+      float snapCurve = snapRaw < 0.5F
+         ? 4.0F * snapRaw * snapRaw * snapRaw
+         : 1.0F - (float)Math.pow(-2.0 * (double)snapRaw + 2.0, 3.0) * 0.5F;
+      float postSnapT = Mth.clamp((age - snapTick) / 5.0F, 0.0F, 1.0F);
+      float rebound = age >= snapTick
+         ? (float)Math.sin((double)postSnapT * Math.PI) * 0.14F * (1.0F - postSnapT)
+         : 0.0F;
+      float shatterRecoil = age >= shatterTick
+         ? smoothStep(Mth.clamp((age - shatterTick) / 4.0F, 0.0F, 1.0F))
+         : 0.0F;
+      float tremor = Mth.sin(age * 2.8F) * (0.018F * raisePrep + 0.028F * snapCurve + 0.055F * shatterRecoil);
+
+      float headPitch = Mth.lerp(snapCurve, Mth.lerp(raisePrep, -0.10F, -0.26F), 0.08F) - 0.12F * shatterRecoil;
+      float bodyPitch = Mth.lerp(snapCurve, -0.05F, -0.14F);
+      float armXRot = Mth.lerp(snapCurve, Mth.lerp(raisePrep, -0.30F, -0.72F), 0.18F) + rebound * 0.5F;
+      float armYRotSpread = Mth.lerp(snapCurve, 0.08F, 0.34F);
+      float armZRotSpread = Mth.lerp(snapCurve, Mth.lerp(raisePrep, 2.25F, 2.94F), 1.50F) - rebound;
+
+      model.head.xRot = headPitch;
+      model.head.yRot = 0.0F;
+      model.head.zRot = 0.0F;
+      copy(model.head, model.hat);
+
+      model.body.xRot = bodyPitch;
+
+      model.rightArm.xRot = armXRot;
+      model.rightArm.yRot = -armYRotSpread;
+      model.rightArm.zRot = armZRotSpread + tremor;
+
+      model.leftArm.xRot = armXRot;
+      model.leftArm.yRot = armYRotSpread;
+      model.leftArm.zRot = -armZRotSpread - tremor;
+
+      if (model instanceof PlayerModel<?> playerModel) {
+         copy(model.body, playerModel.jacket);
+         copy(model.rightArm, playerModel.rightSleeve);
+         copy(model.leftArm, playerModel.leftSleeve);
+      }
+
+      return new TuskAct4VHitIntroPose.Snapshot(parts);
    }
 
    private static float resolvePoseWeight(float age) {

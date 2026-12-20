@@ -68,6 +68,10 @@ public final class TuskAct4VGoldenRectangleVfx {
    @SubscribeEvent
    public static void onRenderLevelStage(RenderLevelStageEvent event) {
       if (event.getStage() == Stage.AFTER_ENTITIES) {
+         if (TuskAct4VHitClientState.getLocalCinematicView(event.getPartialTick()) != null) {
+            return;
+         }
+
          Minecraft minecraft = Minecraft.getInstance();
          if (minecraft.level != null && TuskAct4VTimeStopClientData.isActive()) {
             UUID ownerUuid = TuskAct4VTimeStopClientData.getOwnerUuid();

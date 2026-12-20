@@ -1,0 +1,59 @@
+{
+  "id": "village_carpenter",
+  "profession": "carpintero",
+  "profession_name": "Carpintero de Aldea",
+  "archetype": "ARTESANO_PRAGMATICO",
+  "archetype_title": "Artesano Pragmático",
+  "motivation": "Mantener en pie los techos, porches y corrales de la aldea sin perder jornadas en palabrería",
+  "flaw": "Impaciencia áspera frente a soñadores y clientes indecisos",
+  "speech_style": "Práctico, directo al grano, hablando en medidas, tablas y clavos bien puestos",
+  "personality": "NEUTRAL",
+  "habitant_role": "RANCHER",
+  "sbr_persona": "ESPECTADOR",
+  "main_hand_item": "minecraft:iron_axe",
+  "off_hand_item": "minecraft:oak_planks",
+  "lore": "Levantó medio bulevar después del último vendaval y repara cada valla que derriban los caballos desbocados. Para él un pueblo no vive de leyendas: vive de vigas que no crujan de noche.",
+  "greeting": "«Si no vienes a taparme la luz ni a mover las escuadras, dime qué necesitas, {player}.»",
+  "race_reaction_line": "«Cada vez que pasa la Steel Ball Run me dejan tres cercas rotas y dos balcones flojos. Más trabajo y el mismo sol.»",
+  "help_type": "CARPENTER_WOOD",
+  "help_label": "Adquirir tablones secos y antorchas (1 Esmeralda)",
+  "help_cooldown_ticks": 2000,
+  "help_cost_item": "minecraft:emerald",
+  "help_cost_count": 1,
+  "help_min_reputation": 0,
+  "help_success_text": "«Madera curada y ocho antorchas que no se apagan con la brisa, {player}. Carga y no estorbes.»",
+  "tolerance": 2,
+  "calm_difficulty": 0.48,
+  "angry_line": "«¡A ti te faltan un par de clavos en la sesera! ¡Voy a ajustártelos a mano!»",
+  "calm_success_line": "«Bien. Suelta la herramienta, respira y no toques mi banco de trabajo.»",
+  "calm_fail_line": "«¡No me vengas con barniz barato encima de la madera astillada!»",
+  "greeting_replies": {
+    "positive": {
+      "player_line": "«Al grano; admiro a quien mantiene esto en pie.»",
+      "npc_reply": "«Menos cháchara y más respeto por el oficio, {player}. Así da gusto tratar.»",
+      "triggers_help": false,
+      "followup_player": "«¿Tantos estragos dejan los jinetes al pasar?»",
+      "followup_npc": "«Cercas tumbadas y postes astillados cada semana, {player}, pero el bulevar no se cae mientras sople yo.»"
+    },
+    "neutral": {
+      "player_line": "«No te quito tiempo, solo miro cómo va el pueblo.»",
+      "npc_reply": "«Por ahora aguantan las vigas y las pasarelas, {player}. Si no apoyas tu caballo en la baranda, mejor.»",
+      "followup_player": "«Descuida, lo dejaré atado en el poste del corral.»",
+      "followup_npc": "«Eso quería oír. Si necesitas tablones curados para el viaje, pregunta.»"
+    },
+    "dismissive": {
+      "player_line": "«Relaja el gesto; tampoco pedí que hagas mi casa.»",
+      "npc_reply": "«Pues habla claro entonces y deja de hacerme perder la mañana junto a las tablas, {player}.»"
+    }
+  },
+  "story_replies": {
+    "empathetic": {
+      "player_line": "«Se nota que cuidas cada viga de la calle.»",
+      "npc_reply": "«Alguien tiene que clavar bien la madera mientras otros persiguen espejismos, {player}.»"
+    },
+    "curious": {
+      "player_line": "«¿Qué edificio de la aldea dio más guerra levantar?»",
+      "npc_reply": "«Ese frente del Saloon, {player}. Aguanta más griterío y golpes de puerta que una fortaleza.»"
+    }
+  }
+}

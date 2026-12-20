@@ -1,5 +1,6 @@
 package com.jojo.mod;
 
+import com.jojo.mod.entity.ai.ModSmartBrainRegistry;
 import com.jojo.mod.mob.ModCustomMobs;
 import com.jojo.mod.network.ModNetwork;
 import com.jojo.mod.registry.ModCreativeTabs;
@@ -24,6 +25,7 @@ public class JojoMod {
       ModSounds.register(modEventBus);
       ModCreativeTabs.register(modEventBus);
       ModCustomMobs.register(modEventBus);
+      ModSmartBrainRegistry.register(modEventBus);
       com.jojo.mod.registry.ModStructures.register(modEventBus);
       ModNetwork.register();
       LOGGER.info("JOJO Mod Loaded!");

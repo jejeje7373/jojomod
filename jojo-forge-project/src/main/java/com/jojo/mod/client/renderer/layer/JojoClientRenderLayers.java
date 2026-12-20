@@ -62,6 +62,8 @@ public final class JojoClientRenderLayers {
          renderer.addLayer(new VampireFrozenBodyTintLayer(renderer));
          renderer.addLayer(new VampireFreezerHandCaptureLayer(renderer));
          renderer.addLayer(new SpinPlayerVfxCaptureLayer(renderer, "slim".equals(skinName)));
+         renderer.addLayer(new TuskAct3BentArmLayer(renderer, "slim".equals(skinName)));
+         renderer.addLayer(new TuskDarkDeterminationEyeLayer(renderer));
          renderer.addLayer(new TuskAct4VRotationRingLayer(renderer, "slim".equals(skinName)));
          renderer.addLayer(new TuskAct1PalmCaptureLayer(renderer));
          renderer.addLayer(new TuskHerbalTeaHeldItemLayer(renderer));

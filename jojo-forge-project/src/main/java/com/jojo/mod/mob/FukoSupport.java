@@ -1,5 +1,7 @@
 package com.jojo.mod.mob;
 
+import com.jojo.mod.quest.NpcDialogueServerHandler;
+import com.jojo.mod.quest.NpcQuestManager;
 import com.jojo.mod.stand.entity.AbstractStandEntity;
 import java.util.Collections;
 import java.util.List;
@@ -126,6 +128,7 @@ public final class FukoSupport {
                && !(var1 instanceof StevenSteelEntity)
                && !(var1 instanceof SbrRegistrarEntity)
                && !(var1 instanceof SbrStableMasterEntity)
+               && !(var1 instanceof HabitantEntity hab && !hab.isBetrayed())
                && !(var1 instanceof AbstractVillager)
                && !(var1 instanceof IronGolem)
                && !(var1 instanceof AbstractHorse)
@@ -134,12 +137,14 @@ public final class FukoSupport {
       }
    }
 
-   private static boolean isProactiveEnemy(FukoEntity var0, Mob var1) {
+   public static boolean isProactiveEnemy(FukoEntity var0, Mob var1) {
       if (!isValidEnemyTarget(var0, var1)) {
          return false;
       } else if (var1 instanceof Enemy && !(var1 instanceof Creeper)) {
          return true;
       } else if (var1 instanceof DioBossEntity) {
+         return true;
+      } else if (var1 instanceof HabitantEntity hab && hab.isSecretEnemy() && hab.isBetrayed()) {
          return true;
       } else if (!(var1 instanceof HumanStandUserEntity var2)) {
          return false;
@@ -212,17 +217,6 @@ public final class FukoSupport {
 
          if (var2 != null) {
             double var13 = var0.distanceToSqr(var2);
-            if (var0.allyFollowing && var0.getTarget() == null) {
-               if (var13 > 576.0) {
-                  var0.teleportTo(var2.getX() + 1.5, var2.getY(), var2.getZ() + 1.5);
-                  var0.getNavigation().stop();
-               } else if (var13 > 36.0) {
-                  var0.getNavigation().moveTo(var2, 1.15);
-               } else if (var13 < 9.0) {
-                  var0.getNavigation().stop();
-               }
-            }
-
             if (var0.healCooldown <= 0) {
                boolean var15 = var13 <= 36.0 && var2.getHealth() < var2.getMaxHealth() * 0.75F;
                boolean var6 = var0.getHealth() < var0.getMaxHealth() * 0.6F;
@@ -234,7 +228,11 @@ public final class FukoSupport {
                   }
 
                   LivingEntity var16 = (LivingEntity)(var15 ? var2 : var0);
-                  var16.heal(4.0F);
+                  boolean enhanced = var2 != null && NpcQuestManager.hasFukoEnhancedHeal(var2);
+                  var16.heal(enhanced ? 8.0F : 4.0F);
+                  if (enhanced) {
+                     var16.addEffect(new net.minecraft.world.effect.MobEffectInstance(net.minecraft.world.effect.MobEffects.REGENERATION, 120, 1));
+                  }
                   SoundEvent var17 = (SoundEvent)JSoundRegistry.GE_HEAL.get();
                   if (var17 != null) {
                      var0.level().playSound(null, var16.getX(), var16.getY(), var16.getZ(), var17, SoundSource.NEUTRAL, 0.9F, 1.0F);
@@ -271,8 +269,12 @@ public final class FukoSupport {
          return InteractionResult.SUCCESS;
       } else {
          assignGoldExperience(var0);
-         UUID var3 = var1.getUUID();
          ItemStack var4 = var1.getItemInHand(var2);
+         if (!var1.isShiftKeyDown() && var1 instanceof net.minecraft.server.level.ServerPlayer sp) {
+            NpcDialogueServerHandler.openFukoDialogue(sp, var0);
+            return InteractionResult.SUCCESS;
+         }
+         UUID var3 = var1.getUUID();
          if (var0.allyUuid == null) {
             if (isRedFlower(var4)) {
                if (!var1.getAbilities().instabuild) {
@@ -284,6 +286,7 @@ public final class FukoSupport {
                var0.setTarget(null);
                var0.setPersistenceRequired();
                var0.setHealth(var0.getMaxHealth());
+               var0.modifyReputation(var3, 15);
                SoundEvent var9 = (SoundEvent)JSoundRegistry.GE_HEAL.get();
                var0.level()
                   .playSound(
@@ -312,6 +315,7 @@ public final class FukoSupport {
                }
 
                var0.heal(15.0F);
+               var0.modifyReputation(var3, 10);
                if (var0.level() instanceof ServerLevel var8) {
                   var8.sendParticles(ParticleTypes.HEART, var0.getX(), var0.getY() + 1.2, var0.getZ(), 10, 0.4, 0.5, 0.4, 0.02);
                }

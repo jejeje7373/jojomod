@@ -1,5 +1,6 @@
 package com.jojo.mod.client.renderer.layer;
 
+import com.jojo.mod.client.cinematic.RaceCinematicClientState;
 import com.jojo.mod.client.spin.SpinPlayerPresentationData;
 import com.jojo.mod.client.util.GoldenRatioGeometry;
 import com.jojo.mod.mixin.client.HorseModelAccessor;
@@ -50,23 +51,39 @@ public final class SpinHorseGoldenRotationLayer extends RenderLayer<Horse, Horse
       float netHeadYaw,
       float headPitch
    ) {
-      if (horse.getControllingPassenger() instanceof Player rider && rider.getVehicle() == horse && SpinPlayerPresentationData.isSpinUser(rider) && !horse.isSpectator()) {
+      if (horse.getControllingPassenger() instanceof Player rider && rider.getVehicle() == horse && !horse.isSpectator()) {
+         RaceCinematicClientState.ActiveView view = RaceCinematicClientState.getActiveView();
+         boolean act2Cinematic = view != null && view.sceneId() == 8 && rider.getId() == view.entityId0();
+         if (!SpinPlayerPresentationData.isSpinUser(rider) && !act2Cinematic) {
+            return;
+         }
+
          int gauge = Mth.clamp(SpinPlayerPresentationData.getSpinGauge(rider), 0, 1000);
-         if (gauge <= 0) {
+         if (gauge <= 0 && !act2Cinematic) {
             return;
          }
 
          if (this.getParentModel() instanceof HorseModelAccessor accessor) {
-            ModelPart[] var20 = selectLegs(accessor, horse.isBaby());
+            ModelPart[] legs = selectLegs(accessor, horse.isBaby());
             ModelPart body = accessor.jojo$getBody();
             if (body == null) {
                return;
             }
 
             VertexConsumer consumer = bufferSource.getBuffer(RenderType.lightning());
-            float formationProgress = Mth.clamp((float)gauge / 500.0F, 0.0F, 1.0F);
-            float rectangleProgress = stageProgress(gauge, 500, 1000);
-            renderRandomSequentialRings(poseStack, consumer, horse.getUUID(), var20, body, formationProgress, ageInTicks);
+            float formationProgress;
+            float rectangleProgress;
+            if (act2Cinematic) {
+               float cinematicAge = RaceCinematicClientState.getAge(partialTick);
+               float fadeOut = cinematicAge > 128.0F ? Mth.clamp((145.0F - cinematicAge) / 17.0F, 0.0F, 1.0F) : 1.0F;
+               formationProgress = Mth.clamp(smoothStep(Mth.clamp(cinematicAge / 16.0F, 0.35F, 1.0F)) * fadeOut, 0.0F, 1.0F);
+               rectangleProgress = 0.0F;
+            } else {
+               formationProgress = Mth.clamp((float)gauge / 500.0F, 0.0F, 1.0F);
+               rectangleProgress = stageProgress(gauge, 500, 1000);
+            }
+
+            renderRandomSequentialRings(poseStack, consumer, horse.getUUID(), legs, body, formationProgress, ageInTicks);
             if (rectangleProgress > 0.001F) {
                renderFrontLegToNeckFrames(poseStack, consumer, body, rectangleProgress);
             }

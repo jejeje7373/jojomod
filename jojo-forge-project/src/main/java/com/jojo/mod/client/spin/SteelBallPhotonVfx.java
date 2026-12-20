@@ -48,7 +48,7 @@ public final class SteelBallPhotonVfx extends RenderType {
             .setDepthTestState(LEQUAL_DEPTH_TEST)
             .setWriteMaskState(COLOR_WRITE)
             .createCompositeState(false);
-         goldenVortexRenderType = RenderType.create("jojo_golden_spin_vortex", DefaultVertexFormat.POSITION_COLOR, Mode.QUADS, 4096, false, true, var0);
+         goldenVortexRenderType = RenderType.create("jojo_golden_spin_vortex", DefaultVertexFormat.POSITION_COLOR, Mode.QUADS, 32768, false, false, var0);
       }
 
       return goldenVortexRenderType;

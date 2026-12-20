@@ -24,27 +24,25 @@ public final class SCChargeAttack extends AbstractChargeAttack<SCChargeAttack, S
       return SCChargeAttack.Type.INSTANCE;
    }
 
+   @Override
    public void onInitiate(SilverChariotEntity attacker) {
-      // $VF: Couldn't be decompiled
-      // Please report this to the Vineflower issue tracker, at https://github.com/Vineflower/vineflower/issues with a copy of the class file (if you have the rights to distribute it!)
-      // java.lang.StackOverflowError
-      //   at org.jetbrains.java.decompiler.modules.decompiler.exps.InvocationExprent.lambda$isMappingInBounds$19(InvocationExprent.java:1648)
-      //
-      // Bytecode:
-      // 00: aload 0
-      // 01: aload 1
-      // 02: invokespecial net/arna/jcraft/api/attack/moves/AbstractChargeAttack.onInitiate (Lnet/arna/jcraft/api/attack/IAttacker;)V
-      // 05: aload 0
-      // 06: aload 1
-      // 07: invokevirtual net/arna/jcraft/common/entity/stand/SilverChariotEntity.getUserOrThrow ()Lnet/minecraft/world/entity/LivingEntity;
-      // 0a: invokevirtual net/minecraft/world/entity/LivingEntity.getLookAngle ()Lnet/minecraft/world/phys/Vec3;
-      // 0d: putfield net/arna/jcraft/common/attack/moves/silverchariot/SCChargeAttack.lookDir Lnet/minecraft/world/phys/Vec3;
-      // 10: return
+      super.onInitiate(attacker);
+      if (attacker != null && attacker.hasUser()) {
+         this.lookDir = attacker.getUserOrThrow().getLookAngle();
+      } else if (attacker != null) {
+         this.lookDir = getRotVec(attacker);
+      }
    }
 
    @Override
    protected Vec3 advanceChargePos(StandEntity<?, ?> attacker, float moveDistance, int windupPoint) {
-      return attacker.position().add(this.lookDir.scale((double)(moveDistance / (float)windupPoint)));
+      Vec3 dir = this.lookDir;
+      if (dir == null) {
+         dir = attacker.hasUser() ? attacker.getUserOrThrow().getLookAngle() : getRotVec(attacker);
+         this.lookDir = dir;
+      }
+      int safeWindup = Math.max(1, windupPoint);
+      return attacker.position().add(dir.scale((double)(moveDistance / (float)safeWindup)));
    }
 
    @NonNull

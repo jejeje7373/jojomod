@@ -1,0 +1,59 @@
+{
+  "id": "village_baker",
+  "profession": "panadero",
+  "profession_name": "Panadero del Pueblo",
+  "archetype": "ANFITRION_GENEROSO",
+  "archetype_title": "Anfitrión Generoso",
+  "motivation": "Que ningún desconocido parta hacia el desierto rojo sin pan tibio en la alforja",
+  "flaw": "Ingenuidad obstinada que lo hace fiar hasta al último pillo del camino",
+  "speech_style": "Cálido, abundante en comparaciones de cocina y refranes de mesa compartida",
+  "personality": "AMIGABLE",
+  "habitant_role": "MERCHANT",
+  "sbr_persona": "VENDEDOR",
+  "main_hand_item": "minecraft:bread",
+  "off_hand_item": "",
+  "lore": "Enciende el horno de adobe cuando las estrellas aún cuelgan sobre el cañón. Perdió a un hermano en las arenas del sur por falta de víveres, y desde entonces jura que su masa pagará el tributo por todos.",
+  "greeting": "«¡Pasa, pasa antes de que se enfríe la corteza, {player}! En esta frontera el polvo separa a los hombres, pero una hogaza partida los vuelve familia.»",
+  "race_reaction_line": "«¡Que corran los jinetes todo lo que quieran! Mientras crucen mi calle, todos probarán pan fresco antes de tragar arena rumbo a {checkpoint}.»",
+  "help_type": "FEED_PLAYER",
+  "help_label": "Aceptar hogazas recién horneadas (Gratis)",
+  "help_cooldown_ticks": 2400,
+  "help_cost_item": "",
+  "help_cost_count": 0,
+  "help_min_reputation": -10,
+  "help_success_text": "«¡Toma, envuelve estas hogazas en tu pañuelo, {player}! La masa madre da piernas firmes cuando el desierto aprieta.»",
+  "tolerance": 3,
+  "calm_difficulty": 0.12,
+  "angry_line": "«¡Hasta el pan más dulce se agria cuando lo escupen con soberbia! ¡Fuera de mi mostrador!»",
+  "calm_success_line": "«Anda, limpia esa cara de pólvora, {player}... Todos nos quemamos alguna vez con el horno demasiado alto.»",
+  "calm_fail_line": "«¡Todavía me tiembla la mano sobre la pala! ¡No te acerques a la harina con esa furia!»",
+  "greeting_replies": {
+    "positive": {
+      "player_line": "«¡Huele a gloria ese pan! Acepto un bocado.»",
+      "npc_reply": "«¡Esa es la actitud, {player}! Parte una hogaza conmigo y deja que el aroma te quite el polvo.»",
+      "triggers_help": true,
+      "followup_player": "«¡Gracias! Se nota que madrugas por todo el pueblo.»",
+      "followup_npc": "«Desde que hay estrellas sobre el cañón, {player}. Nadie debería cruzar a {checkpoint} con el estómago vacío.»"
+    },
+    "neutral": {
+      "player_line": "«Llevo prisa ahora, pero agradezco tu hospitalidad.»",
+      "npc_reply": "«Lo entiendo, el reloj de la etapa no perdona, {player}. Pero mi horno sigue encendido todo el día.»",
+      "followup_player": "«Pasaré por provisiones antes de salir al desierto.»",
+      "followup_npc": "«Aquí te guardo corteza tibia y buenas noticias cuando vuelvas, corredor.»"
+    },
+    "dismissive": {
+      "player_line": "«No busco favores gratis ni sermones de panadero.»",
+      "npc_reply": "«Vaya genio más seco traes, {player}... No hace falta morder la mano que tiende el pan.»"
+    }
+  },
+  "story_replies": {
+    "empathetic": {
+      "player_line": "«Huele a hogar apenas uno cruza la calle.»",
+      "npc_reply": "«Eso busco, {player}. Que nadie siga hacia el cañón sin llevar algo tibio en las manos.»"
+    },
+    "curious": {
+      "player_line": "«¿Siempre enciendes el horno tan temprano?»",
+      "npc_reply": "«Desde antes del alba, {player}. El silencio de esa hora me ayuda a no olvidarme de quiénes ya salieron.»"
+    }
+  }
+}

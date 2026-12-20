@@ -78,6 +78,7 @@ public final class ClientInputHandler {
    private static boolean spinThrowWasDown;
    private static boolean spinPrecisionWasDown;
    private static boolean spinGoldenWasDown;
+   private static boolean tuskGoldenChargeWasDown;
    private static final boolean[] tuskSkillWasDown = new boolean[6];
    private static boolean act3ZAct4VBridgeInput;
    private static int lastTuskAct = -1;
@@ -329,6 +330,13 @@ public final class ClientInputHandler {
             return;
          }
       }
+      if (tuskGoldenChargeWasDown) {
+         tuskGoldenChargeWasDown = false;
+         if (allowPackets) {
+            SpinClientData.releaseGoldenRectangle();
+            ModNetwork.sendToServer(new C2SSpinActionPacket((byte)6));
+         }
+      }
 
       boolean z = active && ModKeyMappings.POWER_SKILL_1.isDown();
       boolean x = active && ModKeyMappings.POWER_SKILL_2.isDown();
@@ -426,6 +434,26 @@ public final class ClientInputHandler {
             && (!summonLocked && !act4VLocked || continuingAct4VHold || rearmingOwnedAct4VHold)
             && physicalVDown;
          boolean gDown = active && !anyExclusiveLock && ModKeyMappings.POWER_SKILL_5.isDown();
+         boolean tuskGoldenV = active
+            && currentAct == 1
+            && !anyExclusiveLock
+            && SpinClientData.isSpinUser()
+            && SpinClientData.canUseSkillSlot(4)
+            && physicalVDown;
+         if (allowPackets) {
+            if (tuskGoldenV != tuskGoldenChargeWasDown) {
+               if (tuskGoldenV) {
+                  SpinClientData.beginGoldenRectangle();
+                  ModNetwork.sendToServer(new C2SSpinActionPacket((byte)5));
+               } else {
+                  SpinClientData.releaseGoldenRectangle();
+                  ModNetwork.sendToServer(new C2SSpinActionPacket((byte)6));
+               }
+            }
+            tuskGoldenChargeWasDown = tuskGoldenV;
+         } else {
+            tuskGoldenChargeWasDown = false;
+         }
          boolean swapAct3XAndC = currentAct == 3;
          boolean[] down = new boolean[]{false, zDown, swapAct3XAndC ? cDown : xDown, swapAct3XAndC ? xDown : cDown, vDown, gDown};
          if (allowPackets) {
@@ -472,6 +500,13 @@ public final class ClientInputHandler {
       } else {
          Arrays.fill(tuskSkillWasDown, false);
          tuskAimUpdateTicker = 0;
+         if (tuskGoldenChargeWasDown) {
+            tuskGoldenChargeWasDown = false;
+            if (allowPackets) {
+               SpinClientData.releaseGoldenRectangle();
+               ModNetwork.sendToServer(new C2SSpinActionPacket((byte)6));
+            }
+         }
       }
    }
 
@@ -752,6 +787,7 @@ public final class ClientInputHandler {
       spinThrowWasDown = false;
       spinPrecisionWasDown = false;
       spinGoldenWasDown = false;
+      tuskGoldenChargeWasDown = false;
       Arrays.fill(tuskSkillWasDown, false);
       act3ZAct4VBridgeInput = false;
       lastTuskAct = -1;

@@ -312,8 +312,9 @@ public final class SpinClientData {
 
    public static boolean isNaturalMountedSpinCharging() {
       Minecraft minecraft = Minecraft.getInstance();
-      return lessonFiveRead
-            && completedLessons >= 4
+      boolean mountedSpinUnlocked = lessonFiveRead && completedLessons >= 4
+         || completedLessons >= 2 && sunflowerObserved && nautilusObserved;
+      return mountedSpinUnlocked
             && minecraft.player != null
             && minecraft.screen == null
             && minecraft.player.getVehicle() instanceof Horse horse

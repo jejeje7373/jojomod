@@ -40,18 +40,20 @@ public final class SpinLessonBookScreen extends Screen {
    private final boolean corpseBound;
    private final boolean sunflowerObserved;
    private final boolean nautilusObserved;
-   private final int[] scrollByPage = new int[7];
+   private final int unlockedTuskAct;
+   private final int[] scrollByPage = new int[8];
    private int page = 1;
    private int measuredContentHeight;
    private Button previousButton;
    private Button nextButton;
 
-   public SpinLessonBookScreen(int completedLessons, boolean corpseBound, boolean sunflowerObserved, boolean nautilusObserved) {
+   public SpinLessonBookScreen(int completedLessons, boolean corpseBound, boolean sunflowerObserved, boolean nautilusObserved, int unlockedTuskAct) {
       super(Component.translatable("screen.jojo.spin_lesson_note"));
       this.completedLessons = Mth.clamp(completedLessons, 0, 5);
       this.corpseBound = corpseBound;
       this.sunflowerObserved = sunflowerObserved;
       this.nautilusObserved = nautilusObserved;
+      this.unlockedTuskAct = Mth.clamp(unlockedTuskAct, 0, 4);
    }
 
    protected void init() {
@@ -81,7 +83,7 @@ public final class SpinLessonBookScreen extends Screen {
    }
 
    private int highestUnlockedPage() {
-      return SpinManager.highestUnlockedBookPage(this.completedLessons);
+      return SpinManager.highestUnlockedBookPage(this.completedLessons, this.unlockedTuskAct);
    }
 
    private void updateButtons() {
@@ -138,9 +140,16 @@ public final class SpinLessonBookScreen extends Screen {
    private void drawHeader(GuiGraphics graphics, int left, int top) {
       int contentX = left + 49;
       int headerColor = this.page == 1 ? -7723230 : -9022182;
-      String kicker = this.page == 1
-         ? Component.translatable("book.jojo.spin.warning_kicker").getString()
-         : Component.translatable("book.jojo.spin.lesson_kicker", new Object[]{this.page - 1}).getString();
+      String kicker;
+      if (this.page == 1) {
+         kicker = Component.translatable("book.jojo.spin.warning_kicker").getString();
+      } else if (this.page == 6) {
+         kicker = Component.translatable("book.jojo.spin.act3_kicker").getString();
+      } else if (this.page == 7) {
+         kicker = Component.translatable("book.jojo.spin.lesson_kicker", new Object[]{5}).getString();
+      } else {
+         kicker = Component.translatable("book.jojo.spin.lesson_kicker", new Object[]{this.page - 1}).getString();
+      }
       graphics.drawString(this.font, kicker, contentX, top + 21, headerColor, false);
       List<FormattedCharSequence> titleLines = this.font.split(this.titleForPage(), 246);
       int titleY = top + 34;
@@ -162,7 +171,7 @@ public final class SpinLessonBookScreen extends Screen {
       if (this.page == 1) {
          label = Component.translatable("book.jojo.spin.status.warning");
          color = -7723230;
-      } else if (this.completedLessons >= this.page - 1) {
+      } else if (this.isCurrentPageComplete()) {
          label = Component.translatable("book.jojo.spin.status.complete");
          color = -12027828;
       } else {
@@ -175,6 +184,15 @@ public final class SpinLessonBookScreen extends Screen {
       graphics.fill(x, y, right, y + 13, 1075976466);
       drawOutline(graphics, x, y, right, y + 13, color);
       graphics.drawString(this.font, label, x + 5, y + 3, color, false);
+   }
+
+   private boolean isCurrentPageComplete() {
+      return switch (this.page) {
+         case 5 -> this.completedLessons >= 4 && (this.unlockedTuskAct == 0 || this.unlockedTuskAct >= 2);
+         case 6 -> this.unlockedTuskAct >= 3;
+         case 7 -> this.completedLessons >= 5;
+         default -> this.completedLessons >= this.page - 1;
+      };
    }
 
    private void drawScrollablePageContent(GuiGraphics graphics, int left, int top) {
@@ -203,6 +221,8 @@ public final class SpinLessonBookScreen extends Screen {
          y = this.drawLessonThreeObjective(graphics, x, y, this.objectiveForPage()) + 7;
       } else if (this.page == 5) {
          y = this.drawLessonFourObjective(graphics, x, y, this.objectiveForPage()) + 7;
+      } else if (this.page == 6) {
+         y = this.drawTuskAct3Objective(graphics, x, y, this.objectiveForPage()) + 7;
       } else {
          y = this.drawSection(graphics, x, y, Component.translatable("book.jojo.spin.section.objective"), this.objectiveForPage(), -1715812) + 7;
       }
@@ -275,15 +295,39 @@ public final class SpinLessonBookScreen extends Screen {
    private int drawLessonFourObjective(GuiGraphics graphics, int x, int y, Component objective) {
       List<FormattedCharSequence> objectiveLines = this.font.split(objective, 136);
       int textHeight = 20 + Math.max(1, objectiveLines.size()) * 10;
-      int height = Math.max(58, textHeight + 5);
+      int height = Math.max(70, textHeight + 16);
       graphics.fill(x, y, x + 246, y + height, -1715812);
       graphics.fill(x, y, x + 246, y + 1, 1433619998);
       graphics.drawString(this.font, Component.translatable("book.jojo.spin.section.objective"), x + 7, y + 5, -9022182, false);
       this.drawLines(graphics, objectiveLines, x + 8, y + 16, -13293794, 10);
       int clueX = x + 146;
-      this.drawClue(graphics, clueX, y + 18, Component.translatable("book.jojo.spin.clue.sunflower"), this.sunflowerObserved);
-      this.drawClue(graphics, clueX, y + 31, Component.translatable("book.jojo.spin.clue.nautilus"), this.nautilusObserved);
-      this.renderGoldenRatioClues(graphics, x + 246 - 28, y + height - 15);
+      this.drawClue(graphics, clueX, y + 16, Component.translatable("book.jojo.spin.clue.sunflower"), this.sunflowerObserved);
+      this.drawClue(graphics, clueX, y + 29, Component.translatable("book.jojo.spin.clue.nautilus"), this.nautilusObserved);
+      boolean act2PassDone = this.completedLessons >= 4 && (this.unlockedTuskAct == 0 || this.unlockedTuskAct >= 2);
+      this.drawClue(graphics, x + 8, y + height - 13, Component.translatable("book.jojo.spin.clue.act2_mounted_shot"), act2PassDone);
+      this.renderGoldenRatioClues(graphics, x + 246 - 28, y + height - 18);
+      return y + height;
+   }
+
+   private int drawTuskAct3Objective(GuiGraphics graphics, int x, int y, Component objective) {
+      List<FormattedCharSequence> objectiveLines = this.font.split(objective, 230);
+      int textHeight = 20 + Math.max(1, objectiveLines.size()) * 10;
+      int height = textHeight + 42;
+      graphics.fill(x, y, x + 246, y + height, -1715812);
+      graphics.fill(x, y, x + 246, y + 1, 1433619998);
+      graphics.drawString(this.font, Component.translatable("book.jojo.spin.section.objective"), x + 7, y + 5, -9022182, false);
+      this.drawLines(graphics, objectiveLines, x + 8, y + 16, -13293794, 10);
+
+      net.minecraft.client.Minecraft mc = net.minecraft.client.Minecraft.getInstance();
+      boolean prereqDone = this.completedLessons >= 4 && this.unlockedTuskAct >= 2;
+      boolean lowHpOnFoot = this.unlockedTuskAct >= 3
+         || mc.player != null && !mc.player.isPassenger() && mc.player.getHealth() <= mc.player.getMaxHealth() * 0.3F;
+      boolean selfShotDone = this.unlockedTuskAct >= 3;
+
+      int clueY = y + textHeight + 2;
+      this.drawClue(graphics, x + 8, clueY, Component.translatable("book.jojo.spin.clue.act3_prereq"), prereqDone);
+      this.drawClue(graphics, x + 8, clueY + 12, Component.translatable("book.jojo.spin.clue.act3_low_hp"), lowHpOnFoot);
+      this.drawClue(graphics, x + 8, clueY + 24, Component.translatable("book.jojo.spin.clue.act3_self_shot"), selfShotDone);
       return y + height;
    }
 
@@ -335,7 +379,10 @@ public final class SpinLessonBookScreen extends Screen {
             height += objectiveText + 28;
          } else if (this.page == 5) {
             int objectiveText = 20 + Math.max(1, this.font.split(this.objectiveForPage(), 136).size()) * 10;
-            height += Math.max(58, objectiveText + 5);
+            height += Math.max(70, objectiveText + 16);
+         } else if (this.page == 6) {
+            int objectiveText = 20 + Math.max(1, this.font.split(this.objectiveForPage(), 230).size()) * 10;
+            height += objectiveText + 42;
          } else {
             height += 20 + Math.max(1, this.font.split(this.objectiveForPage(), 230).size()) * 10;
          }
@@ -411,8 +458,8 @@ public final class SpinLessonBookScreen extends Screen {
    private void drawPageTabs(GuiGraphics graphics, int left, int top) {
       int tabX = left + 338 - 13;
 
-      for (int tab = 1; tab <= 6; tab++) {
-         int tabY = top + 23 + (tab - 1) * 28;
+      for (int tab = 1; tab <= 7; tab++) {
+         int tabY = top + 20 + (tab - 1) * 25;
          boolean unlocked = tab <= this.highestUnlockedPage();
          boolean selected = tab == this.page;
          int color = selected ? -4814035 : (unlocked ? -8693204 : -12963800);
@@ -430,7 +477,7 @@ public final class SpinLessonBookScreen extends Screen {
          int tabX = left + 338 - 13;
 
          for (int tab = 1; tab <= this.highestUnlockedPage(); tab++) {
-            int tabY = top + 23 + (tab - 1) * 28;
+            int tabY = top + 20 + (tab - 1) * 25;
             if (mouseX >= (double)tabX && mouseX < (double)(tabX + 17) && mouseY >= (double)tabY && mouseY < (double)(tabY + 19)) {
                if (this.page != tab) {
                   this.page = tab;
@@ -451,36 +498,54 @@ public final class SpinLessonBookScreen extends Screen {
    private void renderLockedTabTooltip(GuiGraphics graphics, int left, int top, int mouseX, int mouseY) {
       int tabX = left + 338 - 13;
 
-      for (int tab = this.highestUnlockedPage() + 1; tab <= 6; tab++) {
-         int tabY = top + 23 + (tab - 1) * 28;
+      for (int tab = this.highestUnlockedPage() + 1; tab <= 7; tab++) {
+         int tabY = top + 20 + (tab - 1) * 25;
          if (mouseX >= tabX && mouseX < tabX + 17 && mouseY >= tabY && mouseY < tabY + 19) {
-            graphics.renderTooltip(this.font, Component.translatable("book.jojo.spin.page_locked", new Object[]{tab - 2}), mouseX, mouseY);
+            Component tip;
+            if (tab == 6) {
+               tip = Component.translatable("book.jojo.spin.page_locked_act2");
+            } else if (tab == 7 && this.unlockedTuskAct > 0 && this.unlockedTuskAct < 3) {
+               tip = Component.translatable("book.jojo.spin.page_locked_act3");
+            } else if (tab == 7) {
+               tip = Component.translatable("book.jojo.spin.page_locked", new Object[]{4});
+            } else {
+               tip = Component.translatable("book.jojo.spin.page_locked", new Object[]{tab - 2});
+            }
+            graphics.renderTooltip(this.font, tip, mouseX, mouseY);
             return;
          }
       }
    }
 
    private void drawFooter(GuiGraphics graphics, int left, int top) {
-      graphics.drawCenteredString(this.font, Component.translatable("book.jojo.spin.page_number", new Object[]{this.page, 6}), left + 169, top + 224 - 23, -9413304);
+      graphics.drawCenteredString(this.font, Component.translatable("book.jojo.spin.page_number", new Object[]{this.page, 7}), left + 169, top + 224 - 23, -9413304);
       graphics.drawString(this.font, Component.translatable("book.jojo.spin.signature"), left + 51, top + 224 - 23, -9022182, false);
    }
 
+   private String pageKeyPrefix() {
+      if (this.page == 6) {
+         return "book.jojo.spin.page_act3";
+      }
+      int mappedPage = this.page == 7 ? 6 : this.page;
+      return "book.jojo.spin.page_" + mappedPage;
+   }
+
    private Component titleForPage() {
-      return Component.translatable("book.jojo.spin.page_" + this.page + ".title");
+      return Component.translatable(this.pageKeyPrefix() + ".title");
    }
 
    private Component quoteForPage() {
-      return Component.translatable("book.jojo.spin.page_" + this.page + ".quote");
+      return Component.translatable(this.pageKeyPrefix() + ".quote");
    }
 
    private Component instructionForPage() {
       return this.page == 4
          ? Component.translatable(this.corpseBound ? "book.jojo.spin.page_4.instruction_bound" : "book.jojo.spin.page_4.instruction_unbound")
-         : Component.translatable("book.jojo.spin.page_" + this.page + ".instruction");
+         : Component.translatable(this.pageKeyPrefix() + ".instruction");
    }
 
    private Component objectiveForPage() {
-      MutableComponent objective = Component.translatable("book.jojo.spin.page_" + this.page + ".objective");
+      MutableComponent objective = Component.translatable(this.pageKeyPrefix() + ".objective");
       if (this.page == 3) {
          objective.append(" ").append(Component.translatable("book.jojo.spin.page_3.companion_note"));
       }
@@ -489,7 +554,7 @@ public final class SpinLessonBookScreen extends Screen {
    }
 
    private Component unlockForPage() {
-      return Component.translatable("book.jojo.spin.page_" + this.page + ".unlock");
+      return Component.translatable(this.pageKeyPrefix() + ".unlock");
    }
 
    private void renderGoldenRatioClues(GuiGraphics graphics, int centerX, int centerY) {

@@ -1,0 +1,59 @@
+{
+  "id": "ex_bandit",
+  "profession": "ex_bandido",
+  "profession_name": "Ex-Bandido Arrepentido",
+  "archetype": "RENEGADO_CINICO",
+  "archetype_title": "Renegado Cínico",
+  "motivation": "Seguir vivo en silencio sin volver a derramar sangre inocente ni deber favores a nadie",
+  "flaw": "Orgullo feroz y mecha cortísima; responde al respeto firme pero estalla ante la condescendencia",
+  "speech_style": "Áspero, sarcástico, directo al hueso con la jerga fría de quien asaltaba diligencias",
+  "personality": "ANTIPATICO",
+  "habitant_role": "GUARD",
+  "sbr_persona": "ESPECTADOR",
+  "main_hand_item": "minecraft:crossbow",
+  "off_hand_item": "minecraft:arrow",
+  "lore": "Antes cobraba peaje con plomo en los desfiladeros del norte hasta que una familia del pueblo lo curó cuando su propia banda lo dejó por muerto. Odia los sermones, pero si le hablas de frente sin miedo ni burla, responde como un perro fiel.",
+  "greeting": "«Ahórrate los discursos de domingo, {player}. Dime qué quieres mirándome a los ojos o sigue tu camino antes de que pierda las ganas de ser bueno.»",
+  "race_reaction_line": "«¿Que la carrera es noble? ¡Ja! Es el mismo robo de siempre pero con fotógrafos y champán en {checkpoint}.»",
+  "help_type": "BANDIT_ESCORT_ASSIST",
+  "help_label": "Pedir respaldo armado contra peligros (Rep >= 25)",
+  "help_cooldown_ticks": 3200,
+  "help_cost_item": "",
+  "help_cost_count": 0,
+  "help_min_reputation": 25,
+  "help_success_text": "«Tsk... No te acostumbres, {player}. Toma estas flechas y deja que mi ballesta limpie la basura si se acercan monstruos.»",
+  "tolerance": 1,
+  "calm_difficulty": 0.85,
+  "angry_line": "«¡¿Te crees muy valiente picando a un lobo viejo?! ¡Veamos si aguantas la mordida!»",
+  "calm_success_line": "«Tsk... No bajaste la mirada al disculparte. Está bien, por hoy guardo los virotes.»",
+  "calm_fail_line": "«¡En los caminos de antes nadie sobrevivía tras soltar esa lengua! ¡Defiéndete!»",
+  "greeting_replies": {
+    "positive": {
+      "player_line": "«No vengo a juzgarte; solo trato de frente.»",
+      "npc_reply": "«Tsk... Al menos no te tiembla la voz ni vienes de predicador, {player}. Habla.»",
+      "triggers_help": false,
+      "followup_player": "«¿Cómo llevas la calma en un pueblo tan tranquilo?»",
+      "followup_npc": "«Cerrando el pico y con la ballesta a tiro por si aparece algún viejo conocido.»"
+    },
+    "neutral": {
+      "player_line": "«Sin rodeos entonces: solo paso hacia {checkpoint}.»",
+      "npc_reply": "«Mejor para los dos, {player}. Si no metes ruido ni buscas pelea, no nos cruzaremos mal.»",
+      "followup_player": "«Cada quien en lo suyo en este valle.»",
+      "followup_npc": "«Así debería ser siempre. Ojo en los desfiladeros del norte; ahí no hay tregua.»"
+    },
+    "dismissive": {
+      "player_line": "«Parece que no cambiaste tanto como presumes.»",
+      "npc_reply": "«Cuidado con tentar al perro dormido, {player}. Una palabra más de ese tono y cobramos cuentas.»"
+    }
+  },
+  "story_replies": {
+    "empathetic": {
+      "player_line": "«Pagar tu deuda protegiendo a este pueblo te honra.»",
+      "npc_reply": "«No busco medallas, {player}. Esa gente me sacó del barro; lo mínimo es morder por ellos.»"
+    },
+    "curious": {
+      "player_line": "«¿Alguien de tu antigua banda anda tras la carrera?»",
+      "npc_reply": "«Si asoman por aquí buscando botín fácil, {player}, mis virotes ya saben dónde apuntar.»"
+    }
+  }
+}

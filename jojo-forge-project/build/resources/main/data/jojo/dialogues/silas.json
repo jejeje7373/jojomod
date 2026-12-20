@@ -1,0 +1,674 @@
+{
+  "character": "silas",
+  "root": "root",
+  "archetype": "SOMBRA_MENTORA_ENIGMATICA",
+  "motivation": "Vigilar desde las sombras el verdadero propósito de la carrera y poner a prueba si el jugador es digno de su secreto",
+  "flaw": "Hermetismo extremo y desconfianza calculada; oculta su verdadera lealtad tras medias verdades",
+  "speech_style": "Lacónico, grave y ambiguo, midiendo cada palabra como si alguien estuviera escuchando",
+  "unlockedLoreFlags": [
+    "silas_pasado_oculto",
+    "world:silas_pista_descubierta",
+    "silas_sospecha_confirmada",
+    "silas_cp_punta_contacto",
+    "silas_cp_punta_completada",
+    "world:silas_anomalia_registrada"
+  ],
+  "speaker": {
+    "display_name": "Silas",
+    "voice_sound": "minecraft:block.note_block.bass",
+    "base_pitch": 0.72,
+    "pitch_variance": 0.08,
+    "volume": 0.26,
+    "typewriter_speed": 1.50,
+    "portrait_texture": ""
+  },
+  "entry_triggers": [
+    {
+      "node": "silas_cp_quest_intro",
+      "conditions": [
+        { "type": "silas_stage_lt", "value": 7 },
+        { "type": "checkpoint_reached", "checkpoint": "punta_del_diablo" },
+        { "type": "quest_state", "quest": "silas_cp_punta_huellas", "state": "NOT_STARTED" },
+        { "type": "not_has_flag", "flag": "silas_cp_punta_declined" }
+      ]
+    },
+    {
+      "node": "silas_lore_sospecha",
+      "conditions": [
+        { "type": "silas_stage_lt", "value": 7 },
+        { "type": "has_flag", "flag": "silas_pasado_oculto" },
+        { "type": "not_has_flag", "flag": "silas_sospecha_confirmada" },
+        { "type": "min_reputation", "value": 10 }
+      ]
+    }
+  ],
+  "nodes": {
+    "root": {
+      "text": "«No te pares detrás de mí. Si vas a hablar, hazlo donde te vea las manos. Esta carrera trae demasiada gente con sonrisas bonitas y cuchillos cortos.»",
+      "options": [
+        {
+          "id": "silas_reply_peace",
+          "label": "«Tranquilo, no busco pelea.»",
+          "style": "friendly",
+          "reputation": 3,
+          "once_per_session": true,
+          "next": "silas_reply_peace_node",
+          "conditions": [{ "type": "silas_stage_lt", "value": 7 }]
+        },
+        {
+          "id": "silas_reply_hate",
+          "label": "«¿Por qué odias tanto la Steel Ball Run?»",
+          "style": "normal",
+          "reputation": 1,
+          "once_per_session": true,
+          "next": "silas_reply_hate_node",
+          "conditions": [{ "type": "silas_stage_lt", "value": 7 }]
+        },
+        {
+          "id": "silas_reply_hidden",
+          "label": "«Hablas muy duro para estar escondido en una aldea.»",
+          "style": "danger",
+          "once_per_session": true,
+          "next": "silas_reply_hidden_node",
+          "conditions": [{ "type": "silas_stage_lt", "value": 7 }]
+        },
+        {
+          "id": "silas_more_topics",
+          "label": "• Preguntar otra cosa...",
+          "style": "quest",
+          "next": "more_topics"
+        },
+        {
+          "id": "__close__",
+          "label": "Alejarse",
+          "style": "close"
+        }
+      ]
+    },
+    "silas_reply_peace_node": {
+      "text": "«Nadie la busca hasta que el sol le hierve la cabeza. Escucha: los que montaron este espectáculo pagan en oro y cobran en huesos. Si vas a correr, corre despierto. No esperes que el comisario venga a sacarte del barro.»",
+      "options": [
+        {
+          "id": "silas_peace_topics",
+          "label": "• Preguntar otra cosa...",
+          "style": "normal",
+          "next": "more_topics"
+        },
+        {
+          "id": "__close__",
+          "label": "Alejarse",
+          "style": "close"
+        }
+      ]
+    },
+    "silas_reply_hate_node": {
+      "text": "«Porque ya vi lo que pasa cuando un montón de hombres con dinero deciden cruzar un territorio que no es suyo. Ellos aplauden desde los palcos; el resto entierra lo que queda.»",
+      "options": [
+        {
+          "id": "silas_hate_topics",
+          "label": "• Preguntar otra cosa...",
+          "style": "normal",
+          "next": "more_topics"
+        },
+        {
+          "id": "__close__",
+          "label": "Alejarse",
+          "style": "close"
+        }
+      ]
+    },
+    "silas_reply_hidden_node": {
+      "text": "«No estoy escondido. Estoy cuidando que la basura que viene detrás de ustedes no queme este lugar. Cuida cómo pisas.»",
+      "options": [
+        {
+          "id": "silas_hidden_topics",
+          "label": "• Preguntar otra cosa...",
+          "style": "normal",
+          "next": "more_topics"
+        },
+        {
+          "id": "__close__",
+          "label": "Alejarse",
+          "style": "close"
+        }
+      ]
+    },
+    "silas_chat_deal": {
+      "text": "«Una mente pragmática. Me gusta tratar con corredores que entienden el valor de un acuerdo discreto, {player}.»",
+      "options": [
+        {
+          "id": "silas_deal_follow2",
+          "label": "«Veamos qué necesitas primero en la ruta.»",
+          "style": "quest",
+          "next": "more_topics",
+          "actions": [
+            { "type": "redirect", "node": "more_topics", "text": "«Excelente. Aquí tienes nuestros asuntos pendientes, {player}.»" }
+          ]
+        },
+        {
+          "id": "silas_deal_topics",
+          "label": "Preguntar otra cosa...",
+          "style": "normal",
+          "next": "more_topics"
+        },
+        {
+          "id": "__close__",
+          "label": "Alejarse",
+          "style": "close"
+        }
+      ]
+    },
+    "silas_chat_wary": {
+      "text": "«Cauteloso... En esta carrera esa virtud salva más vidas que una bala rápida, {player}. No te reprocho esa distancia.»",
+      "options": [
+        {
+          "id": "silas_wary_follow2",
+          "label": "«Mientras no estorbes mi camino, hablamos.»",
+          "style": "normal",
+          "next": "more_topics",
+          "actions": [
+            { "type": "redirect", "node": "more_topics", "text": "«Justo y directo. Dime qué quieres revisar ahora, {player}.»" }
+          ]
+        },
+        {
+          "id": "silas_wary_topics",
+          "label": "Preguntar otra cosa...",
+          "style": "normal",
+          "next": "more_topics"
+        },
+        {
+          "id": "__close__",
+          "label": "Alejarse",
+          "style": "close"
+        }
+      ]
+    },
+    "more_topics": {
+      "dynamic_text": "silas_root_text",
+      "inject_builtin": ["silas_root_gameplay"],
+      "options": [
+        {
+          "id": "silas_cp_punta_hook_start",
+          "label": "«Sobre el grupo que sigue a los rezagados...»",
+          "style": "friendly",
+          "next": "silas_cp_quest_intro",
+          "conditions": [
+            { "type": "silas_stage_lt", "value": 7 },
+            { "type": "checkpoint_reached", "checkpoint": "punta_del_diablo" },
+            { "type": "quest_state", "quest": "silas_cp_punta_huellas", "state": "NOT_STARTED" }
+          ]
+        },
+        {
+          "id": "silas_cp_punta_hook_active",
+          "label": "«Sobre lo que querías comprobar en la Palma...»",
+          "style": "friendly",
+          "next": "silas_cp_quest_active",
+          "conditions": [
+            { "type": "silas_stage_lt", "value": 7 },
+            { "type": "checkpoint_reached", "checkpoint": "punta_del_diablo" },
+            { "type": "quest_state", "quest": "silas_cp_punta_huellas", "state": "ACTIVE" }
+          ]
+        },
+        {
+          "id": "silas_talk_menu",
+          "label": "Conversar sobre la carrera y la estrategia",
+          "style": "normal",
+          "next": "silas_talk",
+          "conditions": [{ "type": "silas_stage_lt", "value": 7 }]
+        },
+        {
+          "id": "silas_lore_past_s0",
+          "label": "Preguntarle qué cuida desde esta esquina",
+          "style": "normal",
+          "next": "silas_lore_stage_0",
+          "conditions": [
+            { "type": "silas_stage_lt", "value": 7 },
+            { "type": "max_lore_stage", "value": 0 }
+          ]
+        },
+        {
+          "id": "silas_lore_past_s1",
+          "label": "Preguntar por quienes siguen a los rezagados",
+          "style": "normal",
+          "next": "silas_lore_stage_1",
+          "conditions": [
+            { "type": "silas_stage_lt", "value": 7 },
+            { "type": "min_lore_stage", "value": 1 },
+            { "type": "max_lore_stage", "value": 1 },
+            { "type": "min_conversations", "value": 2 }
+          ]
+        },
+        {
+          "id": "silas_lore_past",
+          "label": "Preguntar por qué conoce a los cazadores",
+          "style": "quest",
+          "next": "silas_lore_origen",
+          "conditions": [
+            { "type": "silas_stage_lt", "value": 7 },
+            { "type": "min_lore_stage", "value": 2 },
+            { "type": "max_lore_stage", "value": 2 },
+            { "type": "min_reputation", "value": 12 }
+          ]
+        },
+        {
+          "id": "silas_lore_past_s3",
+          "label": "Hablar en voz baja sobre este pueblo",
+          "style": "friendly",
+          "next": "silas_lore_stage_3",
+          "conditions": [
+            { "type": "silas_stage_lt", "value": 7 },
+            { "type": "min_lore_stage", "value": 3 }
+          ]
+        },
+        {
+          "id": "silas_horse_eval",
+          "label": "Preguntar qué opina de tu montura",
+          "style": "normal",
+          "once_per_session": true,
+          "next": "more_topics",
+          "conditions": [
+            { "type": "silas_stage_lt", "value": 7 },
+            { "type": "player_riding_horse" }
+          ],
+          "actions": [
+            { "type": "modify_reputation", "delta": 2 },
+            { "type": "message", "text": "«Un jinete veloz es un blanco interesante... digo, un competidor formidable, {player}. Buena elección de montura.»" }
+          ]
+        },
+        {
+          "id": "silas_secret_supply",
+          "label": "Pedir suministros discretos (Confianza)",
+          "style": "friendly",
+          "once_per_session": true,
+          "next": "more_topics",
+          "conditions": [
+            { "type": "silas_stage_lt", "value": 7 },
+            { "type": "min_reputation", "value": 20 }
+          ],
+          "actions": [
+            { "type": "give_item", "item": "minecraft:golden_apple", "count": 1 },
+            { "type": "message", "text": "«Toma esta Manzana Dorada, {player}. Mantente vivo hasta que nos volvamos a encontrar en la ruta.»" }
+          ]
+        },
+        {
+          "id": "silas_personality_menu",
+          "label": "Conversación privada (Alegría)",
+          "style": "friendly",
+          "next": "silas_personality",
+          "conditions": [{ "type": "silas_stage_lt", "value": 7 }]
+        },
+        {
+          "id": "silas_confront",
+          "label": "Acusarlo de ocultar sus verdaderas intenciones",
+          "style": "danger",
+          "reputation": -15,
+          "once_per_session": true,
+          "next": "silas_cold",
+          "conditions": [{ "type": "silas_stage_lt", "value": 7 }]
+        },
+        {
+          "id": "__close__",
+          "label": "Alejarse",
+          "style": "close"
+        }
+      ]
+    },
+    "silas_lore_stage_0": {
+      "text": "«No estoy paseando. Cuando cruza dinero sucio por un pueblo chico, alguien tiene que mirar quién entra con abrigo largo después del anochecer.»",
+      "options": [
+        {
+          "id": "silas_s0_a",
+          "label": "«Cuidas el lugar aunque parezca que no.»",
+          "style": "friendly",
+          "reputation": 3,
+          "once_per_session": true,
+          "next": "more_topics",
+          "actions": [
+            { "type": "advance_lore_stage", "stage": 1 },
+            { "type": "redirect", "node": "more_topics", "text": "«Guárdate esas ideas, {player}. No hago favores gratis a nadie.»" }
+          ]
+        },
+        {
+          "id": "silas_s0_b",
+          "label": "«Entendido, no me meto en tu guardia.»",
+          "style": "normal",
+          "reputation": 1,
+          "once_per_session": true,
+          "next": "more_topics",
+          "actions": [
+            { "type": "redirect", "node": "more_topics", "text": "«Sensato. Cuida tu propio camino.»" }
+          ]
+        },
+        {
+          "id": "__close__",
+          "label": "Alejarse",
+          "style": "close"
+        }
+      ]
+    },
+    "silas_lore_stage_1": {
+      "text": "«Reconozco esa manera de caminar desde lejos… vi contratos firmados con tinta cara donde nadie sobrevive al tercer paso. En fin, ya dije de más.»",
+      "options": [
+        {
+          "id": "silas_s1_a",
+          "label": "«¿Trabajaste cerca de esa gente alguna vez?»",
+          "style": "friendly",
+          "reputation": 4,
+          "once_per_session": true,
+          "next": "more_topics",
+          "actions": [
+            { "type": "advance_lore_stage", "stage": 2 },
+            { "type": "redirect", "node": "more_topics", "text": "«Baja la voz, {player}. Si todavía respiras es porque sabes cuándo callar.»" }
+          ]
+        },
+        {
+          "id": "silas_s1_b",
+          "label": "«Prefiero no saber quién firma eso.»",
+          "style": "normal",
+          "reputation": 1,
+          "once_per_session": true,
+          "next": "more_topics",
+          "actions": [
+            { "type": "redirect", "node": "more_topics", "text": "«Es lo más sano si quieres llegar entero a la meta.»" }
+          ]
+        },
+        {
+          "id": "__close__",
+          "label": "Alejarse",
+          "style": "close"
+        }
+      ]
+    },
+    "silas_lore_origen": {
+      "text": "«Vi lo que quedó de un pueblo cuando un grupo de señores con dinero decidió probar una ruta nueva: palcos llenos arriba y casas quemadas abajo para que no hubiera testigos. Aprendí a leer sus contratos y a quedarme en las esquinas donde nadie mira… aunque cada uno elija qué precio paga por sobrevivir.»",
+      "speed": 1.35,
+      "on_enter": [
+        { "type": "set_flag", "flag": "silas_pasado_oculto" },
+        { "type": "set_flag", "flag": "world:silas_pista_descubierta" },
+        { "type": "advance_lore_stage", "stage": 3 }
+      ],
+      "options": [
+        {
+          "id": "silas_lore_probe",
+          "label": "¿Y de qué lado estás tú ahora, Silas?",
+          "style": "danger",
+          "reputation": -4,
+          "once_per_session": true,
+          "next": "root",
+          "actions": [
+            { "type": "redirect", "node": "root", "text": "«De momento, soy quien vigila que este pueblo no arda esta noche, {player}. No compliques algo tan delicado.»" }
+          ]
+        },
+        {
+          "id": "back_root",
+          "label": "Volver al menú principal",
+          "style": "normal",
+          "next": "root"
+        },
+        {
+          "id": "__close__",
+          "label": "Alejarse",
+          "style": "close"
+        }
+      ]
+    },
+    "silas_lore_stage_3": {
+      "text": "«No suelo dejar que nadie me mire por detrás sin sacar mano, {player}. Hablo como forajido para que los buitres se alejen… pero contigo ya no hace falta tanto teatro.»",
+      "options": [
+        {
+          "id": "silas_s3_a",
+          "label": "«Sé que cargas más de lo que muestras.»",
+          "style": "friendly",
+          "reputation": 3,
+          "once_per_session": true,
+          "next": "more_topics",
+          "actions": [
+            { "type": "redirect", "node": "more_topics", "text": "«Guarda ese secreto para ti, {player}. Nos vemos en la pista.»" }
+          ]
+        },
+        {
+          "id": "back_root",
+          "label": "Volver al menú principal",
+          "style": "normal",
+          "next": "root"
+        },
+        {
+          "id": "__close__",
+          "label": "Alejarse",
+          "style": "close"
+        }
+      ]
+    },
+    "silas_lore_sospecha": {
+      "text": "«Nos volvemos a ver, {player}. Noto que recuerdas nuestra conversación sobre los contratos... Dime, ¿sigues confiando en mi ayuda?»",
+      "on_enter": [
+        { "type": "set_flag", "flag": "silas_sospecha_confirmada" }
+      ],
+      "options": [
+        {
+          "id": "silas_trust_yes",
+          "label": "Mientras cumplas tu parte, seguiremos colaborando",
+          "style": "friendly",
+          "reputation": 4,
+          "next": "root"
+        },
+        {
+          "id": "silas_trust_no",
+          "label": "No confío en nadie que hable de eliminar corredores",
+          "style": "danger",
+          "reputation": -8,
+          "next": "silas_cold"
+        }
+      ]
+    },
+    "silas_talk": {
+      "text": "«Todos en esta aldea aplauden a los corredores... pero nadie sobrevive al trayecto si baja la guardia ante una cara amable.»",
+      "variants": [
+        {
+          "conditions": [{ "type": "race_active" }],
+          "text": "«Veo que {race_leader} encabeza el tramo hacia {checkpoint}, {player}. Quien controla la información en una carrera tan larga sobrevive (reputación: {reputation}).»"
+        }
+      ],
+      "options": [
+        {
+          "id": "silas_agree_pragmatic",
+          "label": "Coincidir en que la estrategia decide la victoria",
+          "style": "friendly",
+          "reputation": 8,
+          "once_per_session": true,
+          "next": "root",
+          "actions": [
+            { "type": "redirect", "node": "root", "text": "«Heh... Sabía que eras más agudo que los demás jinetes, {player}.»" }
+          ]
+        },
+        {
+          "id": "silas_ask_rivals",
+          "label": "Preguntar qué sabe de Yefri, Fuko y Gyro",
+          "style": "normal",
+          "next": "silas_talk",
+          "actions": [
+            { "type": "message", "text": "«Gyro domina el Spin mejor de lo que aparenta. Fuko confía demasiado en su Stand curativo, y Yefri es un cañón suelto.»" }
+          ]
+        },
+        {
+          "id": "silas_stage1_favorite",
+          "label": "Preguntarle quién cree que ganará la Stage 1",
+          "style": "normal",
+          "once_per_session": true,
+          "next": "silas_talk",
+          "actions": [
+            { "type": "modify_reputation", "delta": 3 },
+            { "type": "message", "text": "«Todos miran a Diego Brando, {player}, pero el ganador de la primera etapa será quien entienda qué aguarda realmente en la meta junto a DIO.»" }
+          ]
+        },
+        {
+          "id": "silas_warn_traps",
+          "label": "Decirle que no caerás en trampas ni emboscadas del camino",
+          "style": "normal",
+          "once_per_session": true,
+          "next": "silas_talk",
+          "actions": [
+            { "type": "modify_reputation", "delta": 2 },
+            { "type": "message", "text": "«Heh... qué confianza tan interesante, {player}. Veremos si tu instinto sigue igual de afilado cuando lleguemos al final del tramo.»" }
+          ]
+        },
+        {
+          "id": "back_root",
+          "label": "Volver al menú principal",
+          "style": "normal",
+          "next": "root"
+        },
+        {
+          "id": "__close__",
+          "label": "Despedirse",
+          "style": "close"
+        }
+      ]
+    },
+    "silas_personality": {
+      "dynamic_text": "silas_personality_text",
+      "inject_builtin": ["silas_personality_options"],
+      "options": [
+        {
+          "id": "back_root",
+          "label": "Volver al menú principal",
+          "style": "normal",
+          "next": "root"
+        }
+      ]
+    },
+    "silas_cold": {
+      "text": "«Qué acusación tan imprudente, {player}... En la Steel Ball Run, hacer preguntas equivocadas suele acortar el viaje.»",
+      "options": [
+        {
+          "id": "silas_back_down",
+          "label": "Decir que solo fue una corazonada sin importancia",
+          "style": "friendly",
+          "reputation": 5,
+          "once_per_session": true,
+          "next": "root",
+          "actions": [
+            { "type": "redirect", "node": "root", "text": "«Más te vale mantener tus corazonadas bajo control.»" }
+          ]
+        },
+        {
+          "id": "silas_press_on",
+          "label": "Advertirle que vigilarás cada paso suyo",
+          "style": "danger",
+          "reputation": -18,
+          "actions": [
+            { "type": "close", "bubble": "«Haz lo que quieras, {player}... Nos veremos cuando caiga el telón en la pista.»" }
+          ]
+        },
+        {
+          "id": "__close__",
+          "label": "Retirarse",
+          "style": "close"
+        }
+      ]
+    },
+    "silas_cp_quest_intro": {
+      "text": "«Llegaste entero. Bien. No voy a darte palmaditas en la espalda, pero necesito saber si sirves para algo más que galopar en línea recta. Hay un grupo siguiendo el rastro de los rezagados desde el último paso. Si los dejo acercarse al campamento, esto va a terminar mal. ¿Tienes agallas para cortarles el paso conmigo o vas a mirar para otro lado?»",
+      "options": [
+        {
+          "id": "silas_cp_accept",
+          "label": "«Cuenta conmigo. Dime dónde están.»",
+          "style": "friendly",
+          "reputation": 3,
+          "next": "silas_cp_quest_accepted",
+          "actions": [
+            { "type": "start_quest", "quest": "silas_cp_punta_huellas" },
+            { "type": "set_flag", "flag": "silas_cp_punta_contacto" },
+            { "type": "remove_flag", "flag": "silas_cp_punta_declined" }
+          ]
+        },
+        {
+          "id": "silas_cp_later",
+          "label": "«No es asunto mío lo que pase detrás de mí.»",
+          "style": "normal",
+          "next": "silas_cp_quest_declined",
+          "actions": [
+            { "type": "set_flag", "flag": "silas_cp_punta_declined" }
+          ]
+        },
+        {
+          "id": "__close__",
+          "label": "Alejarse",
+          "style": "close"
+        }
+      ]
+    },
+    "silas_cp_quest_accepted": {
+      "text": "«Así me gusta. Sin discursos. Nos movemos por el flanco seco y no dejamos que nos rodeen. Si algo se tuerce, quédate a mi izquierda.»",
+      "options": [
+        {
+          "id": "silas_cp_acc_topics",
+          "label": "• Preguntar otra cosa...",
+          "style": "normal",
+          "next": "more_topics"
+        },
+        {
+          "id": "__close__",
+          "label": "Alejarse",
+          "style": "close"
+        }
+      ]
+    },
+    "silas_cp_quest_declined": {
+      "text": "«Claro. Todos dicen eso hasta que les toca mirar atrás y ver que nadie los cubre. Sigue tu camino, entonces.»",
+      "options": [
+        {
+          "id": "silas_cp_dec_topics",
+          "label": "• Preguntar otra cosa...",
+          "style": "normal",
+          "next": "more_topics"
+        },
+        {
+          "id": "__close__",
+          "label": "Alejarse",
+          "style": "close"
+        }
+      ]
+    },
+    "silas_cp_quest_active": {
+      "text": "«¿Ya tienes 2 Lingotes de Hierro y 1 Brújula para calibrar las marcas de la Palma del Diablo, {player}?»",
+      "options": [
+        {
+          "id": "silas_cp_deliver",
+          "label": "«Aquí están el hierro y la brújula que pediste.»",
+          "style": "friendly",
+          "conditions": [
+            { "type": "has_item", "item": "minecraft:iron_ingot", "count": 2 },
+            { "type": "has_item", "item": "minecraft:compass", "count": 1 }
+          ],
+          "next": "root",
+          "actions": [
+            { "type": "consume_item", "item": "minecraft:iron_ingot", "count": 2 },
+            { "type": "consume_item", "item": "minecraft:compass", "count": 1 },
+            { "type": "complete_quest", "quest": "silas_cp_punta_huellas" },
+            { "type": "set_flag", "flag": "silas_cp_punta_completada" },
+            { "type": "set_flag", "flag": "world:silas_anomalia_registrada" },
+            { "type": "give_item", "item": "minecraft:emerald", "count": 6 },
+            { "type": "give_item", "item": "jojo:herbal_tea", "count": 1 },
+            { "type": "modify_reputation", "delta": 8 },
+            { "type": "redirect", "node": "root", "text": "«Interesante... Toda la aguja apunta hacia las partes del Cadáver, {player}. Guarda estas 6 Esmeraldas y un Té por tu discreción.»" }
+          ]
+        },
+        {
+          "id": "silas_cp_not_yet",
+          "label": "«Todavía estoy buscando ese equipo.»",
+          "style": "normal",
+          "next": "root",
+          "actions": [
+            { "type": "redirect", "node": "root", "text": "«Sin prisa. La Palma del Diablo seguirá guardando su secreto un rato más.»" }
+          ]
+        },
+        {
+          "id": "__close__",
+          "label": "Alejarse",
+          "style": "close"
+        }
+      ]
+    }
+  }
+}

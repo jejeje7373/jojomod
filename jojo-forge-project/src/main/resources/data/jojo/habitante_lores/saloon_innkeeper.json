@@ -1,0 +1,59 @@
+{
+  "id": "saloon_innkeeper",
+  "profession": "posadero",
+  "profession_name": "Posadero del Saloon",
+  "archetype": "REFUGIO_DEL_VIAJERO",
+  "archetype_title": "Refugio del Viajero",
+  "motivation": "Ofrecer una mesa tibia y un techo neutral donde enemigos y jinetes bajen las armas",
+  "flaw": "Evita tomar partido en conflictos graves con tal de proteger su local",
+  "speech_style": "Hospitalario, sagaz, con la calma campechana de quien ha limpiado copas bajo tiroteos",
+  "personality": "AMIGABLE",
+  "habitant_role": "INNKEEPER",
+  "sbr_persona": "VENDEDOR",
+  "main_hand_item": "minecraft:lantern",
+  "off_hand_item": "jojo:herbal_tea",
+  "lore": "Colgó una farola de cobre en la puerta el día que fundaron la parada y jamás dejó que se apagara. Guarda en una libreta los nombres de todos los que duermen bajo su techo por si algún día no regresan.",
+  "greeting": "«Limpia las botas en el felpudo y deja las penas fuera, {player}. Aquí dentro todos tienen derecho a una silla firme y un té caliente.»",
+  "race_reaction_line": "«Mientras suene el piano y el agua siga hirviendo, los corredores encuentran valor para mirar el camino de mañana hacia {checkpoint}.»",
+  "help_type": "REST_AND_TEA",
+  "help_label": "Servir té herbal reconfortante (Gratis)",
+  "help_cooldown_ticks": 2400,
+  "help_cost_item": "",
+  "help_cost_count": 0,
+  "help_min_reputation": -5,
+  "help_success_text": "«Sírvete este té de salvia y miel, {player}. Dicen que espanta hasta los malos augurios de la Palma del Diablo.»",
+  "tolerance": 3,
+  "calm_difficulty": 0.18,
+  "angry_line": "«¡En este salón se respeta la tregua de la casa o se sale por la puerta de madera de cabeza!»",
+  "calm_success_line": "«Trato hecho, {player}. Limpio la barra, tú limpias tu tono, y hacemos como que no pasó nada.»",
+  "calm_fail_line": "«¡Aún huele a pólvora tu genio! ¡Vuelve cuando se te haya pasado el trago amargo!»",
+  "greeting_replies": {
+    "positive": {
+      "player_line": "«Un techo tranquilo vale oro; gracias por el té.»",
+      "npc_reply": "«Ese es el secreto de la casa, {player}: aquí todos respiran antes de volver al polvo del cañón.»",
+      "triggers_help": true,
+      "followup_player": "«Se nota que mantienes la paz incluso con rivales cerca.»",
+      "followup_npc": "«Mientras apoyen el sombrero en la barra y no el arma, {player}, aquí todos duermen bajo tregua.»"
+    },
+    "neutral": {
+      "player_line": "«Dejo el polvo afuera entonces. ¿Cómo está el local?»",
+      "npc_reply": "«Animado al caer la tarde, {player}. Entre música, jarras y chismes de etapa nunca falta compañía.»",
+      "followup_player": "«Quizá me pase luego a escuchar qué cuentan los vecinos.»",
+      "followup_npc": "«El taburete de la esquina siempre queda libre para quienes saben escuchar sin buscar pleito.»"
+    },
+    "dismissive": {
+      "player_line": "«Tu tregua neutral solo protege a los cobardes.»",
+      "npc_reply": "«He visto demasiados valientes enterrados fuera de mi puerta, {player}. Aquí manda el respeto.»"
+    }
+  },
+  "story_replies": {
+    "empathetic": {
+      "player_line": "«Es noble guardar los nombres de quien pasa por aquí.»",
+      "npc_reply": "«Alguien tiene que recordarlos, {player}, por si el desierto decide quedarse con su historia.»"
+    },
+    "curious": {
+      "player_line": "«¿No te meten en apuros los forajidos que evitas juzgar?»",
+      "npc_reply": "«Callar a tiempo me salvó el negocio, {player}... aunque a veces pesa ver sonreír aquí dentro a un asesino.»"
+    }
+  }
+}

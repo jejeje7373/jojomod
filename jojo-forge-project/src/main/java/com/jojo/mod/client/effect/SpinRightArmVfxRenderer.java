@@ -1,6 +1,8 @@
 package com.jojo.mod.client.effect;
 
+import com.jojo.mod.cinematic.TuskAct2CinematicTiming;
 import com.jojo.mod.client.animation.ClientPlayerAnimationHandler;
+import com.jojo.mod.client.cinematic.RaceCinematicClientState;
 import com.jojo.mod.client.spin.SpinClientData;
 import com.jojo.mod.client.spin.SpinPlayerPresentationData;
 import com.jojo.mod.client.stand.StandClientState;
@@ -18,6 +20,7 @@ import net.minecraft.client.Minecraft;
 import net.minecraft.client.model.PlayerModel;
 import net.minecraft.client.model.geom.ModelPart;
 import net.minecraft.client.player.AbstractClientPlayer;
+import net.minecraft.client.renderer.LightTexture;
 import net.minecraft.client.renderer.MultiBufferSource;
 import net.minecraft.client.renderer.RenderType;
 import net.minecraft.client.renderer.MultiBufferSource.BufferSource;
@@ -110,7 +113,20 @@ public final class SpinRightArmVfxRenderer {
       float partialTick,
       float ageInTicks
    ) {
-      renderTuskFingertipNails(poseStack, bufferSource, model, player, slim, partialTick, ageInTicks);
+      render(poseStack, bufferSource, model, player, slim, partialTick, ageInTicks, LightTexture.FULL_BRIGHT);
+   }
+
+   public static void render(
+      PoseStack poseStack,
+      MultiBufferSource bufferSource,
+      PlayerModel<AbstractClientPlayer> model,
+      AbstractClientPlayer player,
+      boolean slim,
+      float partialTick,
+      float ageInTicks,
+      int packedLight
+   ) {
+      renderTuskFingertipNails(poseStack, bufferSource, model, player, slim, partialTick, ageInTicks, packedLight);
       if (player != null && !player.isSpectator()) {
          boolean lastShot = isLastShotAnimation(player);
          if (lastShot) {
@@ -132,45 +148,65 @@ public final class SpinRightArmVfxRenderer {
                   }
                }
             }
-         } else if (SpinPlayerPresentationData.isSpinUser(player)) {
-            Minecraft mc = Minecraft.getInstance();
-            boolean isLocalPlayer = mc != null && player == mc.player;
-            boolean localGoldenSpinCharge = isLocalPlayer && SpinClientData.isGoldenRectangleCharging();
+         } else {
+            RaceCinematicClientState.ActiveView view = RaceCinematicClientState.getActiveView();
+            boolean act2Cinematic = view != null && view.sceneId() == 8 && player.getId() == view.entityId0();
+            if (SpinPlayerPresentationData.isSpinUser(player) || act2Cinematic) {
+               Minecraft mc = Minecraft.getInstance();
+               boolean isLocalPlayer = mc != null && player == mc.player;
+               boolean localGoldenSpinCharge = isLocalPlayer && SpinClientData.isGoldenRectangleCharging();
 
-            int gauge = Mth.clamp(SpinPlayerPresentationData.getSpinGauge(player), 0, 1000);
-            float springProgress = linearStageProgress(gauge, 0, 250);
-            float frameProgress = linearStageProgress(gauge, 250, 500);
-            boolean unstable = gauge < 250;
+               int gauge = Mth.clamp(SpinPlayerPresentationData.getSpinGauge(player), 0, 1000);
+               float springProgress = linearStageProgress(gauge, 0, 250);
+               float frameProgress = linearStageProgress(gauge, 250, 500);
+               boolean unstable = gauge < 250;
 
-            if (localGoldenSpinCharge) {
-               float goldenProgress = Mth.clamp((float)SpinClientData.getGoldenRectangleChargeTicks() / 24.0F, 0.08F, 1.0F);
-               springProgress = Math.max(springProgress, goldenProgress);
-               if (gauge == 0 && SpinClientData.getGoldenRectangleChargeTicks() < 12) {
-                  unstable = true;
+               if (localGoldenSpinCharge) {
+                  float goldenProgress = Mth.clamp((float)SpinClientData.getGoldenRectangleChargeTicks() / 24.0F, 0.08F, 1.0F);
+                  springProgress = Math.max(springProgress, goldenProgress);
+                  if (gauge == 0 && SpinClientData.getGoldenRectangleChargeTicks() < 12) {
+                     unstable = true;
+                  }
                }
-            }
 
-            if (gauge > 0 || localGoldenSpinCharge) {
-               boolean rightArmSelected = usesRightSpinArm(player);
-               HumanoidArm selectedHand = rightArmSelected ? HumanoidArm.RIGHT : HumanoidArm.LEFT;
-               ModelPart arm = rightArmSelected ? model.rightArm : model.leftArm;
-               if (arm != null && arm.visible) {
-                  poseStack.pushPose();
+               if (act2Cinematic) {
+                  float cinematicSec = RaceCinematicClientState.getAge(partialTick) / 20.0F;
+                  if (cinematicSec >= TuskAct2CinematicTiming.PHASE2_END && cinematicSec < TuskAct2CinematicTiming.TOTAL_SECONDS - 0.35F) {
+                     float fadeIn = Mth.clamp((cinematicSec - TuskAct2CinematicTiming.PHASE2_END) / 0.45F, 0.0F, 1.0F);
+                     float fadeOut = cinematicSec > TuskAct2CinematicTiming.PHASE3_END + 0.15F
+                        ? Mth.clamp((TuskAct2CinematicTiming.TOTAL_SECONDS - 0.35F - cinematicSec) / 0.55F, 0.0F, 1.0F)
+                        : 1.0F;
+                     springProgress = fadeIn * fadeOut;
+                     frameProgress = cinematicSec < TuskAct2CinematicTiming.PHASE3_END + 0.15F ? fadeIn : 0.0F;
+                     unstable = false;
+                  } else {
+                     springProgress = 0.0F;
+                     frameProgress = 0.0F;
+                  }
+               }
 
-                  try {
-                     model.translateToHand(selectedHand, poseStack);
-                     Matrix4f pose = poseStack.last().pose();
-                     VertexConsumer consumer = bufferSource.getBuffer(RenderType.lightning());
-                     double armCenterX = armCenterX(selectedHand, slim);
-                     if (springProgress > 0.001F) {
-                        renderArmSpring(pose, consumer, armCenterX, slim, unstable, springProgress, ageInTicks, true);
+               if (gauge > 0 || localGoldenSpinCharge || act2Cinematic) {
+                  boolean rightArmSelected = act2Cinematic || usesRightSpinArm(player);
+                  HumanoidArm selectedHand = rightArmSelected ? HumanoidArm.RIGHT : HumanoidArm.LEFT;
+                  ModelPart arm = rightArmSelected ? model.rightArm : model.leftArm;
+                  if (arm != null && arm.visible) {
+                     poseStack.pushPose();
+
+                     try {
+                        model.translateToHand(selectedHand, poseStack);
+                        Matrix4f pose = poseStack.last().pose();
+                        VertexConsumer consumer = bufferSource.getBuffer(RenderType.lightning());
+                        double armCenterX = armCenterX(selectedHand, slim);
+                        if (springProgress > 0.001F) {
+                           renderArmSpring(pose, consumer, armCenterX, slim, unstable, springProgress, ageInTicks, true);
+                        }
+
+                        if (frameProgress > 0.001F) {
+                           renderRotatingPalmRectangle(pose, consumer, armCenterX, frameProgress, ageInTicks);
+                        }
+                     } finally {
+                        poseStack.popPose();
                      }
-
-                     if (frameProgress > 0.001F) {
-                        renderRotatingPalmRectangle(pose, consumer, armCenterX, frameProgress, ageInTicks);
-                     }
-                  } finally {
-                     poseStack.popPose();
                   }
                }
             }
@@ -332,23 +368,77 @@ public final class SpinRightArmVfxRenderer {
    public static void renderTuskFingertipNails(
       PoseStack poseStack, MultiBufferSource bufferSource, PlayerModel model, AbstractClientPlayer player, boolean slim, float partialTick, float ageInTicks
    ) {
+      renderTuskFingertipNails(poseStack, bufferSource, model, player, slim, partialTick, ageInTicks, LightTexture.FULL_BRIGHT);
+   }
+
+   public static void renderTuskFingertipNails(
+      PoseStack poseStack, MultiBufferSource bufferSource, PlayerModel model, AbstractClientPlayer player, boolean slim, float partialTick, float ageInTicks, int packedLight
+   ) {
       if (poseStack != null && bufferSource != null && model != null && player != null && !player.isSpectator()) {
-         if (isLastShotAnimation(player)) {
-            HumanoidArm activeArm = getLastShotArm(model);
-            renderHandNailsThirdPerson(poseStack, bufferSource, model, activeArm, slim, 1, ageInTicks);
-         } else {
-            Minecraft mc = Minecraft.getInstance();
-            if (mc != null && player == mc.player) {
-               if (!StandClientState.isLocalStandDeployed()) {
+         RaceCinematicClientState.ActiveView view = RaceCinematicClientState.getActiveView();
+         if (view != null && player.getId() == view.entityId0()) {
+            float age = RaceCinematicClientState.getAge(partialTick);
+            if (view.sceneId() == 8) {
+               float sec = age / 20.0F;
+               if (sec < TuskAct2CinematicTiming.PHASE1_END) {
                   return;
                }
-            } else if (!hasActiveTuskStand(player)) {
+               float fadeOut = sec > TuskAct2CinematicTiming.TOTAL_SECONDS - TuskAct2CinematicTiming.FADE_OUT_SECONDS
+                  ? Mth.clamp((TuskAct2CinematicTiming.TOTAL_SECONDS - sec) / Math.max(0.05F, TuskAct2CinematicTiming.FADE_OUT_SECONDS), 0.0F, 1.0F)
+                  : 1.0F;
+               float starIntensity = Mth.clamp((sec - TuskAct2CinematicTiming.PHASE1_END) / 0.45F, 0.0F, 1.0F) * fadeOut;
+               float nailStart = TuskAct2CinematicTiming.PHASE1_END + TuskAct2CinematicTiming.STAND_STARS_TO_NAILS_DELAY_SECONDS;
+               float nailSpinIntensity = sec < nailStart ? 0.0F : Mth.clamp((sec - nailStart) / 0.42F, 0.0F, 1.0F) * fadeOut;
+               if (sec >= TuskAct2CinematicTiming.PHASE3_END) {
+                  nailSpinIntensity *= 0.35F;
+               }
+               TuskHandAnimeVfx.renderThirdPersonArmStaged(
+                  poseStack, bufferSource, model, player, HumanoidArm.RIGHT, slim, 5, ageInTicks, starIntensity, nailSpinIntensity, packedLight
+               );
                return;
             }
+            if (view.sceneId() == 9) {
+               if (age < 200.0F) {
+                  // Beats 1-3: manos en reposo; Beat 4 (114..158): la una giratoria la dibuja TuskAct3BentArmLayer en la punta del antebrazo;
+                  // Beat 5 (158..200): sumergiendose en el agujero.
+                  return;
+               }
+               HumanoidArm aimArm = view.entityId1() != 0 ? HumanoidArm.RIGHT : HumanoidArm.LEFT;
+               TuskHandAnimeVfx.renderThirdPersonArmStaged(poseStack, bufferSource, model, player, aimArm, slim, 1, ageInTicks, 1.0F, 1.0F, packedLight);
+               return;
+            }
+         }
 
-            if (SpinPlayerPresentationData.isTuskOwned(player)) {
-               renderHandNailsThirdPerson(poseStack, bufferSource, model, HumanoidArm.RIGHT, slim, SpinPlayerPresentationData.getRightNails(player), ageInTicks);
-               renderHandNailsThirdPerson(poseStack, bufferSource, model, HumanoidArm.LEFT, slim, SpinPlayerPresentationData.getLeftNails(player), ageInTicks);
+         if (isLastShotAnimation(player)) {
+            HumanoidArm activeArm = getLastShotArm(model);
+            TuskHandAnimeVfx.renderThirdPersonArmStaged(poseStack, bufferSource, model, player, activeArm, slim, 1, ageInTicks, 1.0F, 1.0F, packedLight);
+         } else {
+            float p = TuskNativeArmState.getVisualProgress(player, partialTick);
+            if (p > 0.001F || TuskNativeArmState.hasActiveFireFlash(player, partialTick)) {
+               TuskHandAnimeVfx.renderThirdPersonArmTracked(
+                  poseStack,
+                  bufferSource,
+                  model,
+                  player,
+                  HumanoidArm.RIGHT,
+                  slim,
+                  SpinPlayerPresentationData.getRightNails(player),
+                  partialTick,
+                  ageInTicks,
+                  packedLight
+               );
+               TuskHandAnimeVfx.renderThirdPersonArmTracked(
+                  poseStack,
+                  bufferSource,
+                  model,
+                  player,
+                  HumanoidArm.LEFT,
+                  slim,
+                  SpinPlayerPresentationData.getLeftNails(player),
+                  partialTick,
+                  ageInTicks,
+                  packedLight
+               );
             }
          }
       }
@@ -452,84 +542,24 @@ public final class SpinRightArmVfxRenderer {
       var1.vertex(var0, var11, var12, var13).color(var14, var15, var16, var17).endVertex();
    }
 
+   public static void renderSingleNailInArmSpace(
+      PoseStack poseStack, MultiBufferSource bufferSource, HumanoidArm armSide, boolean slim, float ageInTicks
+   ) {
+      TuskHandAnimeVfx.renderSingleNailInArmSpace(poseStack, bufferSource, armSide, slim, ageInTicks);
+   }
+
    public static void renderHandNailsThirdPerson(
       PoseStack poseStack, MultiBufferSource bufferSource, PlayerModel model, HumanoidArm armSide, boolean slim, int nails, float ageInTicks
    ) {
-      if (nails > 0) {
-         ModelPart arm = armSide == HumanoidArm.RIGHT ? model.rightArm : model.leftArm;
-         if (arm != null && arm.visible) {
-            poseStack.pushPose();
-            arm.translateAndRotate(poseStack);
-            if (nails == 1) {
-               poseStack.translate(0.0F, 0.048F, 0.068F);
-            }
-
-            Matrix4f armPose = poseStack.last().pose();
-            RenderType debugQuads = RenderType.debugQuads();
-            VertexConsumer consumer = bufferSource.getBuffer(debugQuads);
-            double armCenterX = armCenterX(armSide, slim);
-            boolean isRightArm = armSide == HumanoidArm.RIGHT;
-
-            for (int i = 0; i < nails && i < 5; i++) {
-               renderSingleFingerSpiral(armPose, consumer, armCenterX, isRightArm, i, ageInTicks, false);
-            }
-
-            if (bufferSource instanceof BufferSource) {
-               BufferSource bs = (BufferSource)bufferSource;
-               bs.endBatch(debugQuads);
-            }
-
-            renderFingerSpinOvals(poseStack, bufferSource, armCenterX, isRightArm, nails, ageInTicks, 15728880, false);
-            poseStack.popPose();
-         }
+      Minecraft mc = Minecraft.getInstance();
+      AbstractClientPlayer player = mc != null ? mc.player : null;
+      if (player != null) {
+         TuskHandAnimeVfx.renderThirdPersonArm(poseStack, bufferSource, model, player, armSide, slim, nails, ageInTicks);
       }
    }
 
    public static void renderFirstPersonTuskNails(float var0, PoseStack var1, MultiBufferSource var2, AbstractClientPlayer var3) {
-      if (StandClientState.isLocalStandDeployed()) {
-         if (var1 != null
-            && var2 != null
-            && var3 != null
-            && TuskClientData.isOwned()
-            && !var3.isSpectator()
-            && !var3.isInvisible()
-            && TuskAct4VHitClientState.getLocalCinematicView(var0) == null
-            && var3.getMainHandItem().isEmpty()) {
-            HumanoidArm var4 = var3.getMainArm();
-            boolean var5 = var4 == HumanoidArm.RIGHT;
-            int var6 = var5 ? TuskClientData.getRightNails() : TuskClientData.getLeftNails();
-            if (var6 > 0) {
-               boolean var7 = "slim".equals(var3.getModelName());
-               float var8 = var5 ? 1.0F : -1.0F;
-               float var9 = var3.getAttackAnim(var0);
-               float var10 = Mth.sqrt(var9);
-               float var11 = -0.3F * Mth.sin(var10 * 3.1415927F);
-               float var12 = 0.4F * Mth.sin(var10 * 6.2831855F);
-               float var13 = -0.4F * Mth.sin(var9 * 3.1415927F);
-               var1.pushPose();
-               var1.translate(var8 * (var11 + 0.64000005F), var12 - 0.6F, var13 - 0.71999997F);
-               var1.mulPose(Axis.YP.rotationDegrees(var8 * 45.0F));
-               float var14 = Mth.sin(var9 * var9 * 3.1415927F);
-               float var15 = Mth.sin(var10 * 3.1415927F);
-               var1.mulPose(Axis.YP.rotationDegrees(var8 * var15 * 70.0F));
-               var1.mulPose(Axis.ZP.rotationDegrees(var8 * var14 * -20.0F));
-               var1.translate(var8 * -1.0F, 3.6F, 3.5F);
-               var1.mulPose(Axis.ZP.rotationDegrees(var8 * 120.0F));
-               var1.mulPose(Axis.XP.rotationDegrees(200.0F));
-               var1.mulPose(Axis.YP.rotationDegrees(var8 * -135.0F));
-               var1.translate(var8 * 5.6F, 0.0F, 0.0F);
-               var1.translate(var8 * -0.3125F, 0.125F, 0.0F);
-               var1.mulPose(Axis.ZP.rotation(var8 * 0.1F));
-               float var16 = (float)var3.tickCount + var0;
-               Matrix4f var17 = var1.last().pose();
-               RenderType var18 = RenderType.debugQuads();
-               VertexConsumer var19 = var2.getBuffer(var18);
-               double var20 = armCenterX(var4, var7);
-               renderFirstPersonNailsAboveFingers(var17, var2, var20, var6, var16);
-               var1.popPose();
-            }
-         }
-      }
+      // Manejado directamente en ItemInHandRenderer.renderPlayerArm via TuskHandAnimeVfx.renderFirstPersonArm
    }
 
    private static void renderFingerSpinOvals(PoseStack var0, MultiBufferSource var1, double var2, boolean var4, int var5, float var6, int var7, boolean var8) {

@@ -24,7 +24,13 @@ public final class SpinClientPacketHandlers {
    public static void handleOpenLessonBook(S2COpenSpinLessonBookPacket packet) {
       Minecraft minecraft = Minecraft.getInstance();
       minecraft.setScreen(
-         new SpinLessonBookScreen(packet.completedLessons(), packet.corpseLeftArmBound(), packet.sunflowerObserved(), packet.nautilusObserved())
+         new SpinLessonBookScreen(
+            packet.completedLessons(),
+            packet.corpseLeftArmBound(),
+            packet.sunflowerObserved(),
+            packet.nautilusObserved(),
+            packet.unlockedTuskAct()
+         )
       );
    }
 

@@ -57,6 +57,11 @@ public final class SpinGoldenRatioClientEffects {
    @SubscribeEvent
    public static void onRenderLevelStage(RenderLevelStageEvent event) {
       if (event.getStage() == Stage.AFTER_ENTITIES) {
+         TuskAct4VHitClientState.CinematicView vHitView = TuskAct4VHitClientState.getLocalCinematicView(event.getPartialTick());
+         if (vHitView != null && vHitView.age() < (float)TuskAct4VHitClientState.BARRAGE_START_TICK) {
+            return;
+         }
+
          Minecraft minecraft = Minecraft.getInstance();
          Player player = minecraft.player;
          if (minecraft.level != null && player != null && SpinClientData.isSpinUser()) {

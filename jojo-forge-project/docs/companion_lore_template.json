@@ -1,0 +1,98 @@
+{
+  "_comment": "Plantilla base para expandir el lore de Yefri, Fuko o Silas sin tocar código Java. Copia este archivo a src/main/resources/data/jojo/dialogues/<nombre_capitulo>.json (o un datapack externo) y reemplaza los valores.",
+  "merge_into": "yefri",
+  "archetype": "NOMBRE_ARQUETIPO_LITERAL_O_RPG",
+  "motivation": "Qué busca, teme perder o persigue el personaje en este arco de la Steel Ball Run.",
+  "flaw": "Su defecto o punto ciego narrativo que genera conflicto con el jugador u otros NPCs.",
+  "speech_style": "Notas de tono, ritmo y vocabulario para mantener coherencia en todos los diálogos.",
+  "unlockedLoreFlags": [
+    "conocio_pasado_yefri",
+    "yefri_pacto_sellado",
+    "nuevo_flag_capitulo_2"
+  ],
+  "entry_triggers": [
+    {
+      "node": "ejemplo_capitulo_intro",
+      "conditions": [
+        { "type": "has_flag", "flag": "conocio_pasado_yefri" },
+        { "type": "not_has_flag", "flag": "nuevo_flag_capitulo_2" },
+        { "type": "min_reputation", "value": 30 }
+      ]
+    }
+  ],
+  "inject_options": {
+    "root": [
+      {
+        "id": "ejemplo_opcion_en_root",
+        "label": "Preguntar por el nuevo capítulo de lore ({archetype})",
+        "style": "quest",
+        "next": "ejemplo_capitulo_intro",
+        "conditions": [
+          { "type": "has_flag", "flag": "conocio_pasado_yefri" },
+          { "type": "not_has_flag", "flag": "nuevo_flag_capitulo_2" }
+        ]
+      }
+    ]
+  },
+  "nodes": {
+    "ejemplo_capitulo_intro": {
+      "text": "«{player}, ahora que confío en ti, es momento de contarte por qué sigo en esta ruta...»",
+      "options": [
+        {
+          "id": "ejemplo_reply_directa_pos",
+          "label": "«Te escucho; cuenta con mi respaldo hasta el final.»",
+          "style": "friendly",
+          "next": "ejemplo_capitulo_turno2",
+          "reputation": 6,
+          "once_per_session": true
+        },
+        {
+          "id": "ejemplo_reply_directa_neu",
+          "label": "«¿Qué fue lo que ocurrió antes de llegar aquí?»",
+          "style": "normal",
+          "next": "ejemplo_capitulo_turno2",
+          "reputation": 2,
+          "once_per_session": true
+        },
+        {
+          "id": "ejemplo_more_topics",
+          "label": "Preguntar otra cosa...",
+          "style": "normal",
+          "next": "more_topics"
+        },
+        {
+          "id": "__close__",
+          "label": "Despedirse",
+          "style": "close"
+        }
+      ]
+    },
+    "ejemplo_capitulo_turno2": {
+      "text": "«Aprecio que no apartes la mirada, {player}. Si superamos esta etapa, este pacto quedará entre los dos.»",
+      "options": [
+        {
+          "id": "ejemplo_aceptar_secreto",
+          "label": "«Guardemos este pacto hasta cruzar {checkpoint}.»",
+          "style": "quest",
+          "next": "root",
+          "reputation": 10,
+          "actions": [
+            { "type": "set_flag", "flag": "nuevo_flag_capitulo_2" },
+            { "type": "message", "text": "«Trato hecho, {player}. Cabalguemos hacia {checkpoint}.»" }
+          ]
+        },
+        {
+          "id": "ejemplo_turno2_topics",
+          "label": "Preguntar otra cosa...",
+          "style": "normal",
+          "next": "more_topics"
+        },
+        {
+          "id": "__close__",
+          "label": "Despedirse",
+          "style": "close"
+        }
+      ]
+    }
+  }
+}

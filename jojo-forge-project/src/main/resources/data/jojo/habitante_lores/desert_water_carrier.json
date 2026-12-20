@@ -1,0 +1,59 @@
+{
+  "id": "desert_water_carrier",
+  "profession": "aguatero",
+  "profession_name": "Aguatero del Desierto",
+  "archetype": "HERALDO_DEVOTO",
+  "archetype_title": "Heraldo Devoto",
+  "motivation": "Mantener vivos los manantiales ocultos y guiar al sediento antes del colapso",
+  "flaw": "Solemnidad fatalista; habla del desierto como si fuera un tribunal divino",
+  "speech_style": "Poético, pausado, cargado de metáforas sobre la sed, la sal y los espejismos",
+  "personality": "AMIGABLE",
+  "habitant_role": "TRAVELER",
+  "sbr_persona": "ESPECTADOR",
+  "main_hand_item": "minecraft:potion",
+  "off_hand_item": "",
+  "lore": "Conoce las venas subterráneas bajo la arcilla roja como las líneas de su propia palma. Cree que la carrera despierta algo antiguo bajo la arena y que solo el agua limpia mantiene lúcida el alma.",
+  "greeting": "«El sol es un juez implacable, {player}. Vi hombres reír al alba y suplicar a la sombra al mediodía. Toma asiento junto a mis cántaros.»",
+  "race_reaction_line": "«Ayer eran cientos persiguiendo gloria; hoy la arena bebe su sudor. Quien no respete la ruta hacia {checkpoint} acabará hablando con los buitres.»",
+  "help_type": "WATER_AND_HEAT_RESIST",
+  "help_label": "Beber agua de manantial contra el calor (Gratis)",
+  "help_cooldown_ticks": 2000,
+  "help_cost_item": "",
+  "help_cost_count": 0,
+  "help_min_reputation": -10,
+  "help_success_text": "«Bebe en tres sorbos lentos, {player}. Que la frescura de la piedra profunda te blinde contra el fuego de este cielo.»",
+  "tolerance": 3,
+  "calm_difficulty": 0.15,
+  "angry_line": "«¡Insensato! ¡Escupes en el pozo y luego llorarás cuando se te raje la lengua al sol!»",
+  "calm_success_line": "«El viento también cambia de rumbo cuando cae la tarde... Bebe, pero recuerda la lección de la sed.»",
+  "calm_fail_line": "«¡Tu orgullo hierve más fuerte que la arena del mediodía! ¡Apártate!»",
+  "greeting_replies": {
+    "positive": {
+      "player_line": "«Acepto un trago; en estas tierras el agua es sagrada.»",
+      "npc_reply": "«Al fin unos ojos despiertos bajo tanto sol, {player}. Bebe despacio y deja que el cañón hable.»",
+      "triggers_help": true,
+      "followup_player": "«¿De verdad crees que el desierto recuerda a todos?»",
+      "followup_npc": "«Cada huella queda escrita en la sal, {player}. Camina con humildad rumbo a {checkpoint}.»"
+    },
+    "neutral": {
+      "player_line": "«Me quedo un momento a la sombra. ¿Dónde hay pozos?»",
+      "npc_reply": "«Bajo la arcilla roja corren venas antiguas, {player}, pero solo quien escucha la piedra las halla.»",
+      "followup_player": "«Anotaré el consejo antes de adentrarme al sur.»",
+      "followup_npc": "«Cuando el horizonte tiemble al mediodía, busca la grieta oscura y nunca el brillo falso.»"
+    },
+    "dismissive": {
+      "player_line": "«El agua es solo agua; ahórrate las profecías.»",
+      "npc_reply": "«La sed no discute con la arrogancia, {player}. Ojalá no recuerdes mis palabras demasiado tarde.»"
+    }
+  },
+  "story_replies": {
+    "empathetic": {
+      "player_line": "«Cuidas a los viajeros mejor que cualquier mapa oficial.»",
+      "npc_reply": "«Los mapas miden leguas, {player}; los cántaros miden el aliento que queda para seguir en pie.»"
+    },
+    "curious": {
+      "player_line": "«¿Qué cosa antigua sientes despertar bajo la arena?»",
+      "npc_reply": "«Algo que dobla las brújulas hacia un punto fijo del continente, {player}... Como si la tierra entera llamara.»"
+    }
+  }
+}

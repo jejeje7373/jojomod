@@ -1,8 +1,10 @@
 package com.jojo.mod.client.animation;
 
+import com.jojo.mod.client.effect.TuskNativeArmState;
 import com.jojo.mod.stand.tusk.TuskAnimationNames;
 import java.util.ArrayList;
 import java.util.List;
+import net.minecraft.client.Minecraft;
 import net.minecraft.client.model.EntityModel;
 import net.minecraft.client.model.HumanoidModel;
 import net.minecraft.client.model.PlayerModel;
@@ -61,6 +63,28 @@ public final class TuskAct1AimingArmPose {
          }
 
          return TuskAct1AimingArmPose.Snapshot.EMPTY;
+      } else if (entity instanceof Player player && entityModel instanceof HumanoidModel<?> model && TuskNativeArmState.isLocalPlayerAiming(player)) {
+         Minecraft mc = Minecraft.getInstance();
+         float aim = TuskNativeArmState.getAimProgress(mc != null ? mc.getFrameTime() : 0.0F);
+         if (aim <= 0.01F) {
+            return TuskAct1AimingArmPose.Snapshot.EMPTY;
+         }
+         List<TuskAct1AimingArmPose.PartSnapshot> parts = new ArrayList<>(2);
+         capture(parts, model.rightArm);
+         if (model instanceof PlayerModel<?> playerModel) {
+            capture(parts, playerModel.rightSleeve);
+         }
+
+         float targetX = -1.55F + Mth.clamp(model.head.xRot, -1.35F, 1.35F);
+         float targetY = Mth.clamp(model.head.yRot, -0.85F, 0.85F) - 0.08F;
+         float targetZ = -0.04F;
+         model.rightArm.xRot = Mth.lerp(aim, model.rightArm.xRot, targetX);
+         model.rightArm.yRot = Mth.lerp(aim, model.rightArm.yRot, targetY);
+         model.rightArm.zRot = Mth.lerp(aim, model.rightArm.zRot, targetZ);
+         if (model instanceof PlayerModel<?> playerModel) {
+            copyRotationAndPosition(model.rightArm, playerModel.rightSleeve);
+         }
+         return new TuskAct1AimingArmPose.Snapshot(parts);
       }
 
       return TuskAct1AimingArmPose.Snapshot.EMPTY;

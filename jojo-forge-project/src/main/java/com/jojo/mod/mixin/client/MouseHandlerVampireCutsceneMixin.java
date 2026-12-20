@@ -1,5 +1,6 @@
 package com.jojo.mod.mixin.client;
 
+import com.jojo.mod.client.camera.RaceCutsceneCamera;
 import com.jojo.mod.client.camera.VampireBloodsuckingCutsceneCamera;
 import com.jojo.mod.client.camera.VampireWeakUltimateCutsceneCamera;
 import net.minecraft.client.MouseHandler;
@@ -16,7 +17,9 @@ public abstract class MouseHandlerVampireCutsceneMixin {
       cancellable = true
    )
    private void jojo$lockVampireCutsceneView(CallbackInfo ci) {
-      if (VampireBloodsuckingCutsceneCamera.isActive() || VampireWeakUltimateCutsceneCamera.isActive()) {
+      if (VampireBloodsuckingCutsceneCamera.isActive()
+         || VampireWeakUltimateCutsceneCamera.isActive()
+         || RaceCutsceneCamera.isActive()) {
          ci.cancel();
       }
    }

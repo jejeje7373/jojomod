@@ -249,22 +249,78 @@ public final class TuskAct4VHitCutsceneCamera {
       Vec3 var14;
       Vec3 var15;
       float customRoll = 0.0F;
-      if (var3 < (float)TuskAct4VHitClientState.EMERGENCE_START_TICK) {
+      float shatterTick = (float)TuskAct4VHitClientState.ENEMY_SHATTER_TICK;
+      float snapTick = (float)TuskAct4VHitClientState.ENEMY_SNAP_TICK;
+      double enemyEyeH = Math.max(0.95, (double)var5.getEyeHeight());
+      Vec3 enemyFront = horizontalForward(var5);
+      Vec3 enemyRight = new Vec3(-enemyFront.z, 0.0, enemyFront.x);
+      Vec3 enemyCamEnd = var7.add(enemyFront.scale(3.35)).add(enemyRight.scale(-0.55)).add(0.0, enemyEyeH * 0.82, 0.0);
+      Vec3 enemyFocus = var7.add(0.0, enemyEyeH * 0.86, 0.0);
+      if (var3 < (float)TuskAct4VHitClientState.ENEMY_INTRO_TICKS) {
+         // Shot -1 (0..20..48..74): Low-angle dolly zoom synced to DIO raising arms (0..19), snapping down + negative shockwave (19..27), frozen hold (27..48), and 3D golden glass dome shatter in front of camera (48..74)
+         double camDist;
+         double camHeightMul;
+         double rightShift;
+         if (var3 < snapTick - 1.0F) {
+            float pRaise = smoothStep(var3 / Math.max(1.0F, snapTick - 1.0F));
+            camDist = Mth.lerp((double)pRaise, 2.75, 2.32);
+            camHeightMul = Mth.lerp((double)pRaise, 0.50, 0.56);
+            rightShift = Mth.lerp((double)pRaise, -0.58, -0.46);
+            customRoll = -1.6F * (1.0F - pRaise);
+         } else if (var3 < snapTick + 7.0F) {
+            // Exact arm-snap dolly zoom: camera pulls physically backward while FOV zooms tight!
+            float pSnap = smoothStep((var3 - (snapTick - 1.0F)) / 8.0F);
+            camDist = Mth.lerp((double)pSnap, 2.32, 3.05);
+            camHeightMul = Mth.lerp((double)pSnap, 0.56, 0.64);
+            rightShift = -0.46;
+            customRoll = 1.1F * Mth.sin(pSnap * 3.1415927F);
+         } else if (var3 < shatterTick) {
+            float pHold = smoothStep((var3 - (snapTick + 7.0F)) / Math.max(1.0F, shatterTick - (snapTick + 7.0F)));
+            camDist = Mth.lerp((double)pHold, 3.05, 2.45);
+            camHeightMul = Mth.lerp((double)pHold, 0.64, 0.78);
+            rightShift = Mth.lerp((double)pHold, -0.46, -0.44);
+            customRoll = 0.0F;
+         } else {
+            float pShat = smoothStep((var3 - shatterTick) / Math.max(1.0F, (float)TuskAct4VHitClientState.ENEMY_INTRO_TICKS - shatterTick));
+            camDist = Mth.lerp((double)pShat, 2.45, 3.35);
+            camHeightMul = Mth.lerp((double)pShat, 0.78, 0.82);
+            rightShift = Mth.lerp((double)pShat, -0.44, -0.55);
+            customRoll = 0.0F;
+         }
+         Vec3 desired = var7.add(enemyFront.scale(camDist)).add(enemyRight.scale(rightShift)).add(0.0, enemyEyeH * camHeightMul, 0.0);
+         var15 = enemyFocus;
+         var14 = resolveUnobstructedCamera((Level)var12, (Entity)var13, var15, desired, 0.72, null, 0.0);
+      } else if (var3 < (float)TuskAct4VHitClientState.EMERGENCE_START_TICK) {
          Vec3 nailStart = TuskLoveTrainRaysVfx.computePrologueNailStart(var4, var9, var10, var2);
          Vec3 barrierPos = TuskLoveTrainRaysVfx.computePrologueBarrierTarget(var9, var10);
          Vec3 aimHoriz = horizontalUnit(barrierPos.subtract(var6), var10);
          Vec3 playerLeft = new Vec3(aimHoriz.z, 0.0, -aimHoriz.x);
+         float playerIntroStart = (float)TuskAct4VHitClientState.PLAYER_INTRO_START_TICK;
+         float closeupArrive = (float)TuskAct4VHitClientState.PLAYER_CLOSEUP_ARRIVE_TICK;
          float fireTick = (float)TuskAct4VHitClientState.INTRO_FIRE_TICK;
          float impactTick = (float)TuskAct4VHitClientState.INTRO_NAIL_IMPACT_TICK;
          if (var3 < fireTick) {
-            // Shot 0A (0..18): Front-facing 3/4 view at seated Johnny height showing his face, extended pointing right arm + Golden Nail, and left arm holding/supporting the right arm
-            float p0 = smoothStep(var3 / Math.max(1.0F, fireTick));
-            Vec3 camA = var6.add(aimHoriz.scale(2.10)).add(playerLeft.scale(0.56)).add(0.0, 0.92, 0.0);
-            Vec3 camB = var6.add(aimHoriz.scale(1.78)).add(playerLeft.scale(0.44)).add(0.0, 0.88, 0.0);
-            Vec3 desired = camA.lerp(camB, (double)p0);
-            var15 = var6.add(0.0, 0.86, 0.0).lerp(nailStart, 0.48);
-            var14 = resolveUnobstructedCamera((Level)var12, (Entity)var13, var15, desired, 0.75, null, 0.0);
-            customRoll = 1.4F * (1.0F - p0);
+            Vec3 camCloseStart = var6.add(aimHoriz.scale(1.92)).add(playerLeft.scale(0.48)).add(0.0, 1.00, 0.0);
+            Vec3 camCloseEnd = var6.add(aimHoriz.scale(1.24)).add(playerLeft.scale(0.24)).add(0.0, 0.96, 0.0);
+            Vec3 focusCloseStart = var6.add(0.0, 1.05, 0.0).lerp(nailStart, 0.24);
+            Vec3 focusCloseEnd = var6.add(0.0, 1.01, 0.0).lerp(nailStart, 0.30);
+            if (var3 < closeupArrive) {
+               // Shot 0A-1 (74..92): Smooth sweeping camera glide across the battlefield from DIO into Johnny's dramatic front close-up
+               float pTravel = smoothStep((var3 - playerIntroStart) / Math.max(1.0F, closeupArrive - playerIntroStart));
+               double arcSin = Math.sin((double)pTravel * Math.PI);
+               Vec3 desired = enemyCamEnd.lerp(camCloseStart, (double)pTravel).add(playerLeft.scale(arcSin * 1.15)).add(0.0, arcSin * 0.38, 0.0);
+               float pFocus = smoothStep(Mth.clamp((pTravel - 0.06F) / 0.86F, 0.0F, 1.0F));
+               var15 = enemyFocus.lerp(focusCloseStart, (double)pFocus);
+               var14 = resolveUnobstructedCamera((Level)var12, (Entity)var13, var15, desired, 0.72, null, 0.0);
+               customRoll = Mth.lerp(pTravel, 0.0F, 2.2F) + (float)arcSin * 3.4F;
+            } else {
+               // Shot 0A-2 (92..136): Slow dramatic JoJo close-up zoom onto seated Johnny tilting his head down with fierce glowing eyes
+               float pZoom = smoothStep((var3 - closeupArrive) / Math.max(1.0F, fireTick - closeupArrive));
+               Vec3 desired = camCloseStart.lerp(camCloseEnd, (double)pZoom);
+               var15 = focusCloseStart.lerp(focusCloseEnd, (double)pZoom);
+               var14 = resolveUnobstructedCamera((Level)var12, (Entity)var13, var15, desired, 0.65, null, 0.0);
+               customRoll = Mth.lerp(pZoom, 2.2F, 0.35F);
+            }
          } else if (var3 < impactTick) {
             // Shot 0B (18..36): Dynamic tracking shot gliding alongside the flying Golden Nail until it strikes the Golden Prison
             float p1 = smoothStep((var3 - fireTick) / Math.max(1.0F, impactTick - fireTick));
@@ -479,7 +535,61 @@ public final class TuskAct4VHitCutsceneCamera {
    private static TuskAct4VHitCutsceneCamera.CameraTransform addHeavyShake(
       TuskAct4VHitCutsceneCamera.CameraTransform var0, float var1, Vec3 var2, Vec3 var3, double var4
    ) {
-      if (var1 >= (float)TuskAct4VHitClientState.INTRO_FIRE_TICK && var1 < (float)TuskAct4VHitClientState.INTRO_FIRE_TICK + 4.5F) {
+      float snapTick = (float)TuskAct4VHitClientState.ENEMY_SNAP_TICK;
+      float shatterStart = (float)TuskAct4VHitClientState.ENEMY_SHATTER_TICK;
+      float playerIntroStart = (float)TuskAct4VHitClientState.PLAYER_INTRO_START_TICK;
+      if (var1 >= snapTick && var1 < snapTick + 4.5F) {
+         float snapT = 1.0F - smoothStep(Mth.clamp((var1 - snapTick) / 4.5F, 0.0F, 1.0F));
+         double posAmp = 0.055 * (double)snapT;
+         float angAmp = 2.4F * snapT;
+         Vec3 offset = var3.scale(Math.sin((double)var1 * 6.8) * posAmp).add(0.0, Math.cos((double)var1 * 8.1) * posAmp * 0.85, 0.0);
+         return new TuskAct4VHitCutsceneCamera.CameraTransform(
+            var0.position().add(offset),
+            var0.yaw() + (float)Math.sin((double)var1 * 6.2) * angAmp,
+            var0.pitch() + (float)Math.cos((double)var1 * 7.4) * angAmp * 0.75F,
+            var0.roll() + (float)Math.sin((double)var1 * 5.6) * angAmp * 0.85F
+         );
+      } else if (var1 >= shatterStart && var1 < playerIntroStart + 2.2F) {
+         double posAmp;
+         float angAmp;
+         float rollAmp;
+         if (var1 < shatterStart + 4.5F) {
+            float t1 = smoothStep(Mth.clamp((var1 - shatterStart) / 4.5F, 0.0F, 1.0F));
+            float ringPulse = (var1 >= shatterStart + 3.6F && var1 < shatterStart + 4.5F) ? 0.032F : 0.0F;
+            posAmp = Mth.lerp(t1, 0.14F, 0.045F) + (double)ringPulse;
+            angAmp = Mth.lerp(t1, 5.8F, 1.9F);
+            rollAmp = Mth.lerp(t1, 4.8F, 1.4F);
+         } else if (var1 < playerIntroStart - 3.8F) {
+            float midP = Mth.clamp((var1 - (shatterStart + 4.5F)) / Math.max(1.0F, (playerIntroStart - 3.8F) - (shatterStart + 4.5F)), 0.0F, 1.0F);
+            posAmp = Mth.lerp(midP, 0.042F, 0.082F);
+            angAmp = Mth.lerp(midP, 1.9F, 3.6F);
+            rollAmp = Mth.lerp(midP, 1.4F, 2.8F);
+         } else if (var1 < playerIntroStart) {
+            float endP = smoothStep(Mth.clamp((var1 - (playerIntroStart - 3.8F)) / 2.2F, 0.0F, 1.0F));
+            posAmp = Mth.lerp(endP, 0.095F, 0.16F);
+            angAmp = Mth.lerp(endP, 4.2F, 6.5F);
+            rollAmp = Mth.lerp(endP, 3.4F, 5.5F);
+         } else {
+            float landT = 1.0F - smoothStep(Mth.clamp((var1 - playerIntroStart) / 2.2F, 0.0F, 1.0F));
+            posAmp = 0.045 * (double)landT;
+            angAmp = 1.9F * landT;
+            rollAmp = 1.5F * landT;
+         }
+
+         double wX = Math.sin((double)var1 * 7.3) * 0.65 + Math.cos((double)var1 * 11.9) * 0.35;
+         double wY = Math.cos((double)var1 * 8.7) * 0.62 + Math.sin((double)var1 * 13.1) * 0.38;
+         double wZ = Math.sin((double)var1 * 6.4 + 0.8) * 0.55;
+         Vec3 offset = var3.scale(wX * posAmp).add(0.0, wY * posAmp * 0.88, 0.0).add(var2.scale(wZ * posAmp * 0.45));
+         float dYaw = (float)(Math.sin((double)var1 * 7.1) * 0.66 + Math.cos((double)var1 * 12.3) * 0.34) * angAmp;
+         float dPitch = (float)(Math.cos((double)var1 * 8.3) * 0.64 + Math.sin((double)var1 * 13.7) * 0.36) * angAmp * 0.82F;
+         float dRoll = (float)(Math.sin((double)var1 * 6.9 + 0.5) * 0.70 + Math.cos((double)var1 * 11.5) * 0.30) * rollAmp;
+         return new TuskAct4VHitCutsceneCamera.CameraTransform(
+            var0.position().add(offset),
+            var0.yaw() + dYaw,
+            var0.pitch() + dPitch,
+            var0.roll() + dRoll
+         );
+      } else if (var1 >= (float)TuskAct4VHitClientState.INTRO_FIRE_TICK && var1 < (float)TuskAct4VHitClientState.INTRO_FIRE_TICK + 4.5F) {
          float fireT = 1.0F - smoothStep(Mth.clamp((var1 - (float)TuskAct4VHitClientState.INTRO_FIRE_TICK) / 4.5F, 0.0F, 1.0F));
          double posAmp = 0.018 * (double)fireT;
          float angAmp = 0.75F * fireT;
@@ -531,15 +641,40 @@ public final class TuskAct4VHitCutsceneCamera {
    }
 
    private static double cinematicFov(float var0) {
-      if (var0 < (float)TuskAct4VHitClientState.EMERGENCE_START_TICK) {
-         if (var0 < (float)TuskAct4VHitClientState.INTRO_FIRE_TICK) {
-            return Mth.lerp((double)smoothStep(var0 / (float)Math.max(1, TuskAct4VHitClientState.INTRO_FIRE_TICK)), 56.0, 50.0);
+      if (var0 < (float)TuskAct4VHitClientState.PLAYER_INTRO_START_TICK) {
+         float snapTick = (float)TuskAct4VHitClientState.ENEMY_SNAP_TICK;
+         if (var0 < snapTick - 1.0F) {
+            float p = smoothStep(var0 / Math.max(1.0F, snapTick - 1.0F));
+            return Mth.lerp((double)p, 47.0, 53.0);
+         } else if (var0 < snapTick + 7.0F) {
+            float pSnap = smoothStep((var0 - (snapTick - 1.0F)) / 8.0F);
+            return Mth.lerp((double)pSnap, 53.0, 37.5);
+         } else if (var0 < (float)TuskAct4VHitClientState.ENEMY_SHATTER_TICK) {
+            float pHold = smoothStep((var0 - (snapTick + 7.0F)) / Math.max(1.0F, (float)TuskAct4VHitClientState.ENEMY_SHATTER_TICK - (snapTick + 7.0F)));
+            return Mth.lerp((double)pHold, 37.5, 47.0);
+         } else if (var0 >= (float)TuskAct4VHitClientState.PLAYER_INTRO_START_TICK - 3.8F) {
+            float endP = smoothStep((var0 - ((float)TuskAct4VHitClientState.PLAYER_INTRO_START_TICK - 3.8F)) / 3.8F);
+            return Mth.lerp((double)endP, 51.0, 63.0);
+         } else {
+            float p = smoothStep((var0 - (float)TuskAct4VHitClientState.ENEMY_SHATTER_TICK)
+               / (float)Math.max(1, TuskAct4VHitClientState.PLAYER_INTRO_START_TICK - 3.8F - TuskAct4VHitClientState.ENEMY_SHATTER_TICK));
+            return Mth.lerp((double)p, 60.5, 51.0);
+         }
+      } else if (var0 < (float)TuskAct4VHitClientState.EMERGENCE_START_TICK) {
+         if (var0 < (float)TuskAct4VHitClientState.PLAYER_CLOSEUP_ARRIVE_TICK) {
+            float p = smoothStep((var0 - (float)TuskAct4VHitClientState.PLAYER_INTRO_START_TICK)
+               / Math.max(1.0F, (float)(TuskAct4VHitClientState.PLAYER_CLOSEUP_ARRIVE_TICK - TuskAct4VHitClientState.PLAYER_INTRO_START_TICK)));
+            return Mth.lerp((double)p, 63.0, 49.0);
+         } else if (var0 < (float)TuskAct4VHitClientState.INTRO_FIRE_TICK) {
+            float p = smoothStep((var0 - (float)TuskAct4VHitClientState.PLAYER_CLOSEUP_ARRIVE_TICK)
+               / Math.max(1.0F, (float)(TuskAct4VHitClientState.INTRO_FIRE_TICK - TuskAct4VHitClientState.PLAYER_CLOSEUP_ARRIVE_TICK)));
+            return Mth.lerp((double)p, 49.0, 35.0);
          } else if (var0 < (float)TuskAct4VHitClientState.INTRO_NAIL_IMPACT_TICK) {
             float p = smoothStep((var0 - (float)TuskAct4VHitClientState.INTRO_FIRE_TICK) / (float)Math.max(1, TuskAct4VHitClientState.INTRO_NAIL_IMPACT_TICK - TuskAct4VHitClientState.INTRO_FIRE_TICK));
             return Mth.lerp((double)p, 58.0, 51.0);
          } else {
             float p = smoothStep((var0 - (float)TuskAct4VHitClientState.INTRO_NAIL_IMPACT_TICK) / (float)Math.max(1, TuskAct4VHitClientState.EMERGENCE_START_TICK - TuskAct4VHitClientState.INTRO_NAIL_IMPACT_TICK));
-            return Mth.lerp((double)p, 52.0, 48.0);
+            return Mth.lerp((double)p, 52.0, 47.0);
          }
       } else if (var0 < (float)TuskAct4VHitClientState.VFX_START_TICK) {
          return TuskTimeStopHitClientSupport.computeEmergenceFov(var0 - (float)TuskAct4VHitClientState.EMERGENCE_START_TICK);

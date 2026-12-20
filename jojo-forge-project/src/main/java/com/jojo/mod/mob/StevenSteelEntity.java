@@ -1,6 +1,8 @@
 package com.jojo.mod.mob;
 
+import com.jojo.mod.worldgen.SbrVillageRuntimeUpgrader;
 import net.minecraft.network.chat.Component;
+import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
@@ -56,5 +58,8 @@ public class StevenSteelEntity extends PathfinderMob {
    protected void customServerAiStep() {
       super.customServerAiStep();
       FukoSupport.ensureFukoNearStevenSteel(this);
+      if (this.tickCount % 100 == 10 && this.level() instanceof ServerLevel serverLevel) {
+         SbrVillageRuntimeUpgrader.ensureStartVillageUpgraded(serverLevel, this.blockPosition());
+      }
    }
 }

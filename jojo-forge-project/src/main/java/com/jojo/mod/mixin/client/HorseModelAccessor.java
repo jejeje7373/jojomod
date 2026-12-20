@@ -10,6 +10,12 @@ public interface HorseModelAccessor {
    @Accessor("body")
    ModelPart jojo$getBody();
 
+   @Accessor("headParts")
+   ModelPart jojo$getHeadParts();
+
+   @Accessor("tail")
+   ModelPart jojo$getTail();
+
    @Accessor("rightHindLeg")
    ModelPart jojo$getRightHindLeg();
 

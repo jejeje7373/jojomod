@@ -50,6 +50,7 @@ public class ModSounds {
    public static final RegistryObject<SoundEvent> THE_WORLD_ROAD_ROLLER = register("the_world_road_roller");
    public static final RegistryObject<SoundEvent> TUSK_ACT_4_POKE = register("tusk_act_4_poke");
    public static final RegistryObject<SoundEvent> TUSK_ACT_4_LIGHT_FOLLOWUP = register("tusk_act_4_light_followup");
+   public static final RegistryObject<SoundEvent> SBR_FINAL_STRETCH = register("sbr_final_stretch");
 
    private static RegistryObject<SoundEvent> register(String name) {
       ResourceLocation id = new ResourceLocation("jojo", name);

@@ -1,5 +1,6 @@
 package com.jojo.mod.stand.tusk;
 
+import com.jojo.mod.cinematic.RaceCinematicManager;
 import com.jojo.mod.combat.CombatModeData;
 import com.jojo.mod.combat.CombatTargetRules;
 import com.jojo.mod.combat.ServerPlayerMovementLock;
@@ -26,7 +27,9 @@ import java.util.Optional;
 import java.util.UUID;
 import net.arna.jcraft.api.component.entity.CommonTimeStopComponent;
 import net.arna.jcraft.platform.JComponentPlatformUtils;
+import net.minecraft.ChatFormatting;
 import net.minecraft.core.BlockPos;
+import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.util.Mth;
@@ -69,22 +72,27 @@ public final class TuskCombatHandler {
    public static int ACT4_V_AIM_AUTO_FIRE_TICKS = 100;
    public static int ACT4_V_RELEASE_POSITION_LOCK_TICKS = 4;
    public static double ACT4_V_RELEASE_INITIAL_FALL_SPEED = -0.045;
-   public static int ACT4_V_HIT_INTRO_FIRE_TICK = 18;
-   public static int ACT4_V_HIT_INTRO_NAIL_IMPACT_TICK = 36;
-   public static int ACT4_V_HIT_EMERGENCE_START_TICK = 48;
-   public static int ACT4_V_HIT_STEP_IN_START_TICK = 94;
-   public static int ACT4_V_HIT_STEP_IN_PLANT_TICK = 110;
-   public static int ACT4_V_HIT_NANI_START_TICK = 115;
+   public static int ACT4_V_HIT_ENEMY_INTRO_TICKS = 74;
+   public static int ACT4_V_HIT_ENEMY_SNAP_TICK = 20;
+   public static int ACT4_V_HIT_ENEMY_SHATTER_TICK = 48;
+   public static int ACT4_V_HIT_PLAYER_INTRO_START_TICK = 74;
+   public static int ACT4_V_HIT_PLAYER_CLOSEUP_ARRIVE_TICK = 92;
+   public static int ACT4_V_HIT_INTRO_FIRE_TICK = 136;
+   public static int ACT4_V_HIT_INTRO_NAIL_IMPACT_TICK = 164;
+   public static int ACT4_V_HIT_EMERGENCE_START_TICK = 186;
+   public static int ACT4_V_HIT_STEP_IN_START_TICK = 232;
+   public static int ACT4_V_HIT_STEP_IN_PLANT_TICK = 248;
+   public static int ACT4_V_HIT_NANI_START_TICK = 253;
    public static double ACT4_V_HIT_STEP_FORWARD_DISTANCE = 0.90;
-   public static int ACT4_V_HIT_BARRAGE_START_TICK = 138;
-   public static int ACT4_V_HIT_VFX_START_TICK = 138;
-   public static int ACT4_V_HIT_PLAYER_CAMERA_TICK = 317;
-   public static int ACT4_V_HIT_SKY_CAMERA_TICK = 497;
-   public static int ACT4_V_HIT_END_TICK = 665;
+   public static int ACT4_V_HIT_BARRAGE_START_TICK = 276;
+   public static int ACT4_V_HIT_VFX_START_TICK = 276;
+   public static int ACT4_V_HIT_PLAYER_CAMERA_TICK = 455;
+   public static int ACT4_V_HIT_SKY_CAMERA_TICK = 635;
+   public static int ACT4_V_HIT_END_TICK = 803;
    public static int ACT4_V_HIT_EXECUTION_TICKS = 0;
    public static float ACT4_V_HIT_EXECUTION_ROTATIONS = 14.0F;
    public static int ACT4_V_HIT_EXECUTION_END_TICK = ACT4_V_HIT_END_TICK + ACT4_V_HIT_EXECUTION_TICKS;
-   public static int ACT4_V_FALL_DAMAGE_IMMUNITY_TICKS = 900;
+   public static int ACT4_V_FALL_DAMAGE_IMMUNITY_TICKS = 1050;
    public static float ACT4_V_HIT_DAMAGE_PER_TICK = 0.35F;
    public static float ACT4_V_HIT_NONLETHAL_MIN_HEALTH = 4.0F;
    public static double ACT4_V_HIT_HOLE_FORWARD = 2.75;
@@ -476,11 +484,36 @@ public final class TuskCombatHandler {
       int projectileAct = act;
       int mode = act >= 2 ? 1 : 0;
       float damage = act >= 2 ? 15.0F : 4.0F;
-      boolean consumeGoldenRectangle = act == 1 && SpinData.hasCompletedLesson(player, 4) && SpinRuntime.state(player).isGoldenRectangleReady();
+      boolean goldenRectangleMax = SpinRuntime.state(player).isGoldenRectangleReady() || SpinData.getSpinGauge(player) >= 900;
+      boolean lesson4PassUnlocked = SpinData.hasCompletedLesson(player, 4)
+         || SpinData.getCompletedLessons(player) >= 2 && SpinData.hasObservedSunflower(player) && SpinData.hasObservedNautilus(player);
+      boolean consumeGoldenRectangle = act == 1 && lesson4PassUnlocked && goldenRectangleMax;
       if (consumeGoldenRectangle) {
-         projectileAct = 2;
-         mode = 1;
-         damage = 15.0F;
+         if (TuskData.getUnlockedAct(player) < 2) {
+            boolean mountedOnHorse = player.getVehicle() instanceof Horse horse && horse.getControllingPassenger() == player;
+            boolean horseMoving = mountedOnHorse && (
+               ((Horse)player.getVehicle()).getDeltaMovement().horizontalDistanceSqr() > 0.0012
+                  || Math.abs(SpinRuntime.state(player).getSmoothedHorseSpeed()) > 0.04
+                  || SpinHorseController.isNaturalSpinSprintActive(player)
+            );
+            if (mountedOnHorse && horseMoving && !RaceCinematicManager.isInCinematic(player)) {
+               if (!SpinData.hasCompletedLesson(player, 4)) {
+                  SpinManager.completeLesson(player, 4);
+               }
+               RaceCinematicManager.startTuskAct2EvolutionCinematic(player, false);
+               return true;
+            }
+            if (!mountedOnHorse || !horseMoving) {
+               consumeGoldenRectangle = false;
+            }
+         } else if (!SpinData.hasCompletedLesson(player, 4)) {
+            consumeGoldenRectangle = false;
+         }
+         if (consumeGoldenRectangle) {
+            projectileAct = 2;
+            mode = 1;
+            damage = 15.0F;
+         }
       }
 
       boolean fired = fireNail(player, projectileAct, mode, damage, false, 1);
@@ -494,6 +527,38 @@ public final class TuskCombatHandler {
       }
 
       return fired;
+   }
+
+   public static boolean fireCinematicAct2EvolutionNail(ServerPlayer player, Vec3 forwardDir) {
+      if (player == null) {
+         return false;
+      }
+      Vec3 dir = forwardDir != null && forwardDir.lengthSqr() > 1.0E-5
+         ? new Vec3(forwardDir.x, 0.0, forwardDir.z).normalize()
+         : player.getLookAngle().normalize();
+      Vec3 horiz = new Vec3(dir.x, 0.0, dir.z);
+      Vec3 horizNorm = horiz.lengthSqr() > 1.0E-5 ? horiz.normalize() : new Vec3(0.0, 0.0, 1.0);
+      Vec3 right = new Vec3(-horizNorm.z, 0.0, horizNorm.x);
+      Vec3 spawn = player.getEyePosition().add(horizNorm.scale(0.85)).add(right.scale(0.32)).add(0.0, -0.25, 0.0);
+
+      TuskData.FiringArm consumedArm = TuskData.consumeNail(player);
+      TuskNailProjectile projectile = new TuskNailProjectile(player.level(), player);
+      projectile.configure(2, 1, 15.0F, false);
+      projectile.setVisualStyle(1);
+      projectile.setFiringRight(consumedArm != TuskData.FiringArm.LEFT);
+      projectile.setVisualOrigin(spawn);
+      projectile.setPos(spawn.x, spawn.y, spawn.z);
+      projectile.shoot(dir.x, dir.y, dir.z, 9.0F, 0.0F);
+      if (!player.level().addFreshEntity(projectile)) {
+         if (consumedArm != TuskData.FiringArm.NONE) {
+            restoreConsumedNail(player, consumedArm);
+         }
+         return false;
+      }
+      ModNetwork.sendTuskAct1ShotVfxToTracking(player, spawn, spawn.add(dir.scale(26.0)), false, 1.35F, consumedArm != TuskData.FiringArm.LEFT);
+      TuskSoundManager.playNailShot(player, 1);
+      TuskManager.sendSync(player);
+      return true;
    }
 
    private static boolean fireNail(ServerPlayer player, int act, int mode, float damage) {
@@ -654,7 +719,7 @@ public final class TuskCombatHandler {
 
             if (mangaShot) {
                Vec3 visualTarget = guidedTarget == null ? launch.target : heartAimPoint(guidedTarget);
-               ModNetwork.sendTuskAct1ShotVfxToTracking(player, spawn, visualTarget, act == 1, originSphereScale);
+               ModNetwork.sendTuskAct1ShotVfxToTracking(player, spawn, visualTarget, act == 1, originSphereScale, firingRight);
             }
 
             TuskSoundManager.playNailShot(player, mode);
@@ -1588,6 +1653,7 @@ public final class TuskCombatHandler {
 
    public static boolean beginAct3Evolution(ServerPlayer player, Vec3 impact, boolean firingRight) {
       if (player != null
+         && SpinData.hasCompletedLesson(player, 4)
          && TuskData.getUnlockedAct(player) >= 2
          && TuskData.getCurrentAct(player) == 2
          && !(player.getHealth() > player.getMaxHealth() * 0.3F)
@@ -1598,6 +1664,10 @@ public final class TuskCombatHandler {
          TuskRuntime.State runtime = TuskRuntime.state(player);
          if (runtime.wormholePhase != 0 || runtime.act3PrimaryAiming || runtime.held[1] || runtime.held[3] || findInitialWormholeSurface(player) == null) {
             return false;
+         } else if (TuskData.getUnlockedAct(player) < 3 && !RaceCinematicManager.isInCinematic(player)) {
+            TuskSoundManager.stopAct2NailCue(player);
+            RaceCinematicManager.startTuskAct3EvolutionCinematic(player, firingRight, false);
+            return true;
          } else if (!TuskManager.unlockAndSelectAct3(player)) {
             return false;
          } else {
@@ -1926,7 +1996,7 @@ public final class TuskCombatHandler {
          TuskCombatHandler.Act3HeadAttachment attachment = act3HeadAttachment(player, runtime);
          Vec3 target = attachment.position();
          Vec3 origin = act1PalmPosition(player, runtime, runtime.wormholeHeadShotRight);
-         ModNetwork.sendTuskAct1ShotVfxToTracking(player, origin, target, false, 0.5F);
+         ModNetwork.sendTuskAct1ShotVfxToTracking(player, origin, target, false, 0.5F, runtime.wormholeHeadShotRight);
          TuskRotationHoleEntity headHole = spawnWormholeHole(player, target, player, attachment.normal(), 2, runtime.wormholeSurfaceColor);
          if (headHole != null) {
             headHole.configureAct3Hand(runtime.wormholeHeadShotRight);
@@ -2992,7 +3062,18 @@ public final class TuskCombatHandler {
                   stand.setActionState(StandActionState.IDLE);
                   stand.setVisuallyHidden(true);
                   ModNetwork.sendTuskAct4VHitSequenceToTracking(owner, target, stand, cinematicHole, ACT4_V_HIT_EXECUTION_END_TICK);
-                  TuskSoundManager.startAct4VAim(owner);
+                  if (target instanceof com.jojo.mod.mob.DioBossEntity dio) {
+                     com.jojo.mod.mob.StandMobSupport.playSound(
+                        owner.serverLevel(), dio, (net.minecraft.sounds.SoundEvent)com.jojo.mod.registry.ModSounds.THE_WORLD_TIME_STOP.get(), 2.0F, 1.0F
+                     );
+                     for (com.jojo.mod.stand.entity.TheWorldStandEntity dioStand : owner.serverLevel().getEntitiesOfClass(
+                        com.jojo.mod.stand.entity.TheWorldStandEntity.class,
+                        dio.getBoundingBox().inflate(32.0),
+                        s -> dio.getUUID().equals(s.getOwnerUuid().orElse(null))
+                     )) {
+                        dioStand.setActionState(StandActionState.TIME_STOP_CAST);
+                     }
+                  }
                   return true;
                }
             } else {
@@ -3103,6 +3184,52 @@ public final class TuskCombatHandler {
 
             lockOwnerDuringSequence(owner, runtime.act4VHitOwnerLockPosition, runtime.act4VHitStandSurfacePosition, runtime.act4VHitVictimLockPosition, age);
             lockAct4VHitVictim(victim, runtime, age);
+            if (age == ACT4_V_HIT_ENEMY_SHATTER_TICK
+               && (victim instanceof com.jojo.mod.mob.DioBossEntity || TuskTimeStopNailBarrageSupport.isAnyTimeStopActive(owner.serverLevel()))) {
+               owner.serverLevel().playSound(
+                  null, victim.getX(), victim.getEyeY(), victim.getZ(), net.minecraft.sounds.SoundEvents.GLASS_BREAK, net.minecraft.sounds.SoundSource.PLAYERS, 1.4F, 0.72F
+               );
+               owner.serverLevel().playSound(
+                  null, victim.getX(), victim.getEyeY(), victim.getZ(), net.minecraft.sounds.SoundEvents.AMETHYST_CLUSTER_BREAK, net.minecraft.sounds.SoundSource.PLAYERS, 1.3F, 0.85F
+               );
+               com.jojo.mod.mob.StandMobSupport.playSound(
+                  owner.serverLevel(), victim, (net.minecraft.sounds.SoundEvent)com.jojo.mod.registry.ModSounds.THE_WORLD_TIME_RESUME.get(), 1.6F, 1.05F
+               );
+            }
+
+            if (age == ACT4_V_HIT_ENEMY_SHATTER_TICK + 4
+               && (victim instanceof com.jojo.mod.mob.DioBossEntity || TuskTimeStopNailBarrageSupport.isAnyTimeStopActive(owner.serverLevel()))) {
+               owner.serverLevel().playSound(
+                  null, victim.getX(), victim.getEyeY(), victim.getZ(), net.minecraft.sounds.SoundEvents.GLASS_BREAK, net.minecraft.sounds.SoundSource.PLAYERS, 1.5F, 1.18F
+               );
+               owner.serverLevel().playSound(
+                  null, victim.getX(), victim.getEyeY(), victim.getZ(), net.minecraft.sounds.SoundEvents.AMETHYST_BLOCK_CHIME, net.minecraft.sounds.SoundSource.PLAYERS, 1.3F, 0.65F
+               );
+            }
+
+            if (age == ACT4_V_HIT_PLAYER_INTRO_START_TICK - 3
+               && (victim instanceof com.jojo.mod.mob.DioBossEntity || TuskTimeStopNailBarrageSupport.isAnyTimeStopActive(owner.serverLevel()))) {
+               owner.serverLevel().playSound(
+                  null, victim.getX(), victim.getEyeY(), victim.getZ(), net.minecraft.sounds.SoundEvents.GLASS_BREAK, net.minecraft.sounds.SoundSource.PLAYERS, 1.6F, 0.55F
+               );
+               owner.serverLevel().playSound(
+                  null, victim.getX(), victim.getEyeY(), victim.getZ(), net.minecraft.sounds.SoundEvents.AMETHYST_CLUSTER_BREAK, net.minecraft.sounds.SoundSource.PLAYERS, 1.4F, 1.15F
+               );
+            }
+
+            if (age == ACT4_V_HIT_PLAYER_INTRO_START_TICK) {
+               TuskSoundManager.startAct4VAim(owner);
+               if (victim instanceof com.jojo.mod.mob.DioBossEntity dio) {
+                  for (com.jojo.mod.stand.entity.TheWorldStandEntity dioStand : owner.serverLevel().getEntitiesOfClass(
+                     com.jojo.mod.stand.entity.TheWorldStandEntity.class,
+                     dio.getBoundingBox().inflate(32.0),
+                     s -> dio.getUUID().equals(s.getOwnerUuid().orElse(null))
+                  )) {
+                     dioStand.setActionState(StandActionState.IDLE);
+                  }
+               }
+            }
+
             if (age == ACT4_V_HIT_INTRO_FIRE_TICK) {
                TuskSoundManager.stopAct4VAim(owner);
                TuskSoundManager.playNailShot(owner, 5);

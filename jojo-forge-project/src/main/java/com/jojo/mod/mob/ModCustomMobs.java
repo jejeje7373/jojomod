@@ -47,6 +47,9 @@ public final class ModCustomMobs {
    public static final RegistryObject<EntityType<YefriEntity>> YEFRI = ENTITY_TYPES.register(
       "yefri", () -> Builder.of(YefriEntity::new, MobCategory.CREATURE).sized(0.6F, 1.8F).clientTrackingRange(64).build("jojo:yefri")
    );
+   public static final RegistryObject<EntityType<HabitantEntity>> HABITANT = ENTITY_TYPES.register(
+      "habitant", () -> Builder.of(HabitantEntity::new, MobCategory.CREATURE).sized(0.6F, 1.8F).clientTrackingRange(64).build("jojo:habitant")
+   );
    public static final RegistryObject<Item> STAND_USER_SPAWN_EGG = ITEMS.register(
       "stand_user_spawn_egg", () -> new ForgeSpawnEggItem(STAND_USER, 3100559, 15120460, new Properties())
    );
@@ -61,6 +64,9 @@ public final class ModCustomMobs {
    );
    public static final RegistryObject<Item> YEFRI_SPAWN_EGG = ITEMS.register(
       "yefri_spawn_egg", () -> new ForgeSpawnEggItem(YEFRI, 1776415, 3713279, new Properties())
+   );
+   public static final RegistryObject<Item> HABITANT_SPAWN_EGG = ITEMS.register(
+      "habitant_spawn_egg", () -> new ForgeSpawnEggItem(HABITANT, 9662542, 14334597, new Properties())
    );
    public static RegistryObject FUKO;
    public static RegistryObject FUKO_SPAWN_EGG;
@@ -134,6 +140,15 @@ public final class ModCustomMobs {
             .add(Attributes.FOLLOW_RANGE, 36.0)
             .build()
       );
+      var0.put(
+         (EntityType)HABITANT.get(),
+         Monster.createMonsterAttributes()
+            .add(Attributes.MAX_HEALTH, 32.0)
+            .add(Attributes.MOVEMENT_SPEED, 0.28)
+            .add(Attributes.ATTACK_DAMAGE, 4.5)
+            .add(Attributes.FOLLOW_RANGE, 26.0)
+            .build()
+      );
    }
 
    @SubscribeEvent
@@ -145,6 +160,7 @@ public final class ModCustomMobs {
          var0.accept(STEVEN_STEEL_SPAWN_EGG);
          var0.accept(FUKO_SPAWN_EGG);
          var0.accept(YEFRI_SPAWN_EGG);
+         var0.accept(HABITANT_SPAWN_EGG);
       }
 
       var0.accept(GYRO_ZEPPELI_SPAWN_EGG);

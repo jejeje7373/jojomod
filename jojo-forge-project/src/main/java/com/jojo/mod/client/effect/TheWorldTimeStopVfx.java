@@ -4,6 +4,7 @@ import com.jojo.mod.JojoMod;
 import com.jojo.mod.client.camera.TuskAct4VHitCutsceneCamera;
 import com.jojo.mod.client.camera.TuskAct4VIntroCutsceneCamera;
 import com.jojo.mod.client.event.RoadRollerClientMovement;
+import com.jojo.mod.client.stand.TuskAct4VTimeStopClientData;
 import com.jojo.mod.mob.StandMobSupport;
 import com.jojo.mod.network.S2CTheWorldTimeStopVfxPacket;
 import com.jojo.mod.stand.StandActionState;
@@ -81,8 +82,13 @@ public final class TheWorldTimeStopVfx {
    public static float HOUR_HAND_WIDTH_SCALE = 0.42F;
    public static float HOUR_HAND_PIVOT_V = 0.61F;
    public static float GROUND_HAND_SIZE_MULTIPLIER = 1.0F;
+   public static float SKY_HAND_SIZE_MULTIPLIER = 1.0F;
    public static float BODY_HAND_SIZE_MULTIPLIER = 1.0F;
    public static float GROUND_CLOCK_MAX_RADIUS = 14.25F;
+   public static float SKY_CLOCK_MAX_RADIUS = 50.0F;
+   public static double SKY_CLOCK_HEIGHT = 19.0;
+   public static double SKY_CLOCK_DISTANCE = 60.0;
+   private static final float SKY_CLOCK_TILT_RAD = 0.28F;
    public static float FOOT_AIR_QUAKE_MAX_RADIUS = 13.7F;
    public static float BODY_AIR_OUTER_RADIUS = 14.25F;
    public static float BODY_AIR_INNER_RADIUS = 9.25F;
@@ -106,6 +112,7 @@ public final class TheWorldTimeStopVfx {
    private static final Vec3 WORLD_X = new Vec3(1.0, 0.0, 0.0);
    private static final Vec3 WORLD_Z = new Vec3(0.0, 0.0, 1.0);
    private static final BufferSource CLOCK_BUFFERS = createBufferSource();
+   private static final BufferSource SKY_CLOCK_BACKDROP_BUFFERS = createBufferSource();
    private static final BufferSource FOOT_AIR_BUFFERS = createBufferSource();
    private static final BufferSource BODY_AIR_BUFFERS = createBufferSource();
    private static final BufferSource DISTORTION_BUFFERS = createBufferSource();
@@ -252,10 +259,11 @@ public final class TheWorldTimeStopVfx {
          if (minecraft.level != null && minecraft.player != null) {
             TheWorldTimeStopVfx.ActiveEffect effect = active;
             boolean hasSuperArmor = hasVisibleSuperArmorCaster(minecraft);
-            if (effect != null || hasSuperArmor) {
+            float partialTick = event.getPartialTick();
+            boolean hasCutsceneIntroClock = effect == null && TuskAct4VHitClientState.isInEnemyTimeStopIntro(partialTick);
+            if (effect != null || hasSuperArmor || hasCutsceneIntroClock) {
                Camera camera = minecraft.gameRenderer.getMainCamera();
                Vec3 cameraPosition = camera.getPosition();
-               float partialTick = event.getPartialTick();
                if (effect != null) {
                   updateEffectScreenCenter(minecraft, camera, effect, partialTick);
                }
@@ -284,6 +292,7 @@ public final class TheWorldTimeStopVfx {
                   }
 
                   if (effect != null && !effect.screenOnly) {
+                     VertexConsumer skyBackdropConsumer = SKY_CLOCK_BACKDROP_BUFFERS.getBuffer(distortionType);
                      VertexConsumer clockConsumer = CLOCK_BUFFERS.getBuffer(clockType);
                      VertexConsumer footAirConsumer = FOOT_AIR_BUFFERS.getBuffer(footAirType);
                      VertexConsumer bodyAirConsumer = BODY_AIR_BUFFERS.getBuffer(bodyAirType);
@@ -294,6 +303,7 @@ public final class TheWorldTimeStopVfx {
                      renderActiveEffect(
                         pose,
                         normal,
+                        skyBackdropConsumer,
                         clockConsumer,
                         footAirConsumer,
                         bodyAirConsumer,
@@ -304,6 +314,20 @@ public final class TheWorldTimeStopVfx {
                         effect,
                         cameraPosition
                      );
+                  } else if (hasCutsceneIntroClock) {
+                     VertexConsumer skyBackdropConsumer = SKY_CLOCK_BACKDROP_BUFFERS.getBuffer(distortionType);
+                     VertexConsumer clockConsumer = CLOCK_BUFFERS.getBuffer(clockType);
+                     VertexConsumer minuteHandConsumer = MINUTE_HAND_BUFFERS.getBuffer(minuteHandType);
+                     VertexConsumer hourHandConsumer = HOUR_HAND_BUFFERS.getBuffer(hourHandType);
+                     renderCutsceneIntroSkyClock(
+                        pose,
+                        normal,
+                        skyBackdropConsumer,
+                        clockConsumer,
+                        minuteHandConsumer,
+                        hourHandConsumer,
+                        partialTick
+                     );
                   }
                } finally {
                   if (hasSuperArmor) {
@@ -312,10 +336,14 @@ public final class TheWorldTimeStopVfx {
                      SUPER_ARMOR_STAR_BUFFERS.endBatch(starType);
                   }
 
-                  if (effect != null && !effect.screenOnly) {
+                  if ((effect != null && !effect.screenOnly) || hasCutsceneIntroClock) {
+                     SKY_CLOCK_BACKDROP_BUFFERS.endBatch(distortionType);
                      CLOCK_BUFFERS.endBatch(clockType);
                      MINUTE_HAND_BUFFERS.endBatch(minuteHandType);
                      HOUR_HAND_BUFFERS.endBatch(hourHandType);
+                  }
+
+                  if (effect != null && !effect.screenOnly) {
                      FOOT_AIR_BUFFERS.endBatch(footAirType);
                      BODY_AIR_BUFFERS.endBatch(bodyAirType);
                      DISTORTION_BUFFERS.endBatch(distortionType);
@@ -334,6 +362,33 @@ public final class TheWorldTimeStopVfx {
    )
    public static void onRenderGuiPre(Pre event) {
       Minecraft minecraft = Minecraft.getInstance();
+      TuskAct4VHitClientState.EnemyTimeStopShaderState enemyTs = TuskAct4VHitClientState.getEnemyTimeStopShaderState(event.getPartialTick());
+      if (enemyTs != null && minecraft.level != null && !screenChainFailed) {
+         if (ensureScreenChain(minecraft)) {
+            int width = minecraft.getWindow().getWidth();
+            int height = minecraft.getWindow().getHeight();
+            if (width != screenChainWidth || height != screenChainHeight) {
+               screenChain.resize(width, height);
+               screenChainWidth = width;
+               screenChainHeight = height;
+            }
+
+            EffectInstance shader = screenEffectPass.getEffect();
+            shader.safeGetUniform("Activation").set(enemyTs.activation());
+            shader.safeGetUniform("Hold").set(enemyTs.hold());
+            shader.safeGetUniform("Release").set(enemyTs.release());
+            shader.safeGetUniform("GrayRadius").set(1.35F);
+            shader.safeGetUniform("GrayStrength").set(enemyTs.grayStrength());
+            shader.safeGetUniform("ScreenOnly").set(0.0F);
+            shader.safeGetUniform("TimeSeconds").set(enemyTs.age() / 20.0F);
+            shader.safeGetUniform("EffectCenter").set(0.5F, 0.5F);
+            screenChain.process(event.getPartialTick());
+            minecraft.getMainRenderTarget().bindWrite(true);
+         }
+
+         return;
+      }
+
       TheWorldTimeStopVfx.ActiveEffect effect = active;
       if (effect == null) {
          roadRollerFullColorLatched = false;
@@ -341,6 +396,10 @@ public final class TheWorldTimeStopVfx {
             closeScreenChain();
          }
       } else if (minecraft.level != null && !screenChainFailed) {
+         if (shouldSuppressTimeStopScreenShader()) {
+            return;
+         }
+
          if (ensureScreenChain(minecraft)) {
             int width = minecraft.getWindow().getWidth();
             int height = minecraft.getWindow().getHeight();
@@ -458,9 +517,22 @@ public final class TheWorldTimeStopVfx {
       reset();
    }
 
+   public static boolean hasActiveEffect() {
+      return active != null;
+   }
+
+   public static boolean shouldSuppressTimeStopScreenShader() {
+      return TuskAct4VHitClientState.isLocalSequenceActorLocked()
+         || TuskAct4VHitCutsceneCamera.isActive()
+         || TuskAct4VIntroCutsceneCamera.isActive()
+         || TuskAct4VTimeStopClientData.isLocalOwner()
+         || TuskAct4VHitClientState.getLocalCinematicView(0.0F) != null;
+   }
+
    private static void renderActiveEffect(
       Matrix4f var0,
       Matrix3f var1,
+      VertexConsumer skyBackdropConsumer,
       VertexConsumer var2,
       VertexConsumer var3,
       VertexConsumer var4,
@@ -471,7 +543,7 @@ public final class TheWorldTimeStopVfx {
       TheWorldTimeStopVfx.ActiveEffect var9,
       Vec3 var10
    ) {
-      if (!TuskAct4VHitClientState.isLocalSequenceActorLocked() && !TuskAct4VHitCutsceneCamera.isActive() && !TuskAct4VIntroCutsceneCamera.isActive()) {
+      if (!shouldSuppressTimeStopScreenShader() || TuskAct4VHitClientState.isInEnemyTimeStopIntro(0.0F)) {
          float var11 = var9.ageTicks();
          float var12 = introSequenceAge(var11);
          float var13 = var9.releaseAgeTicks();
@@ -482,10 +554,24 @@ public final class TheWorldTimeStopVfx {
             TheWorldTimeStopVfx.Basis var17 = bodyBasis(var9.casterYaw);
             float var18 = easeOutCubic(Mth.clamp((var12 - 0.45F) / 3.55F, 0.0F, 1.0F));
             if (var18 > 0.001F) {
-               float var19 = Mth.lerp(var18, 0.32F, GROUND_CLOCK_MAX_RADIUS);
-               var19 *= Mth.lerp(var15, 1.0F, 0.035F);
+               float skyRadius = Mth.lerp(var18, 4.0F, SKY_CLOCK_MAX_RADIUS);
+               skyRadius *= Mth.lerp(var15, 1.0F, 0.08F);
                float var20 = Mth.clamp(var18 * var14, 0.0F, 1.0F);
-               renderAncientGroundClock(var0, var1, var2, var6, var7, var9.origin.add(0.0, 0.035, 0.0), var19, var20, var12, var9);
+               Vec3 anchorOrigin = var9.origin;
+               Vec3 awayDir;
+               TuskAct4VHitClientState.CinematicView view = TuskAct4VHitClientState.isInEnemyTimeStopIntro(0.0F)
+                  ? TuskAct4VHitClientState.getLocalCinematicView(0.0F)
+                  : null;
+               if (view != null && view.victim() != null) {
+                  anchorOrigin = view.victim().position();
+                  awayDir = bodyBasis(view.victim().getYRot()).forward.scale(-1.0);
+               } else {
+                  Minecraft mc = Minecraft.getInstance();
+                  boolean localIsCaster = mc.player != null && mc.player.getId() == var9.casterEntityId;
+                  awayDir = computeSkyClockAwayDir(var17.forward, localIsCaster);
+               }
+               Vec3 skyCenter = anchorOrigin.add(awayDir.scale(SKY_CLOCK_DISTANCE)).add(0.0, SKY_CLOCK_HEIGHT, 0.0);
+               renderAncientSkyClock(var0, var1, skyBackdropConsumer, var2, var6, var7, skyCenter, awayDir, skyRadius, var20, var12, var9);
             }
 
             renderFootShockwave(var0, var1, var3, var9.origin.add(0.0, 0.245, 0.0), var12, var15, var14, var9.seed);
@@ -652,13 +738,59 @@ public final class TheWorldTimeStopVfx {
       }
    }
 
-   private static void renderAncientGroundClock(
+   private static Vec3 computeSkyClockAwayDir(Vec3 casterForward, boolean placeAhead) {
+      Vec3 dir = safeDirection(new Vec3(casterForward.x, 0.0, casterForward.z));
+      return placeAhead ? dir : dir.scale(-1.0);
+   }
+
+   private static void renderCutsceneIntroSkyClock(
       Matrix4f pose,
       Matrix3f normal,
+      VertexConsumer skyBackdropConsumer,
+      VertexConsumer clockConsumer,
+      VertexConsumer minuteHandConsumer,
+      VertexConsumer hourHandConsumer,
+      float partialTick
+   ) {
+      TuskAct4VHitClientState.CinematicView view = TuskAct4VHitClientState.getLocalCinematicView(partialTick);
+      if (view != null && view.victim() != null) {
+         float age = view.age();
+         float snapTick = (float)TuskAct4VHitClientState.ENEMY_SNAP_TICK;
+         float shatterStart = (float)TuskAct4VHitClientState.ENEMY_SHATTER_TICK;
+         if (age >= snapTick && age < shatterStart + 7.5F) {
+            float grow = easeOutCubic(Mth.clamp((age - snapTick) / 14.0F, 0.0F, 1.0F));
+            float fadeOut = age < shatterStart
+               ? 1.0F
+               : 1.0F - smoothStep(Mth.clamp((age - shatterStart) / 7.0F, 0.0F, 1.0F));
+            float alpha = Mth.clamp(grow * fadeOut, 0.0F, 1.0F);
+            if (alpha > 0.002F) {
+               float shrink = age < shatterStart ? 0.0F : easeOutCubic(Mth.clamp((age - shatterStart) / 7.0F, 0.0F, 1.0F));
+               float radius = Mth.lerp(grow, 4.0F, SKY_CLOCK_MAX_RADIUS) * Mth.lerp(shrink, 1.0F, 0.14F);
+               Entity victim = view.victim();
+               Vec3 victimPos = interpolatedPosition(victim, partialTick);
+               Vec3 awayDir = computeSkyClockAwayDir(bodyBasis(victim.getYRot()).forward, false);
+               Vec3 center = victimPos.add(awayDir.scale(SKY_CLOCK_DISTANCE)).add(0.0, SKY_CLOCK_HEIGHT, 0.0);
+               float phase = grow * 6.2831855F * 2.5F + shrink * 6.2831855F * 1.5F;
+               int wholeSeconds = (int)(age / 12.0F);
+               float steppedDegrees = (float)wholeSeconds * 30.0F;
+               drawSkyClockGeometry(
+                  pose, normal, skyBackdropConsumer, clockConsumer, minuteHandConsumer, hourHandConsumer,
+                  center, awayDir, radius, alpha, age * 0.35F, phase, steppedDegrees
+               );
+            }
+         }
+      }
+   }
+
+   private static void renderAncientSkyClock(
+      Matrix4f pose,
+      Matrix3f normal,
+      VertexConsumer skyBackdropConsumer,
       VertexConsumer clockConsumer,
       VertexConsumer minuteHandConsumer,
       VertexConsumer hourHandConsumer,
       Vec3 center,
+      Vec3 awayDir,
       float radius,
       float alpha,
       float age,
@@ -668,46 +800,161 @@ public final class TheWorldTimeStopVfx {
       float releaseAge = effect.releaseAgeTicks();
       float releaseSpin = releaseAge < 0.0F ? 0.0F : easeOutCubic(Mth.clamp(releaseAge / 20.0F, 0.0F, 1.0F));
       float phase = activationSpin * 6.2831855F * 4.0F + releaseSpin * 6.2831855F * 2.0F;
-      texturedQuadSingleSided(pose, normal, clockConsumer, center, WORLD_Z, WORLD_X, radius, radius, phase, 1.0F, 0.96F, 0.82F, 0.96F * alpha);
       float steppedDegrees = effect.steppedClockDegrees();
+      drawSkyClockGeometry(
+         pose, normal, skyBackdropConsumer, clockConsumer, minuteHandConsumer, hourHandConsumer,
+         center, awayDir, radius, alpha, age, phase, steppedDegrees
+      );
+   }
+
+   private static void drawSkyClockGeometry(
+      Matrix4f pose,
+      Matrix3f normal,
+      VertexConsumer skyBackdropConsumer,
+      VertexConsumer clockConsumer,
+      VertexConsumer minuteHandConsumer,
+      VertexConsumer hourHandConsumer,
+      Vec3 center,
+      Vec3 awayDir,
+      float radius,
+      float alpha,
+      float age,
+      float phase,
+      float steppedDegrees
+   ) {
+      Vec3 horizAway = safeDirection(new Vec3(awayDir.x, 0.0, awayDir.z));
+      Vec3 skyRight = safeDirection(new Vec3(-horizAway.z, 0.0, horizAway.x));
+      Vec3 skyUp = safeDirection(new Vec3(0.0, (double)Mth.cos(SKY_CLOCK_TILT_RAD), 0.0).add(horizAway.scale((double)(-Mth.sin(SKY_CLOCK_TILT_RAD)))));
+      Vec3 faceNormal = safeDirection(skyRight.cross(skyUp));
+      renderSkyClockBackdrop(pose, skyBackdropConsumer, center, skyRight, skyUp, faceNormal, radius, alpha, age);
+      texturedQuadSingleSided(pose, normal, clockConsumer, center, skyRight, skyUp, radius, radius, -phase, 1.0F, 0.96F, 0.84F, 0.99F * alpha);
       float longHandAngle = phase + steppedDegrees * 0.017453292F;
       float shortHandAngle = phase + steppedDegrees * 0.017453292F / 12.0F;
-      float groundMinuteLength = radius * MINUTE_HAND_LENGTH_SCALE * GROUND_HAND_SIZE_MULTIPLIER;
-      float groundMinuteWidth = radius * MINUTE_HAND_WIDTH_SCALE * GROUND_HAND_SIZE_MULTIPLIER;
-      float groundHourLength = radius * HOUR_HAND_LENGTH_SCALE * GROUND_HAND_SIZE_MULTIPLIER;
-      float groundHourWidth = radius * HOUR_HAND_WIDTH_SCALE * GROUND_HAND_SIZE_MULTIPLIER;
-      texturedPivotedHandSingleSided(
+      float skyMinuteLength = radius * MINUTE_HAND_LENGTH_SCALE * SKY_HAND_SIZE_MULTIPLIER;
+      float skyMinuteWidth = radius * MINUTE_HAND_WIDTH_SCALE * SKY_HAND_SIZE_MULTIPLIER;
+      float skyHourLength = radius * HOUR_HAND_LENGTH_SCALE * SKY_HAND_SIZE_MULTIPLIER;
+      float skyHourWidth = radius * HOUR_HAND_WIDTH_SCALE * SKY_HAND_SIZE_MULTIPLIER;
+      texturedPivotedHandDoubleSided(
          pose,
          normal,
          minuteHandConsumer,
-         center.add(0.0, 0.09, 0.0),
-         WORLD_X,
-         WORLD_Z,
+         center.add(faceNormal.scale(0.45)),
+         skyUp,
+         skyRight,
          longHandAngle,
-         groundMinuteLength,
-         groundMinuteWidth,
+         skyMinuteLength,
+         skyMinuteWidth,
          MINUTE_HAND_PIVOT_V,
          1.0F,
          1.0F,
          1.0F,
          0.99F * alpha
       );
-      texturedPivotedHandSingleSided(
+      texturedPivotedHandDoubleSided(
          pose,
          normal,
          hourHandConsumer,
-         center.add(0.0, 0.165, 0.0),
-         WORLD_X,
-         WORLD_Z,
+         center.add(faceNormal.scale(0.90)),
+         skyUp,
+         skyRight,
          shortHandAngle,
-         groundHourLength,
-         groundHourWidth,
+         skyHourLength,
+         skyHourWidth,
          HOUR_HAND_PIVOT_V,
          1.0F,
          1.0F,
          1.0F,
          0.98F * alpha
       );
+   }
+
+   private static void renderSkyClockBackdrop(
+      Matrix4f pose,
+      VertexConsumer backdropConsumer,
+      Vec3 center,
+      Vec3 skyRight,
+      Vec3 skyUp,
+      Vec3 faceNormal,
+      float radius,
+      float alpha,
+      float age
+   ) {
+      if (backdropConsumer == null || radius <= 0.01F || alpha <= 0.001F) {
+         return;
+      }
+
+      int segments = 56;
+      float pulse = 0.92F + 0.08F * Mth.sin(age * 0.65F);
+      Vec3 discCenter = center.add(faceNormal.scale(-0.70));
+      float innerR = radius * 0.96F;
+      float rimOuterR = radius * 1.05F;
+      float haloOuterR = radius * 1.24F;
+
+      for (int i = 0; i < segments; i++) {
+         float a0 = 6.2831855F * (float)i / (float)segments;
+         float a1 = 6.2831855F * (float)(i + 1) / (float)segments;
+         float c0 = Mth.cos(a0);
+         float s0 = Mth.sin(a0);
+         float c1 = Mth.cos(a1);
+         float s1 = Mth.sin(a1);
+
+         Vec3 dir0 = skyRight.scale((double)c0).add(skyUp.scale((double)s0));
+         Vec3 dir1 = skyRight.scale((double)c1).add(skyUp.scale((double)s1));
+
+         Vec3 p0Inner = discCenter.add(dir0.scale((double)innerR));
+         Vec3 p1Inner = discCenter.add(dir1.scale((double)innerR));
+         Vec3 p0Rim = discCenter.add(dir0.scale((double)rimOuterR));
+         Vec3 p1Rim = discCenter.add(dir1.scale((double)rimOuterR));
+         Vec3 p0Halo = discCenter.add(dir0.scale((double)haloOuterR));
+         Vec3 p1Halo = discCenter.add(dir1.scale((double)haloOuterR));
+
+         // Luminous moonlit dial face behind black Roman numerals
+         quadDoubleSidedVertexAlpha(
+            pose, backdropConsumer,
+            discCenter, discCenter, p1Inner, p0Inner,
+            0.97F, 0.94F, 0.84F, 0.48F * alpha * pulse,
+            0.97F, 0.94F, 0.84F, 0.48F * alpha * pulse,
+            0.95F, 0.91F, 0.78F, 0.36F * alpha * pulse,
+            0.95F, 0.91F, 0.78F, 0.36F * alpha * pulse
+         );
+         // Crisp outer golden-moonlight rim ring
+         quadDoubleSidedVertexAlpha(
+            pose, backdropConsumer,
+            p0Inner, p1Inner, p1Rim, p0Rim,
+            1.0F, 0.96F, 0.82F, 0.72F * alpha * pulse,
+            1.0F, 0.96F, 0.82F, 0.72F * alpha * pulse,
+            0.96F, 0.95F, 0.88F, 0.62F * alpha * pulse,
+            0.96F, 0.95F, 0.88F, 0.62F * alpha * pulse
+         );
+         // Soft outer celestial halo falloff
+         quadDoubleSidedVertexAlpha(
+            pose, backdropConsumer,
+            p0Rim, p1Rim, p1Halo, p0Halo,
+            0.86F, 0.92F, 1.0F, 0.38F * alpha * pulse,
+            0.86F, 0.92F, 1.0F, 0.38F * alpha * pulse,
+            0.86F, 0.92F, 1.0F, 0.0F,
+            0.86F, 0.92F, 1.0F, 0.0F
+         );
+      }
+   }
+
+   private static void quadDoubleSidedVertexAlpha(
+      Matrix4f pose,
+      VertexConsumer consumer,
+      Vec3 a, Vec3 b, Vec3 c, Vec3 d,
+      float ar, float ag, float ab, float aa,
+      float br, float bg, float bb, float ba,
+      float cr, float cg, float cb, float ca,
+      float dr, float dg, float db, float da
+   ) {
+      vertex(pose, consumer, a, ar, ag, ab, aa);
+      vertex(pose, consumer, b, br, bg, bb, ba);
+      vertex(pose, consumer, c, cr, cg, cb, ca);
+      vertex(pose, consumer, d, dr, dg, db, da);
+      vertex(pose, consumer, d, dr, dg, db, da);
+      vertex(pose, consumer, c, cr, cg, cb, ca);
+      vertex(pose, consumer, b, br, bg, bb, ba);
+      vertex(pose, consumer, a, ar, ag, ab, aa);
    }
 
    private static void renderFootShockwave(
@@ -982,6 +1229,48 @@ public final class TheWorldTimeStopVfx {
          texturedVertex(pose, normalMatrix, consumer, topRight, 1.0F, 0.0F, faceNormal, red, green, blue, alpha);
          texturedVertex(pose, normalMatrix, consumer, bottomRight, 1.0F, 1.0F, faceNormal, red, green, blue, alpha);
          texturedVertex(pose, normalMatrix, consumer, bottomLeft, 0.0F, 1.0F, faceNormal, red, green, blue, alpha);
+      }
+   }
+
+   private static void texturedPivotedHandDoubleSided(
+      Matrix4f pose,
+      Matrix3f normalMatrix,
+      VertexConsumer consumer,
+      Vec3 pivot,
+      Vec3 axisA,
+      Vec3 axisB,
+      float angle,
+      float canvasHeight,
+      float canvasWidth,
+      float pivotV,
+      float red,
+      float green,
+      float blue,
+      float alpha
+   ) {
+      if (!(canvasHeight <= 0.001F) && !(canvasWidth <= 0.001F) && !(alpha <= 0.001F)) {
+         Vec3 baseA = safeDirection(axisA);
+         Vec3 baseB = safeDirection(axisB);
+         Vec3 direction = safeDirection(baseA.scale((double)Mth.cos(angle)).add(baseB.scale((double)Mth.sin(angle))));
+         Vec3 tangent = safeDirection(baseA.scale((double)(-Mth.sin(angle))).add(baseB.scale((double)Mth.cos(angle))));
+         Vec3 faceNormal = safeDirection(tangent.cross(direction));
+         float clampedPivotV = Mth.clamp(pivotV, 0.0F, 1.0F);
+         Vec3 top = pivot.add(direction.scale((double)(canvasHeight * clampedPivotV)));
+         Vec3 bottom = pivot.subtract(direction.scale((double)(canvasHeight * (1.0F - clampedPivotV))));
+         Vec3 side = tangent.scale((double)(canvasWidth * 0.5F));
+         Vec3 topLeft = top.subtract(side);
+         Vec3 topRight = top.add(side);
+         Vec3 bottomRight = bottom.add(side);
+         Vec3 bottomLeft = bottom.subtract(side);
+         texturedVertex(pose, normalMatrix, consumer, topLeft, 0.0F, 0.0F, faceNormal, red, green, blue, alpha);
+         texturedVertex(pose, normalMatrix, consumer, topRight, 1.0F, 0.0F, faceNormal, red, green, blue, alpha);
+         texturedVertex(pose, normalMatrix, consumer, bottomRight, 1.0F, 1.0F, faceNormal, red, green, blue, alpha);
+         texturedVertex(pose, normalMatrix, consumer, bottomLeft, 0.0F, 1.0F, faceNormal, red, green, blue, alpha);
+         Vec3 oppositeNormal = faceNormal.scale(-1.0);
+         texturedVertex(pose, normalMatrix, consumer, bottomLeft, 0.0F, 1.0F, oppositeNormal, red, green, blue, alpha);
+         texturedVertex(pose, normalMatrix, consumer, bottomRight, 1.0F, 1.0F, oppositeNormal, red, green, blue, alpha);
+         texturedVertex(pose, normalMatrix, consumer, topRight, 1.0F, 0.0F, oppositeNormal, red, green, blue, alpha);
+         texturedVertex(pose, normalMatrix, consumer, topLeft, 0.0F, 0.0F, oppositeNormal, red, green, blue, alpha);
       }
    }
 

@@ -10,6 +10,10 @@ public final class TuskClientData {
    private static int currentAct;
    private static int rightNails;
    private static int leftNails;
+   private static int rightRegenTicks;
+   private static int prevRightRegenTicks;
+   private static int leftRegenTicks;
+   private static int prevLeftRegenTicks;
    private static boolean activeRightArm;
    private static byte skillLockState;
    private static final int[] cooldownTicks = new int[6];
@@ -23,11 +27,21 @@ public final class TuskClientData {
    }
 
    public static void set(S2CSyncTuskDataPacket packet) {
+      int prevRight = rightNails;
+      int prevLeft = leftNails;
       owned = packet.owned();
       unlockedAct = packet.unlockedAct();
       currentAct = packet.currentAct();
       rightNails = packet.rightNails();
       leftNails = packet.leftNails();
+      if (rightNails >= 5 || rightNails > prevRight || (prevRight >= 5 && rightNails < 5)) {
+         rightRegenTicks = 0;
+         prevRightRegenTicks = 0;
+      }
+      if (leftNails >= 5 || leftNails > prevLeft || (prevLeft >= 5 && leftNails < 5)) {
+         leftRegenTicks = 0;
+         prevLeftRegenTicks = 0;
+      }
       activeRightArm = packet.activeRightArm();
       skillLockState = packet.skillLockState();
       int primaryTotal = currentAct != 2 && currentAct != 3 ? 6 : 20;
@@ -50,6 +64,22 @@ public final class TuskClientData {
             pressTicks[i]--;
          }
       }
+
+      int threshold = currentAct <= 1 ? 30 : 100;
+      if (owned && rightNails < 5) {
+         prevRightRegenTicks = rightRegenTicks;
+         rightRegenTicks = Math.min(threshold - 1, rightRegenTicks + 1);
+      } else {
+         prevRightRegenTicks = 0;
+         rightRegenTicks = 0;
+      }
+      if (owned && leftNails < 5) {
+         prevLeftRegenTicks = leftRegenTicks;
+         leftRegenTicks = Math.min(threshold - 1, leftRegenTicks + 1);
+      } else {
+         prevLeftRegenTicks = 0;
+         leftRegenTicks = 0;
+      }
    }
 
    public static void reset() {
@@ -58,6 +88,10 @@ public final class TuskClientData {
       currentAct = 0;
       rightNails = 0;
       leftNails = 0;
+      rightRegenTicks = 0;
+      prevRightRegenTicks = 0;
+      leftRegenTicks = 0;
+      prevLeftRegenTicks = 0;
       activeRightArm = true;
       skillLockState = 0;
       Arrays.fill(cooldownTicks, 0);
@@ -133,6 +167,24 @@ public final class TuskClientData {
 
    public static int getTotalNails() {
       return rightNails + leftNails;
+   }
+
+   public static float getRightRegenProgress(float partialTick) {
+      if (rightNails >= 5) {
+         return 1.0F;
+      }
+      float threshold = currentAct <= 1 ? 30.0F : 100.0F;
+      float ticks = Mth.lerp(Mth.clamp(partialTick, 0.0F, 1.0F), (float)prevRightRegenTicks, (float)rightRegenTicks);
+      return Mth.clamp(ticks / threshold, 0.0F, 1.0F);
+   }
+
+   public static float getLeftRegenProgress(float partialTick) {
+      if (leftNails >= 5) {
+         return 1.0F;
+      }
+      float threshold = currentAct <= 1 ? 30.0F : 100.0F;
+      float ticks = Mth.lerp(Mth.clamp(partialTick, 0.0F, 1.0F), (float)prevLeftRegenTicks, (float)leftRegenTicks);
+      return Mth.clamp(ticks / threshold, 0.0F, 1.0F);
    }
 
    public static boolean isActiveRightArm() {

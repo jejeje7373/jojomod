@@ -1,0 +1,59 @@
+{
+  "id": "frontier_merchant",
+  "profession": "comerciante",
+  "profession_name": "Comerciante de Frontera",
+  "archetype": "COMERCIANTE_OPORTUNISTA",
+  "archetype_title": "Comerciante Oportunista",
+  "motivation": "Exprimir cada etapa de la carrera para retirarse lejos de este polvo con bolsas llenas",
+  "flaw": "Codicia calculadora; mide hasta la amistad por su margen de ganancia",
+  "speech_style": "Zalamero, ágil con los números, sonriendo siempre mientras pesa la moneda ajena",
+  "personality": "NEUTRAL",
+  "habitant_role": "MERCHANT",
+  "sbr_persona": "VENDEDOR",
+  "main_hand_item": "minecraft:emerald",
+  "off_hand_item": "minecraft:arrow",
+  "lore": "Comenzó vendiendo clavos oxidados y hoy abastece a caravanas enteras. Sabe que en tiempo de fiebre del oro no se enriquece el que cava, sino el que vende las flechas y las manzanas.",
+  "greeting": "«¡Ah, un cliente con pulso firme! Entra, {player}: en la frontera el precio sube al mediodía, pero para ti haré una excepción... hoy.»",
+  "race_reaction_line": "«Mientras los jinetes se matan por llegar a {checkpoint}, yo vendo las provisiones del camino de ida y las vendas del camino de vuelta.»",
+  "help_type": "SUPPLY_SWAP_ARROWS",
+  "help_label": "Comprar lote de flechas y fruta (1 Esmeralda)",
+  "help_cooldown_ticks": 2000,
+  "help_cost_item": "minecraft:emerald",
+  "help_cost_count": 1,
+  "help_min_reputation": 0,
+  "help_success_text": "«¡Trato sellado y sin letra chica, {player}! Doce flechas rectas y fruta fresca para la alforja.»",
+  "tolerance": 2,
+  "calm_difficulty": 0.45,
+  "angry_line": "«¡Nadie llama ladrón a un mercader honrado sin pagar el recargo en dientes!»",
+  "calm_success_line": "«Bueno, bueno... los malos entendidos también tienen arreglo si hay saldo a favor.»",
+  "calm_fail_line": "«¡Esa disculpa no cubre ni el coste del inventario! ¡Defiéndete!»",
+  "greeting_replies": {
+    "positive": {
+      "player_line": "«Sabes mover el negocio; un trato justo sirve.»",
+      "npc_reply": "«¡Música para mis oídos, {player}! Con socios listos siempre se ajusta mejor la balanza.»",
+      "triggers_help": false,
+      "followup_player": "«¿Qué se vende más rápido cuando cruza la carrera?»",
+      "followup_npc": "«Flechas, manzanas y calma embotellada, {player}. Todo el mundo cree ahorrar hasta que pisa el cañón.»"
+    },
+    "neutral": {
+      "player_line": "«Veamos qué mercancía traes antes de hablar.»",
+      "npc_reply": "«Todo pesado al gramo y seco al sol, {player}. Aquí no vendo aire ni promesas de meta.»",
+      "followup_player": "«Perfecto, revisaré qué me falta en la alforja.»",
+      "followup_npc": "«Recuerda que en {checkpoint} el precio se duplica; compra con cabeza aquí.»"
+    },
+    "dismissive": {
+      "player_line": "«Conozco ese truco de subir precios con excusas.»",
+      "npc_reply": "«Ay, qué desconfiado me saliste, {player}... En la frontera manda la escasez, te guste o no.»"
+    }
+  },
+  "story_replies": {
+    "empathetic": {
+      "player_line": "«Empezar vendiendo clavos oxidados exige astucia.»",
+      "npc_reply": "«¡Exacto, {player}! Quien conoció el hambre sabe cuánto vale cada moneda limpia en el bolsillo.»"
+    },
+    "curious": {
+      "player_line": "«¿Para ti la amistad también tiene precio en saldo?»",
+      "npc_reply": "«Un buen socio vale más que oro, {player}... siempre y cuando no olvide pagar sus cuentas.»"
+    }
+  }
+}

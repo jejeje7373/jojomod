@@ -1,5 +1,6 @@
 package com.jojo.mod.mixin.client;
 
+import com.jojo.mod.client.animation.CinematicEntityPose;
 import com.jojo.mod.client.animation.SpinMountedRiderModelPose;
 import com.jojo.mod.client.animation.TuskAct1AimingArmPose;
 import com.jojo.mod.client.animation.TuskAct1PalmAnchor;
@@ -9,6 +10,7 @@ import com.jojo.mod.client.animation.TuskHerbalTeaPose;
 import com.jojo.mod.client.animation.TuskWormholeClientState;
 import com.jojo.mod.client.camera.RoadRollerFaceAnchor;
 import com.jojo.mod.client.effect.SpinRightArmVfxRenderer;
+import com.jojo.mod.client.effect.TuskAct4VHitClientState;
 import com.jojo.mod.client.effect.VampireFrozenClientEffects;
 import com.jojo.mod.client.renderer.TuskWormholeClippingVertexConsumer;
 import com.mojang.blaze3d.vertex.PoseStack;
@@ -16,6 +18,7 @@ import com.mojang.blaze3d.vertex.VertexConsumer;
 import net.minecraft.client.model.EntityModel;
 import net.minecraft.client.model.PlayerModel;
 import net.minecraft.client.player.AbstractClientPlayer;
+import net.minecraft.client.renderer.LightTexture;
 import net.minecraft.client.renderer.MultiBufferSource;
 import net.minecraft.client.renderer.RenderType;
 import net.minecraft.client.renderer.entity.LivingEntityRenderer;
@@ -41,6 +44,8 @@ public abstract class LivingEntityRendererMixin<T extends LivingEntity, M extend
    private TuskHerbalTeaPose.Snapshot jojo$herbalTeaPoseSnapshot;
    @Unique
    private TuskAct4VHitIntroPose.Snapshot jojo$act4VHitIntroPoseSnapshot;
+   @Unique
+   private CinematicEntityPose.Snapshot jojo$cinematicPoseSnapshot;
    @Unique
    private Matrix4f jojo$entityWorldPose;
    @Unique
@@ -137,17 +142,27 @@ public abstract class LivingEntityRendererMixin<T extends LivingEntity, M extend
       }
 
       TuskAct1AimingArmPose.Snapshot aimingArmPose = TuskAct1AimingArmPose.apply(entity, model);
+      if (this.jojo$cinematicPoseSnapshot == null) {
+         this.jojo$cinematicPoseSnapshot = CinematicEntityPose.apply(entity, model, partialTick);
+      }
       TuskAct1PalmAnchor.capture(entity, model, poseStack, partialTick, this.jojo$entityWorldPose, this.jojo$renderedEntityWorldPosition);
       RoadRollerFaceAnchor.capture(entity, model, poseStack, partialTick, this.jojo$entityWorldPose, this.jojo$renderedEntityWorldPosition);
       VertexConsumer bodyConsumer = this.jojo$entryClippingConsumer(entity, model, poseStack, consumer, partialTick);
 
       try {
+         int effectiveLight = TuskAct4VHitClientState.shouldBoostCutsceneActorLight(entity)
+            ? (TuskAct4VHitClientState.getEnemyIntroPose(entity, partialTick) != null
+               ? LightTexture.pack(15, 15)
+               : LightTexture.pack(Math.max(LightTexture.block(packedLight), 13), Math.max(LightTexture.sky(packedLight), 11)))
+            : (CinematicEntityPose.shouldBoostLight(entity)
+               ? LightTexture.pack(Math.max(LightTexture.block(packedLight), 12), Math.max(LightTexture.sky(packedLight), 12))
+               : packedLight);
          if (!VampireFrozenClientEffects.isFrozen(entity.getId())) {
-            model.renderToBuffer(poseStack, bodyConsumer, packedLight, packedOverlay, red, green, blue, alpha);
+            model.renderToBuffer(poseStack, bodyConsumer, effectiveLight, packedOverlay, red, green, blue, alpha);
             return;
          }
 
-         model.renderToBuffer(poseStack, bodyConsumer, packedLight, packedOverlay, 0.86F, 0.98F, 1.0F, 1.0F);
+         model.renderToBuffer(poseStack, bodyConsumer, effectiveLight, packedOverlay, 0.86F, 0.98F, 1.0F, 1.0F);
       } finally {
          aimingArmPose.restore();
       }
@@ -197,6 +212,11 @@ public abstract class LivingEntityRendererMixin<T extends LivingEntity, M extend
    private void jojo$restoreMountedRiderPose(
       T entity, float entityYaw, float partialTick, PoseStack poseStack, MultiBufferSource bufferSource, int packedLight, CallbackInfo callbackInfo
    ) {
+      if (this.jojo$cinematicPoseSnapshot != null) {
+         this.jojo$cinematicPoseSnapshot.restore();
+         this.jojo$cinematicPoseSnapshot = null;
+      }
+
       if (this.jojo$act4VHitIntroPoseSnapshot != null) {
          this.jojo$act4VHitIntroPoseSnapshot.restore();
          this.jojo$act4VHitIntroPoseSnapshot = null;

@@ -1,0 +1,59 @@
+{
+  "id": "retired_sheriff",
+  "profession": "sheriff_retirado",
+  "profession_name": "Sheriff Retirado",
+  "archetype": "GUARDIAN_ESTOICO",
+  "archetype_title": "Guardián Estoico",
+  "motivation": "Impedir que los cazadores y forajidos de la Steel Ball Run conviertan el pueblo en un matadero",
+  "flaw": "Rigidez implacable; juzga antes por la apariencia y no perdona con facilidad",
+  "speech_style": "Cortante, autoritario, medido como un veredicto pronunciado frente a la horca",
+  "personality": "ANTIPATICO",
+  "habitant_role": "GUARD",
+  "sbr_persona": "ESPECTADOR",
+  "main_hand_item": "minecraft:iron_sword",
+  "off_hand_item": "minecraft:shield",
+  "lore": "Guardó la estrella de latón tras enterrar a su ayudante en un duelo injusto al amanecer. Aunque ya no lleva el cargo, sigue rondando las esquinas midiendo a cada forastero por cómo apoya la mano cerca del cinto.",
+  "greeting": "«Quieto ahí y las manos a la vista, {player}. He visto pasar demasiados héroes de feria como para fiarme de una sonrisa.»",
+  "race_reaction_line": "«Una carrera de cincuenta millones atrae moscas, buitres y pistoleros con trucos raros. Más te vale tener el temple limpio si cruzas hacia {checkpoint}.»",
+  "help_type": "COMBAT_DRILL_BUFF",
+  "help_label": "Solicitar adiestramiento táctico (Rep >= 20)",
+  "help_cooldown_ticks": 3000,
+  "help_cost_item": "",
+  "help_cost_count": 0,
+  "help_min_reputation": 20,
+  "help_success_text": "«Escucha una sola vez, {player}: no regales la espalda, rompe la distancia y golpea primero. No desperdicies esta lección.»",
+  "tolerance": 1,
+  "calm_difficulty": 0.80,
+  "angry_line": "«¡Se acabó la cortesía! ¡Voy a enseñarte por qué nadie desafiaba esta placa!»",
+  "calm_success_line": "«Hmph. Sabes recular cuando ves acero firme. Mantén la línea si quieres seguir entero.»",
+  "calm_fail_line": "«¡La ley del polvo no se ablanda con disculpas de cobarde!»",
+  "greeting_replies": {
+    "positive": {
+      "player_line": "«Entiendo tu recelo, sheriff; respondo con hechos.»",
+      "npc_reply": "«Bien dicho, {player}. Las sonrisas baratas valen poco cuando cae la noche en el cañón.»",
+      "triggers_help": false,
+      "followup_player": "«¿Qué clase de escoria ronda estas calles?»",
+      "followup_npc": "«Cazadores que creen estar por encima de la ley. Si ves alguno fuera del pueblo, no bajes la guardia.»"
+    },
+    "neutral": {
+      "player_line": "«Manos a la vista. ¿Cómo anda el orden por aquí?»",
+      "npc_reply": "«Tenso, pero bajo control mientras ningún fanfarrón saque el acero antes de tiempo, {player}.»",
+      "followup_player": "«No daré problemas; solo sigo mi etapa.»",
+      "followup_npc": "«Así conviene para todos, corredor. Sigue la calle principal sin tentar a la suerte.»"
+    },
+    "dismissive": {
+      "player_line": "«Ya no llevas esa estrella como para mandarme.»",
+      "npc_reply": "«No necesito latón en el pecho para frenar a un insolente, {player}. Cuida tus pasos.»"
+    }
+  },
+  "story_replies": {
+    "empathetic": {
+      "player_line": "«Tu ayudante habría respetado cómo sigues vigilando.»",
+      "npc_reply": "«...No menciones su tumba a la ligera, {player}. Mientras respire, nadie repetirá esa cobardía aquí.»"
+    },
+    "curious": {
+      "player_line": "«¿Notaste algún tirador sospechoso entre los jinetes?»",
+      "npc_reply": "«Demasiados con la mano inquieta junto al cinto, {player}. Y dos o tres ni siquiera usan pistolas comunes.»"
+    }
+  }
+}

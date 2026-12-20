@@ -25,39 +25,14 @@ public final class TWChargeAttack extends AbstractChargeAttack<TWChargeAttack, T
       return this;
    }
 
+   @Override
    public void activeTick(TheWorldEntity attacker, int moveStun) {
-      // $VF: Couldn't be decompiled
-      // Please report this to the Vineflower issue tracker, at https://github.com/Vineflower/vineflower/issues with a copy of the class file (if you have the rights to distribute it!)
-      // java.lang.StackOverflowError
-      //   at java.base/java.util.Collections$2.tryAdvance(Collections.java:5182)
-      //   at java.base/java.util.stream.ReferencePipeline.forEachWithCancel(ReferencePipeline.java:147)
-      //   at java.base/java.util.stream.AbstractPipeline.copyIntoWithCancel(AbstractPipeline.java:588)
-      //   at java.base/java.util.stream.AbstractPipeline.copyInto(AbstractPipeline.java:574)
-      //   at java.base/java.util.stream.AbstractPipeline.wrapAndCopyInto(AbstractPipeline.java:560)
-      //   at java.base/java.util.stream.MatchOps$MatchOp.evaluateSequential(MatchOps.java:230)
-      //   at java.base/java.util.stream.MatchOps$MatchOp.evaluateSequential(MatchOps.java:196)
-      //   at java.base/java.util.stream.AbstractPipeline.evaluate(AbstractPipeline.java:265)
-      //   at java.base/java.util.stream.ReferencePipeline.anyMatch(ReferencePipeline.java:668)
-      //   at org.jetbrains.java.decompiler.modules.decompiler.exps.InvocationExprent.lambda$isMappingInBounds$20(InvocationExprent.java:1648)
-      //
-      // Bytecode:
-      // 00: aload 0
-      // 01: aload 1
-      // 02: iload 2
-      // 03: invokespecial net/arna/jcraft/api/attack/moves/AbstractChargeAttack.activeTick (Lnet/arna/jcraft/api/stand/StandEntity;I)V
-      // 06: iload 2
-      // 07: bipush 1
-      // 08: if_icmpne 1d
-      // 0b: aload 1
-      // 0c: aconst_null
-      // 0d: invokevirtual net/arna/jcraft/common/entity/stand/TheWorldEntity.setCurrentMove (Lnet/arna/jcraft/api/attack/moves/AbstractMove;)V
-      // 10: aload 1
-      // 11: bipush 10
-      // 13: invokevirtual net/arna/jcraft/common/entity/stand/TheWorldEntity.setMoveStun (I)V
-      // 16: aload 1
-      // 17: getstatic net/arna/jcraft/common/entity/stand/TheWorldEntity$State.CHARGE_MISS Lnet/arna/jcraft/common/entity/stand/TheWorldEntity$State;
-      // 1a: invokevirtual net/arna/jcraft/common/entity/stand/TheWorldEntity.setState (Ljava/lang/Enum;)V
-      // 1d: return
+      super.activeTick(attacker, moveStun);
+      if (moveStun == 1) {
+         attacker.setCurrentMove(null);
+         attacker.setMoveStun(10);
+         attacker.setState(TheWorldEntity.State.CHARGE_MISS);
+      }
    }
 
    @NonNull

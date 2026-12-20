@@ -43,10 +43,12 @@ import org.joml.Vector3f;
 public class ClientPlayerAnimationHandler {
    private static final ResourceLocation JOJO_PLAYER_LAYER_ID = new ResourceLocation("jojo", "jojo_player_layer");
    private static final ResourceLocation TUSK_ARM_LAYER_ID = new ResourceLocation("jojo", "tusk_arm_layer");
+   private static final ResourceLocation RACE_FINALE_LAYER_ID = new ResourceLocation("jojo", "race_finale_layer");
    private static final ResourceLocation STONE_MASK_EQUIP_ANIMATION_ID = new ResourceLocation("jojo", "stone_mask_equip");
    private static final ResourceLocation STAND_ARROW_USE_ANIMATION_ID = new ResourceLocation("jojo", "stand_arrow_use");
    private static final Map<UUID, ResourceLocation> ACTIVE_ANIMATION_BY_PLAYER = new ConcurrentHashMap<>();
    private static final Map<UUID, ResourceLocation> ACTIVE_TUSK_ARM_ANIMATION_BY_PLAYER = new ConcurrentHashMap<>();
+   private static final Map<UUID, ResourceLocation> ACTIVE_RACE_FINALE_ANIMATION_BY_PLAYER = new ConcurrentHashMap<>();
    private static final Map<UUID, ClientPlayerAnimationHandler.PendingTuskArmAnimation> PENDING_TUSK_ARM_ANIMATION_BY_PLAYER = new ConcurrentHashMap<>();
    private static final Set<UUID> PENDING_TUSK_ARM_STOP = ConcurrentHashMap.newKeySet();
    private static final Set<ResourceLocation> MISSING_ANIMATION_WARNED = ConcurrentHashMap.newKeySet();
@@ -58,6 +60,7 @@ public class ClientPlayerAnimationHandler {
          JojoMod.LOGGER.info("[JOJO] Registering PlayerAnimator layer");
          PlayerAnimationFactory.ANIMATION_DATA_FACTORY.registerFactory(JOJO_PLAYER_LAYER_ID, 90, player -> new ModifierLayer());
          PlayerAnimationFactory.ANIMATION_DATA_FACTORY.registerFactory(TUSK_ARM_LAYER_ID, 100, player -> new ModifierLayer());
+         PlayerAnimationFactory.ANIMATION_DATA_FACTORY.registerFactory(RACE_FINALE_LAYER_ID, 110, player -> new ModifierLayer());
       });
    }
 
@@ -469,6 +472,73 @@ public class ClientPlayerAnimationHandler {
       } else {
          IAnimation layer = animationData.get(TUSK_ARM_LAYER_ID);
          return layer instanceof ModifierLayer ? (ModifierLayer)layer : null;
+      }
+   }
+
+   public static boolean playRaceFinaleAnimation(Player player, String animationName, int fadeTicks) {
+      if (!(player instanceof AbstractClientPlayer clientPlayer) || animationName == null || animationName.isBlank()) {
+         return false;
+      }
+      ResourceLocation animationId = new ResourceLocation("jojo", animationName);
+      if (animationId.equals(ACTIVE_RACE_FINALE_ANIMATION_BY_PLAYER.get(player.getUUID()))) {
+         return true;
+      }
+      PlayerAssociatedAnimationData animationData = PlayerAnimationAccess.getPlayerAssociatedData(clientPlayer);
+      IAnimation rawLayer = animationData == null ? null : animationData.get(RACE_FINALE_LAYER_ID);
+      if (!(rawLayer instanceof ModifierLayer<?> rawMod)) {
+         if (MISSING_LAYER_WARNED.add(player.getUUID())) {
+            JojoMod.LOGGER.warn("[JOJO] PlayerAnimator race finale layer is null for {}: {}", player.getName().getString(), RACE_FINALE_LAYER_ID);
+         }
+         return false;
+      }
+      @SuppressWarnings("unchecked")
+      ModifierLayer<IAnimation> layer = (ModifierLayer<IAnimation>)rawMod;
+      KeyframeAnimation animation = PlayerAnimationRegistry.getAnimation(animationId);
+      if (animation == null) {
+         if (MISSING_ANIMATION_WARNED.add(animationId)) {
+            JojoMod.LOGGER.warn(
+               "[JOJO] Missing player_animation json '{}' (assets/jojo/player_animation/{}.json). Usando postura procedural jockey.",
+               animationId,
+               animationName
+            );
+         }
+         return false;
+      }
+      if (fadeTicks > 0) {
+         layer.replaceAnimationWithFade(AbstractFadeModifier.standardFadeIn(fadeTicks, Ease.INOUTSINE), new KeyframeAnimationPlayer(animation));
+      } else {
+         layer.setAnimation(new KeyframeAnimationPlayer(animation));
+      }
+      ACTIVE_RACE_FINALE_ANIMATION_BY_PLAYER.put(player.getUUID(), animationId);
+      return true;
+   }
+
+   public static boolean hasActiveRaceFinaleAnimation(Player player) {
+      if (!(player instanceof AbstractClientPlayer clientPlayer) || !ACTIVE_RACE_FINALE_ANIMATION_BY_PLAYER.containsKey(player.getUUID())) {
+         return false;
+      }
+      PlayerAssociatedAnimationData animationData = PlayerAnimationAccess.getPlayerAssociatedData(clientPlayer);
+      IAnimation layer = animationData == null ? null : animationData.get(RACE_FINALE_LAYER_ID);
+      return layer instanceof ModifierLayer<?> mod && mod.isActive();
+   }
+
+   public static void stopRaceFinaleAnimation(Player player, int fadeTicks) {
+      if (player == null) {
+         return;
+      }
+      ACTIVE_RACE_FINALE_ANIMATION_BY_PLAYER.remove(player.getUUID());
+      if (player instanceof AbstractClientPlayer clientPlayer) {
+         PlayerAssociatedAnimationData animationData = PlayerAnimationAccess.getPlayerAssociatedData(clientPlayer);
+         IAnimation rawLayer = animationData == null ? null : animationData.get(RACE_FINALE_LAYER_ID);
+         if (rawLayer instanceof ModifierLayer<?> rawMod) {
+            @SuppressWarnings("unchecked")
+            ModifierLayer<IAnimation> layer = (ModifierLayer<IAnimation>)rawMod;
+            if (fadeTicks > 0) {
+               layer.replaceAnimationWithFade(AbstractFadeModifier.standardFadeIn(fadeTicks, Ease.INOUTSINE), null);
+            } else {
+               layer.setAnimation(null);
+            }
+         }
       }
    }
 

@@ -2,6 +2,7 @@ package com.jojo.mod.entity.projectile;
 
 import com.jojo.mod.mob.DioBossEntity;
 import com.jojo.mod.mob.FukoEntity;
+import com.jojo.mod.mob.HabitantEntity;
 import com.jojo.mod.mob.HumanStandUserEntity;
 import com.jojo.mod.mob.SbrRegistrarEntity;
 import com.jojo.mod.mob.SbrStableMasterEntity;
@@ -870,6 +871,7 @@ public final class SteelBallProjectile extends ThrowableItemProjectile {
                || var0 instanceof StevenSteelEntity
                || var0 instanceof SbrRegistrarEntity
                || var0 instanceof SbrStableMasterEntity
+               || (var0 instanceof HabitantEntity hab && !hab.isBetrayed())
                || var0 instanceof AbstractVillager
                || var0 instanceof IronGolem) {
                return false;

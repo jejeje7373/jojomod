@@ -13,20 +13,33 @@ import com.jojo.mod.network.S2CTuskAct4VHitSequencePacket;
 import com.jojo.mod.stand.entity.AbstractStandEntity;
 import com.jojo.mod.stand.entity.TuskStandEntity;
 import com.jojo.mod.stand.tusk.TuskCombatHandler;
+import com.mojang.blaze3d.platform.GlStateManager.DestFactor;
+import com.mojang.blaze3d.platform.GlStateManager.SourceFactor;
+import com.mojang.blaze3d.systems.RenderSystem;
+import com.mojang.blaze3d.vertex.BufferBuilder;
+import com.mojang.blaze3d.vertex.BufferUploader;
+import com.mojang.blaze3d.vertex.DefaultVertexFormat;
 import com.mojang.blaze3d.vertex.PoseStack;
+import com.mojang.blaze3d.vertex.Tesselator;
+import com.mojang.blaze3d.vertex.VertexFormat.Mode;
+import java.util.ArrayList;
 import java.util.Iterator;
+import java.util.List;
 import java.util.Map;
 import java.util.Optional;
+import java.util.Random;
 import java.util.concurrent.ConcurrentHashMap;
 import net.arna.jcraft.api.component.entity.CommonTimeStopComponent;
 import net.arna.jcraft.platform.JComponentPlatformUtils;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.Font;
 import net.minecraft.client.gui.GuiGraphics;
+import net.minecraft.client.renderer.GameRenderer;
 import net.minecraft.util.Mth;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.phys.Vec3;
+import org.joml.Matrix4f;
 
 public final class TuskTimeStopHitClientSupport {
    private static final Map<Integer, TuskTimeStopHitClientSupport.TrackedSequence> TRACKED = new ConcurrentHashMap<>();
@@ -244,10 +257,17 @@ public final class TuskTimeStopHitClientSupport {
    }
 
    public static void renderAnimeOverlayHud(GuiGraphics var0, int var1, int var2, float var3) {
-      renderAnimeOverlayHud(var0, var1, var2, var3, null);
+      renderAnimeOverlayHud(var0, var1, var2, var3, null, false);
    }
 
    public static void renderAnimeOverlayHud(GuiGraphics var0, int var1, int var2, float var3, String victimName) {
+      renderAnimeOverlayHud(var0, var1, var2, var3, victimName, false);
+   }
+
+   public static void renderAnimeOverlayHud(GuiGraphics var0, int var1, int var2, float var3, String victimName, boolean allowTimeStopShatter) {
+      renderEnemyIntroContrastOverlay(var0, var1, var2, var3, allowTimeStopShatter);
+      renderTimeStopShatterOverlay(var0, var1, var2, var3, allowTimeStopShatter);
+      renderPlayerCloseupAnimeOverlay(var0, var1, var2, var3);
       float seqAge = var3 - (float)TuskCombatHandler.ACT4_V_HIT_EMERGENCE_START_TICK;
       if (seqAge < 0.0F) {
          return;
@@ -339,13 +359,202 @@ public final class TuskTimeStopHitClientSupport {
       );
    }
 
+   private static void renderEnemyIntroContrastOverlay(GuiGraphics graphics, int width, int height, float rawAge, boolean allowTimeStopShatter) {
+      if (!allowTimeStopShatter || width <= 0 || height <= 0) {
+         return;
+      }
+
+      float snapTick = (float)TuskCombatHandler.ACT4_V_HIT_ENEMY_SNAP_TICK;
+      float shatterStart = (float)TuskCombatHandler.ACT4_V_HIT_ENEMY_SHATTER_TICK;
+      if (rawAge < 0.0F || rawAge > shatterStart + 1.0F) {
+         return;
+      }
+
+      float enter = jojoSmooth01(rawAge / 4.0F);
+      float exit = rawAge < shatterStart - 2.0F ? 1.0F : 1.0F - jojoSmooth01((rawAge - (shatterStart - 2.0F)) / 3.0F);
+      float alpha = Math.max(0.0F, Math.min(1.0F, enter * exit));
+      if (alpha <= 0.015F) {
+         return;
+      }
+
+      RenderSystem.enableBlend();
+      RenderSystem.defaultBlendFunc();
+      RenderSystem.disableCull();
+      RenderSystem.setShader(GameRenderer::getPositionColorShader);
+      RenderSystem.setShaderColor(1.0F, 1.0F, 1.0F, 1.0F);
+
+      try {
+         Matrix4f pose = graphics.pose().last().pose();
+         BufferBuilder builder = Tesselator.getInstance().getBuilder();
+         builder.begin(Mode.QUADS, DefaultVertexFormat.POSITION_COLOR);
+
+         float w = (float)width;
+         float h = (float)height;
+
+         // Harsh comic shadow on left side + silver moonlight & subtle golden edge rim on right (zero text, center clear)
+         emitHorizontalGradientQuad(builder, pose, 0.0F, w * 0.34F, 0.0F, h, 0.012F, 0.015F, 0.045F, 0.58F * alpha, 0.0F);
+         emitHorizontalGradientQuad(builder, pose, w * 0.72F, w, 0.0F, h, 0.55F, 0.84F, 1.0F, 0.0F, 0.18F * alpha);
+         emitHorizontalGradientQuad(builder, pose, w * 0.88F, w, 0.0F, h, 1.0F, 0.88F, 0.42F, 0.0F, (rawAge >= snapTick ? 0.14F : 0.05F) * alpha);
+         emitVerticalGradientQuad(builder, pose, 0.0F, w, 0.0F, h * 0.25F, 0.015F, 0.02F, 0.055F, 0.30F * alpha, 0.0F);
+         emitVerticalGradientQuad(builder, pose, 0.0F, w, h * 0.75F, h, 0.015F, 0.02F, 0.055F, 0.0F, 0.30F * alpha);
+
+         // Brief golden-white shockwave flash right on the arm snap down!
+         if (rawAge >= snapTick - 0.2F && rawAge <= snapTick + 3.5F) {
+            float ft = Mth.clamp((rawAge - snapTick) / 3.5F, 0.0F, 1.0F);
+            float fAlpha = (1.0F - jojoSmooth01(ft)) * 0.42F;
+            if (fAlpha > 0.01F) {
+               emitSolidBackdrop(builder, pose, width, height, 1.0F, 0.94F, 0.72F, fAlpha);
+            }
+         }
+
+         BufferUploader.drawWithShader(builder.end());
+      } finally {
+         RenderSystem.defaultBlendFunc();
+         RenderSystem.enableCull();
+         RenderSystem.disableBlend();
+         RenderSystem.setShaderColor(1.0F, 1.0F, 1.0F, 1.0F);
+      }
+   }
+
+   private static void renderPlayerCloseupAnimeOverlay(GuiGraphics graphics, int width, int height, float rawAge) {
+      if (width <= 0 || height <= 0) {
+         return;
+      }
+
+      float arriveTick = (float)TuskCombatHandler.ACT4_V_HIT_PLAYER_CLOSEUP_ARRIVE_TICK;
+      float fireTick = (float)TuskCombatHandler.ACT4_V_HIT_INTRO_FIRE_TICK;
+      float start = arriveTick - 5.0F;
+      float end = fireTick + 1.5F;
+      if (rawAge < start || rawAge > end) {
+         return;
+      }
+
+      float enter = jojoSmooth01((rawAge - start) / 7.0F);
+      float exit = 1.0F - jojoSmooth01((rawAge - (end - 4.0F)) / 4.0F);
+      float alpha = Math.max(0.0F, Math.min(1.0F, enter * exit));
+      if (alpha <= 0.015F) {
+         return;
+      }
+
+      // Pass 1: Bold comic-style half-screen contrast shadows, moonlight-cyan rim wash & outer wind speed lines (zero text, center clear)
+      RenderSystem.enableBlend();
+      RenderSystem.defaultBlendFunc();
+      RenderSystem.disableCull();
+      RenderSystem.setShader(GameRenderer::getPositionColorShader);
+      RenderSystem.setShaderColor(1.0F, 1.0F, 1.0F, 1.0F);
+
+      try {
+         Matrix4f pose = graphics.pose().last().pose();
+         BufferBuilder builder = Tesselator.getInstance().getBuilder();
+         builder.begin(Mode.QUADS, DefaultVertexFormat.POSITION_COLOR);
+
+         float w = (float)width;
+         float h = (float)height;
+
+         // Left/Shadow side comic chiaroscuro gradient
+         emitHorizontalGradientQuad(builder, pose, 0.0F, w * 0.34F, 0.0F, h, 0.015F, 0.02F, 0.06F, 0.56F * alpha, 0.0F);
+         emitHorizontalGradientQuad(builder, pose, 0.0F, w * 0.11F, 0.0F, h, 0.01F, 0.012F, 0.035F, 0.28F * alpha, 0.0F);
+
+         // Right/Moonlight side cool neon-cyan rim wash
+         emitHorizontalGradientQuad(builder, pose, w * 0.72F, w, 0.0F, h, 0.28F, 0.82F, 1.0F, 0.0F, 0.18F * alpha);
+         emitHorizontalGradientQuad(builder, pose, w * 0.88F, w, 0.0F, h, 0.62F, 0.94F, 1.0F, 0.0F, 0.14F * alpha);
+
+         // Subtle top & bottom moody night vignette bordering letterbox bars
+         emitVerticalGradientQuad(builder, pose, 0.0F, w, 0.0F, h * 0.26F, 0.02F, 0.03F, 0.08F, 0.28F * alpha, 0.0F);
+         emitVerticalGradientQuad(builder, pose, 0.0F, w, h * 0.74F, h, 0.02F, 0.03F, 0.08F, 0.0F, 0.28F * alpha);
+
+         // Subtle wind/speed lines drifting horizontally across outer bands
+         for (int i = 0; i < 12; i++) {
+            float lanePhase = ((rawAge * (0.095F + 0.015F * (float)(i % 3)) + (float)i * 0.19F) % 1.0F);
+            boolean leftBand = (i % 2) == 0;
+            float baseX = leftBand
+               ? Mth.lerp(lanePhase, -0.05F, 0.30F) * w
+               : Mth.lerp(lanePhase, 0.70F, 1.05F) * w;
+            float lineLen = w * (0.06F + 0.04F * (float)(i % 3));
+            float ly = h * (0.18F + 0.64F * ((float)((i * 5) % 11) / 10.0F));
+            float env = (float)Math.sin((double)lanePhase * Math.PI) * alpha;
+            float lineAlpha = env * (leftBand ? 0.24F : 0.34F);
+            if (lineAlpha > 0.01F) {
+               float r = leftBand ? 0.56F : 0.72F;
+               float g = leftBand ? 0.78F : 0.95F;
+               emitScreenQuadSegment(builder, pose, baseX, ly, baseX + lineLen, ly, 0.9F, r, g, 1.0F, lineAlpha);
+            }
+         }
+
+         BufferUploader.drawWithShader(builder.end());
+      } finally {
+         RenderSystem.defaultBlendFunc();
+         RenderSystem.enableCull();
+         RenderSystem.disableBlend();
+         RenderSystem.setShaderColor(1.0F, 1.0F, 1.0F, 1.0F);
+      }
+
+      // Pass 2: Bold vibrating JoJo menacing Kanjis framing Johnny (left & right only, center clear, zero speech text)
+      float popScale = 0.82F + 0.18F * enter;
+      drawMenacingKanjiWithBase(
+         graphics, "ゴ", (float)width * 0.13F, (float)height * 0.27F, 3.95F * popScale, rawAge, arriveTick, 0.0F,
+         scaleArgbAlpha(0xFFE040FB, alpha), scaleArgbAlpha(0xFF0A001A, alpha), 0.18F
+      );
+      drawMenacingKanjiWithBase(
+         graphics, "ゴ", (float)width * 0.19F, (float)height * 0.46F, 3.60F * popScale, rawAge, arriveTick, 1.5F,
+         scaleArgbAlpha(0xFFCE5BFF, alpha), scaleArgbAlpha(0xFF0A001A, alpha), 0.18F
+      );
+      drawMenacingKanjiWithBase(
+         graphics, "ゴ", (float)width * 0.14F, (float)height * 0.64F, 4.15F * popScale, rawAge, arriveTick, 3.0F,
+         scaleArgbAlpha(0xFFB347FF, alpha), scaleArgbAlpha(0xFF0A001A, alpha), 0.18F
+      );
+
+      drawMenacingKanjiWithBase(
+         graphics, "ゴ", (float)width * 0.86F, (float)height * 0.26F, 3.85F * popScale, rawAge, arriveTick, 0.8F,
+         scaleArgbAlpha(0xFF66F2FF, alpha), scaleArgbAlpha(0xFF050B1C, alpha), 0.18F
+      );
+      drawMenacingKanjiWithBase(
+         graphics, "ド", (float)width * 0.80F, (float)height * 0.45F, 3.65F * popScale, rawAge, arriveTick, 2.2F,
+         scaleArgbAlpha(0xFFE040FB, alpha), scaleArgbAlpha(0xFF0A001A, alpha), 0.18F
+      );
+      drawMenacingKanjiWithBase(
+         graphics, "ゴ", (float)width * 0.85F, (float)height * 0.63F, 4.00F * popScale, rawAge, arriveTick, 3.7F,
+         scaleArgbAlpha(0xFFA8F7FF, alpha), scaleArgbAlpha(0xFF050B1C, alpha), 0.18F
+      );
+   }
+
+   private static void emitHorizontalGradientQuad(
+      BufferBuilder builder, Matrix4f pose, float x0, float x1, float y0, float y1, float r, float g, float b, float leftAlpha, float rightAlpha
+   ) {
+      builder.vertex(pose, x0, y0, 0.0F).color(r, g, b, leftAlpha).endVertex();
+      builder.vertex(pose, x0, y1, 0.0F).color(r, g, b, leftAlpha).endVertex();
+      builder.vertex(pose, x1, y1, 0.0F).color(r, g, b, rightAlpha).endVertex();
+      builder.vertex(pose, x1, y0, 0.0F).color(r, g, b, rightAlpha).endVertex();
+   }
+
+   private static void emitVerticalGradientQuad(
+      BufferBuilder builder, Matrix4f pose, float x0, float x1, float y0, float y1, float r, float g, float b, float topAlpha, float bottomAlpha
+   ) {
+      builder.vertex(pose, x0, y0, 0.0F).color(r, g, b, topAlpha).endVertex();
+      builder.vertex(pose, x0, y1, 0.0F).color(r, g, b, bottomAlpha).endVertex();
+      builder.vertex(pose, x1, y1, 0.0F).color(r, g, b, bottomAlpha).endVertex();
+      builder.vertex(pose, x1, y0, 0.0F).color(r, g, b, topAlpha).endVertex();
+   }
+
+   private static int scaleArgbAlpha(int argb, float alphaScale) {
+      int baseAlpha = argb >>> 24 & 0xFF;
+      int scaledAlpha = Math.max(4, Math.min(255, Math.round((float)baseAlpha * Mth.clamp(alphaScale, 0.0F, 1.0F))));
+      return scaledAlpha << 24 | argb & 0xFFFFFF;
+   }
+
    private static void drawMenacingKanji(
       GuiGraphics graphics, String glyph, float x, float y, float scale, float age, float phase, int mainColor, int outlineColor
+   ) {
+      drawMenacingKanjiWithBase(graphics, glyph, x, y, scale, age, 67.0F, phase, mainColor, outlineColor, 0.25F);
+   }
+
+   private static void drawMenacingKanjiWithBase(
+      GuiGraphics graphics, String glyph, float x, float y, float scale, float age, float baseAge, float phase, int mainColor, int outlineColor, float riseRate
    ) {
       Font font = Minecraft.getInstance().font;
       if (font != null) {
          float jx = (float)Math.sin((double)(age * 3.7F + phase)) * 2.2F;
-         float jy = (float)Math.cos((double)(age * 4.2F + phase * 1.3F)) * 1.9F - (age - 67.0F) * 0.25F;
+         float jy = (float)Math.cos((double)(age * 4.2F + phase * 1.3F)) * 1.9F - (age - baseAge) * riseRate;
          int halfW = -(font.width(glyph) / 2);
          PoseStack pose = graphics.pose();
          pose.pushPose();
@@ -515,6 +724,451 @@ public final class TuskTimeStopHitClientSupport {
       } else {
          return 80.0;
       }
+   }
+
+   private record OverlayCrackSegment(
+      float x0,
+      float y0,
+      float x1,
+      float y1,
+      float halfWidth,
+      float startNorm,
+      boolean primary
+   ) {
+   }
+
+   private record OverlayShatterPane(
+      float x0,
+      float y0,
+      float x1,
+      float y1,
+      float x2,
+      float y2,
+      float x3,
+      float y3,
+      float dirX,
+      float dirY,
+      float startNorm,
+      boolean darkPane,
+      float shade
+   ) {
+   }
+
+   private static List<TuskTimeStopHitClientSupport.OverlayCrackSegment> cachedOverlayCracks;
+   private static List<TuskTimeStopHitClientSupport.OverlayShatterPane> cachedOverlayPanes;
+
+   private static List<TuskTimeStopHitClientSupport.OverlayCrackSegment> getOrBuildOverlayCracks() {
+      if (cachedOverlayCracks != null && cachedOverlayPanes != null) {
+         return cachedOverlayCracks;
+      }
+
+      List<TuskTimeStopHitClientSupport.OverlayCrackSegment> list = new ArrayList<>(380);
+      List<TuskTimeStopHitClientSupport.OverlayShatterPane> panes = new ArrayList<>(48);
+      Random random = new Random(0x4A010A4L);
+
+      // 0. Tight pre-crack ring around center (00:00)
+      for (int i = 0; i < 14; i++) {
+         double ang = (double)i * (Math.PI * 2.0 / 14.0) + (random.nextDouble() - 0.5) * 0.22;
+         float r0 = 0.035F + random.nextFloat() * 0.030F;
+         float r1 = r0 + 0.105F + random.nextFloat() * 0.075F;
+         float x0 = (float)Math.cos(ang) * r0;
+         float y0 = (float)Math.sin(ang) * r0;
+         float x1 = (float)Math.cos(ang + (random.nextDouble() - 0.5) * 0.14) * r1;
+         float y1 = (float)Math.sin(ang + (random.nextDouble() - 0.5) * 0.14) * r1;
+         list.add(new TuskTimeStopHitClientSupport.OverlayCrackSegment(x0, y0, x1, y1, 0.75F, 0.0F, false));
+      }
+
+      // Wave 1: ALL 14 radial crooked trunks covering full 360 degrees (steps = 6, reaching past screen corners)
+      final int trunkCount = 14;
+      final int trunkSteps = 6;
+      float[][] nodeX = new float[trunkCount][trunkSteps + 1];
+      float[][] nodeY = new float[trunkCount][trunkSteps + 1];
+      float[][] nodeT = new float[trunkCount][trunkSteps + 1];
+      double[][] nodeAng = new double[trunkCount][trunkSteps + 1];
+
+      for (int t = 0; t < trunkCount; t++) {
+         double ang = Math.toRadians((double)t * (360.0 / (double)trunkCount) + (random.nextDouble() - 0.5) * 14.0);
+         float cx = (float)Math.cos(ang) * 0.035F;
+         float cy = (float)Math.sin(ang) * 0.035F;
+         float zigSign = t % 2 == 0 ? 1.0F : -1.0F;
+         nodeX[t][0] = cx;
+         nodeY[t][0] = cy;
+         nodeT[t][0] = 0.015F;
+         nodeAng[t][0] = ang;
+
+         for (int step = 0; step < trunkSteps; step++) {
+            float len = (0.24F + random.nextFloat() * 0.11F) * (step == 0 ? 0.68F : (step >= 4 ? 1.15F : 1.0F));
+            double bend = Math.toRadians((10.0 + random.nextDouble() * 14.0) * zigSign);
+            double segAng = ang + bend;
+            float nx = cx + (float)Math.cos(segAng) * len;
+            float ny = cy + (float)Math.sin(segAng) * len;
+            float hw = 1.55F - (float)step * 0.16F;
+            float startNorm = 0.015F + (float)step * 0.032F;
+            list.add(new TuskTimeStopHitClientSupport.OverlayCrackSegment(cx, cy, nx, ny, hw, startNorm, true));
+
+            nodeX[t][step + 1] = nx;
+            nodeY[t][step + 1] = ny;
+            nodeT[t][step + 1] = startNorm;
+            nodeAng[t][step + 1] = segAng;
+
+            ang = segAng;
+            cx = nx;
+            cy = ny;
+            zigSign = -zigSign;
+         }
+      }
+
+      // Wave 2: Four concentric shattered-glass spiderweb rings (steps 1, 2, 3, 5) with jagged midpoint kinks + glass panes
+      int[] ringSteps = new int[]{1, 2, 3, 5};
+      float[] ringHW = new float[]{0.85F, 0.75F, 0.65F, 0.55F};
+      for (int r = 0; r < ringSteps.length; r++) {
+         int s = ringSteps[r];
+         for (int t = 0; t < trunkCount; t++) {
+            int next = (t + 1) % trunkCount;
+            float x0 = nodeX[t][s];
+            float y0 = nodeY[t][s];
+            float x1 = nodeX[next][s];
+            float y1 = nodeY[next][s];
+            float mx = (x0 + x1) * 0.5F;
+            float my = (y0 + y1) * 0.5F;
+            float mLen = Mth.sqrt(mx * mx + my * my);
+            if (mLen > 0.001F) {
+               float kink = (0.04F + random.nextFloat() * 0.05F) * ((t + r) % 2 == 0 ? 1.0F : -1.0F) * (1.0F + 0.35F * (float)r);
+               mx += mx / mLen * kink;
+               my += my / mLen * kink;
+            }
+            float segStart = Math.min(0.24F, Math.max(nodeT[t][s], nodeT[next][s]) + 0.02F);
+            list.add(new TuskTimeStopHitClientSupport.OverlayCrackSegment(x0, y0, mx, my, ringHW[r], segStart, false));
+            list.add(new TuskTimeStopHitClientSupport.OverlayCrackSegment(mx, my, x1, y1, ringHW[r] * 0.92F, segStart + 0.015F, false));
+         }
+      }
+
+      int[] bandStartSteps = new int[]{1, 2, 3};
+      int[] bandEndSteps = new int[]{2, 3, 5};
+      for (int b = 0; b < bandStartSteps.length; b++) {
+         int s0 = bandStartSteps[b];
+         int s1 = bandEndSteps[b];
+         for (int t = 0; t < trunkCount; t++) {
+            if ((t + b) % 2 == 0 || random.nextFloat() < 0.30F) {
+               int next = (t + 1) % trunkCount;
+               float ax = nodeX[t][s0];
+               float ay = nodeY[t][s0];
+               float bx = nodeX[next][s0];
+               float by = nodeY[next][s0];
+               float cxP = nodeX[next][s1];
+               float cyP = nodeY[next][s1];
+               float dxP = nodeX[t][s1];
+               float dyP = nodeY[t][s1];
+               float midX = (ax + bx + cxP + dxP) * 0.25F;
+               float midY = (ay + by + cyP + dyP) * 0.25F;
+               float mLen = Mth.sqrt(midX * midX + midY * midY);
+               float dirX = mLen > 0.001F ? midX / mLen : 1.0F;
+               float dirY = mLen > 0.001F ? midY / mLen : 0.0F;
+               boolean darkPane = ((t + b * 3) % 3) != 0;
+               float shade = 0.72F + random.nextFloat() * 0.28F;
+               float paneStart = Math.max(nodeT[t][s1], nodeT[next][s1]) + 0.025F;
+               panes.add(new TuskTimeStopHitClientSupport.OverlayShatterPane(ax, ay, bx, by, cxP, cyP, dxP, dyP, dirX, dirY, paneStart, darkPane, shade));
+            }
+         }
+      }
+
+      // Wave 3: Balanced secondary forks + barbed tertiary twigs across ALL 14 trunks
+      for (int t = 0; t < trunkCount; t++) {
+         for (int s = 1; s <= 4; s++) {
+            if (random.nextFloat() < 0.78F) {
+               int forks = (s <= 3 && random.nextFloat() < 0.48F) ? 2 : 1;
+               float zigBase = ((t + s) % 2 == 0) ? 1.0F : -1.0F;
+               for (int f = 0; f < forks; f++) {
+                  double side = (f == 0 ? zigBase : -zigBase);
+                  double branchAng = nodeAng[t][s] + side * Math.toRadians(26.0 + random.nextDouble() * 32.0);
+                  addOverlayCrackBranch(list, random, nodeX[t][s], nodeY[t][s], branchAng, nodeT[t][s] + 0.025F, 1, 2 + random.nextInt(2));
+               }
+            }
+         }
+      }
+
+      cachedOverlayCracks = list;
+      cachedOverlayPanes = panes;
+      return cachedOverlayCracks;
+   }
+
+   private static void addOverlayCrackBranch(
+      List<TuskTimeStopHitClientSupport.OverlayCrackSegment> out,
+      Random random,
+      float startX,
+      float startY,
+      double startAngle,
+      float startNorm,
+      int depth,
+      int steps
+   ) {
+      float cx = startX;
+      float cy = startY;
+      double ang = startAngle;
+      float zig = random.nextBoolean() ? 1.0F : -1.0F;
+
+      for (int s = 0; s < steps; s++) {
+         float len = depth == 1 ? 0.16F + random.nextFloat() * 0.095F : 0.09F + random.nextFloat() * 0.068F;
+         double segAng = ang + zig * Math.toRadians(14.0 + random.nextDouble() * 24.0);
+         float nx = cx + (float)Math.cos(segAng) * len;
+         float ny = cy + (float)Math.sin(segAng) * len;
+         float hw = depth == 1 ? Math.max(0.45F, 0.85F - (float)s * 0.12F) : Math.max(0.28F, 0.50F - (float)s * 0.08F);
+         float segStart = Math.min(0.28F, startNorm + (float)s * 0.024F);
+         out.add(new TuskTimeStopHitClientSupport.OverlayCrackSegment(cx, cy, nx, ny, hw, segStart, false));
+
+         if (depth == 1 && s >= 0 && s <= 2 && random.nextFloat() < 0.56F) {
+            double twigAng = segAng - zig * Math.toRadians(28.0 + random.nextDouble() * 32.0);
+            addOverlayCrackBranch(out, random, nx, ny, twigAng, segStart + 0.026F, 2, 2);
+         }
+
+         ang = segAng;
+         cx = nx;
+         cy = ny;
+         zig = -zig;
+      }
+   }
+
+   private static void emitScreenGlowDisc(
+      BufferBuilder builder, Matrix4f pose, float cx, float cy, float radius, int segments, float r, float g, float b, float centerAlpha
+   ) {
+      for (int i = 0; i < segments; i++) {
+         double a0 = (double)i * (Math.PI * 2.0 / (double)segments);
+         double a1 = (double)(i + 1) * (Math.PI * 2.0 / (double)segments);
+         float x0 = cx + (float)Math.cos(a0) * radius;
+         float y0 = cy + (float)Math.sin(a0) * radius;
+         float x1 = cx + (float)Math.cos(a1) * radius;
+         float y1 = cy + (float)Math.sin(a1) * radius;
+         builder.vertex(pose, cx, cy, 0.0F).color(r, g, b, centerAlpha).endVertex();
+         builder.vertex(pose, x0, y0, 0.0F).color(r * 0.65F, g * 0.65F, b * 0.65F, 0.0F).endVertex();
+         builder.vertex(pose, x1, y1, 0.0F).color(r * 0.65F, g * 0.65F, b * 0.65F, 0.0F).endVertex();
+         builder.vertex(pose, cx, cy, 0.0F).color(r, g, b, centerAlpha).endVertex();
+      }
+   }
+
+   private static void emitMangaSpeedSpikes(
+      BufferBuilder builder,
+      Matrix4f pose,
+      float cx,
+      float cy,
+      float maxR,
+      int count,
+      float angleSeed,
+      float r,
+      float g,
+      float b,
+      float a
+   ) {
+      for (int i = 0; i < count; i++) {
+         double ang = (double)i * (Math.PI * 2.0 / (double)count) + (double)angleSeed + Math.sin((double)(i * 7)) * 0.06;
+         float cos = (float)Math.cos(ang);
+         float sin = (float)Math.sin(ang);
+         float innerR = maxR * (0.04F + 0.08F * ((i * 5) % 4) / 3.0F);
+         float outerR = maxR * 1.45F;
+         float baseHalfW = (i % 3 == 0 ? 6.5F : 3.0F);
+         float nx = -sin * baseHalfW;
+         float ny = cos * baseHalfW;
+         float tipX = cx + cos * innerR;
+         float tipY = cy + sin * innerR;
+         float outX = cx + cos * outerR;
+         float outY = cy + sin * outerR;
+         builder.vertex(pose, tipX, tipY, 0.0F).color(r, g, b, a).endVertex();
+         builder.vertex(pose, outX - nx, outY - ny, 0.0F).color(r, g, b, a).endVertex();
+         builder.vertex(pose, outX + nx, outY + ny, 0.0F).color(r, g, b, a).endVertex();
+         builder.vertex(pose, tipX, tipY, 0.0F).color(r, g, b, a).endVertex();
+      }
+   }
+
+   private static void emitEdgeMangaSpeedLines(
+      BufferBuilder builder,
+      Matrix4f pose,
+      float cx,
+      float cy,
+      float maxR,
+      int count,
+      float phase,
+      float alpha,
+      boolean includeWhite
+   ) {
+      for (int i = 0; i < count; i++) {
+         double ang = (double)i * (Math.PI * 2.0 / (double)count) + (double)phase * 0.04 + Math.sin((double)(i * 11)) * 0.04;
+         float cos = (float)Math.cos(ang);
+         float sin = (float)Math.sin(ang);
+         float innerRatio = 0.64F + 0.12F * ((i * 3) % 5) / 4.0F;
+         float innerR = maxR * innerRatio;
+         float outerR = maxR * 1.38F;
+         float baseHalfW = i % 3 == 0 ? 3.5F : 1.8F;
+         float nx = -sin * baseHalfW;
+         float ny = cos * baseHalfW;
+         float tipX = cx + cos * innerR;
+         float tipY = cy + sin * innerR;
+         float outX = cx + cos * outerR;
+         float outY = cy + sin * outerR;
+         boolean isWhite = includeWhite && (i % 2 == 0);
+         float c = isWhite ? 0.98F : 0.015F;
+         float lineA = alpha * (isWhite ? 0.72F : 0.85F);
+         builder.vertex(pose, tipX, tipY, 0.0F).color(c, c, c, lineA).endVertex();
+         builder.vertex(pose, outX - nx, outY - ny, 0.0F).color(c, c, c, lineA).endVertex();
+         builder.vertex(pose, outX + nx, outY + ny, 0.0F).color(c, c, c, lineA).endVertex();
+         builder.vertex(pose, tipX, tipY, 0.0F).color(c, c, c, lineA).endVertex();
+      }
+   }
+
+   private static void emitFacetedMonochromeShard(
+      BufferBuilder builder, Matrix4f pose, float cx, float cy, float size, float angle, float alpha, boolean darkFace
+   ) {
+      float cos = Mth.cos(angle);
+      float sin = Mth.sin(angle);
+      float p0x = cx + cos * size * 1.45F;
+      float p0y = cy + sin * size * 1.45F;
+      float p1x = cx - sin * size * 0.68F + cos * size * 0.25F;
+      float p1y = cy + cos * size * 0.68F + sin * size * 0.25F;
+      float p2x = cx - cos * size * 0.85F;
+      float p2y = cy - sin * size * 0.85F;
+      float p3x = cx + sin * size * 0.56F - cos * size * 0.20F;
+      float p3y = cy - cos * size * 0.56F - sin * size * 0.20F;
+
+      float face = darkFace ? 0.02F : 0.98F;
+      float rim = darkFace ? 1.0F : 0.015F;
+      builder.vertex(pose, p0x, p0y, 0.0F).color(face, face, face, alpha * 0.92F).endVertex();
+      builder.vertex(pose, p1x, p1y, 0.0F).color(face, face, face, alpha * 0.86F).endVertex();
+      builder.vertex(pose, p2x, p2y, 0.0F).color(face, face, face, alpha * 0.90F).endVertex();
+      builder.vertex(pose, p3x, p3y, 0.0F).color(face, face, face, alpha * 0.86F).endVertex();
+
+      // Crisp specular beveled rim along leading shard edges
+      float rimHalfW = Math.max(1.1F, size * 0.11F);
+      emitScreenQuadSegment(builder, pose, p0x, p0y, p1x, p1y, rimHalfW, rim, rim, rim, alpha * 0.96F);
+      emitScreenQuadSegment(builder, pose, p0x, p0y, p3x, p3y, rimHalfW * 0.85F, rim, rim, rim, alpha * 0.90F);
+   }
+
+   private static void emitScreenRing(
+      BufferBuilder builder, Matrix4f pose, float cx, float cy, float radius, float thickness, int segments, float r, float g, float b, float alpha
+   ) {
+      if (radius <= 0.5F || thickness <= 0.2F || alpha <= 0.005F) {
+         return;
+      }
+      float rInner = Math.max(0.0F, radius - thickness * 0.5F);
+      float rOuter = radius + thickness * 0.5F;
+      for (int i = 0; i < segments; i++) {
+         double a0 = (double)i * (Math.PI * 2.0 / (double)segments);
+         double a1 = (double)(i + 1) * (Math.PI * 2.0 / (double)segments);
+         float c0 = (float)Math.cos(a0);
+         float s0 = (float)Math.sin(a0);
+         float c1 = (float)Math.cos(a1);
+         float s1 = (float)Math.sin(a1);
+         builder.vertex(pose, cx + c0 * rInner, cy + s0 * rInner, 0.0F).color(r, g, b, alpha).endVertex();
+         builder.vertex(pose, cx + c0 * rOuter, cy + s0 * rOuter, 0.0F).color(r, g, b, alpha).endVertex();
+         builder.vertex(pose, cx + c1 * rOuter, cy + s1 * rOuter, 0.0F).color(r, g, b, alpha).endVertex();
+         builder.vertex(pose, cx + c1 * rInner, cy + s1 * rInner, 0.0F).color(r, g, b, alpha).endVertex();
+      }
+   }
+
+   private static void emitSolidBackdrop(
+      BufferBuilder builder, Matrix4f pose, int width, int height, float r, float g, float b, float a
+   ) {
+      builder.vertex(pose, 0.0F, 0.0F, 0.0F).color(r, g, b, a).endVertex();
+      builder.vertex(pose, 0.0F, (float)height, 0.0F).color(r, g, b, a).endVertex();
+      builder.vertex(pose, (float)width, (float)height, 0.0F).color(r, g, b, a).endVertex();
+      builder.vertex(pose, (float)width, 0.0F, 0.0F).color(r, g, b, a).endVertex();
+   }
+
+   public static void renderTimeStopShatterOverlay(GuiGraphics graphics, int width, int height, float rawAge, boolean allowShatter) {
+      if (!allowShatter || width <= 0 || height <= 0) {
+         return;
+      }
+
+      float shatterStart = (float)TuskCombatHandler.ACT4_V_HIT_ENEMY_SHATTER_TICK;
+      float playerStart = (float)TuskCombatHandler.ACT4_V_HIT_PLAYER_INTRO_START_TICK;
+      if (rawAge < shatterStart - 0.15F || rawAge > playerStart + 1.4F) {
+         return;
+      }
+
+      float localTick = rawAge - shatterStart;
+      float endLocal = rawAge - (playerStart - 3.8F);
+      boolean inStartImpact = localTick >= -0.15F && localTick < 2.6F;
+      boolean inEndImpact = endLocal >= 0.0F && rawAge <= playerStart + 1.4F;
+      if (!inStartImpact && !inEndImpact) {
+         return;
+      }
+
+      // All glass cracks & shards render inside the 3D world around DIO; the HUD only flashes clean anime impact frames
+      RenderSystem.enableBlend();
+      RenderSystem.defaultBlendFunc();
+      RenderSystem.disableCull();
+      RenderSystem.setShader(GameRenderer::getPositionColorShader);
+      RenderSystem.setShaderColor(1.0F, 1.0F, 1.0F, 1.0F);
+
+      try {
+         Matrix4f pose = graphics.pose().last().pose();
+         BufferBuilder builder = Tesselator.getInstance().getBuilder();
+         builder.begin(Mode.QUADS, DefaultVertexFormat.POSITION_COLOR);
+
+         if (inStartImpact) {
+            if (localTick < 0.85F) {
+               emitSolidBackdrop(builder, pose, width, height, 0.01F, 0.01F, 0.015F, 0.72F);
+            } else if (localTick < 1.75F) {
+               emitSolidBackdrop(builder, pose, width, height, 1.0F, 0.96F, 0.84F, 0.58F);
+            } else {
+               float rt = 1.0F - Mth.clamp((localTick - 1.75F) / 0.85F, 0.0F, 1.0F);
+               if (rt > 0.01F) {
+                  emitSolidBackdrop(builder, pose, width, height, 1.0F, 0.94F, 0.72F, rt * 0.40F);
+               }
+            }
+         }
+
+         if (inEndImpact) {
+            if (endLocal < 0.95F) {
+               emitSolidBackdrop(builder, pose, width, height, 0.01F, 0.01F, 0.015F, 0.74F);
+            } else if (endLocal < 2.05F) {
+               emitSolidBackdrop(builder, pose, width, height, 1.0F, 0.96F, 0.84F, 0.62F);
+            } else {
+               float releaseT = Mth.clamp((endLocal - 2.05F) / 3.15F, 0.0F, 1.0F);
+               float flashA = (1.0F - jojoSmooth01(releaseT)) * 0.68F;
+               if (flashA > 0.01F) {
+                  emitSolidBackdrop(builder, pose, width, height, 1.0F, 0.95F, 0.78F, flashA);
+               }
+            }
+         }
+
+         BufferUploader.drawWithShader(builder.end());
+      } finally {
+         RenderSystem.defaultBlendFunc();
+         RenderSystem.enableCull();
+         RenderSystem.disableBlend();
+         RenderSystem.setShaderColor(1.0F, 1.0F, 1.0F, 1.0F);
+      }
+   }
+
+   private static void emitScreenQuadSegment(
+      BufferBuilder builder, Matrix4f pose, float x0, float y0, float x1, float y1, float halfWidth, float r, float g, float b, float a
+   ) {
+      float dx = x1 - x0;
+      float dy = y1 - y0;
+      float len = Mth.sqrt(dx * dx + dy * dy);
+      if (len < 0.001F) {
+         return;
+      }
+
+      float nx = -dy / len * halfWidth;
+      float ny = dx / len * halfWidth;
+      builder.vertex(pose, x0 - nx, y0 - ny, 0.0F).color(r, g, b, a).endVertex();
+      builder.vertex(pose, x0 + nx, y0 + ny, 0.0F).color(r, g, b, a).endVertex();
+      builder.vertex(pose, x1 + nx, y1 + ny, 0.0F).color(r, g, b, a).endVertex();
+      builder.vertex(pose, x1 - nx, y1 - ny, 0.0F).color(r, g, b, a).endVertex();
+   }
+
+   private static void emitScreenShard(
+      BufferBuilder builder, Matrix4f pose, float cx, float cy, float size, float angle, float r, float g, float b, float a
+   ) {
+      float cos = Mth.cos(angle);
+      float sin = Mth.sin(angle);
+      float lx = cos * size * 1.4F;
+      float ly = sin * size * 1.4F;
+      float wx = -sin * size * 0.65F;
+      float wy = cos * size * 0.65F;
+      builder.vertex(pose, cx + lx, cy + ly, 0.0F).color(r, g, b, a).endVertex();
+      builder.vertex(pose, cx + wx, cy + wy, 0.0F).color(r, g, b, a * 0.8F).endVertex();
+      builder.vertex(pose, cx - lx * 0.7F, cy - ly * 0.7F, 0.0F).color(1.0F, 1.0F, 1.0F, a).endVertex();
+      builder.vertex(pose, cx - wx, cy - wy, 0.0F).color(r, g, b, a * 0.8F).endVertex();
    }
 
    public static int getLiveClientTicks() {

@@ -1,0 +1,59 @@
+{
+  "id": "sbr_journalist",
+  "profession": "periodista",
+  "profession_name": "Periodista de la SBR",
+  "archetype": "CRONISTA_CURIOSO",
+  "archetype_title": "Cronista Curioso",
+  "motivation": "Desenterrar la verdad oculta tras los patrocinadores de la Steel Ball Run y sus extraños jinetes",
+  "flaw": "Indiscreción temeraria; olfatea secretos ajenos sin medir el peligro que desata",
+  "speech_style": "Ágil, inquisitivo, encadenando preguntas punzantes mientras toma notas mentales",
+  "personality": "NEUTRAL",
+  "habitant_role": "TRAVELER",
+  "sbr_persona": "PERIODISTA",
+  "main_hand_item": "minecraft:writable_book",
+  "off_hand_item": "minecraft:feather",
+  "lore": "Renunció a un periódico de Manhattan cuando le censuraron una columna sobre desapariciones en el oeste. Sospecha que la carrera es la cortina de humo más cara de la década.",
+  "greeting": "«¡Quieto un segundo, {player}! Tienes cara de saber más de lo que dice el boletín de Steven Steel. ¿Charlamos entre líneas?»",
+  "race_reaction_line": "«Oficialmente todo es gloria y velocidad hacia {checkpoint}. Extraoficialmente, demasiados jinetes llevan armas que no sirven para cazar coyotes.»",
+  "help_type": "PRESS_INTEL",
+  "help_label": "Intercambiar primicias de ruta (Rep >= 5)",
+  "help_cooldown_ticks": 2400,
+  "help_cost_item": "",
+  "help_cost_count": 0,
+  "help_min_reputation": 5,
+  "help_success_text": "«¡Oro puro para la rotativa, {player}! Toma mis apuntes sobre los punteros y este adelanto por la exclusiva.»",
+  "tolerance": 2,
+  "calm_difficulty": 0.35,
+  "angry_line": "«¡¿Censuras a la prensa a golpes?! ¡El titular de mañana llevará tu nombre en grande!»",
+  "calm_success_line": "«Acepto la fe de erratas, {player}. Pero la próxima vez habla antes de golpear el tintero.»",
+  "calm_fail_line": "«¡Sin derecho a réplica! ¡Ahora aguanta la crónica completa!»",
+  "greeting_replies": {
+    "positive": {
+      "player_line": "«Si guardas discreción, intercambiamos notas.»",
+      "npc_reply": "«Trato hecho, {player}. Sé distinguir cuándo imprimir y cuándo guardar una pista bajo la manga.»",
+      "triggers_help": false,
+      "followup_player": "«¿Qué es lo que censuran en el boletín oficial?»",
+      "followup_npc": "«Desapariciones cerca de la Palma del Diablo y escoltas armados que no responden a Steven Steel.»"
+    },
+    "neutral": {
+      "player_line": "«¿Qué anda ocultando la organización según tú?»",
+      "npc_reply": "«Demasiados favores políticos y apuestas secretas detrás de un espectáculo público, {player}.»",
+      "followup_player": "«Seguiré con los ojos abiertos por si veo algo.»",
+      "followup_npc": "«Si descubres algo gordo rumbo a {checkpoint}, busca mi pluma antes que al sheriff.»"
+    },
+    "dismissive": {
+      "player_line": "«Mantén tu libreta lejos de mis asuntos.»",
+      "npc_reply": "«Tranquilo, {player}; esa reacción tensa ya me dio media columna sin necesidad de escribir.»"
+    }
+  },
+  "story_replies": {
+    "empathetic": {
+      "player_line": "«Hace falta valor para no callar tras esa censura.»",
+      "npc_reply": "«Preferí comer polvo en el oeste antes que firmar mentiras en Manhattan, {player}.»"
+    },
+    "curious": {
+      "player_line": "«¿Y no temes que tu indiscreción te cueste la vida?»",
+      "npc_reply": "«Cada noche miro dos veces la puerta, {player}, pero alguien tiene que contar lo que pasa aquí fuera.»"
+    }
+  }
+}

@@ -1,5 +1,6 @@
 package com.jojo.mod.stand.tusk;
 
+import com.jojo.mod.cinematic.RaceCinematicManager;
 import com.jojo.mod.mob.StandMobSupport;
 import com.jojo.mod.network.ModNetwork;
 import com.jojo.mod.spin.SpinData;
@@ -54,6 +55,10 @@ public final class TuskManager {
 
             player.displayClientMessage(Component.translatable("message.jojo.tusk.act1_awakened"), false);
             sendSync(player);
+            if (!RaceCinematicManager.isInCinematic(player)
+               && !RaceCinematicManager.isSceneCompleted(player.serverLevel(), player, RaceCinematicManager.SceneType.TUSK_ACT1_EVOLUTION)) {
+               RaceCinematicManager.startTuskAct1AwakeningCinematic(player);
+            }
             return true;
          }
       }

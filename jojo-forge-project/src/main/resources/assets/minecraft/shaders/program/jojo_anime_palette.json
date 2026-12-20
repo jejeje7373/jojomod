@@ -1,0 +1,33 @@
+{
+  "blend": {
+    "func": "add",
+    "srcrgb": "one",
+    "dstrgb": "zero"
+  },
+  "vertex": "jojo_the_world_time_stop",
+  "fragment": "jojo_anime_palette",
+  "attributes": [ "Position" ],
+  "samplers": [
+    { "name": "DiffuseSampler" }
+  ],
+  "uniforms": [
+    { "name": "ProjMat",      "type": "matrix4x4", "count": 16, "values": [ 1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 0.0, 1.0 ] },
+    { "name": "InSize",       "type": "float",     "count": 2,  "values": [ 1.0, 1.0 ] },
+    { "name": "OutSize",      "type": "float",     "count": 2,  "values": [ 1.0, 1.0 ] },
+    { "name": "Mode",         "type": "float",     "count": 1,  "values": [ 0.0 ] },
+    { "name": "Strength",     "type": "float",     "count": 1,  "values": [ 0.0 ] },
+    { "name": "HueShift",     "type": "float",     "count": 1,  "values": [ 0.0 ] },
+    { "name": "SatBoost",     "type": "float",     "count": 1,  "values": [ 1.0 ] },
+    { "name": "Contrast",     "type": "float",     "count": 1,  "values": [ 1.0 ] },
+    { "name": "LutMix",       "type": "float",     "count": 1,  "values": [ 0.7 ] },
+    { "name": "ColorDark",    "type": "float",     "count": 3,  "values": [ 0.08, 0.02, 0.20 ] },
+    { "name": "ColorMidLow",  "type": "float",     "count": 3,  "values": [ 0.48, 0.08, 0.70 ] },
+    { "name": "ColorMidHigh", "type": "float",     "count": 3,  "values": [ 0.98, 0.72, 0.12 ] },
+    { "name": "ColorLight",   "type": "float",     "count": 3,  "values": [ 1.00, 0.96, 0.56 ] },
+    { "name": "EdgeStrength", "type": "float",     "count": 1,  "values": [ 0.0 ] },
+    { "name": "EdgeColor",    "type": "float",     "count": 3,  "values": [ 0.05, 0.01, 0.10 ] },
+    { "name": "Vignette",     "type": "float",     "count": 1,  "values": [ 0.25 ] },
+    { "name": "ChromaSplit",  "type": "float",     "count": 1,  "values": [ 0.0 ] },
+    { "name": "TimeSeconds",  "type": "float",     "count": 1,  "values": [ 0.0 ] }
+  ]
+}

@@ -65,29 +65,38 @@ public final class TuskLoveTrainPhotonVfx {
    }
 
    public static void onShotSpawn(Vec3 var0, Vec3 var1, boolean var2, float var3) {
+      onShotSpawn(var0, var1, var2, var3, Vec3.ZERO, false, -1, true);
+   }
+
+   public static void onShotSpawn(Vec3 var0, Vec3 var1, boolean var2, float var3, Vec3 visualOffset, boolean firstPersonLocal) {
+      onShotSpawn(var0, var1, var2, var3, visualOffset, firstPersonLocal, -1, true);
+   }
+
+   public static void onShotSpawn(
+      Vec3 var0, Vec3 var1, boolean var2, float var3, Vec3 visualOffset, boolean firstPersonLocal, int shooterId, boolean firingRight
+   ) {
       if (!var2 && var0 != null && var1 != null) {
-         Vec3 var4 = var1.subtract(var0);
-         double var5 = var4.length();
-         if (!(var5 < 1.0E-4)) {
-            Vec3 var7 = var4.scale(1.0 / var5);
+         Vec3 safeOffset = visualOffset != null ? visualOffset : Vec3.ZERO;
+         Vec3 startPos = var0.add(safeOffset);
+         Vec3 straightDelta = var1.subtract(startPos);
+         if (straightDelta.lengthSqr() < 1.0E-4) {
+            startPos = var0;
+            straightDelta = var1.subtract(var0);
+         }
+         double straightDist = straightDelta.length();
+         if (!(straightDist < 1.0E-4)) {
+            Vec3 straightDir = straightDelta.scale(1.0 / straightDist);
             Minecraft var8 = Minecraft.getInstance();
             if (var8 != null && var8.level != null) {
                double var9 = Math.max(0.0, Math.min(1.0, (double)var8.getFrameTime()));
                double var11 = (double)var8.level.getGameTime() + var9;
-               double var13 = Math.max(0.6, Math.min(var5 / 9.0, 4.0));
+               double var13 = Math.max(0.6, Math.min(straightDist / 9.0, 4.0));
                synchronized (GOLDEN_SHOTS) {
-                  if (GOLDEN_SHOTS.size() > 24) {
+                  while (GOLDEN_SHOTS.size() >= 16) {
                      GOLDEN_SHOTS.remove(0);
                   }
 
-                  GOLDEN_SHOTS.add(new TuskLoveTrainPhotonVfx.ActiveGoldenShot(var0, var7, var5, var13, var11, var3));
-               }
-            }
-
-            if (isPhotonAvailable()) {
-               try {
-                  TuskLoveTrainPhotonVfx.PhotonBridge.spawnShotBurst(var0, var1, false, var3);
-               } catch (Throwable var17) {
+                  GOLDEN_SHOTS.add(new TuskLoveTrainPhotonVfx.ActiveGoldenShot(startPos, Vec3.ZERO, straightDir, straightDist, var13, var11, var3, shooterId, firingRight, firstPersonLocal));
                }
             }
          }
@@ -95,6 +104,11 @@ public final class TuskLoveTrainPhotonVfx {
    }
 
    public static void onRenderGoldenShots(PoseStack var0, double var1) {
+      Minecraft mc = Minecraft.getInstance();
+      onRenderGoldenShots(var0, var1, mc != null ? mc.getFrameTime() : 0.0F);
+   }
+
+   public static void onRenderGoldenShots(PoseStack var0, double var1, float partialTick) {
       if (var0 != null) {
          ArrayList var3;
          synchronized (GOLDEN_SHOTS) {
@@ -138,19 +152,68 @@ public final class TuskLoveTrainPhotonVfx {
                   Vec3 var18 = Math.abs(var17.y) > 0.9 ? new Vec3(1.0, 0.0, 0.0) : new Vec3(0.0, 1.0, 0.0);
                   Vec3 var19 = var17.cross(var18).normalize();
                   Vec3 var20 = var19.cross(var17).normalize();
-                  double var21 = var63.distance * (double)var14;
-                  double var23 = Math.min(var21, var63.distance * Math.max(0.0, (double)var15 * 0.45));
+                  double maxVisualDist = Math.min(var63.distance, 48.0);
+                  double var21 = maxVisualDist * (double)var14;
+                  double boltLen = Math.min(var21, 10.0) * (1.0 - (double)var15 * 0.55);
+                  double var23 = Math.max(0.0, var21 - boltLen);
                   double var25 = var21 - var23;
                   if (var25 > 0.08) {
-                     int var27 = Math.max(18, Math.min(56, (int)(var25 * 4.5)));
-                     float var28 = (float)(var10 * 1.45);
-                     float var29 = 0.14F + 0.06F * Math.min(1.0F, var63.scale);
+                     Vec3 beamStart = var63.origin.add(var17.scale(var23));
+                     Vec3 beamEnd = var63.origin.add(var17.scale(var21));
+                     float coreHalf = 0.026F * (1.0F - 0.35F * var15);
+                     float coreAlpha = var16 * 0.85F;
+                     Vec3 coreSideA = var20.scale((double)coreHalf);
+                     Vec3 coreSideB = var19.scale((double)coreHalf);
+                     emitQuad3D(
+                        var61,
+                        var62,
+                        (float)(beamStart.x - coreSideA.x),
+                        (float)(beamStart.y - coreSideA.y),
+                        (float)(beamStart.z - coreSideA.z),
+                        (float)(beamEnd.x - coreSideA.x),
+                        (float)(beamEnd.y - coreSideA.y),
+                        (float)(beamEnd.z - coreSideA.z),
+                        (float)(beamEnd.x + coreSideA.x),
+                        (float)(beamEnd.y + coreSideA.y),
+                        (float)(beamEnd.z + coreSideA.z),
+                        (float)(beamStart.x + coreSideA.x),
+                        (float)(beamStart.y + coreSideA.y),
+                        (float)(beamStart.z + coreSideA.z),
+                        1.0F,
+                        0.94F,
+                        0.55F,
+                        coreAlpha
+                     );
+                     emitQuad3D(
+                        var61,
+                        var62,
+                        (float)(beamStart.x - coreSideB.x),
+                        (float)(beamStart.y - coreSideB.y),
+                        (float)(beamStart.z - coreSideB.z),
+                        (float)(beamEnd.x - coreSideB.x),
+                        (float)(beamEnd.y - coreSideB.y),
+                        (float)(beamEnd.z - coreSideB.z),
+                        (float)(beamEnd.x + coreSideB.x),
+                        (float)(beamEnd.y + coreSideB.y),
+                        (float)(beamEnd.z + coreSideB.z),
+                        (float)(beamStart.x + coreSideB.x),
+                        (float)(beamStart.y + coreSideB.y),
+                        (float)(beamStart.z + coreSideB.z),
+                        1.0F,
+                        0.94F,
+                        0.55F,
+                        coreAlpha * 0.9F
+                     );
 
-                     for (int var30 = 0; var30 < 3; var30++) {
-                        float var31 = (float)((double)var30 * 3.141592653589793 * 2.0 / 3.0);
+                     int var27 = Math.max(10, Math.min(24, (int)(var25 * 2.4)));
+                     float var28 = (float)(var10 * 1.45);
+                     float var29 = 0.068F + 0.022F * Math.min(1.0F, var63.scale);
+
+                     for (int var30 = 0; var30 < 2; var30++) {
+                        float var31 = (float)((double)var30 * Math.PI);
                         float var32 = 1.0F;
-                        float var33 = var30 == 0 ? 0.94F : (var30 == 1 ? 0.84F : 0.76F);
-                        float var34 = var30 == 0 ? 0.48F : (var30 == 1 ? 0.2F : 0.12F);
+                        float var33 = var30 == 0 ? 0.94F : 0.84F;
+                        float var34 = var30 == 0 ? 0.48F : 0.2F;
 
                         for (int var35 = 0; var35 < var27; var35++) {
                            float var36 = (float)var35 / (float)var27;
@@ -159,10 +222,10 @@ public final class TuskLoveTrainPhotonVfx {
                            double var40 = var23 + var25 * (double)var37;
                            float var42 = (float)Math.sin((double)var36 * 3.141592653589793);
                            float var43 = (float)Math.sin((double)var37 * 3.141592653589793);
-                           float var44 = (0.045F + var29 * var42) * (1.0F + 0.25F * var15);
-                           float var45 = (0.045F + var29 * var43) * (1.0F + 0.25F * var15);
-                           float var46 = (float)(var38 * 2.65) - var28 + var31;
-                           float var47 = (float)(var40 * 2.65) - var28 + var31;
+                           float var44 = 0.010F + var29 * var42;
+                           float var45 = 0.010F + var29 * var43;
+                           float var46 = (float)(var38 * 1.8) - var28 + var31;
+                           float var47 = (float)(var40 * 1.8) - var28 + var31;
                            Vec3 var48 = var63.origin
                               .add(var17.scale(var38))
                               .add(var19.scale(Math.cos((double)var46) * (double)var44))
@@ -222,9 +285,9 @@ public final class TuskLoveTrainPhotonVfx {
                   if (var21 > 0.15) {
                      Vec3 var64 = var63.origin.add(var17.scale(var21));
                      float var66 = 0.14F + 0.04F * Math.min(1.0F, var63.scale);
-                     byte var68 = 20;
+                     byte var68 = 12;
 
-                     for (int var69 = 0; var69 < 4; var69++) {
+                     for (int var69 = 0; var69 < 2; var69++) {
                         float var71 = (var66 + 0.032F * (float)var69) * (1.0F + 0.2F * var15);
                         float var73 = 0.018F * (1.0F - 0.35F * var15);
                         float var75 = (float)(var10 * (0.48 + 0.11 * (double)var69) + (double)var69 * 0.7853982);
@@ -281,47 +344,6 @@ public final class TuskLoveTrainPhotonVfx {
                      }
                   }
 
-                  for (int var65 = 0; var65 < 3; var65++) {
-                     double var67 = 0.22 + (double)var65 * 0.34 + var10 * 0.08;
-                     if (!(var67 > var21)) {
-                        Vec3 var70 = var63.origin.add(var17.scale(var67));
-                        float var72 = (0.09F + 0.055F * (float)var65) * (1.0F + var15 * 0.85F);
-                        float var74 = 0.018F * (1.0F - var15 * 0.5F);
-                        float var76 = var16 * (0.78F - 0.18F * (float)var65);
-                        byte var78 = 20;
-
-                        for (int var80 = 0; var80 < var78; var80++) {
-                           float var82 = (float)((double)var80 * 3.141592653589793 * 2.0 / (double)var78);
-                           float var84 = (float)((double)(var80 + 1) * 3.141592653589793 * 2.0 / (double)var78);
-                           Vec3 var86 = var19.scale(Math.cos((double)var82)).add(var20.scale(Math.sin((double)var82)));
-                           Vec3 var87 = var19.scale(Math.cos((double)var84)).add(var20.scale(Math.sin((double)var84)));
-                           Vec3 var89 = var70.add(var86.scale((double)(var72 - var74)));
-                           Vec3 var90 = var70.add(var86.scale((double)(var72 + var74)));
-                           Vec3 var92 = var70.add(var87.scale((double)(var72 - var74)));
-                           Vec3 var94 = var70.add(var87.scale((double)(var72 + var74)));
-                           emitQuad3D(
-                              var61,
-                              var62,
-                              (float)var89.x,
-                              (float)var89.y,
-                              (float)var89.z,
-                              (float)var92.x,
-                              (float)var92.y,
-                              (float)var92.z,
-                              (float)var94.x,
-                              (float)var94.y,
-                              (float)var94.z,
-                              (float)var90.x,
-                              (float)var90.y,
-                              (float)var90.z,
-                              1.0F,
-                              0.9F - 0.05F * (float)var65,
-                              0.3F,
-                              var76
-                           );
-                        }
-                     }
-                  }
                }
             }
 
@@ -331,16 +353,16 @@ public final class TuskLoveTrainPhotonVfx {
    }
 
    public static void onRenderNailProjectile(TuskNailProjectile var0, float var1, PoseStack var2, MultiBufferSource var3) {
-      if (var0 != null) {
-         boolean var4 = var0.getAct() >= 4 || var0.getMode() != 0 || var0.getVisualStyle() == 1;
+      if (var0 != null && var0.tickCount <= 18) {
+         boolean var4 = var0.getAct() >= 2 && (var0.getAct() >= 4 || var0.getMode() != 0 || var0.getVisualStyle() == 1);
          if (var4) {
             Minecraft var5 = Minecraft.getInstance();
             boolean var6 = var5 != null && var5.options != null && var5.options.getCameraType() == CameraType.FIRST_PERSON;
             if (!var6 || var0.tickCount >= 8) {
-               if (isPhotonAvailable()) {
-                  try {
-                     TuskLoveTrainPhotonVfx.PhotonBridge.updateNailProjectile(var0, var1);
-                  } catch (Throwable var9) {
+               if (var5 != null && var5.gameRenderer != null && var5.gameRenderer.getMainCamera() != null) {
+                  Vec3 camPos = var5.gameRenderer.getMainCamera().getPosition();
+                  if (camPos.distanceToSqr(var0.position()) > 2304.0) {
+                     return;
                   }
                }
 
@@ -365,9 +387,9 @@ public final class TuskLoveTrainPhotonVfx {
          Vec3 var12 = var10.cross(var11).normalize();
          Vec3 var13 = var12.cross(var10).normalize();
          float var14 = 0.12F;
-         byte var15 = 24;
+         byte var15 = 12;
 
-         for (int var16 = 0; var16 < 4; var16++) {
+         for (int var16 = 0; var16 < 2; var16++) {
             float var17 = 0.16F + 0.045F * (float)var16;
             float var18 = 0.022F;
             float var19 = var6 * (0.38F + 0.09F * (float)var16) + (float)var16 * 0.7853982F;
@@ -560,19 +582,30 @@ public final class TuskLoveTrainPhotonVfx {
 
    private static final class ActiveGoldenShot {
       final Vec3 origin;
+      final Vec3 visualOffset;
       final Vec3 dir;
       final double distance;
       final double travelTicks;
       final double startTime;
       final float scale;
+      final int shooterId;
+      final boolean firingRight;
+      final boolean firstPersonLocal;
 
-      ActiveGoldenShot(Vec3 var1, Vec3 var2, double var3, double var5, double var7, float var9) {
+      ActiveGoldenShot(
+         Vec3 var1, Vec3 visualOffset, Vec3 var2, double var3, double var5, double var7, float var9,
+         int shooterId, boolean firingRight, boolean firstPersonLocal
+      ) {
          this.origin = var1;
+         this.visualOffset = visualOffset;
          this.dir = var2;
          this.distance = var3;
          this.travelTicks = var5;
          this.startTime = var7;
          this.scale = var9;
+         this.shooterId = shooterId;
+         this.firingRight = firingRight;
+         this.firstPersonLocal = firstPersonLocal;
       }
    }
 
@@ -948,6 +981,7 @@ public final class TuskLoveTrainPhotonVfx {
                activeBarrierEffect = new TuskLoveTrainPhotonVfx.PhotonBridge.DynamicWorldEffect(var9, var8, var11, 650);
                activeBarrierEffect.setRotation(var10);
                activeBarrierEffect.start();
+               ACTIVE_EFFECTS.removeIf(e -> e == null || e.getRuntime() == null || !e.getRuntime().isAlive());
                ACTIVE_EFFECTS.add(activeBarrierEffect);
             }
 

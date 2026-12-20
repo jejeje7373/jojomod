@@ -60,6 +60,13 @@ description='''JoJo's Bizarre Adventure Mod (with integrated JCraft Stands & Spe
     ordering="AFTER"
     side="CLIENT"
 
+[[dependencies.jojo]]
+    modId="smartbrainlib"
+    mandatory=true
+    versionRange="[1.15,)"
+    ordering="AFTER"
+    side="BOTH"
+
 [[mods]]
 modId="jcraft"
 logoFile="assets/jcraft/icon.png"

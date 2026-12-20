@@ -27,5 +27,6 @@ public final class ModCustomClient {
       FukoClientSupport.onRegisterRenderers(var0);
       var0.registerEntityRenderer((EntityType)ModCustomMobs.GYRO_ZEPPELI.get(), GyroZeppeliRenderer::new);
       var0.registerEntityRenderer((EntityType)ModCustomMobs.YEFRI.get(), YefriRenderer::new);
+      var0.registerEntityRenderer((EntityType)ModCustomMobs.HABITANT.get(), HabitantRenderer::new);
    }
 }

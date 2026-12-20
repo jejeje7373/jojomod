@@ -33,7 +33,9 @@ public final class SpinPlayerVfxCaptureLayer extends RenderLayer<AbstractClientP
       TuskAct1AimingArmPose.Snapshot aimingPose = TuskAct1AimingArmPose.apply(player, this.getParentModel());
 
       try {
-         SpinRightArmVfxRenderer.render(poseStack, buffer, (PlayerModel<AbstractClientPlayer>)this.getParentModel(), player, this.slim, partialTick, ageInTicks);
+         SpinRightArmVfxRenderer.render(
+            poseStack, buffer, (PlayerModel<AbstractClientPlayer>)this.getParentModel(), player, this.slim, partialTick, ageInTicks, packedLight
+         );
          SpinPlayerLegRingsRenderer.render(poseStack, buffer, (PlayerModel<AbstractClientPlayer>)this.getParentModel(), player, ageInTicks);
       } finally {
          aimingPose.restore();

@@ -1,5 +1,6 @@
 package com.jojo.mod.client.effect;
 
+import com.jojo.mod.client.cinematic.RaceCinematicClientState;
 import com.jojo.mod.stand.entity.TuskStandEntity;
 import com.mojang.blaze3d.pipeline.RenderTarget;
 import com.mojang.blaze3d.systems.RenderSystem;
@@ -38,6 +39,7 @@ import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.phys.Vec3;
 import net.minecraftforge.api.distmarker.Dist;
 import net.minecraftforge.client.event.RenderLevelStageEvent;
+import net.minecraftforge.client.event.RenderGuiEvent.Post;
 import net.minecraftforge.client.event.RenderGuiEvent.Pre;
 import net.minecraftforge.client.event.RenderLevelStageEvent.Stage;
 import net.minecraftforge.eventbus.api.EventPriority;
@@ -346,6 +348,12 @@ public final class TuskAct1SummonVfx {
       int guiHeight = minecraft.getWindow().getGuiScaledHeight();
       float stableVerticalScale = stableVerticalProjectionScale(minecraft);
       float stableHorizontalScale = stableVerticalScale / Math.max(0.001F, (float)guiWidth / (float)Math.max(1, guiHeight));
+      if (RaceCinematicClientState.isActive()) {
+         if (Math.abs(projection.m11()) > 1.0E-4F && Math.abs(projection.m00()) > 1.0E-4F) {
+            stableVerticalScale = Math.abs(projection.m11());
+            stableHorizontalScale = Math.abs(projection.m00());
+         }
+      }
       Camera camera = event.getCamera();
       Vec3 cameraPosition = camera.getPosition();
       Vec3 cameraRight = rotatedCameraAxis(camera, 1.0F, 0.0F, 0.0F);
@@ -408,6 +416,21 @@ public final class TuskAct1SummonVfx {
       priority = EventPriority.HIGHEST
    )
    public static void onRenderGuiPre(Pre event) {
+      if (!RaceCinematicClientState.isActive()) {
+         renderCapturedScreenOverlay(event.getGuiGraphics());
+      }
+   }
+
+   @SubscribeEvent(
+      priority = EventPriority.HIGHEST
+   )
+   public static void onRenderGuiPost(Post event) {
+      if (RaceCinematicClientState.isActive()) {
+         renderCapturedScreenOverlay(event.getGuiGraphics());
+      }
+   }
+
+   private static void renderCapturedScreenOverlay(GuiGraphics graphics) {
       if (!SCREEN_OVERLAY_QUADS.isEmpty()) {
          Minecraft minecraft = Minecraft.getInstance();
          if (minecraft.level == null) {
@@ -427,7 +450,6 @@ public final class TuskAct1SummonVfx {
             RenderSystem.setShaderColor(1.0F, 1.0F, 1.0F, 1.0F);
 
             try {
-               GuiGraphics graphics = event.getGuiGraphics();
                Matrix4f guiPose = graphics.pose().last().pose();
                BufferBuilder builder = Tesselator.getInstance().getBuilder();
 

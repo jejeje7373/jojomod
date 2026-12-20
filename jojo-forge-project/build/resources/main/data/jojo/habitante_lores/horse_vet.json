@@ -1,0 +1,59 @@
+{
+  "id": "horse_vet",
+  "profession": "veterinario_caballos",
+  "profession_name": "Veterinario de Caballos",
+  "archetype": "GUARDIAN_COMPASIVO",
+  "archetype_title": "Guardián Compasivo",
+  "motivation": "Evitar que la ambición ciega de la Steel Ball Run destroce a los caballos inocentes",
+  "flaw": "Anteponer el bienestar de cualquier bestia al orgullo de su jinete",
+  "speech_style": "Sereno, maternal con los animales y firme con la voz baja de quien doma potros heridos",
+  "personality": "AMIGABLE",
+  "habitant_role": "RANCHER",
+  "sbr_persona": "ESPECTADOR",
+  "main_hand_item": "minecraft:golden_apple",
+  "off_hand_item": "minecraft:wheat",
+  "lore": "Aprendió a leer el pulso equino en ranchos del oeste antes de que Steven Steel trazara la primera línea de salida. Guarda cicatrices de patadas recibidas por desatar yeguas maltratadas.",
+  "greeting": "«Acércate despacio, {player}; los animales huelen la prisa y la mentira antes que los hombres. Si tratas con nobleza a tu montura, mi establo es tuyo.»",
+  "race_reaction_line": "«Cincuenta millones de dólares nublan el juicio de los hombres, pero un caballo solo corre hasta donde alcanza su corazón.»",
+  "help_type": "HEAL_HORSE",
+  "help_label": "Curar cascos y aliento de tu caballo (Gratis)",
+  "help_cooldown_ticks": 1800,
+  "help_cost_item": "",
+  "help_cost_count": 0,
+  "help_min_reputation": -10,
+  "help_success_text": "«Respira hondo, muchacho... Ya bajó su fiebre y aseguré la herradura floja. Tu caballo volverá a galopar sin dolor hacia {checkpoint}.»",
+  "tolerance": 3,
+  "calm_difficulty": 0.15,
+  "angry_line": "«¡Basta! Quien escupe veneno frente a mis establos también castiga las espuelas. ¡Largo de aquí!»",
+  "calm_success_line": "«Está bien, {player}... hasta el potro más bronco merece una segunda rienda. No vuelvas a levantar la voz aquí.»",
+  "calm_fail_line": "«¡Las bestias aún tiemblan por tu griterío! Vuelve cuando tengas templado el pulso.»",
+  "greeting_replies": {
+    "positive": {
+      "player_line": "«Mi caballo es mi compañero; siempre lo cuido bien.»",
+      "npc_reply": "«Así habla un verdadero jinete, {player}. Quien respeta a su bestia merece un establo abierto.»",
+      "triggers_help": true,
+      "followup_player": "«¿Viste muchos caballos malheridos en la carrera?»",
+      "followup_npc": "«Más de los que quisiera, {player}. Si alguna vez el tuyo cojea rumbo a {checkpoint}, tráelo sin dudar.»"
+    },
+    "neutral": {
+      "player_line": "«Descuida, solo paso a revisar herraduras y agua.»",
+      "npc_reply": "«Bien hecho, {player}. El cañón castiga primero los cascos flojos antes que al jinete.»",
+      "followup_player": "«Gracias. Tendré mucho cuidado con las piedras.»",
+      "followup_npc": "«Y dale un respiro a la sombra cada pocas leguas; él te lo devolverá en la meta.»"
+    },
+    "dismissive": {
+      "player_line": "«Un caballo es solo una herramienta para ganar.»",
+      "npc_reply": "«Quien ve a su montura solo como carne y hierro acaba quedándose a pie en el desierto, {player}.»"
+    }
+  },
+  "story_replies": {
+    "empathetic": {
+      "player_line": "«Se nota que cada cicatriz tuya valió una vida salvada.»",
+      "npc_reply": "«Ojalá hubieran sido todas, {player}... pero mientras quede un potro agotado junto al corral, seguiré aquí.»"
+    },
+    "curious": {
+      "player_line": "«¿Qué corredor de la ruta trata mejor a su bestia?»",
+      "npc_reply": "«Ese muchacho del sombrero con esferas y un jinete parapléjico saben escuchar el paso de sus caballos, {player}.»"
+    }
+  }
+}

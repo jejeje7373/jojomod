@@ -3,6 +3,9 @@ package com.jojo.mod.spin;
 import com.jojo.mod.combat.CombatModeData;
 import com.jojo.mod.network.ModNetwork;
 import com.jojo.mod.registry.ModItems;
+import com.jojo.mod.stand.StandManager;
+import com.jojo.mod.stand.StandType;
+import com.jojo.mod.stand.tusk.TuskData;
 import com.jojo.mod.vampire.VampireData;
 import com.jojo.mod.vampire.VampireManager;
 import java.util.Optional;
@@ -27,14 +30,15 @@ public final class SpinManager {
 
    public static void onBookPageViewed(ServerPlayer player, int page) {
       if (player != null && isHoldingLessonBook(player)) {
-         int clampedPage = Math.max(1, Math.min(6, page));
-         int highestUnlockedPage = highestUnlockedBookPage(SpinData.getCompletedLessons(player));
+         int clampedPage = Math.max(1, Math.min(7, page));
+         int unlockedTuskAct = StandManager.getStandType(player).orElse(null) == StandType.TUSK ? TuskData.getUnlockedAct(player) : 0;
+         int highestUnlockedPage = highestUnlockedBookPage(SpinData.getCompletedLessons(player), unlockedTuskAct);
          if (clampedPage <= highestUnlockedPage) {
             if (clampedPage == 2 && !SpinData.hasStartedBook(player)) {
                beginSpinTraining(player);
             } else if (clampedPage == 3 && SpinData.hasCompletedLesson(player, 1)) {
                ensureCompanionHorse(player);
-            } else if (clampedPage == 6 && SpinData.hasCompletedLesson(player, 4)) {
+            } else if (clampedPage == 7 && SpinData.hasCompletedLesson(player, 4)) {
                SpinData.setLessonFiveRead(player, true);
             }
 
@@ -116,11 +120,23 @@ public final class SpinManager {
    }
 
    public static int highestUnlockedBookPage(int completedLessons) {
+      return highestUnlockedBookPage(completedLessons, 0);
+   }
+
+   public static int highestUnlockedBookPage(int completedLessons, int unlockedTuskAct) {
       int completed = Math.max(0, Math.min(5, completedLessons));
-      if (completed >= 4) {
-         return 6;
+      if (completed < 2) {
+         return 2 + completed;
+      } else if (completed < 4) {
+         return 5;
+      } else if (unlockedTuskAct > 0) {
+         if (unlockedTuskAct < 2) {
+            return 5;
+         } else {
+            return unlockedTuskAct < 3 ? 6 : 7;
+         }
       } else {
-         return completed >= 2 ? 5 : 2 + completed;
+         return 7;
       }
    }
 
@@ -261,7 +277,8 @@ public final class SpinManager {
             }
          } else {
             boolean vHeld = state.isGoldenRectangleCharging();
-            boolean naturalSprint = canTrainLessonFive(player) && SpinHorseController.isNaturalSpinSprintActive(player);
+            boolean naturalSprint = (canTrainLessonFive(player) || canChargeMountedGoldenRectangle(player))
+               && SpinHorseController.isNaturalSpinSprintActive(player);
             boolean buildingSpin = vHeld || naturalSprint;
             if (!player.isAlive() || SpinData.getCompletedLessons(player) < 2) {
                state.setGoldenRectangleCharging(false);
@@ -369,7 +386,9 @@ public final class SpinManager {
    }
 
    public static int spinChargeCap(ServerPlayer player) {
-      boolean naturalSprint = player != null && canTrainLessonFive(player) && SpinHorseController.isNaturalSpinSprintActive(player);
+      boolean naturalSprint = player != null
+         && (canTrainLessonFive(player) || canChargeMountedGoldenRectangle(player))
+         && SpinHorseController.isNaturalSpinSprintActive(player);
       return spinChargeCap(player, naturalSprint);
    }
 
@@ -426,6 +445,14 @@ public final class SpinManager {
 
    private static boolean canTrainLessonFive(ServerPlayer player) {
       return player != null && isMountedSpinCharge(player) && SpinData.hasReadLessonFive(player) && SpinData.getCompletedLessons(player) >= 4;
+   }
+
+   private static boolean canChargeMountedGoldenRectangle(ServerPlayer player) {
+      return player != null
+         && isMountedSpinCharge(player)
+         && SpinData.getCompletedLessons(player) >= 2
+         && SpinData.hasObservedSunflower(player)
+         && SpinData.hasObservedNautilus(player);
    }
 
    private static void expireCompleteGoldenRotation(ServerPlayer player, SpinRuntime.State state) {

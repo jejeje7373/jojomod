@@ -6,6 +6,7 @@ import java.util.List;
 
 public final class GoldenRatioGeometry {
    public static final double PHI = (1.0 + Math.sqrt(5.0)) * 0.5;
+   public static final double EYE_OFFSET_RATIO = Math.sqrt(5.0) / 10.0;
 
    private GoldenRatioGeometry() {
    }

@@ -36,6 +36,43 @@ public final class RaceCinematicConfig {
    /** Tag persistente del jugador para evitar repetir la Escena 2. */
    public static final String TAG_SCENE2_DONE = "cinematic_scene2_done";
 
+   /** Tag persistente del jugador para la cinematica de inicio de carrera. */
+   public static final String TAG_RACE_START_DONE = "cinematic_race_start_done";
+
+   /** Tag persistente del jugador para la cinematica de llegada a la aldea del trayecto. */
+   public static final String TAG_VILLAGE_ARRIVAL_DONE = "cinematic_village_arrival_done";
+
+   /** Tag persistente del jugador para la cinematica de encuentro con Gyro Zeppeli. */
+   public static final String TAG_GYRO_MEET_DONE = "cinematic_gyro_meet_done";
+
+   /** Tag persistente del jugador para la traicion de Silas Vance. */
+   public static final String TAG_SILAS_BETRAYAL_DONE = "cinematic_silas_betrayal_done";
+
+   /** Tag persistente del jugador para el descubrimiento de la aldea inicial de la SBR. */
+   public static final String TAG_START_VILLAGE_DISCOVERY_DONE = "cinematic_start_village_discovery_done";
+
+   /** Tag persistente del jugador para la evolucion a Tusk ACT 1. */
+   public static final String TAG_TUSK_ACT1_EVO_DONE = "cinematic_tusk_act1_evo_done";
+
+   /** Tag persistente del jugador para la evolucion a Tusk ACT 2. */
+   public static final String TAG_TUSK_ACT2_EVO_DONE = "cinematic_tusk_act2_evo_done";
+
+   /** Tag persistente del jugador para la evolucion a Tusk ACT 3. */
+   public static final String TAG_TUSK_ACT3_EVO_DONE = "cinematic_tusk_act3_evo_done";
+
+   /** Tag persistente del jugador para la cinematica del tramo final de la carrera. */
+   public static final String TAG_RACE_FINISH_DONE = "cinematic_race_finish_done";
+
+   public static final int SCENE_RACE_START_DURATION_TICKS = 450;
+   public static final int SCENE_RACE_FINISH_DURATION_TICKS = 4580;
+   public static final int SCENE_VILLAGE_ARRIVAL_DURATION_TICKS = 260;
+   public static final int SCENE_GYRO_MEET_DURATION_TICKS = 160;
+   public static final int SCENE_SILAS_BETRAYAL_DURATION_TICKS = 180;
+   public static final int SCENE_START_VILLAGE_DISCOVERY_DURATION_TICKS = 180;
+   public static final int SCENE_TUSK_ACT1_DURATION_TICKS = 90;
+   public static final int SCENE_TUSK_ACT2_DURATION_TICKS = TuskAct2CinematicTiming.TOTAL_DURATION_TICKS;
+   public static final int SCENE_TUSK_ACT3_DURATION_TICKS = 260;
+
    /**
     * false = cada escena se ejecuta una vez por jugador (mediante tags).
     * true  = cada escena se ejecuta una sola vez globalmente en todo el mundo

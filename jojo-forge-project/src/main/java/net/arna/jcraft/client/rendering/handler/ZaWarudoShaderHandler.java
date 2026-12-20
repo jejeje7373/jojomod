@@ -1,5 +1,6 @@
 package net.arna.jcraft.client.rendering.handler;
 
+import com.jojo.mod.client.effect.TheWorldTimeStopVfx;
 import com.mojang.blaze3d.systems.RenderSystem;
 import com.mojang.blaze3d.vertex.PoseStack;
 import lombok.NonNull;
@@ -93,7 +94,7 @@ public class ZaWarudoShaderHandler extends StandShaderHandler {
 
    @Override
    public void renderEffect(float tickDelta) {
-      if (this.renderingEffect) {
+      if (this.renderingEffect && !TheWorldTimeStopVfx.shouldSuppressTimeStopScreenShader()) {
          this.EFFECT.render(tickDelta);
       }
    }

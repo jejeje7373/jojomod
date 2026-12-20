@@ -1,5 +1,6 @@
 package com.jojo.mod.mob;
 
+import com.jojo.mod.quest.NpcDialogueServerHandler;
 import com.jojo.mod.registry.ModItems;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerPlayer;
@@ -53,7 +54,7 @@ public class GyroZeppeliEntity extends PathfinderMob {
          return InteractionResult.PASS;
       } else {
          if (!this.level().isClientSide() && var1 instanceof ServerPlayer) {
-            SbrRaceManager.handleGyroInteract((ServerPlayer)var1, this);
+            NpcDialogueServerHandler.openGyroDialogue((ServerPlayer)var1, this);
          }
 
          return InteractionResult.sidedSuccess(this.level().isClientSide());

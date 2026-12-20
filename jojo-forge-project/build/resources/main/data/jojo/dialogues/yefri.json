@@ -1,0 +1,706 @@
+{
+  "character": "yefri",
+  "root": "root",
+  "archetype": "EXPLORADOR_AUDACIOUS",
+  "motivation": "Descubrir el origen de las burbujas de Soft & Wet y proteger a los pocos aliados que no temen al misterio de la SBR",
+  "flaw": "Impulsividad temeraria y recelo a mostrar lo que realmente recuerda de su pasado",
+  "speech_style": "Juvenil, chispeante y desafiante en la superficie, pero sereno y misterioso cuando habla de su Stand",
+  "unlockedLoreFlags": [
+    "conocio_pasado_yefri",
+    "yefri_pacto_sellado",
+    "yefri_cp_aldea_resuelto"
+  ],
+  "speaker": {
+    "display_name": "Yefri",
+    "voice_sound": "minecraft:block.note_block.pling",
+    "base_pitch": 1.25,
+    "pitch_variance": 0.16,
+    "volume": 0.24,
+    "typewriter_speed": 2.4,
+    "portrait_texture": ""
+  },
+  "entry_triggers": [
+    {
+      "node": "yefri_cp_quest_intro",
+      "conditions": [
+        { "type": "checkpoint_reached", "checkpoint": "stage_1_aldea" },
+        { "type": "quest_state", "quest": "yefri_cp_aldea_brisa", "state": "NOT_STARTED" },
+        { "type": "not_has_flag", "flag": "yefri_cp_aldea_declined" }
+      ]
+    },
+    {
+      "node": "yefri_lore_reencuentro",
+      "conditions": [
+        { "type": "has_flag", "flag": "conocio_pasado_yefri" },
+        { "type": "not_has_flag", "flag": "yefri_pacto_sellado" },
+        { "type": "min_reputation", "value": 20 }
+      ]
+    }
+  ],
+  "nodes": {
+    "root": {
+      "text": "«Mira nada más… otra cara nueva con más polvo que futuro. Dime la verdad: ¿te metiste a la carrera por el premio o porque en tu casa ya no te aguantaban?»",
+      "options": [
+        {
+          "id": "yefri_reply_prize",
+          "label": "«Por el premio. Y porque pienso llegar primero.»",
+          "style": "friendly",
+          "reputation": 4,
+          "once_per_session": true,
+          "next": "yefri_reply_prize_node"
+        },
+        {
+          "id": "yefri_reply_why",
+          "label": "«¿Y tú qué haces aquí si tan mal te parece la carrera?»",
+          "style": "normal",
+          "reputation": 2,
+          "once_per_session": true,
+          "next": "yefri_reply_why_node"
+        },
+        {
+          "id": "yefri_reply_nojoke",
+          "label": "«No tengo tiempo para chistes, Yefri.»",
+          "style": "normal",
+          "once_per_session": true,
+          "next": "yefri_reply_nojoke_node"
+        },
+        {
+          "id": "yefri_more_topics",
+          "label": "• Preguntar otra cosa...",
+          "style": "quest",
+          "next": "more_topics"
+        },
+        {
+          "id": "__close__",
+          "label": "Nos vemos luego",
+          "style": "close"
+        }
+      ]
+    },
+    "yefri_reply_prize_node": {
+      "text": "«Ja. Eso mismo dijo un tipo esta mañana y su caballo lo tiró antes de salir del corral. Pero me gusta el descaro. Oye… tu cantimplora suena vacía. Llénala en el pozo de atrás antes de hacerte el héroe, ¿sí?»",
+      "options": [
+        {
+          "id": "yefri_prize_topics",
+          "label": "• Preguntar otra cosa...",
+          "style": "normal",
+          "next": "more_topics"
+        },
+        {
+          "id": "__close__",
+          "label": "Nos vemos luego",
+          "style": "close"
+        }
+      ]
+    },
+    "yefri_reply_why_node": {
+      "text": "«Alguien tiene que venderle vendas a los valientes. Y ver quién apuesta con el estómago en vez de la cabeza. Negocio redondo… aunque últimamente me sale pésimo, porque acabo regalando más agua de la que cobro.»",
+      "options": [
+        {
+          "id": "yefri_why_topics",
+          "label": "• Preguntar otra cosa...",
+          "style": "normal",
+          "next": "more_topics"
+        },
+        {
+          "id": "__close__",
+          "label": "Nos vemos luego",
+          "style": "close"
+        }
+      ]
+    },
+    "yefri_reply_nojoke_node": {
+      "text": "«Sí, claro. Nadie tiene tiempo hasta que se le tuerce un tobillo en mitad de las rocas. Anda, vete. Si escuchas silbar el viento raro al norte, no te hagas el sordo.»",
+      "options": [
+        {
+          "id": "yefri_nojoke_topics",
+          "label": "• Preguntar otra cosa...",
+          "style": "normal",
+          "next": "more_topics"
+        },
+        {
+          "id": "__close__",
+          "label": "Nos vemos luego",
+          "style": "close"
+        }
+      ]
+    },
+    "yefri_chat_hype": {
+      "text": "«¡Así se habla, socio! Con este ritmo no va a quedar ni el polvo detrás de nosotros rumbo a {checkpoint}.»",
+      "options": [
+        {
+          "id": "yefri_hype_follow2",
+          "label": "«¡Nadie nos frena cuando cabalgamos juntos!»",
+          "style": "friendly",
+          "reputation": 3,
+          "once_per_session": true,
+          "next": "more_topics",
+          "actions": [
+            { "type": "redirect", "node": "more_topics", "text": "«¡Esooo, {player}! Dime qué hacemos ahora: ¿encargos, órdenes o charla?»" }
+          ]
+        },
+        {
+          "id": "yefri_hype_topics",
+          "label": "Preguntar otra cosa...",
+          "style": "normal",
+          "next": "more_topics"
+        },
+        {
+          "id": "__close__",
+          "label": "Nos vemos luego",
+          "style": "close"
+        }
+      ]
+    },
+    "yefri_chat_stand": {
+      "text": "«Más afiladas cada día, {player}. Puedo robar hasta el sonido o la fricción del suelo cuando alguien busca pleito.»",
+      "options": [
+        {
+          "id": "yefri_stand_follow2",
+          "label": "«Increíble poder; cuida cómo lo usas en ruta.»",
+          "style": "normal",
+          "reputation": 2,
+          "once_per_session": true,
+          "next": "more_topics",
+          "actions": [
+            { "type": "redirect", "node": "more_topics", "text": "«Tranquilo, sé guardar las burbujas para quien se lo gane. ¿Algo más, socio?»" }
+          ]
+        },
+        {
+          "id": "yefri_stand_topics",
+          "label": "Preguntar otra cosa...",
+          "style": "normal",
+          "next": "more_topics"
+        },
+        {
+          "id": "__close__",
+          "label": "Nos vemos luego",
+          "style": "close"
+        }
+      ]
+    },
+    "more_topics": {
+      "text": "«Dime, {player}, ¿qué se arma hoy por la ruta?»",
+      "inject_builtin": ["yefri_root_gameplay"],
+      "options": [
+        {
+          "id": "yefri_cp_aldea_hook_start",
+          "label": "«Sobre el paquete cerca de las barrancas...»",
+          "style": "friendly",
+          "next": "yefri_cp_quest_intro",
+          "conditions": [
+            { "type": "checkpoint_reached", "checkpoint": "stage_1_aldea" },
+            { "type": "quest_state", "quest": "yefri_cp_aldea_brisa", "state": "NOT_STARTED" }
+          ]
+        },
+        {
+          "id": "yefri_cp_aldea_hook_active",
+          "label": "«Sobre la mezcla de burbujas que mencionaste...»",
+          "style": "friendly",
+          "next": "yefri_cp_quest_active",
+          "conditions": [
+            { "type": "checkpoint_reached", "checkpoint": "stage_1_aldea" },
+            { "type": "quest_state", "quest": "yefri_cp_aldea_brisa", "state": "ACTIVE" }
+          ]
+        },
+        {
+          "id": "yefri_quests_menu",
+          "label": "Encargos, Bendición y Misiones SBR",
+          "style": "quest",
+          "next": "yefri_quests"
+        },
+        {
+          "id": "yefri_talk_menu",
+          "label": "Charlar sobre la carrera y Soft & Wet",
+          "style": "normal",
+          "next": "yefri_talk"
+        },
+        {
+          "id": "yefri_lore_menu_s0",
+          "label": "Preguntarle cómo terminó en la carrera",
+          "style": "friendly",
+          "next": "yefri_lore_stage_0",
+          "conditions": [
+            { "type": "max_lore_stage", "value": 0 }
+          ]
+        },
+        {
+          "id": "yefri_lore_menu_s1",
+          "label": "Seguir charlando sobre sus bromas",
+          "style": "friendly",
+          "next": "yefri_lore_stage_1",
+          "conditions": [
+            { "type": "min_lore_stage", "value": 1 },
+            { "type": "max_lore_stage", "value": 1 },
+            { "type": "min_conversations", "value": 2 }
+          ]
+        },
+        {
+          "id": "yefri_lore_menu_s2",
+          "label": "Preguntar por qué mira tanto a los caballos",
+          "style": "friendly",
+          "next": "yefri_lore_pasado",
+          "conditions": [
+            { "type": "min_lore_stage", "value": 2 },
+            { "type": "max_lore_stage", "value": 2 },
+            { "type": "min_reputation", "value": 15 }
+          ]
+        },
+        {
+          "id": "yefri_lore_menu_s3",
+          "label": "Hablar con franqueza de vuestro viaje",
+          "style": "friendly",
+          "next": "yefri_lore_stage_3",
+          "conditions": [
+            { "type": "min_lore_stage", "value": 3 }
+          ]
+        },
+        {
+          "id": "yefri_lore_chapter2",
+          "label": "Recordar la promesa de las burbujas",
+          "style": "quest",
+          "next": "yefri_lore_pacto",
+          "conditions": [
+            { "type": "has_flag", "flag": "conocio_pasado_yefri" },
+            { "type": "not_has_flag", "flag": "yefri_pacto_sellado" }
+          ]
+        },
+        {
+          "id": "yefri_personality",
+          "label": "Conversar para subir ánimo (Alegría)",
+          "style": "friendly",
+          "next": "yefri_personality"
+        },
+        {
+          "id": "yefri_low_hp",
+          "label": "Pedir un respiro (Estás herido: {health})",
+          "style": "friendly",
+          "once_per_session": true,
+          "next": "more_topics",
+          "conditions": [
+            { "type": "player_low_health", "max_ratio": 0.55 },
+            { "type": "min_reputation", "value": -15 }
+          ],
+          "actions": [
+            { "type": "give_item", "item": "minecraft:cooked_beef", "count": 2 },
+            { "type": "modify_reputation", "delta": 2 },
+            { "type": "message", "text": "«¡Eh, no te caigas ahora, {player}! Toma 2 filetes bien cargados y sigue en pie.»" }
+          ]
+        },
+        {
+          "id": "yefri_horse_cheer",
+          "label": "Presumir tu montura de la Steel Ball Run",
+          "style": "friendly",
+          "once_per_session": true,
+          "next": "more_topics",
+          "conditions": [{ "type": "player_riding_horse" }],
+          "actions": [
+            { "type": "give_item", "item": "minecraft:apple", "count": 2 },
+            { "type": "modify_reputation", "delta": 3 },
+            { "type": "message", "text": "«¡Buen caballo, socio! Dale estas 2 Manzanas y quememos la pista rumbo a {checkpoint}.»" }
+          ]
+        },
+        {
+          "id": "yefri_provoke",
+          "label": "Burlarse de sus burbujas (Provocar)",
+          "style": "danger",
+          "reputation": -15,
+          "once_per_session": true,
+          "next": "yefri_angry"
+        },
+        {
+          "id": "__close__",
+          "label": "Nos vemos luego",
+          "style": "close"
+        }
+      ]
+    },
+    "yefri_lore_stage_0": {
+      "text": "«¿Yo? Vine a vender vendas y reírme de los que apuestan hasta la silla… aunque siempre acabo regalando agua en el corral cuando nadie mira. Qué negocio tan malo.»",
+      "options": [
+        {
+          "id": "yefri_s0_a",
+          "label": "«Siempre sabes a qué caballo le falta agua.»",
+          "style": "friendly",
+          "reputation": 4,
+          "once_per_session": true,
+          "next": "more_topics",
+          "actions": [
+            { "type": "advance_lore_stage", "stage": 1 },
+            { "type": "redirect", "node": "more_topics", "text": "«Oye, no empieces a leerme la mano, socio. Solo tengo buen ojo para el polvo.»" }
+          ]
+        },
+        {
+          "id": "yefri_s0_b",
+          "label": "«Al menos mantienes el buen humor aquí.»",
+          "style": "normal",
+          "reputation": 2,
+          "once_per_session": true,
+          "next": "more_topics",
+          "actions": [
+            { "type": "redirect", "node": "more_topics", "text": "«Reír cuesta gratis y pesa menos que una cantimplora vacía, {player}.»" }
+          ]
+        },
+        {
+          "id": "__close__",
+          "label": "Nos vemos luego",
+          "style": "close"
+        }
+      ]
+    },
+    "yefri_lore_stage_1": {
+      "text": "«A veces suelto una burbuja sin querer y juro que me falta un pedazo de memoria de antes de llegar al oeste… en fin, qué tontería. ¿Viste si ya abrieron los puestos del camino?»",
+      "options": [
+        {
+          "id": "yefri_s1_a",
+          "label": "«Parecía que ibas a decir algo más serio.»",
+          "style": "friendly",
+          "reputation": 5,
+          "once_per_session": true,
+          "next": "more_topics",
+          "actions": [
+            { "type": "advance_lore_stage", "stage": 2 },
+            { "type": "redirect", "node": "more_topics", "text": "«Solo son vueltas que da la cabeza con este sol, {player}. Otro día te cuento sin tanto ruido.»" }
+          ]
+        },
+        {
+          "id": "yefri_s1_b",
+          "label": "«No hace falta hablar de eso ahora.»",
+          "style": "normal",
+          "reputation": 2,
+          "once_per_session": true,
+          "next": "more_topics",
+          "actions": [
+            { "type": "redirect", "node": "more_topics", "text": "«Se agradece que no insistas, socio. Seguimos.»" }
+          ]
+        },
+        {
+          "id": "__close__",
+          "label": "Nos vemos luego",
+          "style": "close"
+        }
+      ]
+    },
+    "yefri_lore_pasado": {
+      "text": "«Desperté junto a unas rocas con Soft & Wet flotando encima de mí y ni un solo nombre en el bolsillo, {player}. Me burlo de esta carrera para que nadie note que busco entre los jinetes alguna cara que me recuerde quién era.»",
+      "speed": 2.0,
+      "on_enter": [
+        { "type": "set_flag", "flag": "conocio_pasado_yefri" },
+        { "type": "advance_lore_stage", "stage": 3 }
+      ],
+      "options": [
+        {
+          "id": "yefri_lore_support",
+          "label": "«No importa de dónde vengas, ahora eres mi socio.»",
+          "style": "friendly",
+          "reputation": 8,
+          "once_per_session": true,
+          "next": "root",
+          "actions": [
+            { "type": "redirect", "node": "root", "text": "«Gracias, socio... De verdad me quitas un peso de encima. ¡Sigamos cabalgando!»" }
+          ]
+        },
+        {
+          "id": "back_root",
+          "label": "Volver al menú principal",
+          "style": "normal",
+          "next": "root"
+        },
+        {
+          "id": "__close__",
+          "label": "Despedirse",
+          "style": "close"
+        }
+      ]
+    },
+    "yefri_lore_stage_3": {
+      "text": "«Contigo ya ni me sale el show de pícaro interesado, {player}. Cuando vuelves sano a esta calle siento que al menos esta vida nueva sí tiene rumbo.»",
+      "options": [
+        {
+          "id": "yefri_s3_a",
+          "label": "«Siempre puedes bajar la guardia conmigo.»",
+          "style": "friendly",
+          "reputation": 4,
+          "once_per_session": true,
+          "next": "more_topics",
+          "actions": [
+            { "type": "redirect", "node": "more_topics", "text": "«Eso vale más que todo el premio de Steven Steel, socio.»" }
+          ]
+        },
+        {
+          "id": "back_root",
+          "label": "Volver al menú principal",
+          "style": "normal",
+          "next": "root"
+        },
+        {
+          "id": "__close__",
+          "label": "Nos vemos luego",
+          "style": "close"
+        }
+      ]
+    },
+    "yefri_lore_reencuentro": {
+      "text": "«¡Ey, {player}! Estuve pensando en lo que hablamos de mi pasado... Si algún cazador se cruza en {checkpoint}, no voy a quedarme mirando. ¿Sellamos nuestro pacto de equipo?»",
+      "options": [
+        {
+          "id": "yefri_seal_pact",
+          "label": "Chocar puños y sellar el pacto con Yefri",
+          "style": "quest",
+          "next": "yefri_lore_pacto"
+        },
+        {
+          "id": "yefri_delay_pact",
+          "label": "Hablemos de otra cosa por ahora",
+          "style": "normal",
+          "next": "root"
+        }
+      ]
+    },
+    "yefri_lore_pacto": {
+      "text": "«¡Hecho, {player}! Desde hoy Soft & Wet cubrirá tus espaldas en toda la carrera. Toma este refuerzo para la ruta.»",
+      "on_enter": [
+        { "type": "set_flag", "flag": "yefri_pacto_sellado" },
+        { "type": "give_item", "item": "minecraft:emerald", "count": 4 },
+        { "type": "modify_reputation", "delta": 10 }
+      ],
+      "options": [
+        {
+          "id": "back_root",
+          "label": "Continuar conversación",
+          "style": "normal",
+          "next": "root"
+        },
+        {
+          "id": "__close__",
+          "label": "¡A correr!",
+          "style": "close"
+        }
+      ]
+    },
+    "yefri_quests": {
+      "dynamic_text": "yefri_quests_text",
+      "inject_builtin": ["yefri_quests_options"],
+      "options": [
+        {
+          "id": "back_root",
+          "label": "Volver al menú principal",
+          "style": "normal",
+          "next": "root"
+        },
+        {
+          "id": "__close__",
+          "label": "Despedirse",
+          "style": "close"
+        }
+      ]
+    },
+    "yefri_talk": {
+      "text": "«Las burbujas de Soft & Wet pueden robar fricción o energía de golpe... ¡Úsalo como ejemplo si vas por el desierto contra rivales!»",
+      "options": [
+        {
+          "id": "yefri_hype",
+          "label": "Chocar los puños y asegurar que ganarán la Stage 1",
+          "style": "friendly",
+          "reputation": 8,
+          "once_per_session": true,
+          "next": "root",
+          "actions": [
+            { "type": "redirect", "node": "root", "text": "«¡ASÍ SE HABLA, {player}! ¡Cuando arranquemos al galope no nos alcanzan ni las flechas!»" }
+          ]
+        },
+        {
+          "id": "yefri_rivals",
+          "label": "Preguntar qué opina de Gyro, Diego y Silas",
+          "style": "normal",
+          "next": "yefri_talk",
+          "actions": [
+            { "type": "message", "text": "«Gyro es buena onda con sus bolas giratorias, Diego parece un depredador en la pista... y ese Silas me da mala espina cuando sonríe.»" }
+          ]
+        },
+        {
+          "id": "yefri_palma_chat",
+          "label": "Preguntar cómo sobreviviremos a la Palma del Diablo",
+          "style": "normal",
+          "once_per_session": true,
+          "next": "yefri_talk",
+          "actions": [
+            { "type": "modify_reputation", "delta": 3 },
+            { "type": "message", "text": "«Dicen que la arena misma mueve a los caballos ahí dentro, {player}. Si nos quedamos juntos, mis burbujas abren paso sin problema.»" }
+          ]
+        },
+        {
+          "id": "yefri_race_challenge",
+          "label": "Retarlo en broma a ver quién llega primero a la meta",
+          "style": "friendly",
+          "once_per_session": true,
+          "next": "yefri_talk",
+          "actions": [
+            { "type": "modify_reputation", "delta": 5 },
+            { "type": "message", "text": "«¡Jajaja! ¡Trato hecho, {player}! El que llegue último a {checkpoint} invita la ronda... pero sin cerveza si hay pelea cerca.»" }
+          ]
+        },
+        {
+          "id": "back_root",
+          "label": "Volver al inicio",
+          "style": "normal",
+          "next": "root"
+        },
+        {
+          "id": "__close__",
+          "label": "Despedirse",
+          "style": "close"
+        }
+      ]
+    },
+    "yefri_personality": {
+      "dynamic_text": "yefri_personality_text",
+      "inject_builtin": ["yefri_personality_options"],
+      "options": [
+        {
+          "id": "back_root",
+          "label": "Volver al menú principal",
+          "style": "normal",
+          "next": "root"
+        }
+      ]
+    },
+    "yefri_angry": {
+      "text": "«¿Perdón, {player}? Te estás buscando problemas con Soft & Wet... mejor bájale dos rayitas.»",
+      "options": [
+        {
+          "id": "yefri_apologize",
+          "label": "Decir que era broma y pedir disculpas",
+          "style": "friendly",
+          "reputation": 6,
+          "once_per_session": true,
+          "next": "root",
+          "actions": [
+            { "type": "redirect", "node": "root", "text": "«Mmm... vale, paso por alto esa broma pesada, socio.»" }
+          ]
+        },
+        {
+          "id": "yefri_push_hard",
+          "label": "Insistir: «Eres puro ruido y cero velocidad»",
+          "style": "danger",
+          "reputation": -20,
+          "actions": [
+            {
+              "type": "make_angry",
+              "ticks": 1200,
+              "require_max_reputation": -35,
+              "bubble": "«¡YA ME COLMASTE LA PACIENCIA, {player}! ¡SOFT & WET!»",
+              "fallback_bubble": "«Lárgate de mi vista antes de que suelte las burbujas, {player}.»"
+            }
+          ]
+        },
+        {
+          "id": "__close__",
+          "label": "Cortar la charla",
+          "style": "close"
+        }
+      ]
+    },
+    "yefri_cp_quest_intro": {
+      "text": "«Espera. Baja un segundo de esa silla. No, no te voy a pedir monedas… es que se me cayó un paquete cerca de las barrancas cuando me crucé con dos tipos que no tenían cara de turistas. Si paso yo, me dejan seco. Tú al menos tienes cara de saber aguantar un golpe. ¿Me haces el favor o me toca rezar?»",
+      "options": [
+        {
+          "id": "yefri_cp_accept",
+          "label": "«Dime dónde cayó y qué tiene adentro.»",
+          "style": "friendly",
+          "reputation": 4,
+          "next": "yefri_cp_quest_accepted",
+          "actions": [
+            { "type": "start_quest", "quest": "yefri_cp_aldea_brisa" },
+            { "type": "remove_flag", "flag": "yefri_cp_aldea_declined" }
+          ]
+        },
+        {
+          "id": "yefri_cp_decline",
+          "label": "«Si no hay nada importante, déjalo allá.»",
+          "style": "normal",
+          "next": "yefri_cp_quest_declined",
+          "actions": [
+            { "type": "set_flag", "flag": "yefri_cp_aldea_declined" }
+          ]
+        },
+        {
+          "id": "__close__",
+          "label": "Nos vemos luego",
+          "style": "close"
+        }
+      ]
+    },
+    "yefri_cp_quest_accepted": {
+      "text": "«Un pañuelo rojo atado a una caja de hojalata. Nada de oro, tranquilo… son vendas limpias y una nota que no quiero que lea nadie más. Si la traes entera, te debo una de las grandes.»",
+      "options": [
+        {
+          "id": "yefri_cp_acc_topics",
+          "label": "• Preguntar otra cosa...",
+          "style": "normal",
+          "next": "more_topics"
+        },
+        {
+          "id": "__close__",
+          "label": "Nos vemos luego",
+          "style": "close"
+        }
+      ]
+    },
+    "yefri_cp_quest_declined": {
+      "text": "«Ojalá pudiera. En serio… ojalá pudiera reírme de esto y seguir caminando. Si cambias de idea, sigo aquí fingiendo que no me importa.»",
+      "options": [
+        {
+          "id": "yefri_cp_dec_topics",
+          "label": "• Preguntar otra cosa...",
+          "style": "normal",
+          "next": "more_topics"
+        },
+        {
+          "id": "__close__",
+          "label": "Nos vemos luego",
+          "style": "close"
+        }
+      ]
+    },
+    "yefri_cp_quest_active": {
+      "text": "«¿Cómo te fue buscando 2 de Azúcar y 1 Botella de Vidrio, {player}? Con eso estabilizamos las burbujas en este clima.»",
+      "options": [
+        {
+          "id": "yefri_cp_deliver",
+          "label": "«Aquí tienes el azúcar y la botella listos.»",
+          "style": "friendly",
+          "conditions": [
+            { "type": "has_item", "item": "minecraft:sugar", "count": 2 },
+            { "type": "has_item", "item": "minecraft:glass_bottle", "count": 1 }
+          ],
+          "next": "root",
+          "actions": [
+            { "type": "consume_item", "item": "minecraft:sugar", "count": 2 },
+            { "type": "consume_item", "item": "minecraft:glass_bottle", "count": 1 },
+            { "type": "complete_quest", "quest": "yefri_cp_aldea_brisa" },
+            { "type": "set_flag", "flag": "yefri_cp_aldea_resuelto" },
+            { "type": "give_item", "item": "minecraft:emerald", "count": 4 },
+            { "type": "give_item", "item": "jojo:herbal_tea", "count": 1 },
+            { "type": "modify_reputation", "delta": 10 },
+            { "type": "redirect", "node": "root", "text": "«¡Woaah, mira cómo aguantan las burbujas con esta brisa fresca! Toma estas 4 Esmeraldas y un Té Herbal por el favor, {player}.»" }
+          ]
+        },
+        {
+          "id": "yefri_cp_not_yet",
+          "label": "«Todavía sigo reuniendo lo que hace falta.»",
+          "style": "normal",
+          "next": "root",
+          "actions": [
+            { "type": "redirect", "node": "root", "text": "«Tranquilo, socio. Cuando pases con ello por aquí probamos la mezcla.»" }
+          ]
+        },
+        {
+          "id": "__close__",
+          "label": "Nos vemos luego",
+          "style": "close"
+        }
+      ]
+    }
+  }
+}
